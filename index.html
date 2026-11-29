@@ -241,6 +241,12 @@ h4{margin:8px 0 2px;color:#9ab}
 #tip{z-index:130}
 #starterModal{position:fixed;inset:0;z-index:108;background:rgba(6,8,14,.92);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:12px}
 #starterModal.open{display:flex}
+#startModal{position:fixed;inset:0;z-index:98;background:rgba(6,8,14,.92);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:12px}
+#startModal.open{display:flex}
+#startModal .st-box{max-width:460px}
+.st-btns{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 18px}
+.st-btns button{width:100%;max-width:260px;margin:0}
+.st-btns .st-go{font-size:20px;padding:12px}
 .st-box{background:#151924;border:2px solid #ff6b6b;border-radius:14px;max-width:720px;width:100%;max-height:94vh;display:flex;flex-direction:column;overflow:auto;box-shadow:0 0 40px rgba(255,107,107,.22),0 16px 48px rgba(0,0,0,.7)}
 .st-head{background:linear-gradient(180deg,#2c1720,#151924);padding:14px 18px 10px;text-align:center;border-bottom:1px solid #6e2f3b}
 .st-head h2{margin:0 0 4px;font-size:22px;color:#ff9d9d}.st-head small{color:#b9c6e8;font-size:13px;line-height:1.5}
@@ -289,6 +295,14 @@ h4{margin:8px 0 2px;color:#9ab}
 </div>
 <div id="tip"></div><div id="toast"></div>
 
+<!-- STARTBILDSCHIRM -->
+<div id="startModal"><div class="st-box">
+ <div class="st-head"><h2>Auto-Clearer</h2><small>Lies in Ruhe das Tutorial. Mit <b>Start</b> beginnt das Match und du fängst dein erstes Pokémon.</small></div>
+ <div class="st-btns">
+  <button class="st-go" onclick="pressStart()">▶ Start</button>
+  <button onclick="openTutorial(0)">📖 Tutorial</button>
+ </div>
+</div></div>
 <!-- STARTER MODAL (vor Runde 1) -->
 <div id="starterModal"><div class="st-box">
  <div class="st-head"><h2>🎯 Fang dein erstes Pokémon!</h2><small id="stSub"></small></div>
@@ -647,7 +661,7 @@ const TUT_PAGES=[
  {
   tab:'8. Starter-Fang (vor Runde 1)',
   title:'🎯 Starter-Fang vor Runde 1',
-  html:`<p>Zu Beginn jedes Matches werden dir <b>5 Pokémon</b> angezeigt – je eines pro Kosten-Stufe. Du wählst <b>eines</b> davon aus und wirfst einen Pokéball. Du hast nur <b>einen Versuch</b>.</p>
+  html:`<p>Nach einem Klick auf <b>▶ Start</b> werden dir zu Beginn jedes Matches <b>5 Pokémon</b> angezeigt – je eines pro Kosten-Stufe. Du wählst <b>eines</b> davon aus und wirfst einen Pokéball. Du hast nur <b>einen Versuch</b>.</p>
   <div class="tut-grid" style="grid-template-columns:1fr 1fr">
    <div class="tut-card"><b class="t-ttl">1-Cost</b>90 % Fangchance</div><div class="tut-card"><b class="t-ttl">2-Cost</b>75 % Fangchance</div>
    <div class="tut-card"><b class="t-ttl">3-Cost</b>50 % Fangchance</div><div class="tut-card"><b class="t-ttl">4-Cost</b>25 % Fangchance</div>
@@ -2076,6 +2090,11 @@ let stRun=0,stBusy=false; /* stRun macht laufende Animationen ungültig */
 function rollStarterOpts(){
  return[1,2,3,4,5].map(c=>{const L=SP.map((s,i)=>i).filter(i=>SP[i].c===c&&S.pool[i]>0);
   return L[Math.floor(Math.random()*L.length)]}).filter(i=>i!==undefined)}
+function showStartScreen(){$('startModal').classList.add('open')}
+function pressStart(){
+ if(!S||!S.starterOffer)return;
+ $('startModal').classList.remove('open');showStarterOffer();
+}
 function showStarterOffer(){
  if(stBusy)return;
  if(!Array.isArray(S.starterOpts)||!S.starterOpts.length||S.starterOpts.some(i=>!SP[i])){S.starterOpts=rollStarterOpts();save()}
@@ -2156,7 +2175,7 @@ function closeStarter(){stRun++;stBusy=false;$('starterModal').classList.remove(
 /* ================= EVENTS: Tera-Info, Professor-Wahl & Gold Rush ================= */
 function showPendingEvents(){
  if(!S)return;
- if(S.starterOffer)showStarterOffer();
+ if(S.starterOffer)showStartScreen();
  else if(S.teraInfoOffer)showTeraInfo();
  else if(S.itemOffer)showItemOffer();
  else if(S.profOffer)showProfOffer();

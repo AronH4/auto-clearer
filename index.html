@@ -121,7 +121,7 @@ h4{margin:8px 0 2px;color:#9ab}
 .dps-bar{height:100%;background:linear-gradient(90deg,#4a9eff,#6ce5ff);border-radius:3px;transition:width .12s}
 
 
-/* ================= ITEMS (Runde 35) ================= */
+/* ================= ITEMS (Runde 30) ================= */
 #itemBox{display:inline-flex;align-items:center;justify-content:center;background:#2a1d10;border:2px solid #ff9f43;border-radius:8px;padding:8px 12px;cursor:grab;user-select:none;touch-action:none;font-size:26px;line-height:1;box-shadow:0 0 8px #ff9f4388}
 #itemBox.hidden{display:none}
 .ibadge{position:absolute;top:1px;right:2px;font-size:13px;line-height:1;filter:drop-shadow(0 0 2px #000);pointer-events:none}
@@ -236,6 +236,27 @@ h4{margin:8px 0 2px;color:#9ab}
 #rushCircle.pop{transform:scale(.93)}
 #rushCircle.done{cursor:default;background:radial-gradient(circle at 35% 30%,#d6ffe9,#4fcf92 60%,#1f7a52);border-color:#c9ffe5;color:#063;font-size:64px;box-shadow:0 0 30px rgba(80,220,150,.5)}
 .rs-info{text-align:center;padding:0 16px 16px;color:#cde;font-size:15px;min-height:44px}
+
+/* ===== Starter-Fang (vor Runde 1) ===== */
+#tip{z-index:130}
+#starterModal{position:fixed;inset:0;z-index:108;background:rgba(6,8,14,.92);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:12px}
+#starterModal.open{display:flex}
+.st-box{background:#151924;border:2px solid #ff6b6b;border-radius:14px;max-width:720px;width:100%;max-height:94vh;display:flex;flex-direction:column;overflow:auto;box-shadow:0 0 40px rgba(255,107,107,.22),0 16px 48px rgba(0,0,0,.7)}
+.st-head{background:linear-gradient(180deg,#2c1720,#151924);padding:14px 18px 10px;text-align:center;border-bottom:1px solid #6e2f3b}
+.st-head h2{margin:0 0 4px;font-size:22px;color:#ff9d9d}.st-head small{color:#b9c6e8;font-size:13px;line-height:1.5}
+.st-grid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:18px 14px}
+.st-opt{display:flex;flex-direction:column;align-items:center;gap:6px}
+.st-opt .card{height:142px;width:112px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:inherit;font-family:inherit;margin:0;transition:transform .12s,box-shadow .12s}
+.st-opt .card:hover,.st-opt .card:focus-visible{transform:translateY(-3px);box-shadow:0 0 16px rgba(255,157,157,.5)}
+.st-pct{font-size:12px;font-weight:bold;background:#252d44;border:1px solid #42507a;border-radius:10px;padding:2px 10px;color:#fff}
+#stScene{position:relative;width:min(520px,calc(100% - 28px));height:260px;margin:14px auto 0;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#26385e 0%,#31507a 62%,#3f7a4d 62%,#2c5a38 100%)}
+#stScene .st-shadow{position:absolute;left:72%;top:206px;width:90px;height:18px;margin-left:-45px;border-radius:50%;background:rgba(0,0,0,.3)}
+#stMon{position:absolute;left:72%;top:88px;width:130px;height:130px;margin-left:-65px;image-rendering:pixelated;object-fit:contain}
+#stBall{position:absolute;left:0;top:0;width:72px;height:72px;margin:-36px 0 0 -36px;display:flex;align-items:center;justify-content:center;font-size:40px;pointer-events:none}
+#stBall img{width:72px;height:72px;image-rendering:pixelated}
+#stFlash{position:absolute;left:72%;top:150px;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:radial-gradient(circle,#fff 0%,#ffd6d6 40%,transparent 70%);opacity:0;pointer-events:none}
+.st-star{position:absolute;font-size:22px;color:#ffd700;pointer-events:none;opacity:0}
+#stMsg{text-align:center;padding:12px 16px;color:#dce2f2;font-size:16px;min-height:48px;line-height:1.5}
 </style></head><body>
 <div id="top">
  <b class="ttl">Auto-Clearer</b>
@@ -268,12 +289,22 @@ h4{margin:8px 0 2px;color:#9ab}
 </div>
 <div id="tip"></div><div id="toast"></div>
 
-<!-- TERA INFO MODAL (Runde 25) -->
+<!-- STARTER MODAL (vor Runde 1) -->
+<div id="starterModal"><div class="st-box">
+ <div class="st-head"><h2>🎯 Fang dein erstes Pokémon!</h2><small id="stSub"></small></div>
+ <div class="st-grid" id="stGrid"></div>
+ <div id="stCatch" style="display:none">
+  <div id="stScene"><div class="st-shadow"></div><img id="stMon" alt=""><div id="stFlash"></div><div id="stBall"></div></div>
+  <div id="stMsg" aria-live="polite"></div>
+ </div>
+ <div class="it-foot" id="stFoot" style="display:none"><button onclick="closeStarter()">Runde 1 starten ▶</button></div>
+</div></div>
+<!-- TERA INFO MODAL (Runde 20) -->
 <div id="teraModal">
  <div class="tr-box">
   <div class="tr-head"><h2>💎 Terastallize freigeschaltet!</h2></div>
   <div class="tr-body">
-   <p>Du hast <b>Runde 25</b> gemeistert und einen <b>Terastallize-Token</b> erhalten!</p>
+   <p>Du hast <b>Runde 20</b> gemeistert und einen <b>Terastallize-Token</b> erhalten!</p>
    <div class="tut-grid" style="grid-template-columns:1fr">
     <div class="tut-card"><b class="t-ttl">Anwendung</b>Ziehe den <b>Terastallize-Token</b> in der Vorbereitungsphase per Drag &amp; Drop auf ein Pokémon (auf dem Feld oder auf der Bank), das <b>genau 1 Typ</b> besitzt, und wähle im Kreis-Menü dauerhaft einen zweiten <b>Tera-Typ</b>.</div>
     <div class="tut-card"><b class="t-ttl">Wirkung</b>Der gewählte Tera-Typ bleibt dauerhaft erhalten (auch nach Entwicklungen) und zählt voll für alle Typ-Boni.</div>
@@ -283,7 +314,7 @@ h4{margin:8px 0 2px;color:#9ab}
  </div>
 </div>
 
-<!-- ITEM MODAL (Runde 35) -->
+<!-- ITEM MODAL (Runde 30) -->
 <div id="itemModal">
  <div class="it-box">
   <div class="it-head"><h2>🎁 Item-Runde</h2><small id="itemSub"></small></div>
@@ -298,12 +329,12 @@ h4{margin:8px 0 2px;color:#9ab}
   <div class="it-foot" id="itemFoot" style="display:none"><button id="itemConfirm" onclick="confirmPrio()">🎰 Priorisierung bestätigen &amp; Slot-Maschine starten</button><button id="itemTake" onclick="closeItemOffer()" style="display:none">Item übernehmen ✓</button></div>
  </div>
 </div>
-<!-- PROFESSOR MODAL (Runde 15) -->
+<!-- PROFESSOR MODAL (Runde 10) -->
 <div id="profModal"><div class="pf-box">
  <div class="pf-head"><h2>🎓 Generational Run</h2><small>Wähle einen Pokémon-Professor! Alle Pokémon der zugehörigen Generation erhalten dauerhaft <b>+5 % auf alle Stats</b>.</small></div>
  <div class="pf-grid" id="profGrid"></div>
 </div></div>
-<!-- GOLD RUSH MODAL (Runde 45) -->
+<!-- GOLD RUSH MODAL (Runde 40) -->
 <div id="rushModal"><div class="rs-box">
  <div class="rs-head"><h2>💰 Gold Rush!</h2><small id="rushSub"></small></div>
  <div class="rs-stats"><span>⏱️ <b id="rushTime">5,0 s</b></span><span>👆 Klicks: <b id="rushCnt">0</b></span></div>
@@ -347,16 +378,18 @@ const CFG={startGold:10,income:5,reroll:2,lives:10,
  copies:{1:30,2:25,3:20,4:15,5:12},
  mergeNeeded:3,
  odds:[
-  [4,[75,20,5,0,0]],
-  [8,[65,25,10,0,0]],
-  [14,[50,30,15,5,0]],
-  [22,[37,30,20,9,4]],
-  [30,[33,25,25,11,6]],
-  [40,[30,23,22,17,8]],
-  [999,[25,23,22,20,10]]
+  [4,[85,15,0,0,0]],
+  [8,[75,20,5,0,0]],
+  [14,[65,25,10,0,0]],
+  [22,[50,30,15,4,1]],
+  [30,[40,30,20,7,3]],
+  [40,[35,25,25,10,5]],
+  [999,[27,25,25,15,8]]
  ],
  enemy:{
   strength:1.08,
+  hpBuff:1.15,   /* zusätzlicher Faktor auf Gegner-HP */
+  atkBuff:1.05,  /* zusätzlicher Faktor auf Gegner-ATK */
   T:15,
   fStart:1.00,
   fEnd:1.3,
@@ -436,7 +469,7 @@ const typeIcon=t=>{const T=TYPES[t];return`<span class="ti" style="background:${
 const typeBadge=t=>{const T=TYPES[t];return`<span class="tb" style="background:${T[2]}"><img src="${TYPE_URL[t]}" onerror="this.remove()">${T[1]}</span>`};
 const starsHtml=n=>`<span style="color:${STAR_COL[n-1]};text-shadow:0 0 2px #000">${'★'.repeat(n)}</span>`;
 
-/* ================= ITEMS (ab Runde 35) ================= */
+/* ================= ITEMS (ab Runde 30) ================= */
 const ITEM_KEYS=['mega','zcrystal','dyna','scarf','candy'];
 const PRIO_W=[20,8,4,2,1];
 const ITEM_IMGS={
@@ -488,8 +521,8 @@ const ITEM_FORMS={
  }
 };
 
-/* ================= GENERATIONAL RUN (Professor-Wahl nach Runde 15) ================= */
-const PROF_ROUND=15,RUSH_ROUND=45,GEN_BONUS=0.05;
+/* ================= GENERATIONAL RUN (Professor-Wahl nach Runde 10) ================= */
+const PROF_ROUND=10,RUSH_ROUND=40,GEN_BONUS=0.05;
 const TR='https://play.pokemonshowdown.com/sprites/trainers/';
 const PROFS=[
  {k:'eich',name:'Prof. Eich',gen:1,img:TR+'oak.png',em:'🧪',mons:['Pichu','Nebulak','Fukano','Mampfaxo']},
@@ -555,7 +588,7 @@ const TUT_PAGES=[
    <div class="tut-card"><b class="t-ttl" style="color:#c0c0c0">★★ 2-Sterne (1. Entwicklung)</b>3 × 1-Stern<br>Werte: <b>175% (1,75x)</b> HP & DMG</div>
    <div class="tut-card"><b class="t-ttl" style="color:#ffd700">★★★ 3-Sterne (Finale Form)</b>3 × 2-Sterne (= 9 Basiskarten)<br>Werte: <b>300% (3,0x)</b> HP & DMG</div>
   </div>
-  <div class="tut-note">✨ <b>Wichtig:</b> Während eines laufenden Kampfes verschmelzen nur Einheiten auf der <b>Bank</b>. Befindet sich eine Kopie auf dem Feld, findet der Merge direkt nach Kampfende statt. Hast du eine 3-Sterne-Einheit, taucht dieses Pokémon danach nicht mehr im Shop auf.<br>🧿 Ab Runde 36 ist über den <b>Mega-Stein</b> sogar eine <b>4★-Stufe</b> möglich (siehe Seite 10).</div>`
+  <div class="tut-note">✨ <b>Wichtig:</b> Während eines laufenden Kampfes verschmelzen nur Einheiten auf der <b>Bank</b>. Befindet sich eine Kopie auf dem Feld, findet der Merge direkt nach Kampfende statt. Hast du eine 3-Sterne-Einheit, taucht dieses Pokémon danach nicht mehr im Shop auf.<br>🧿 Ab Runde 31 ist über den <b>Mega-Stein</b> sogar eine <b>4★-Stufe</b> möglich (siehe Seite 11).</div>`
  },
  {
   tab:'4. Typen & Typ-Boni',
@@ -607,21 +640,31 @@ const TUT_PAGES=[
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl">🛡️ Frontlinie (Reihe 4–5)</b>Stelle <b>Tanks</b> und robuste <b>Fighter</b> nach vorne, damit sie zuerst angegriffen werden und deine Fernkämpfer schützen.</div>
    <div class="tut-card"><b class="t-ttl">🎯 Backline (Reihe 6–7)</b>Stelle <b>Sniper</b> und <b>Caster</b> ganz nach hinten. Dank ihrer hohen Reichweite (3–5 Felder) greifen sie sicher aus der Distanz an.</div>
-   <div class="tut-card"><b class="t-ttl">📈 Team-Plätze (bis zu 9)</b>Du startest mit <b>1 Platz</b>. Nach den Runden <b>2, 4, 8, 14, 22, 30 und 40</b> wird jeweils ein weiterer Platz freigeschaltet (max. 8 Einheiten gleichzeitig). Trägt eines deiner Pokémon das <b>🍬 Sonderbonbon</b> (Item ab Runde 36), kommt ein <b>zusätzlicher Platz</b> dazu – bis zu <b>9 Einheiten</b> gleichzeitig.</div>
+   <div class="tut-card"><b class="t-ttl">📈 Team-Plätze (bis zu 9)</b>Du startest mit <b>1 Platz</b>. Nach den Runden <b>2, 4, 8, 14, 22, 30 und 40</b> wird jeweils ein weiterer Platz freigeschaltet (max. 8 Einheiten gleichzeitig). Trägt eines deiner Pokémon das <b>🍬 Sonderbonbon</b> (Item ab Runde 31), kommt ein <b>zusätzlicher Platz</b> dazu – bis zu <b>9 Einheiten</b> gleichzeitig.</div>
    <div class="tut-card"><b class="t-ttl">📊 DPS-Chart nutzen</b>Prüfe rechts im <b>DMG / DPS-Chart</b>, welche Einheiten am meisten Schaden machen, und schütze deinen Haupt-Carry besonders gut!</div>
   </div>`
  },
  {
-  tab:'8. Generational Run (Runde 15)',
-  title:()=>'🎓 Generational Run ab Runde 15',
-  html:()=>`<p>Wenn du <b>Runde 15 erfolgreich meisterst</b>, öffnet sich ein Auswahlfenster: Du entscheidest dich für einen <b>Pokémon-Professor</b> (einmalig pro Spiel). Alle Pokémon seiner Generation erhalten dauerhaft <b>+5 % auf alle Stats</b> – das nennt sich <b>Generational Run</b>.</p>
+  tab:'8. Starter-Fang (vor Runde 1)',
+  title:'🎯 Starter-Fang vor Runde 1',
+  html:`<p>Zu Beginn jedes Matches werden dir <b>5 Pokémon</b> angezeigt – je eines pro Kosten-Stufe. Du wählst <b>eines</b> davon aus und wirfst einen Pokéball. Du hast nur <b>einen Versuch</b>.</p>
+  <div class="tut-grid" style="grid-template-columns:1fr 1fr">
+   <div class="tut-card"><b class="t-ttl">1-Cost</b>90 % Fangchance</div><div class="tut-card"><b class="t-ttl">2-Cost</b>75 % Fangchance</div>
+   <div class="tut-card"><b class="t-ttl">3-Cost</b>50 % Fangchance</div><div class="tut-card"><b class="t-ttl">4-Cost</b>25 % Fangchance</div>
+   <div class="tut-card"><b class="t-ttl">5-Cost</b>10 % Fangchance</div></div>
+  <div class="tut-note">✨ Klappt der Fang, startest du Runde 1 mit dem Pokémon auf der <b>Bank</b> (kostenlos). Bricht es aus, startest du ohne Pokémon.</div>`
+ },
+ {
+  tab:'9. Generational Run (Runde 10)',
+  title:()=>'🎓 Generational Run ab Runde 10',
+  html:()=>`<p>Wenn du <b>Runde 10 erfolgreich meisterst</b>, öffnet sich ein Auswahlfenster: Du entscheidest dich für einen <b>Pokémon-Professor</b> (einmalig pro Spiel). Alle Pokémon seiner Generation erhalten dauerhaft <b>+5 % auf alle Stats</b> – das nennt sich <b>Generational Run</b>.</p>
   <div class="tut-grid" style="grid-template-columns:1fr 1fr">${PROFS.map(pr=>`<div class="tut-card"><b class="t-ttl">${pr.name} · Gen ${pr.gen}</b>${pr.mons.join(', ')}</div>`).join('')}</div>
   <div class="tut-note">💡 Pokémon, die vom Bonus profitieren, zeigen das im Tooltip an (🎓). Der Bonus gilt für alle Entwicklungsstufen des jeweiligen Pokémon.</div>`
  },
  {
-  tab:'9. Terastallize (Runde 25)',
-  title:`${teraImg()} Was ist Terastallize ab Runde 25?`,
-  html:`<p>Wenn du <b>Runde 25 erfolgreich meisterst</b>, erhältst du als besondere Belohnung einen <b>${teraImg()} Terastallize</b>-Token (erscheint oben neben dem Kampf-Button) sowie ein Info-Fenster.</p>
+  tab:'10. Terastallize (Runde 20)',
+  title:`${teraImg()} Was ist Terastallize ab Runde 20?`,
+  html:`<p>Wenn du <b>Runde 20 erfolgreich meisterst</b>, erhältst du als besondere Belohnung einen <b>${teraImg()} Terastallize</b>-Token (erscheint oben neben dem Kampf-Button) sowie ein Info-Fenster.</p>
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl">Wie benutze ich ihn?</b>Ziehe den <b>${teraImg()} Terastallize</b>-Token in der Vorbereitungsphase per Drag & Drop auf eines deiner Pokémon (auf dem Feld oder auf der Bank).</div>
    <div class="tut-card"><b class="t-ttl">Was bewirkt er?</b>Es öffnet sich ein Auswahlrad mit allen 18 Typen. Du kannst deinem Pokémon <b>dauerhaft einen zweiten Tera-Typ</b> verleihen!</div>
@@ -632,9 +675,9 @@ const TUT_PAGES=[
   • Tera-Typ und Item-Form lassen sich <b>kombinieren</b>: <b>Impi</b> (Mega-Stein) und <b>Pikachu</b> (Dyna-Pilz) können zusätzlich zum Tera-Typ eine neue Form erhalten.</div>`
  },
  {
-  tab:'10. Items (Runde 35)',
-  title:()=>`🎁 Items ab Runde 35`,
-  html:()=>`<p>Wenn du <b>Runde 35 erfolgreich meisterst</b>, wartet eine besondere Belohnung: <b>1 Item</b> (einmalig pro Spiel).</p>
+  tab:'11. Items (Runde 30)',
+  title:()=>`🎁 Items ab Runde 30`,
+  html:()=>`<p>Wenn du <b>Runde 30 erfolgreich meisterst</b>, wartet eine besondere Belohnung: <b>1 Item</b> (einmalig pro Spiel).</p>
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl">1. Priorisieren</b>Es öffnet sich ein Fenster mit <b>5 Items</b>, ihren Effekten und den möglichen Trägern. Ordne die Item-Boxen per <b>Drag &amp; Drop</b> (oder mit ◀ ▶) von <b>links nach rechts</b> nach deiner Priorität.</div>
    <div class="tut-card"><b class="t-ttl">2. Slot-Maschine</b>Die Priorität bestimmt, wie oft ein Item in der Slot-Maschine vorkommt: <b>Prio 1 = 20×, Prio 2 = 8×, Prio 3 = 4×, Prio 4 = 2×, Prio 5 = 1×</b> (35 Felder). Die Maschine entscheidet dann per Zufall, welches Item du erhältst.</div>
@@ -654,9 +697,9 @@ const TUT_PAGES=[
   <div class="tut-note">💡 <b>Tipp:</b> Setze das Item, das du am dringendsten brauchst, auf Prio 1 – so ist die Chance am größten, dass die Slot-Maschine es dir gibt.</div>`
  },
  {
-  tab:'11. Gold Rush (Runde 45)',
-  title:()=>'💰 Gold Rush ab Runde 45',
-  html:()=>`<p>Wenn du <b>Runde 45 erfolgreich meisterst</b>, startet das <b>Gold-Rush-Event</b>: Du hast <b>5 Sekunden</b> Zeit, so schnell wie möglich auf einen Kreis zu tippen. Danach werden deine Klicks gezählt.</p>
+  tab:'12. Gold Rush (Runde 40)',
+  title:()=>'💰 Gold Rush ab Runde 40',
+  html:()=>`<p>Wenn du <b>Runde 40 erfolgreich meisterst</b>, startet das <b>Gold-Rush-Event</b>: Du hast <b>5 Sekunden</b> Zeit, so schnell wie möglich auf einen Kreis zu tippen. Danach werden deine Klicks gezählt.</p>
   <div class="tut-grid" style="grid-template-columns:1fr 1fr">
    <div class="tut-card"><b class="t-ttl">40 Klicks</b>💰 70 Gold</div><div class="tut-card"><b class="t-ttl">36–39 Klicks</b>💰 50 Gold</div>
    <div class="tut-card"><b class="t-ttl">35 Klicks</b>💰 40 Gold</div><div class="tut-card"><b class="t-ttl">34 Klicks</b>💰 30 Gold</div>
@@ -1065,7 +1108,7 @@ function enforceLimit(){let ex=placed().length-limit();if(ex<=0)return;
  for(const o of placed().slice().reverse()){if(ex<=0)break;dropCrown(o.id);o.pos=null;o.slot=freeSlot();ex--}
  toast('Das Sonderbonbon fehlt – überzählige Pokémon wurden auf die Bank gestellt.')}
 const income=()=>CFG.income;
-const TOKEN_ROUND=25;const ITEM_ROUND=35;
+const TOKEN_ROUND=20;const ITEM_ROUND=30;
 const act=()=>!!S&&(S.phase=='prep'||S.phase=='battle');
 function freeSlot(){for(let k=0;k<CFG.benchMax;k++)if(!S.units.some(u=>!u.pos&&u.slot===k))return k;return null}
 function fixSlots(){const used=new Set();S.units.forEach(u=>{if(u.pos){u.slot=null;return}
@@ -1079,17 +1122,19 @@ function formOf(o){
  return f}
 
 function newGame(){
- S={round:1,gold:CFG.startGold,lives:CFG.lives,units:[],nextId:1,shop:[],phase:'prep',sel:null,speed:1,pool:{},decoyPos:null,crowns:[],tokens:0,teraInfoOffer:false,teraInfoDone:false,item:null,itemOffer:false,itemDone:false,gen:null,profOffer:false,profDone:false,rushOffer:false,rushDone:false,stats:{}};
+ S={round:1,gold:CFG.startGold,lives:CFG.lives,units:[],nextId:1,shop:[],phase:'prep',sel:null,speed:1,pool:{},decoyPos:null,crowns:[],tokens:0,teraInfoOffer:false,teraInfoDone:false,item:null,itemOffer:false,itemDone:false,gen:null,profOffer:false,profDone:false,rushOffer:false,rushDone:false,starterOffer:true,starterDone:false,starterOpts:null,stats:{}};
  SP.forEach((s,i)=>S.pool[i]=CFG.copies[s.c]);
- roll();render();
+ stRun++;stBusy=false;$('starterModal').classList.remove('open');
+ roll();save();render();showPendingEvents();
 }
 function save(){try{localStorage.setItem('pab7',JSON.stringify(S))}catch(e){}}
 function clearSave(){try{localStorage.removeItem('pab7')}catch(e){}}
 function load(){try{const s=JSON.parse(localStorage.getItem('pab7'));if(s&&s.pool&&s.units&&Object.keys(s.pool).length===SP.length){S=s;S.phase='prep';S.speed=1;if(!Array.isArray(S.crowns))S.crowns=(S.crownOn!=null?[S.crownOn]:[]);delete S.crownOn;migrateItems();fixSlots();return true}}catch(e){}return false}
 
 function migrateItems(){
+ if(S.starterDone===undefined){S.starterDone=!(S.round===1&&!S.units.length&&S.lives===CFG.lives);S.starterOffer=!S.starterDone}
  if(S.teraInfoDone===undefined)S.teraInfoDone=!!(S.round>TOKEN_ROUND||(S.tokens||0)>0||S.units.some(u=>u.xt));
- if(!S.teraInfoDone&&!S.teraInfoOffer&&S.round>TOKEN_ROUND)S.teraInfoOffer=true;
+ if(!S.teraInfoDone&&!S.teraInfoOffer&&S.round>TOKEN_ROUND){S.teraInfoOffer=true;if(!S.tokens&&!S.units.some(u=>u.xt))S.tokens=1}
  if(S.gen===undefined)S.gen=null;
  if(S.profDone===undefined)S.profDone=!!S.gen||S.round<=PROF_ROUND;
  if(!S.profDone&&!S.gen&&S.round>PROF_ROUND)S.profOffer=true;
@@ -1276,8 +1321,8 @@ function buildEnemy(){
  const soloFactor = (m === 1) ? 0.78 : 1;
  const phaseFactor = g.some(d => d.revive || d.split) ? 0.82 : 1;
 
- const totalHP = D * e.T * f * soloFactor * phaseFactor;
- const totalDPS = (H / (e.T * 2.2)) * f * soloFactor * phaseFactor;
+ const totalHP = D * e.T * f * soloFactor * phaseFactor * e.hpBuff;
+ const totalDPS = (H / (e.T * 2.2)) * f * soloFactor * phaseFactor * e.atkBuff;
 
  const dmgF=e.dmg*(1+e.dmgGrow*q);
  const wH=g.reduce((s,d)=>s+(d.hpX||1),0),wA=g.reduce((s,d)=>s+(d.atkX||1),0);
@@ -1368,7 +1413,7 @@ function restart(){if(!confirm('Match wirklich neu starten? Der aktuelle Fortsch
 
 function startBattle(){
  if(S.phase=='done'){newGame();return}
- if(S.phase!='prep')return;
+ if(S.phase!='prep'||S.starterOffer||stBusy)return;
  if(!placed().length)return;
  ensureSpecials();
  S.sel=null;S.speed=1;S.phase='battle';
@@ -2024,10 +2069,95 @@ function spinSlot(cells,w){
 }
 function closeItemOffer(){$('itemModal').classList.remove('open');itemBusy=false;render();if(S)showPendingEvents()}
 
+/* ================= STARTER-FANG (vor Runde 1) ================= */
+const CATCH_CHANCE={1:.90,2:.75,3:.50,4:.25,5:.10};
+const BALL_URL='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png';
+let stRun=0,stBusy=false; /* stRun macht laufende Animationen ungültig */
+function rollStarterOpts(){
+ return[1,2,3,4,5].map(c=>{const L=SP.map((s,i)=>i).filter(i=>SP[i].c===c&&S.pool[i]>0);
+  return L[Math.floor(Math.random()*L.length)]}).filter(i=>i!==undefined)}
+function showStarterOffer(){
+ if(stBusy)return;
+ if(!Array.isArray(S.starterOpts)||!S.starterOpts.length||S.starterOpts.some(i=>!SP[i])){S.starterOpts=rollStarterOpts();save()}
+ $('stSub').innerHTML='Wähle <b>1 von 5</b> Pokémon und wirf deinen Pokéball. Du hast nur <b>einen Versuch</b> – je teurer das Pokémon, desto schwerer ist es zu fangen.';
+ $('stGrid').innerHTML=S.starterOpts.map(i=>{const s=SP[i],cl=CLASSES[s.cls];
+  return`<div class="st-opt"><button class="card c${s.c}" onclick="pickStarter(${i})" onmouseenter="tipPoke(${i},1,event)" onmousemove="tipMove(event)" onmouseleave="tipHide()">
+   <img class="sp" src="${url(s.id[0],s.sh)}" alt="" onerror="this.style.opacity=.2">
+   <b>${s.n[0]}</b><span class="cl">${cl.icon} ${s.cls}</span><div class="tys">${s.t.map(typeIcon).join('')}</div><span class="co">${s.c} 💰</span></button>
+   <span class="st-pct">${Math.round(CATCH_CHANCE[s.c]*100)} % Fangchance</span></div>`}).join('');
+ $('stGrid').style.display='flex';$('stCatch').style.display='none';$('stFoot').style.display='none';
+ $('starterModal').classList.add('open');
+}
+function pickStarter(i){
+ if(!S||!S.starterOffer||stBusy||!S.starterOpts.includes(i))return;
+ stBusy=true;tipHide();
+ const s=SP[i],caught=Math.random()<CATCH_CHANCE[s.c];
+ /* Ergebnis sofort speichern, damit Neuladen keinen zweiten Versuch erlaubt */
+ S.starterOffer=false;S.starterDone=true;S.starterOpts=null;
+ if(caught){S.pool[i]--;S.units.push({id:S.nextId++,sp:i,star:1,pos:null,slot:freeSlot()});}
+ save();
+ playCatch(s,caught,++stRun);
+}
+async function playCatch(s,caught,run){
+ const alive=()=>run===stRun;
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ const anim=(el,frames,dur,easing='linear')=>{el.animate(frames,{duration:dur,easing,fill:'forwards'});return wait(dur)};
+ const scene=$('stScene'),mon=$('stMon'),ball=$('stBall'),flash=$('stFlash'),msg=$('stMsg');
+ [mon,ball,flash].forEach(el=>el.getAnimations().forEach(a=>a.cancel()));
+ scene.querySelectorAll('.st-star').forEach(x=>x.remove());
+ $('stGrid').style.display='none';$('stCatch').style.display='block';$('stFoot').style.display='none';
+ $('stSub').innerHTML=`Fangchance für <b>${s.n[0]}</b>: <b>${Math.round(CATCH_CHANCE[s.c]*100)} %</b>`;
+ mon.style.opacity='';mon.onerror=()=>{mon.style.opacity=.2};mon.src=url(s.id[0],s.sh);
+ ball.innerHTML=`<img src="${BALL_URL}" alt="Pokéball" onerror="this.replaceWith(document.createTextNode('🔴'))">`;
+ msg.innerHTML=`Ein wildes <b>${s.n[0]}</b> erscheint!`;
+ const w=scene.clientWidth,tx=w*.72,ground=196;
+ const at=(x,y,rot=0,sc=1)=>`translate(${x}px,${y}px) rotate(${rot}deg) scale(${sc})`;
+ ball.style.transform=at(48,215);
+ await wait(800);if(!alive())return;
+ /* 1) Wurf im Bogen */
+ msg.innerHTML='Los, Pokéball!';
+ const N=24,x0=48,y0=215,x1=tx,y1=128;
+ const arc=[];for(let k=0;k<=N;k++){const p=k/N;arc.push({transform:at(x0+(x1-x0)*p,y0+(y1-y0)*p-120*4*p*(1-p),1080*p)})}
+ await anim(ball,arc,850);if(!alive())return;
+ /* 2) Pokémon wird eingesaugt */
+ anim(flash,[{opacity:0,transform:'scale(1)'},{opacity:1,transform:'scale(7)'},{opacity:0,transform:'scale(10)'}],500);
+ await anim(mon,[{transform:'scale(1)',filter:'brightness(1)',opacity:1},{transform:'scale(.8)',filter:'brightness(4)',opacity:1,offset:.35},
+  {transform:`translate(0px,${y1-153}px) scale(0)`,filter:'brightness(4)',opacity:0}],550,'ease-in');if(!alive())return;
+ /* 3) Ball fällt zu Boden */
+ await anim(ball,[{transform:at(tx,y1),offset:0,easing:'ease-in'},{transform:at(tx,ground),offset:.45,easing:'ease-out'},
+  {transform:at(tx,ground-34),offset:.65,easing:'ease-in'},{transform:at(tx,ground),offset:.82,easing:'ease-out'},
+  {transform:at(tx,ground-10),offset:.91,easing:'ease-in'},{transform:at(tx,ground),offset:1}],900);if(!alive())return;
+ /* 4) Wackeln: bei Erfolg immer 3x, sonst Ausbruch nach 1–3x */
+ const shakes=caught?3:1+Math.floor(Math.random()*3);
+ for(let k=0;k<shakes;k++){
+  await wait(450);if(!alive())return;
+  msg.innerHTML=`Der Ball wackelt ${'•'.repeat(k+1)}`;
+  await anim(ball,[0,-28,24,-14,8,0].map(d=>({transform:at(tx+d*.45,ground,d)})),550,'ease-in-out');if(!alive())return;
+ }
+ await wait(550);if(!alive())return;
+ if(caught){
+  await anim(ball,[{transform:at(tx,ground),filter:'brightness(1)'},{transform:at(tx,ground,0,.86),filter:'brightness(.6)'},{transform:at(tx,ground),filter:'brightness(1)'}],300);if(!alive())return;
+  for(let k=0;k<7;k++){const el=document.createElement('span');el.className='st-star';el.textContent='★';
+   el.style.left=(tx-11)+'px';el.style.top=(ground-16)+'px';scene.appendChild(el);
+   const a=Math.PI*(1+k/6);anim(el,[{opacity:1,transform:'translate(0,0) scale(.5)'},{opacity:0,transform:`translate(${Math.cos(a)*85}px,${Math.sin(a)*75}px) scale(1.3)`}],800,'ease-out')}
+  msg.innerHTML=`🎉 <b style="color:#7ef0b8;font-size:19px">Gefangen!</b><br><b>${s.n[0]}</b> wartet auf deiner Bank.`;
+ }else{
+  anim(flash,[{opacity:0,transform:'translateY(46px) scale(1)'},{opacity:1,transform:'translateY(30px) scale(7)'},{opacity:0,transform:'scale(10)'}],450);
+  anim(ball,[{transform:at(tx,ground),opacity:1},{transform:at(tx,ground,0,1.6),opacity:0}],350);
+  await anim(mon,[{transform:`translate(0px,${ground-153}px) scale(0)`,filter:'brightness(4)',opacity:0},{transform:'scale(1.15)',filter:'brightness(2)',opacity:1,offset:.7},{transform:'scale(1)',filter:'brightness(1)',opacity:1}],500,'ease-out');if(!alive())return;
+  await wait(500);if(!alive())return;
+  anim(mon,[{transform:'translateX(0)',opacity:1},{transform:'translateX(190px)',opacity:0}],600,'ease-in');
+  msg.innerHTML=`💨 <b style="color:#ff8f8f;font-size:19px">Ausgebrochen!</b><br><b>${s.n[0]}</b> ist entkommen – du startest ohne Pokémon.`;
+ }
+ $('stFoot').style.display='flex';
+}
+function closeStarter(){stRun++;stBusy=false;$('starterModal').classList.remove('open');render();showPendingEvents()}
+
 /* ================= EVENTS: Tera-Info, Professor-Wahl & Gold Rush ================= */
 function showPendingEvents(){
  if(!S)return;
- if(S.teraInfoOffer)showTeraInfo();
+ if(S.starterOffer)showStarterOffer();
+ else if(S.teraInfoOffer)showTeraInfo();
  else if(S.itemOffer)showItemOffer();
  else if(S.profOffer)showProfOffer();
  else if(S.rushOffer)showRushOffer();
@@ -2503,7 +2633,6 @@ function frame(t){const dt=Math.min((t-last)/1000,.05);last=t;
  if(S&&S.phase=='battle')for(let i=0;i<S.speed;i++){if(S.phase!='battle')break;step(dt*CFG.tempo)}
  draw(t);requestAnimationFrame(frame)}
 
-if(!load())newGame();else render();
-showPendingEvents();
+if(!load())newGame();else{render();showPendingEvents()}
 requestAnimationFrame(frame);
 </script></body></html>

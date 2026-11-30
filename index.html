@@ -459,10 +459,10 @@ const p=v=>Math.round(v*100)+'%';
 
 /* ================= TYP-BONI ================= */
 const DECOY_HITS=[3,6,10];
-const DECOY_PCT=[.30,.50,.70];
+const DECOY_PCT=[.25,.40,.60];
 const CROWN_BUFF=.25;
 const TB={
- Normal:  {th:[2,4],   v:[1.25,1.8],  d:v=>`Alle Normal-Pokémon verursachen ${String(v).replace('.',',')}x Schaden mit Angriffen und Abilities`},
+ Normal:  {th:[2,4],   v:[1.20,1.50],  d:v=>`Alle Normal-Pokémon verursachen ${String(v).replace('.',',')}x Schaden mit Angriffen und Abilities`},
  Grass:   {th:[2,4],  v:[.30,.50],    d:v=>`Alle Pflanzen-Pokémon heilen sich um ${p(v)} des verursachten Schadens`},
  Fire:    {th:[2,3],  v:[.20,.30],    d:v=>`Alle Feuer-Pokémon verringern mit ihren Angriffen den ATK des Ziels um ${p(v)}`},
  Water:   {th:[2,3],  v:[.50,1.00],   d:v=>`Alle Wasser-Pokémon erhalten +${p(v)} Mana pro Angriff`},
@@ -472,10 +472,10 @@ const TB={
  Fighting:{th:[2,4],  v:[.20,.40],    d:v=>`Alle Kampf-Pokémon erhöhen den ATK angrenzender Verbündeter (1 Feld Abstand) um ${p(v)}`},
  Rock:    {th:[2],    v:[.9],         d:v=>`Alle Gestein-Pokémon erhalten DEF in Höhe von ${String(v).replace('.',',')} × aktueller Rundenzahl (Runde ${S?S.round:1}: +${(v*(S?S.round:1)).toFixed(1).replace('.',',')} DEF)`},
  Ground:  {th:[2],    v:[20],         d:v=>`Alle Boden-Pokémon schleichen bei Rundenbeginn ans hintere Ende der Gegner (1. Angriff: +${v} × aktueller Rundenzahl Schaden, Runde ${S?S.round:1}: +${v*(S?S.round:1)}). Danach sind sie 2 Sekunden lang unverwundbar, können aber sofort angreifen`},
- Steel:   {th:[2,3,5],v:[.25,.40,.80],d:v=>`Alle Stahl-Pokémon starten mit einem Schild von ${p(v)} der maximalen HP`},
+ Steel:   {th:[2,3,5],v:[.20,.40,.60],d:v=>`Alle Stahl-Pokémon starten mit einem Schild von ${p(v)} der maximalen HP`},
  Psychic: {th:[1],    v:[1],          d:v=>`Alle Psycho-Pokémon stunnen beim Casten ihrer Ability automatisch das nächstgelegene Ziel für ${v} Sekunde${v>1?'n':''}`},
  Ghost:   {th:[2,3,5],v:DECOY_HITS,   d:(v,k)=>`1 frei platzierbarer Delegator erscheint vor Rundenstart, blockt ${v} ATKs und verursacht dann dem Killer Schaden in Höhe von ${p(DECOY_PCT[k])} seiner max. HP`},
- Poison:  {th:[1],    v:[.25],        d:v=>`Alle Gift-Pokémon vergiften beim Casten ihrer Ability das Ziel: Es erleidet 5 Sekunden lang pro Sekunde ${p(v)} des Ability Damage`},
+ Poison:  {th:[1],    v:[.20],        d:v=>`Alle Gift-Pokémon vergiften beim Casten ihrer Ability das Ziel: Es erleidet 5 Sekunden lang pro Sekunde ${p(v)} des Ability Damage`},
  Dark:    {th:[2,4],  v:[.40,.80],    d:(v,k)=>k===1?`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +75 % verstärkten Crit-Schaden`:`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +50 % verstärkten Crit-Schaden`},
  Ice:     {th:[2,3],  v:[.20,.30],    d:v=>`Alle Eis-Pokémon verringern mit ihren Angriffen den Attack Speed des Ziels um ${p(v)}`},
  Dragon:  {th:[1],    v:[1.00],       d:v=>`Alle Drachen-Pokémon werden nach ihrem ersten Tod mit ${p(v)} HP wiederbelebt und sind anschließend für 2 Sekunden unverwundbar`},
@@ -1133,10 +1133,12 @@ function fixSlots(){const used=new Set();S.units.forEach(u=>{if(u.pos){u.slot=nu
   if(u.slot==null||u.slot>=CFG.benchMax||used.has(u.slot))u.slot=null;else used.add(u.slot)});
  S.units.filter(u=>!u.pos&&u.slot==null).forEach(u=>{u.slot=freeSlot()})}
 const unitById=id=>S.units.find(u=>u.id==id);
+const FOUR_STAR_ITEMS=['mega','zcrystal','dyna'];
 function formOf(o){
  const s=SP[o.sp],f={name:s.n[o.star-1],id:s.id[o.star-1],sh:s.sh,fb:null,star:o.star};
  const x=o.item&&ITEM_FORMS[o.item]&&ITEM_FORMS[o.item][s.n[2]];
- if(x){f.name=x.n;f.id=x.id;f.fb=s.id[2];if(o.item==='mega')f.star=4}
+ if(x){f.name=x.n;f.id=x.id;f.fb=s.id[2]}
+ if(FOUR_STAR_ITEMS.includes(o.item))f.star=4; /* nur Darstellung, Werte siehe buildUnit */
  return f}
 
 function newGame(){
@@ -1273,8 +1275,8 @@ function buildUnit(o,pos){
  const cl=CLASSES[s.cls]||CLASSES.Fighter;
  const cMul=CFG.costMul[s.c]||1;
  const isMega=o.item==='mega';
- const sMulHp=isMega?CFG.hpMul[2]:(CFG.hpMul[st-1]||1);
- const sMulAtk=isMega?CFG.atkMul[0]*4:(CFG.atkMul[st-1]||1);
+ const sMulHp=isMega?CFG.hpMul[2]:(CFG.hpMul[o.star-1]||1);
+ const sMulAtk=isMega?CFG.atkMul[0]*4:(CFG.atkMul[o.star-1]||1);
  const hp=(ov.hp||cl.hp)*cMul*sMulHp;
  const atk=(ov.atk||cl.atk)*cMul*sMulAtk;
  const abDmg=(ov.abDmg||cl.abDmg)*cMul*(isMega?CFG.atkMul[2]:sMulAtk);
@@ -2346,11 +2348,11 @@ function tipPoke(spIdx,star,e,xt,item){
  const s=SP[spIdx],cl=CLASSES[s.cls],sk=SKILLS[s.ab];
  const f=formOf({sp:spIdx,star,item:item||null}),it=item&&ITEMS[item];
  const cMul=CFG.costMul[s.c]||1,isMega=item==='mega';
- const sMulHp=isMega?CFG.hpMul[2]:(CFG.hpMul[f.star-1]||1);
- const sMulAtk=isMega?CFG.atkMul[0]*4:(CFG.atkMul[f.star-1]||1);
+ const sMulHp=isMega?CFG.hpMul[2]:(CFG.hpMul[star-1]||1);
+ const sMulAtk=isMega?CFG.atkMul[0]*4:(CFG.atkMul[star-1]||1);
  const hp=Math.round(cl.hp*cMul*sMulHp*(item==='dyna'?2:1));
  const atk=Math.round(cl.atk*cMul*sMulAtk);
- const ab=Math.round(cl.abDmg*cMul*(isMega?CFG.atkMul[2]:(CFG.atkMul[f.star-1]||1)));
+ const ab=Math.round(cl.abDmg*cMul*(isMega?CFG.atkMul[2]:(CFG.atkMul[star-1]||1)));
  const critVal=Math.min(1,cl.crit+(isMega?0.15:0));
  const h=`<div><b>${f.name}</b> ${starsHtml(f.star)} (${s.c}-Cost · ${cl.icon} ${s.cls})</div>
   <div style="margin:3px 0">${s.t.map(typeBadge).join(' ')}${xt?` + ${typeBadge(xt)} <small style="color:#fd6">(Tera-Typ)</small>`:''}</div>
@@ -2499,6 +2501,54 @@ function render(){if(!S)return;tipHide();ensureSpecials();const pl=placed().leng
 const ctx=$('cv').getContext('2d');ctx.imageSmoothingEnabled=false;
 function hexPath(x,y,r){ctx.beginPath();for(let k=0;k<6;k++){const a=Math.PI/180*(60*k-30);ctx[k?'lineTo':'moveTo'](x+r*Math.cos(a),y+r*Math.sin(a))}ctx.closePath()}
 
+/* ---------- Spielfeld-Hintergrund (Wiese & Erdplatz, einmalig vorgezeichnet) ---------- */
+function makeBoardBg(){
+ const cv=document.createElement('canvas');cv.width=720;cv.height=514;const g=cv.getContext('2d');
+ let seed=1337;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const hex=(x,y,r)=>{g.beginPath();for(let k=0;k<6;k++){const a=Math.PI/180*(60*k-30);g[k?'lineTo':'moveTo'](x+r*Math.cos(a),y+r*Math.sin(a))}g.closePath()};
+ const tuft=(x,y,s,col)=>{g.strokeStyle=col;g.lineWidth=1.6;g.lineCap='round';g.beginPath();
+  g.moveTo(x-s,y-s*.7);g.lineTo(x-s*.4,y);g.lineTo(x,y-s*1.2);g.lineTo(x+s*.4,y);g.lineTo(x+s,y-s*.7);g.stroke()};
+ /* Wiese rundherum */
+ const base=g.createLinearGradient(0,0,0,514);base.addColorStop(0,'#2f6b3a');base.addColorStop(1,'#245a38');
+ g.fillStyle=base;g.fillRect(0,0,720,514);
+ g.fillStyle='rgba(255,255,255,.035)';for(let x=0;x<720;x+=60)g.fillRect(x,0,30,514);
+ for(let i=0;i<420;i++)tuft(rnd()*720,rnd()*514,3+rnd()*3,rnd()<.5?'#4c9450':'#1d4a2b');
+ /* Hohes Gras in den Lücken am Rand */
+ const bush=(x,y)=>{for(let j=0;j<3;j++)for(let i=0;i<3;i++){const bx=x-10+i*10+(j&1?4:-2),by=y-8+j*10;
+  g.fillStyle=j&1?'#3f8f45':'#56a84f';g.beginPath();g.moveTo(bx-7,by+6);g.lineTo(bx-5,by-5);g.lineTo(bx-2,by+1);g.lineTo(bx,by-9);g.lineTo(bx+2,by+1);g.lineTo(bx+5,by-5);g.lineTo(bx+7,by+6);g.closePath();g.fill();
+  g.strokeStyle='#1c4a27';g.lineWidth=1;g.stroke()}};
+ for(let r=0;r<ROWS;r++){const y=px(r,0)[1];bush(r&1?18:px(r,COLS-1)[0]+W/2+13,y)}
+ /* Blumen */
+ const flower=(x,y,col)=>{g.fillStyle=col;for(let k=0;k<5;k++){const a=k*Math.PI*2/5;g.beginPath();g.arc(x+Math.cos(a)*2.6,y+Math.sin(a)*2.6,1.9,0,7);g.fill()}
+  g.fillStyle='#ffd84a';g.beginPath();g.arc(x,y,1.5,0,7);g.fill()};
+ const FC=['#ffffff','#ff9fb2','#ffe27a','#a9d4ff'];
+ for(let i=0;i<22;i++)flower(14+i*33+rnd()*14,i&1?505+rnd()*4:7+rnd()*5,FC[i%4]);
+ /* Waben: oben Rasen (Gegner), unten Erdboden (eigenes Feld) */
+ for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const[x,y]=px(r,c),soil=r>=4,alt=(r+c)&1;
+  hex(x,y,R-.5);g.fillStyle='rgba(18,40,24,.55)';g.fill();
+  const gr=g.createRadialGradient(x,y-8,4,x,y,R);
+  const col=soil?(alt?['#8d7049','#755a3a']:['#957850','#7c603e']):(alt?['#40804a','#31683c']:['#478a50','#377242']);
+  gr.addColorStop(0,col[0]);gr.addColorStop(1,col[1]);
+  hex(x,y,R-2);g.fillStyle=gr;g.fill();
+  g.strokeStyle=soil?'rgba(255,232,190,.32)':'rgba(210,255,200,.30)';g.lineWidth=1.2;g.stroke();
+  for(let i=0;i<4;i++){const ax=x+(rnd()-.5)*44,ay=y+(rnd()-.5)*40;
+   if(soil){g.fillStyle=rnd()<.5?'rgba(60,40,22,.35)':'rgba(255,228,180,.22)';g.beginPath();g.ellipse(ax,ay,1+rnd()*2,.8+rnd(),0,0,7);g.fill()}
+   else if(i<2)tuft(ax,ay,2.5+rnd()*2,rnd()<.5?'rgba(150,215,120,.45)':'rgba(15,55,25,.45)')}
+ }
+ /* Weiße Platzmarkierung: Mittellinie entlang der Wabenkanten + Mittelkreis */
+ g.save();g.lineJoin='round';g.lineCap='round';
+ g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=3;g.beginPath();
+ const yb=px(3,0)[1];
+ for(let c=0;c<COLS;c++){const x=px(3,c)[0];
+  if(!c)g.moveTo(x-W/2,yb+R/2);
+  g.lineTo(x,yb+R);g.lineTo(x+W/2,yb+R/2)}
+ g.stroke();
+ g.strokeStyle='rgba(255,255,255,.22)';g.lineWidth=4;g.beginPath();g.arc((px(3,0)[0]+px(4,COLS-1)[0])/2,yb+RH/2,86,0,Math.PI*2);g.stroke();
+ g.restore();
+ return cv;
+}
+const BOARD_BG=makeBoardBg();
+
 function drawFxKind(f){
  const p=1-Math.max(0,f.t/f.maxT);
  ctx.save();ctx.strokeStyle='#fff';ctx.fillStyle='#fff';ctx.lineCap='round';
@@ -2539,8 +2589,8 @@ function drawBolt(pr){
 }
 function draw(t){ctx.clearRect(0,0,720,514);
  const su=S&&S.sel!=null?unitById(S.sel):null,selPos=su?su.pos:null;
- for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const[x,y]=px(r,c);hexPath(x,y,R-1.5);
-  ctx.fillStyle=r<4?'#2a2233':'#22302f';ctx.fill();const sl=selPos&&selPos.r==r&&selPos.c==c;ctx.strokeStyle=sl?'#ff0':'#3d4660';ctx.lineWidth=sl?3:1;ctx.stroke()}
+ ctx.drawImage(BOARD_BG,0,0);
+ if(selPos){const[x,y]=px(selPos.r,selPos.c);hexPath(x,y,R-2);ctx.fillStyle='rgba(255,255,0,.18)';ctx.fill();ctx.strokeStyle='#ff0';ctx.lineWidth=3;ctx.stroke()}
  if(!S||!B.units)return;
 
  for(const f of B.fields){
@@ -2648,9 +2698,10 @@ function draw(t){ctx.clearRect(0,0,720,514);
   ctx.restore();
  }
 
- if(S.phase=='battle'&&S.speed>1){ctx.font='bold 16px sans-serif';ctx.textAlign='right';ctx.fillStyle='#fc6';ctx.fillText('⏩ x'+S.speed,712,22)}
+ if(S.phase=='battle'&&S.speed>1){ctx.font='bold 16px sans-serif';ctx.textAlign='right';ctx.fillStyle='#fc6';ctx.strokeStyle='#000';ctx.lineWidth=3;ctx.strokeText('⏩ x'+S.speed,712,22);ctx.fillText('⏩ x'+S.speed,712,22)}
  ctx.font='bold 14px sans-serif';ctx.textAlign='center';
- for(const f of B.txt){ctx.fillStyle=f.col;ctx.fillText(f.s,f.x,f.y)}}
+ ctx.lineJoin='round';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.75)';
+ for(const f of B.txt){ctx.fillStyle=f.col;ctx.strokeText(f.s,f.x,f.y);ctx.fillText(f.s,f.x,f.y)}}
 
 let last=0;
 function frame(t){const dt=Math.min((t-last)/1000,.05);last=t;

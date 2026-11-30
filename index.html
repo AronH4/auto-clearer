@@ -2621,7 +2621,7 @@ function make(t,cv){
 }
 
 const cache={};
-return function(round){const i=round<=45?Math.floor((Math.max(1,round)-1)/5):Math.min(13,9+round-45);
+return function(round){const i=round<=45?Math.floor((Math.max(1,round)-1)/5):Math.min(13,9+round-46);
  if(!cache[i]){const cv=document.createElement('canvas');cv.width=720;cv.height=514;make(TH[i],cv);cache[i]=cv}
  return cache[i]}
 })();

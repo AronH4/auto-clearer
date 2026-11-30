@@ -382,6 +382,7 @@ h4{margin:8px 0 2px;color:#9ab}
 
 <script>
 /* ================= KONFIGURATION ================= */
+const ENEMY_EASE=0.95; /* Gegner-Gesamtstaerke -5 % (HP und ATK je ca. -2,5 %) */
 const MEGA_ATK=5,MEGA_CRIT=0.20,MEGA_CDMG=0.20;
 const CFG={startGold:10,income:5,reroll:2,lives:10,
  tempo:1.3,moveDelay:.3,
@@ -1345,10 +1346,10 @@ function buildEnemy(){
  const soloFactor = (m === 1) ? 0.78 : 1;
  const phaseFactor = g.some(d => d.revive || d.split) ? 0.82 : 1;
 
- const totalHP = D * e.T * f * soloFactor * phaseFactor * e.hpBuff * (1+e.lateHp*late) * Math.sqrt((CFG.roundMul&&CFG.roundMul[r-1])||1);
+ const totalHP = D * e.T * f * soloFactor * phaseFactor * e.hpBuff * (1+e.lateHp*late) * Math.sqrt(((CFG.roundMul&&CFG.roundMul[r-1])||1)*ENEMY_EASE);
  const totalDPS = (H / (e.T * 2.2)) * f * soloFactor * phaseFactor * e.atkBuff * (1+e.lateAtk*late);
 
- const rm=Math.sqrt((CFG.roundMul&&CFG.roundMul[r-1])||1);
+ const rm=Math.sqrt(((CFG.roundMul&&CFG.roundMul[r-1])||1)*ENEMY_EASE);
  const dmgF=e.dmg*(1+e.dmgGrow*q)*rm;
  const wH=g.reduce((s,d)=>s+(d.hpX||1),0),wA=g.reduce((s,d)=>s+(d.atkX||1),0);
  return g.map((d,j)=>{const pos=d.pos||[1,Math.floor((COLS-m)/2)+j];

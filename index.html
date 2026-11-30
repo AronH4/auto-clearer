@@ -297,7 +297,7 @@ h4{margin:8px 0 2px;color:#9ab}
 
 <!-- STARTBILDSCHIRM -->
 <div id="startModal"><div class="st-box">
- <div class="st-head"><h2>Auto-Clearer</h2><small>Lies in Ruhe das Tutorial. Mit <b>Start</b> beginnt das Match und du fängst dein erstes Pokémon.</small></div>
+ <div class="st-head"><h2>Auto-Clearer</h2></div>
  <div class="st-btns">
   <button class="st-go" onclick="pressStart()">▶ Start</button>
   <button onclick="openTutorial(0)">📖 Tutorial</button>
@@ -503,14 +503,14 @@ const itemIcon=(k,st='')=>`<img class="it-ic" src="${ITEM_IMGS[k]}" alt="" ${st?
 const ITEMS={
  mega:{icon:itemIcon('mega'),name:'Mega-Stein',col:'#7fe9ff',
   short:'Werte wie 3★-Einheiten, aber 4× ATK einer 1★-Einheit und +15 % Crit Chance.',
-  desc:'Besitzt die Werte einer <b>3★-Einheit</b> mit <b>dem 4-fachen ATK einer 1★-Einheit</b> und <b>+15 % Crit Chance</b> (ggf. mit neuer Mega-Form).',
+  desc:'Besitzt die Werte einer <b>3★-Einheit</b> mit <b>dem 4-fachen ATK einer 1★-Einheit</b> und <b>+15 % Crit Chance</b>.',
   carriers:['Rexblisar','Gengar','Stolloss','Brigaron','Impi']},
  zcrystal:{icon:itemIcon('zcrystal'),name:'Z-Kristall',col:'#ffb347',
   short:'Verdoppelt Schaden von Close Combat, Snipe Shot, Bulldoze & Weather Ball. Reflect auf 80 %, +30 % Mana/ATK.',
   desc:'Verdoppelt den Schaden von <b>Close Combat, Snipe Shot, Bulldoze und Weather Ball</b>. Die Werte von <b>Reflect</b> werden von 50 % auf <b>80 %</b> erhöht und der Träger generiert <b>+30 % mehr Mana pro ATK</b>.',
   carriers:['Pelipper','Fermicula','Durengard','Silvarro','Sandamer']},
  dyna:{icon:itemIcon('dyna'),name:'Dyna-Pilz',col:'#ff6b81',
-  short:'Rework: Verdoppelt die HP des Trägers und erhöht DEF um 30 % (Gigadynamax-Optik).',
+  short:'Verdoppelt die HP des Trägers und erhöht DEF um 30 %.',
   desc:'<b>Reworked:</b> Verdoppelt die <b>HP</b> des Trägers und erhöht <b>DEF um 30 %</b> (mit Gigadynamax-Optik).',
   carriers:['Krarmor','Olangaar','Relaxo','Pikachu']},
  scarf:{icon:itemIcon('scarf'),name:'Wahlschal',col:'#7aa2ff',
@@ -566,24 +566,24 @@ const TUT_PAGES=[
  {
   tab:'1. Spielprinzip & Anzeige',
   title:'🎮 Wie funktioniert Auto-Clearer?',
-  html:`<p><b>Auto-Clearer</b> ist ein taktisches Pokémon-Autobattler-Spiel über <b>50 Runden</b> (von Kanto bis Hisui & Arceus). Jede Runde besteht aus zwei Phasen:</p>
+  html:`<p><b>Auto-Clearer</b> ist ein taktisches Pokémon-Autobattler-Spiel über <b>50 Runden</b>. Jede Runde besteht aus zwei Phasen:</p>
   <div class="tut-grid">
-   <div class="tut-card"><b class="t-ttl">1. Vorbereitungsphase</b>Kaufe Pokémon im Shop, entwickle sie durch Kombinieren, platziere dein Team auf den unteren vier Reihen des Hex-Feldes und optimiere deine Typ-Synergien.</div>
-   <div class="tut-card"><b class="t-ttl">2. Kampfphase (⚔️ Kampf!)</b>Sobald du auf <b>⚔️ Kampf!</b> klickst, kämpfen deine Pokémon vollautomatisch gegen die Gegnerwelle der aktuellen Runde. Dauert ein Kampf länger als 20 Sekunden, wird er automatisch auf <b>⏩ x3</b> beschleunigt (nicht im Endboss-Kampf in Runde 50).</div>
+   <div class="tut-card"><b class="t-ttl">1. Vorbereitungsphase</b>Kaufe Pokémon im Shop, entwickle sie durch das Kombinieren mehrerer gleicher Einheiten, platziere dein Team auf den unteren vier Reihen des Hex-Feldes und optimiere deine Typ-Synergien.</div>
+   <div class="tut-card"><b class="t-ttl">2. Kampfphase (⚔️ Kampf!)</b>Sobald du auf <b>⚔️ Kampf!</b> klickst, kämpfen deine Pokémon vollautomatisch gegen die Gegnerwelle der aktuellen Runde. Dauert ein Kampf länger als 20 Sekunden, wird er automatisch auf <b>⏩ x3</b> beschleunigt.</div>
   </div>
-  <h4 style="margin-top:14px;font-size:15px">🧭 Wo finde ich was in der oberen Leiste?</h4>
+  <h4 style="margin-top:14px;font-size:15px">🧭 Was zeigt die obere Leiste an?</h4>
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl">Runde 1/50</b>Zeigt deinen aktuellen Fortschritt bis zum Endboss in Runde 50.</div>
    <div class="tut-card"><b class="t-ttl">❤️ 10 (Lebensanzeige)</b>Du startest mit <b>10 Leben</b>. Verlierst du einen Kampf, büßt du 1 Leben ein. Bei 0 Leben ist das Match vorbei.</div>
-   <div class="tut-card"><b class="t-ttl">Nächster Gegner</b>Zeigt dir vorab genau an, welche Gegner dich in der kommenden Runde erwarten – perfekt zum Kontern!</div>
-   <div class="tut-card"><b class="t-ttl">👁️ Toggle (rechts oben)</b>Blendet die beiden Seitenleisten (<b>Typ-Boni</b> links und <b>DMG/DPS-Chart</b> rechts) gemeinsam ein oder aus.</div>
+   <div class="tut-card"><b class="t-ttl">Nächster Gegner</b>Zeigt dir vorab wie die Gegner in der kommenden Runde heißen.</div>
+   <div class="tut-card"><b class="t-ttl">👁️ Toggle</b>Blendet die beiden Seitenleisten (<b>Typ-Boni</b> links und <b>DMG/DPS-Chart</b> rechts) gemeinsam ein oder aus.</div>
   </div>`
  },
  {
   tab:'2. Einheiten',
   title:'🐾 Was sind Einheiten?',
   html:`<p>Einheiten sind deine Pokémon-Kämpfer. Du kannst sie im <b>Shop</b> kaufen, auf deiner <b>Bank</b> (12 Plätze) lagern oder auf deinem <b>Spielfeld</b> aufstellen.</p>
-  <p>Jedes Pokémon gehört einer von <b>5 Kosten-Stufen (Seltenheiten)</b> an – erkennbar an der Rahmenfarbe der Karte:</p>
+  <p>Jedes Pokémon gehört einer von <b>5 Kosten-Stufen</b> an – erkennbar an der Rahmenfarbe der Karte:</p>
   <div class="tut-rarity">
    <span style="border-color:#ddd;color:#eee">1 💰 Gewöhnlich</span>
    <span style="border-color:#4c4;color:#8f8">2 💰 Ungewöhnlich</span>
@@ -593,20 +593,20 @@ const TUT_PAGES=[
   </div>
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl">Stärkere Basiswerte</b>Höhere Cost-Einheiten besitzen bessere Multiplikatoren auf HP, ATK & Ability-Schaden (von <b>1,0x</b> bei 1-Cost bis <b>1,25x</b> bei 5-Cost), erscheinen aber erst in späteren Runden häufiger im Shop.</div>
-   <div class="tut-card"><b class="t-ttl">Geteilter Karten-Pool</b>Jedes Pokémon existiert nur begrenzt oft im Pool (z. B. 30x bei 1-Cost, 12x bei 5-Cost). Verkaufst du eine Einheit, kehren ihre Kopien in den Pool zurück.</div>
+   <div class="tut-card"><b class="t-ttl">Geteilter Karten-Pool</b>Jedes Pokémon existiert nur begrenzt oft im Pool. Verkaufst du eine Einheit, kehren ihre Kopien in den Pool zurück.</div>
   </div>
-  <div class="tut-note">💡 <b>Tipp:</b> Fahre mit der Maus über eine beliebige Einheit im Shop, auf der Bank oder auf dem Feld, um alle Live-Werte, Typen und Fähigkeiten einzusehen. Auf dem <b>Feld</b> siehst du zusätzlich einen Block <b>📊 Live-Werte</b> mit allen Boni (Typ-Boni, Items, Generational Run, Käfer-Krone, angrenzende Kampf-Pokémon) bereits eingerechnet.</div>`
+  <div class="tut-note">💡 <b>Tipp:</b> Fahre mit der Maus über eine beliebige Einheit im Shop, auf der Bank oder auf dem Feld, um alle Live-Werte, Typen und Fähigkeiten einzusehen. Auf dem <b>Feld</b> siehst du zusätzlich einen Block <b>📊 Live-Werte</b> mit allen Boni bereits eingerechnet.</div>`
  },
  {
   tab:'3. Entwickeln',
   title:'⭐ Wie funktioniert das Entwickeln von Einheiten?',
-  html:`<p>Sammelst du <b>3 gleiche Pokémon</b> derselben Sternestufe, verschmelzen (mergen) sie <b>vollautomatisch</b> zu einer stärkeren Entwicklung!</p>
+  html:`<p>Sammelst du <b>3 gleiche Pokémon</b> derselben Sternestufe, verschmelzen sie <b>vollautomatisch</b> zu einer stärkeren Entwicklung!</p>
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl" style="color:#cd7f32">★ 1-Stern (Basis)</b>1 Kopie<br>Basiswerte: <b>100%</b> HP & DMG</div>
    <div class="tut-card"><b class="t-ttl" style="color:#c0c0c0">★★ 2-Sterne (1. Entwicklung)</b>3 × 1-Stern<br>Werte: <b>175% (1,75x)</b> HP & DMG</div>
    <div class="tut-card"><b class="t-ttl" style="color:#ffd700">★★★ 3-Sterne (Finale Form)</b>3 × 2-Sterne (= 9 Basiskarten)<br>Werte: <b>300% (3,0x)</b> HP & DMG</div>
   </div>
-  <div class="tut-note">✨ <b>Wichtig:</b> Während eines laufenden Kampfes verschmelzen nur Einheiten auf der <b>Bank</b>. Befindet sich eine Kopie auf dem Feld, findet der Merge direkt nach Kampfende statt. Hast du eine 3-Sterne-Einheit, taucht dieses Pokémon danach nicht mehr im Shop auf.<br>🧿 Ab Runde 31 ist über den <b>Mega-Stein</b> sogar eine <b>4★-Stufe</b> möglich (siehe Seite 11).</div>`
+  <div class="tut-note">✨ <b>Wichtig:</b> Während eines laufenden Kampfes verschmelzen nur Einheiten auf der <b>Bank</b>. Befindet sich eine Kopie auf dem Feld, findet der Merge direkt nach Kampfende statt. Hast du eine 3-Sterne-Einheit, taucht dieses Pokémon danach nicht mehr im Shop auf.<br></div>`
  },
  {
   tab:'4. Typen & Typ-Boni',
@@ -648,7 +648,7 @@ const TUT_PAGES=[
    <div><span class="tut-pill" style="color:#ffe63b">⚡ Snipe Shot</span> Gelber Laser: Durchschlägt alle Gegner in einer Linie für 2× Ability-DMG.</div>
    <div><span class="tut-pill" style="color:#ff85d8">🛡️ Reflect</span> Pinke Barriere (2s) für 3 Felder: -50% erlittener Schaden & +50% Attack Speed.</div>
    <div><span class="tut-pill" style="color:#e09a48">🪨 Bulldoze</span> Brauner Ansturm: Springt zum Gegner mit den wenigsten HP (2,25× Ability-DMG).</div>
-   <div><span class="tut-pill" style="color:#ffffff">❄️ Weather Ball</span> Greift Gegner mit wenigsten HP an & erzeugt ein weißes Feld auf dem Ziel und allen umliegenden Waben (-50% DEF & 1× Ability DMG).</div>
+   <div><span class="tut-pill" style="color:#ffffff">❄️ Weather Ball</span> Weiße Fläche: Greift Gegner mit wenigsten HP an & erzeugt ein weißes Feld auf dem Ziel und allen umliegenden Waben (-50% DEF & 1× Ability DMG).</div>
   </div>`
  },
  {
@@ -699,7 +699,7 @@ const TUT_PAGES=[
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl">1. Priorisieren</b>Es öffnet sich ein Fenster mit <b>5 Items</b>, ihren Effekten und den möglichen Trägern. Ordne die Item-Boxen per <b>Drag &amp; Drop</b> (oder mit ◀ ▶) von <b>links nach rechts</b> nach deiner Priorität.</div>
    <div class="tut-card"><b class="t-ttl">2. Slot-Maschine</b>Die Priorität bestimmt, wie oft ein Item in der Slot-Maschine vorkommt: <b>Prio 1 = 20×, Prio 2 = 8×, Prio 3 = 4×, Prio 4 = 2×, Prio 5 = 1×</b> (35 Felder). Die Maschine entscheidet dann per Zufall, welches Item du erhältst.</div>
-   <div class="tut-card"><b class="t-ttl">3. Item vergeben</b>Das Item erscheint oben neben dem Kampf-Button (in der Reihe von 👑 Käfer-Krone und Terastallize) – nur als <b>Icon</b>. Fährst du mit der Maus darüber, siehst du, <b>welche deiner Pokémon auf dem Feld</b> das Item tragen können. Ziehe es in der Vorbereitungsphase per Drag &amp; Drop auf eine passende Einheit – auf dem Feld oder auf der Bank.</div>
+   <div class="tut-card"><b class="t-ttl">3. Item vergeben</b>Das Item erscheint oben neben dem Kampf-Button – nur als <b>Icon</b>. Fährst du mit der Maus darüber, siehst du, <b>welche deiner Pokémon auf dem Feld</b> das Item tragen können. Ziehe es in der Vorbereitungsphase per Drag &amp; Drop auf eine passende Einheit – auf dem Feld oder auf der Bank.</div>
   </div>
   <div class="tut-warn">⚠️ <b>Regeln für Items:</b><br>
   • Nur <b>3★-Einheiten</b> können Items tragen (1★ und 2★ nicht).<br>
@@ -2103,7 +2103,7 @@ function pressStart(){
 function showStarterOffer(){
  if(stBusy)return;
  if(!Array.isArray(S.starterOpts)||!S.starterOpts.length||S.starterOpts.some(i=>!SP[i])){S.starterOpts=rollStarterOpts();save()}
- $('stSub').innerHTML='Wähle <b>1 von 5</b> Pokémon und wirf deinen Pokéball. Du hast nur <b>einen Versuch</b> – je teurer das Pokémon, desto schwerer ist es zu fangen.';
+ $('stSub').innerHTML='Wähle ein Pokémon aus und wirf deinen Pokéball – je teurer das Pokémon, desto schwerer ist es zu fangen.';
  $('stGrid').innerHTML=S.starterOpts.map(i=>{const s=SP[i],cl=CLASSES[s.cls];
   return`<div class="st-opt"><button class="card c${s.c}" onclick="pickStarter(${i})" onmouseenter="tipPoke(${i},1,event)" onmousemove="tipMove(event)" onmouseleave="tipHide()">
    <img class="sp" src="${url(s.id[0],s.sh)}" alt="" onerror="this.style.opacity=.2">

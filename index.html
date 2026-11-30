@@ -470,7 +470,7 @@ const TB={
  Water:   {th:[2,3],  v:[.50,1.00],   d:v=>`Alle Wasser-Pokémon erhalten +${p(v)} Mana pro Angriff`},
  Electric:{th:[2,4],  v:[.25,.50],    d:v=>`Alle Elektro-Pokémon erhalten +${p(v)} Attack Speed`},
  Bug:     {th:[1],    v:[1],          d:v=>`${v} Käfer-Krone${v>1?'n':''} erscheint! Jeder Träger erhält +${p(CROWN_BUFF)} ATK, Attack Speed und Mana pro ATK`},
- Flying:  {th:[2,3],  v:[1,2],        d:(v,k)=>`Alle Flug-Pokémon erhalten +${v} Feld${v>1?'er':''} Reichweite und +${v*10} % ATK je Distanz-Feld zum Gegner`},
+ Flying:  {th:[2,3],  v:[1,2],        d:(v,k)=>`Alle Flug-Pokémon erhalten +${v} Feld${v>1?'er':''} Reichweite und +${v*5} % ATK je Distanz-Feld zum Gegner`},
  Fighting:{th:[2,4],  v:[.20,.40],    d:v=>`Alle Kampf-Pokémon erhöhen den ATK angrenzender Verbündeter (1 Feld Abstand) um ${p(v)}. Mehrere Kampf-Pokémon stapeln sich nicht, es zählt der höchste Wert`},
  Rock:    {th:[2],    v:[.9],         d:v=>`Alle Gestein-Pokémon erhalten DEF in Höhe von ${String(v).replace('.',',')} × aktueller Rundenzahl (Runde ${S?S.round:1}: +${(v*(S?S.round:1)).toFixed(1).replace('.',',')} DEF)`},
  Ground:  {th:[2],    v:[20],         d:v=>`Alle Boden-Pokémon schleichen bei Rundenbeginn ans hintere Ende der Gegner (1. Angriff: +${v} × aktueller Rundenzahl Schaden, Runde ${S?S.round:1}: +${v*(S?S.round:1)}). Danach sind sie 2 Sekunden lang unverwundbar, können aber sofort angreifen`},
@@ -1753,7 +1753,7 @@ function hit(u,t,A){
   }
  }
 
- const flyExtra=(u.flyBonus&&u.team=='p')?dist(u,t)*u.flyBonus*0.10*effAtk(u):0;
+ const flyExtra=(u.flyBonus&&u.team=='p')?dist(u,t)*u.flyBonus*0.05*effAtk(u):0;
  let baseD=(effAtk(u)+flyExtra)*(cast?u.skill:1)*u.dm*(1+fightBuff(u,A));
  if(u.ground&&!u.groundDone){u.groundDone=1;baseD+=u.ground}
  const crit=Math.random()<u.crit;

@@ -382,12 +382,13 @@ h4{margin:8px 0 2px;color:#9ab}
 
 <script>
 /* ================= KONFIGURATION ================= */
+const MEGA_ATK=5,MEGA_CRIT=0.20,MEGA_CDMG=0.20;
 const CFG={startGold:10,income:5,reroll:2,lives:10,
  tempo:1.3,moveDelay:.3,
  maxUnits:8,slotAfter:[2,4,8,14,22,30,40],benchMax:12,
  speedUpAfter:20,speedUpTo:3,noSpeedRound:50,
  hpMul:[1,1.75,3],atkMul:[1,1.75,3],
- costMul:{1:1,2:1.1,3:1.15,4:1.2,5:1.25},
+ costMul:{1:1,2:1.15,3:1.35,4:1.55,5:1.75},
  base:{hp:300,atk:30,aspd:0.8,def:10,crit:0.1,range:2,mana:100},
  copies:{1:30,2:25,3:20,4:15,5:12},
  mergeNeeded:3,
@@ -400,6 +401,7 @@ const CFG={startGold:10,income:5,reroll:2,lives:10,
   [40,[35,25,25,10,5]],
   [999,[27,25,25,15,8]]
  ],
+ roundMul:[1.0, 1.0, 1.0, 1.0, 1.04, 1.042, 1.045, 1.047, 1.05, 1.052, 1.054, 1.057, 1.059, 1.062, 1.064, 1.066, 1.069, 1.071, 1.074, 1.076, 1.078, 1.081, 1.083, 1.086, 1.088, 1.09, 1.093, 1.095, 1.098, 1.1, 1.09, 1.08, 1.07, 1.06, 1.05, 1.04, 1.03, 1.02, 1.01, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], /* Runden 5-30 etwas haerter (Faktor auf Gegner-Staerke) */
  enemy:{
   strength:1.08,
   hpBuff:1.18,   /* zusätzlicher Faktor auf Gegner-HP */
@@ -466,20 +468,20 @@ const TB={
  Grass:   {th:[2,4],  v:[.30,.50],    d:v=>`Alle Pflanzen-Pokémon heilen sich um ${p(v)} des verursachten Schadens`},
  Fire:    {th:[2,3],  v:[.20,.30],    d:v=>`Alle Feuer-Pokémon verringern mit ihren Angriffen den ATK des Ziels um ${p(v)}`},
  Water:   {th:[2,3],  v:[.50,1.00],   d:v=>`Alle Wasser-Pokémon erhalten +${p(v)} Mana pro Angriff`},
- Electric:{th:[2,4],  v:[.25,.60],    d:v=>`Alle Elektro-Pokémon erhalten +${p(v)} Attack Speed`},
+ Electric:{th:[2,4],  v:[.25,.50],    d:v=>`Alle Elektro-Pokémon erhalten +${p(v)} Attack Speed`},
  Bug:     {th:[1],    v:[1],          d:v=>`${v} Käfer-Krone${v>1?'n':''} erscheint! Jeder Träger erhält +${p(CROWN_BUFF)} ATK, Attack Speed und Mana pro ATK`},
- Flying:  {th:[2,3],  v:[1,2],        d:(v,k)=>`Alle Flug-Pokémon erhalten +${v} Feld${v>1?'er':''} Reichweite und +${v} ATK je Distanz-Feld zum Gegner`},
- Fighting:{th:[2,4],  v:[.20,.40],    d:v=>`Alle Kampf-Pokémon erhöhen den ATK angrenzender Verbündeter (1 Feld Abstand) um ${p(v)}`},
+ Flying:  {th:[2,3],  v:[1,2],        d:(v,k)=>`Alle Flug-Pokémon erhalten +${v} Feld${v>1?'er':''} Reichweite und +${v*10} % ATK je Distanz-Feld zum Gegner`},
+ Fighting:{th:[2,4],  v:[.20,.40],    d:v=>`Alle Kampf-Pokémon erhöhen den ATK angrenzender Verbündeter (1 Feld Abstand) um ${p(v)}. Mehrere Kampf-Pokémon stapeln sich nicht, es zählt der höchste Wert`},
  Rock:    {th:[2],    v:[.9],         d:v=>`Alle Gestein-Pokémon erhalten DEF in Höhe von ${String(v).replace('.',',')} × aktueller Rundenzahl (Runde ${S?S.round:1}: +${(v*(S?S.round:1)).toFixed(1).replace('.',',')} DEF)`},
  Ground:  {th:[2],    v:[20],         d:v=>`Alle Boden-Pokémon schleichen bei Rundenbeginn ans hintere Ende der Gegner (1. Angriff: +${v} × aktueller Rundenzahl Schaden, Runde ${S?S.round:1}: +${v*(S?S.round:1)}). Danach sind sie 2 Sekunden lang unverwundbar, können aber sofort angreifen`},
- Steel:   {th:[2,3,5],v:[.20,.40,.60],d:v=>`Alle Stahl-Pokémon starten mit einem Schild von ${p(v)} der maximalen HP`},
- Psychic: {th:[1],    v:[1],          d:v=>`Alle Psycho-Pokémon stunnen beim Casten ihrer Ability automatisch das nächstgelegene Ziel für ${v} Sekunde${v>1?'n':''}`},
+ Steel:   {th:[2,3,5],v:[.20,.35,.50],d:v=>`Alle Stahl-Pokémon starten mit einem Schild von ${p(v)} der maximalen HP`},
+ Psychic: {th:[1],    v:[1.5],        d:v=>`Alle Psycho-Pokémon stunnen beim Casten ihrer Ability automatisch das nächstgelegene Ziel für ${String(v).replace('.',',')} Sekunden`},
  Ghost:   {th:[2,3,5],v:DECOY_HITS,   d:(v,k)=>`1 frei platzierbarer Delegator erscheint vor Rundenstart, blockt ${v} ATKs und verursacht dann dem Killer Schaden in Höhe von ${p(DECOY_PCT[k])} seiner max. HP`},
- Poison:  {th:[1],    v:[.20],        d:v=>`Alle Gift-Pokémon vergiften beim Casten ihrer Ability das Ziel: Es erleidet 5 Sekunden lang pro Sekunde ${p(v)} des Ability Damage`},
- Dark:    {th:[2,4],  v:[.40,.80],    d:(v,k)=>k===1?`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +75 % verstärkten Crit-Schaden`:`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +50 % verstärkten Crit-Schaden`},
+ Poison:  {th:[1],    v:[.20],        d:v=>`Alle Gift-Pokémon vergiften nach jedem Cast ihrer Ability alle getroffenen Gegner: Sie erleiden über 4 Sekunden verteilt insgesamt ${p(v)} ihrer max. HP als Schaden (ignoriert DEF)`},
+ Dark:    {th:[2,4],  v:[.40,.60],    d:(v,k)=>k===1?`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +75 % verstärkten Crit-Schaden`:`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +50 % verstärkten Crit-Schaden`},
  Ice:     {th:[2,3],  v:[.20,.30],    d:v=>`Alle Eis-Pokémon verringern mit ihren Angriffen den Attack Speed des Ziels um ${p(v)}`},
  Dragon:  {th:[1],    v:[1.00],       d:v=>`Alle Drachen-Pokémon werden nach ihrem ersten Tod mit ${p(v)} HP wiederbelebt und sind anschließend für 2 Sekunden unverwundbar`},
- Fairy:   {th:[2],    v:[.50],        d:v=>`Alle Feen-Pokémon heilen beim Casten ihrer Ability alle umliegenden Verbündeten um ${p(v)} von deren max. HP – Überheilung wird zu einem entsprechenden Schild`}
+ Fairy:   {th:[2],    v:[.40],        d:v=>`Alle Feen-Pokémon heilen beim Casten ihrer Ability alle umliegenden Verbündeten um ${p(v)} von deren max. HP – Überheilung wird zu einem entsprechenden Schild`}
 };
 const tierIdx=(t,c)=>{let k=-1;TB[t].th.forEach((x,j)=>{if(c>=x)k=j});return k};
 const bonusVal=(t,c)=>{const k=tierIdx(t,c);return k<0?0:TB[t].v[k]};
@@ -502,8 +504,8 @@ const itemIcon=(k,st='')=>`<img class="it-ic" src="${ITEM_IMGS[k]}" alt="" ${st?
 
 const ITEMS={
  mega:{icon:itemIcon('mega'),name:'Mega-Stein',col:'#7fe9ff',
-  short:'Werte wie 3★-Einheiten, aber 4× ATK einer 1★-Einheit und +15 % Crit Chance.',
-  desc:'Besitzt die Werte einer <b>3★-Einheit</b> mit <b>dem 4-fachen ATK einer 1★-Einheit</b> und <b>+15 % Crit Chance</b>.',
+  short:'Werte wie 3★-Einheiten, aber 5× ATK einer 1★-Einheit, +20 % Crit Chance und +20 % Crit Damage.',
+  desc:'Besitzt die Werte einer <b>3★-Einheit</b> mit <b>dem 5-fachen ATK einer 1★-Einheit</b>, <b>+20 % Crit Chance</b> und <b>+20 % Crit Damage</b>.',
   carriers:['Rexblisar','Gengar','Stolloss','Brigaron','Impi']},
  zcrystal:{icon:itemIcon('zcrystal'),name:'Z-Kristall',col:'#ffb347',
   short:'Verdoppelt Schaden von Close Combat, Snipe Shot, Bulldoze & Weather Ball. Reflect auf 80 %, +30 % Mana/ATK.',
@@ -592,7 +594,7 @@ const TUT_PAGES=[
    <span style="border-color:#f93;color:#fc8">5 💰 Legendär</span>
   </div>
   <div class="tut-grid">
-   <div class="tut-card"><b class="t-ttl">Stärkere Basiswerte</b>Höhere Cost-Einheiten besitzen bessere Multiplikatoren auf HP, ATK & Ability-Schaden (von <b>1,0x</b> bei 1-Cost bis <b>1,25x</b> bei 5-Cost), erscheinen aber erst in späteren Runden häufiger im Shop.</div>
+   <div class="tut-card"><b class="t-ttl">Stärkere Basiswerte</b>Höhere Cost-Einheiten besitzen bessere Multiplikatoren auf HP, ATK & Ability-Schaden (von <b>1,0x</b> bei 1-Cost über <b>1,15x / 1,35x / 1,55x</b> bis <b>1,75x</b> bei 5-Cost), erscheinen aber erst in späteren Runden häufiger im Shop.</div>
    <div class="tut-card"><b class="t-ttl">Geteilter Karten-Pool</b>Jedes Pokémon existiert nur begrenzt oft im Pool. Verkaufst du eine Einheit, kehren ihre Kopien in den Pool zurück.</div>
   </div>
   <div class="tut-note">💡 <b>Tipp:</b> Fahre mit der Maus über eine beliebige Einheit im Shop, auf der Bank oder auf dem Feld, um alle Live-Werte, Typen und Fähigkeiten einzusehen. Auf dem <b>Feld</b> siehst du zusätzlich einen Block <b>📊 Live-Werte</b> mit allen Boni bereits eingerechnet.</div>`
@@ -719,9 +721,8 @@ const TUT_PAGES=[
   title:()=>'💰 Gold Rush ab Runde 40',
   html:()=>`<p>Wenn du <b>Runde 40 erfolgreich meisterst</b>, startet das <b>Gold-Rush-Event</b>: Du hast <b>5 Sekunden</b> Zeit, so schnell wie möglich auf einen Kreis zu tippen. Danach werden deine Klicks gezählt.</p>
   <div class="tut-grid" style="grid-template-columns:1fr 1fr">
-   <div class="tut-card"><b class="t-ttl">40 Klicks</b>💰 70 Gold</div><div class="tut-card"><b class="t-ttl">36–39 Klicks</b>💰 50 Gold</div>
-   <div class="tut-card"><b class="t-ttl">35 Klicks</b>💰 40 Gold</div><div class="tut-card"><b class="t-ttl">34 Klicks</b>💰 30 Gold</div>
-   <div class="tut-card"><b class="t-ttl">33 Klicks</b>💰 20 Gold</div><div class="tut-card"><b class="t-ttl">alles darunter</b>💰 10 Gold</div></div>`
+   <div class="tut-card"><b class="t-ttl">40 Klicks</b>💰 50 Gold</div><div class="tut-card"><b class="t-ttl">37–39 Klicks</b>💰 40 Gold</div>
+   <div class="tut-card"><b class="t-ttl">35–36 Klicks</b>💰 30 Gold</div><div class="tut-card"><b class="t-ttl">unter 35 Klicks</b>💰 10 Gold</div></div>`
  }
 ];
 
@@ -906,6 +907,7 @@ const SPAWN_OGERPON=(u,A)=>{
  }
 };
 
+const ARCEUS_ATK=2.7; /* vorher 1.6 */
 const SPAWN_ARCEUS_AFTER_SILVALLY=(u,A)=>{
  if(B.flag.arceusSpawned)return;
  const liveE=A.filter(a=>a.team=='e'&&a.hp>0&&a!==u);
@@ -914,7 +916,7 @@ const SPAWN_ARCEUS_AFTER_SILVALLY=(u,A)=>{
   const ref=B.units.find(x=>x.team=='e')||{max:2500,atk:220};
   const arc=mk('e',2,4,'Arceus',493,false,{
    hp:ref.max*4.5*4,
-   atk:ref.atk*1.6,
+   atk:ref.atk*ARCEUS_ATK,
    aspd:1.15,def:55,crit:0.25,range:3,mg:18,skill:2.2,big:true
   });
   arc.t=[];arc.scale=2;
@@ -1255,7 +1257,7 @@ function applyBonus(u,t,v,tier){
   case'Grass':u.ls=v;break;
   case'Electric':u.aspd*=1+v;break;
   case'Fighting':u.fight=v;break;
-  case'Dark':u.crit=Math.min(1,u.crit+v);u.critMult=2+(tier>=1?0.75:0.50);break;
+  case'Dark':u.crit=Math.min(1,u.crit+v);u.critMult=(u.critMult||2)+(tier>=1?0.75:0.50);break;
   case'Normal':u.dm*=v;break;
   case'Fire':u.fire=v;break;
   case'Water':u.mg*=1+v;break;
@@ -1276,7 +1278,7 @@ function buildUnit(o,pos){
  const cMul=CFG.costMul[s.c]||1;
  const isMega=o.item==='mega';
  const sMulHp=isMega?CFG.hpMul[2]:(CFG.hpMul[o.star-1]||1);
- const sMulAtk=isMega?CFG.atkMul[0]*4:(CFG.atkMul[o.star-1]||1);
+ const sMulAtk=isMega?CFG.atkMul[0]*MEGA_ATK:(CFG.atkMul[o.star-1]||1);
  const hp=(ov.hp||cl.hp)*cMul*sMulHp;
  const atk=(ov.atk||cl.atk)*cMul*sMulAtk;
  const abDmg=(ov.abDmg||cl.abDmg)*cMul*(isMega?CFG.atkMul[2]:sMulAtk);
@@ -1284,7 +1286,7 @@ function buildUnit(o,pos){
   hp,atk,abDmg,
   aspd:ov.aspd||cl.aspd,
   def:ov.def||cl.def,
-  crit:Math.min(1,(ov.crit??cl.crit)+(isMega?0.15:0)),
+  crit:Math.min(1,(ov.crit??cl.crit)+(isMega?MEGA_CRIT:0)),
   range:ov.range||cl.range,
   mg:ov.mg||cl.mg,
   abName:s.ab,
@@ -1293,6 +1295,7 @@ function buildUnit(o,pos){
   uid:o.id
  });
  u.fb=f.fb;
+ if(isMega)u.critMult=(u.critMult||2)+MEGA_CDMG;
  u.t=o.xt?s.t.concat(o.xt):s.t;u.xt=o.xt||null;
  u.item=o.item||null;
  switch(o.item){
@@ -1342,10 +1345,11 @@ function buildEnemy(){
  const soloFactor = (m === 1) ? 0.78 : 1;
  const phaseFactor = g.some(d => d.revive || d.split) ? 0.82 : 1;
 
- const totalHP = D * e.T * f * soloFactor * phaseFactor * e.hpBuff * (1+e.lateHp*late);
+ const totalHP = D * e.T * f * soloFactor * phaseFactor * e.hpBuff * (1+e.lateHp*late) * Math.sqrt((CFG.roundMul&&CFG.roundMul[r-1])||1);
  const totalDPS = (H / (e.T * 2.2)) * f * soloFactor * phaseFactor * e.atkBuff * (1+e.lateAtk*late);
 
- const dmgF=e.dmg*(1+e.dmgGrow*q);
+ const rm=Math.sqrt((CFG.roundMul&&CFG.roundMul[r-1])||1);
+ const dmgF=e.dmg*(1+e.dmgGrow*q)*rm;
  const wH=g.reduce((s,d)=>s+(d.hpX||1),0),wA=g.reduce((s,d)=>s+(d.atkX||1),0);
  return g.map((d,j)=>{const pos=d.pos||[1,Math.floor((COLS-m)/2)+j];
   const u=mk('e',pos[0],pos[1],d.name,d.sprite,!!d.shiny,{
@@ -1600,7 +1604,7 @@ function castPlayerSkill(u,t,A){
     const effDef=f.def*wMul(f);
     const d=splitDmg*100/(100+effDef);
     B.waves.push({x:f.x,y:f.y,r:6,maxR:W*0.9,col:'#ff3b3b',t:.35,maxT:.35,fill:true});
-    dealDmg(f,d,'#ff4d4d','🥊',u);
+    dealDmg(f,d,'#ff4d4d','🥊',u);poisonHit(u,f);
    }
    break;
   }
@@ -1612,7 +1616,7 @@ function castPlayerSkill(u,t,A){
     if(segDist(f.x,f.y,u.x,u.y,ex,ey)<=W*0.58){
      const effDef=f.def*wMul(f);
      const d=(rawAb*2*(u.zc?2:1))*100/(100+effDef);
-     dealDmg(f,d,'#ffe63b','⚡',u);
+     dealDmg(f,d,'#ffe63b','⚡',u);poisonHit(u,f);
     }
    }
    break;
@@ -1653,7 +1657,7 @@ function castPlayerSkill(u,t,A){
    B.waves.push({x:boss.x,y:boss.y,r:8,maxR:W*1.1,col:'#c87d32',t:.4,maxT:.4,fill:true});
    const effDef=boss.def*wMul(boss);
    const d=(rawAb*2.25*(u.zc?2:1))*100/(100+effDef);
-   dealDmg(boss,d,'#e09a48','🪨',u);
+   dealDmg(boss,d,'#e09a48','🪨',u);poisonHit(u,boss);
    break;
   }
   case 'Weather Ball':{
@@ -1673,7 +1677,7 @@ function castPlayerSkill(u,t,A){
      for(const f of foes){
       if(f.hp>0&&dist(f,field)<=1){
        const effDef=f.def*(1-field.pw);
-       dealDmg(f,rawAb*zMult*100/(100+effDef),'#ffffff','❄️',u);
+       dealDmg(f,rawAb*zMult*100/(100+effDef),'#ffffff','❄️',u);poisonHit(u,f);
       }
      }
     }
@@ -1687,7 +1691,7 @@ function castPlayerSkill(u,t,A){
     onHit:(bx,by)=>{
      B.waves.push({x:bx,y:by,r:6,maxR:44,col:'#b86bff',t:.35,maxT:.35,fill:true});
      const d=rawAb*100/(100+t.def);
-     const dealt=dealDmg(t,d,'#d896ff','🔮',u);
+     const dealt=dealDmg(t,d,'#d896ff','🔮',u);poisonHit(u,t);
      heal(u,dealt*0.8);
     }
    });
@@ -1698,7 +1702,7 @@ function castPlayerSkill(u,t,A){
 function fightBuff(u,A){
  let b=0;
  for(const a of A){
-  if(a.fight&&a.team==u.team&&a.hp>0&&dist(a,u)<=1)b+=a.fight;
+  if(a.fight&&a.team==u.team&&a.hp>0&&dist(a,u)<=1)b=Math.max(b,a.fight);
  }
  return b;
 }
@@ -1708,10 +1712,12 @@ function applyOnHitEffects(u,t,d){
  if(u.fire){
   t.atkDown=Math.max(t.atkDown,u.fire);t.atkDownT=4;
  }
- if(u.pois){
-  const pDmg=(u.abDmg||effAtk(u))*u.pois;
-  t.poisD=Math.max(t.poisD,pDmg);t.poisOwner=u;t.poisT=5;
- }
+}
+function poisonHit(u,f){
+ if(!u||!u.pois||!f||f.hp<=0||f.decoy||f.team==u.team)return;
+ const per=f.max*u.pois/4; /* 4 Ticks à (pois/4) der max. HP = pois der max. HP */
+ if(!(f.poisT>0)){f.pAcc=0;f.poisD=0}
+ f.poisD=Math.max(f.poisD,per);f.poisOwner=u;f.poisT=4;
 }
 
 function hit(u,t,A){
@@ -1747,7 +1753,7 @@ function hit(u,t,A){
   }
  }
 
- const flyExtra=(u.flyBonus&&u.team=='p')?dist(u,t)*u.flyBonus:0;
+ const flyExtra=(u.flyBonus&&u.team=='p')?dist(u,t)*u.flyBonus*0.10*effAtk(u):0;
  let baseD=(effAtk(u)+flyExtra)*(cast?u.skill:1)*u.dm*(1+fightBuff(u,A));
  if(u.ground&&!u.groundDone){u.groundDone=1;baseD+=u.ground}
  const crit=Math.random()<u.crit;
@@ -1839,8 +1845,8 @@ function step(dt){
   if(u.slowT>0)u.slowT-=dt;
   if(u.atkDownT>0)u.atkDownT-=dt;
   if(u.poisT>0){
-   u.poisT-=dt;u.pAcc+=dt;
-   if(u.pAcc>=1){u.pAcc-=1;dealDmg(u,Math.round(u.poisD),'#44dd55','☠',u.poisOwner)}
+   const ps=Math.min(dt,u.poisT);u.poisT-=dt;u.pAcc+=ps;
+   while(u.pAcc>=1-1e-9&&u.hp>0){u.pAcc-=1;dealDmg(u,Math.round(u.poisD),'#44dd55','☠',u.poisOwner)}
   }
  }
  for(const u of A)if(u.split&&!u.splitDone&&u.hp>0&&u.hp<=u.max*u.split.at)doSplit(u);
@@ -2213,10 +2219,10 @@ function pickProf(k){
  render();showPendingEvents();
 }
 let rush={t:0,n:0,run:false,tm:null,end:0};
-function rushReward(n){return n>=40?70:n>=36?50:n>=35?40:n>=34?30:n>=33?20:10}
+function rushReward(n){return n>=40?50:n>=37?40:n>=35?30:10}
 function showRushOffer(){
  rush={t:0,n:0,run:false,tm:null,end:0};
- $('rushSub').innerHTML='Tippe <b>5 Sekunden</b> lang so schnell wie möglich auf den Kreis! Danach werden deine Klicks gezählt.<br><small>40 = <b>70</b> Gold · 36–39 = <b>50</b> · 35 = <b>40</b> · 34 = <b>30</b> · 33 = <b>20</b> · darunter = <b>10</b></small>';
+ $('rushSub').innerHTML='Tippe <b>5 Sekunden</b> lang so schnell wie möglich auf den Kreis! Danach werden deine Klicks gezählt.<br><small>40 = <b>50</b> Gold · 37–39 = <b>40</b> · 35–36 = <b>30</b> · darunter = <b>10</b></small>';
  $('rushCircle').className='';$('rushCircle').innerHTML='<span>START</span>';
  $('rushInfo').innerHTML='Klicke auf den Kreis, um zu starten – der erste Klick zählt bereits mit.';
  $('rushTime').textContent='5,0 s';$('rushCnt').textContent='0';$('rushFoot').style.display='none';
@@ -2349,11 +2355,11 @@ function tipPoke(spIdx,star,e,xt,item){
  const f=formOf({sp:spIdx,star,item:item||null}),it=item&&ITEMS[item];
  const cMul=CFG.costMul[s.c]||1,isMega=item==='mega';
  const sMulHp=isMega?CFG.hpMul[2]:(CFG.hpMul[star-1]||1);
- const sMulAtk=isMega?CFG.atkMul[0]*4:(CFG.atkMul[star-1]||1);
+ const sMulAtk=isMega?CFG.atkMul[0]*MEGA_ATK:(CFG.atkMul[star-1]||1);
  const hp=Math.round(cl.hp*cMul*sMulHp*(item==='dyna'?2:1));
  const atk=Math.round(cl.atk*cMul*sMulAtk);
  const ab=Math.round(cl.abDmg*cMul*(isMega?CFG.atkMul[2]:(CFG.atkMul[star-1]||1)));
- const critVal=Math.min(1,cl.crit+(isMega?0.15:0));
+ const critVal=Math.min(1,cl.crit+(isMega?MEGA_CRIT:0));
  const h=`<div><b>${f.name}</b> ${starsHtml(f.star)} (${s.c}-Cost · ${cl.icon} ${s.cls})</div>
   <div style="margin:3px 0">${s.t.map(typeBadge).join(' ')}${xt?` + ${typeBadge(xt)} <small style="color:#fd6">(Tera-Typ)</small>`:''}</div>
   <div style="color:#cde">HP: <b>${hp}</b> · ATK: <b>${atk}</b> · Ability DMG: <b>${ab}</b></div>

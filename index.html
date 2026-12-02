@@ -382,7 +382,7 @@ h4{margin:8px 0 2px;color:#9ab}
 
 <script>
 /* ================= KONFIGURATION ================= */
-const ENEMY_EASE=0.95; /* Gegner-Gesamtstaerke -5 % (HP und ATK je ca. -2,5 %) */
+const ENEMY_EASE=0.9975; /* Gegner-Gesamtstaerke: bisher 0,95, nun +5 % (0,95 x 1,05) */
 const MEGA_ATK=5,MEGA_CRIT=0.20,MEGA_CDMG=0.20;
 const CFG={startGold:10,income:5,reroll:2,lives:10,
  tempo:1.3,moveDelay:.3,
@@ -482,7 +482,7 @@ const TB={
  Dark:    {th:[2,4],  v:[.40,.60],    d:(v,k)=>k===1?`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +75 % verstärkten Crit-Schaden`:`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +50 % verstärkten Crit-Schaden`},
  Ice:     {th:[2,3],  v:[.20,.30],    d:v=>`Alle Eis-Pokémon verringern mit ihren Angriffen den Attack Speed des Ziels um ${p(v)}`},
  Dragon:  {th:[1],    v:[1.00],       d:v=>`Alle Drachen-Pokémon werden nach ihrem ersten Tod mit ${p(v)} HP wiederbelebt und sind anschließend für 2 Sekunden unverwundbar`},
- Fairy:   {th:[2],    v:[.40],        d:v=>`Alle Feen-Pokémon heilen beim Casten ihrer Ability alle umliegenden Verbündeten um ${p(v)} von deren max. HP – Überheilung wird zu einem entsprechenden Schild`}
+ Fairy:   {th:[2],    v:[.40],        d:v=>`Alle Feen-Pokémon heilen beim Casten ihrer Ability alle umliegenden Verbündeten um ${p(v)} von deren max. HP – Überheilung wird zur Hälfte (50 %) in ein Schild umgewandelt`}
 };
 const tierIdx=(t,c)=>{let k=-1;TB[t].th.forEach((x,j)=>{if(c>=x)k=j});return k};
 const bonusVal=(t,c)=>{const k=tierIdx(t,c);return k<0?0:TB[t].v[k]};
@@ -706,7 +706,7 @@ const TUT_PAGES=[
   </div>
   <div class="tut-warn">⚠️ <b>Regeln für Items:</b><br>
   • Nur <b>3★-Einheiten</b> können Items tragen (1★ und 2★ nicht).<br>
-  • <b>Mega-Stein, Z-Kristall und Dyna-Pilz</b> passen nur zu den jeweils genannten Pokémon. <b>Wahlschal und Sonderbonbon</b> können dagegen alle übrigen Pokémon tragen.<br>
+  • <b>Mega-Stein, Z-Kristall und Dyna-Pilz</b> passen nur zu den jeweils genannten Pokémon. Der <b>Wahlschal</b> kann von allen übrigen Pokémon getragen werden, das <b>Sonderbonbon</b> sogar von <b>allen Pokémon</b>.<br>
   • Die Übergabe ist <b>einmalig und endgültig</b>. Verkaufst du den Träger, geht das Item verloren.<br>
   • Eine Einheit kann nur <b>ein</b> Item tragen.<br>
   • 🍬 <b>Sonderbonbon:</b> Solange ein Pokémon es trägt (auf dem Feld oder der Bank), wird <b>1 zusätzlicher Platz</b> auf dem Spielfeld freigeschaltet (bis zu 9). Verkaufst du den Träger, fällt der Platz weg.<br>
@@ -794,10 +794,10 @@ const SP=RAW.map(r=>({
  s:r[7]||{}
 }));
 
-/* Wahlschal & Sonderbonbon: alle Pokémon außer Mega-/Z-Kristall-/Dyna-Trägern */
+/* Wahlschal: alle Pokémon außer Mega-/Z-Kristall-/Dyna-Trägern; Sonderbonbon: wirklich alle Pokémon */
 (()=>{const ex=new Set([...ITEMS.mega.carriers,...ITEMS.zcrystal.carriers,...ITEMS.dyna.carriers]);
  const all=SP.map(x=>x.n[2]).filter(n=>!ex.has(n));
- ITEMS.scarf.carriers=all.slice();ITEMS.candy.carriers=all.slice()})();
+ ITEMS.scarf.carriers=all.slice();ITEMS.candy.carriers=SP.map(x=>x.n[2])})();
 
 /* ================= GEGNER ================= */
 const E=(name,sprite,o={})=>({name,sprite,...o});
@@ -1136,7 +1136,7 @@ function fixSlots(){const used=new Set();S.units.forEach(u=>{if(u.pos){u.slot=nu
   if(u.slot==null||u.slot>=CFG.benchMax||used.has(u.slot))u.slot=null;else used.add(u.slot)});
  S.units.filter(u=>!u.pos&&u.slot==null).forEach(u=>{u.slot=freeSlot()})}
 const unitById=id=>S.units.find(u=>u.id==id);
-const FOUR_STAR_ITEMS=['mega','zcrystal','dyna'];
+const FOUR_STAR_ITEMS=['mega','zcrystal','dyna','scarf'];
 function formOf(o){
  const s=SP[o.sp],f={name:s.n[o.star-1],id:s.id[o.star-1],sh:s.sh,fb:null,star:o.star};
  const x=o.item&&ITEM_FORMS[o.item]&&ITEM_FORMS[o.item][s.n[2]];
@@ -1563,7 +1563,7 @@ function doSplit(u){u.splitDone=1;const occ=new Set(B.units.filter(o=>o.hp>0&&o!
   const n=mk('e',cell.r,cell.c,k.name,k.sprite,false,{hp:u.max*(k.hpX||1),atk:(u.atk*(k.atkX||1))/splitCount,aspd:u.aspd,def:u.def,crit:u.crit,range:u.range,mg:u.mg,mmax:u.mmax,skill:u.skill,big:k.big??true});
   n.hp=n.max*(k.hp!=null?k.hp:u.split.at);n.fb=k.fb??u.id;n.t=u.t;n.x=u.x;n.y=u.y;B.units.push(n);say(n,'✨')}}
 
-const heal=(u,a,shieldOverheal=false)=>{if(u&&u.hp>0&&a>0){const next=u.hp+a;const ov=Math.max(0,next-u.max);u.hp=Math.min(u.max,next);stat(u,'heal',a-ov);if(shieldOverheal&&ov>0){u.shield=(u.shield||0)+ov;say(u,'🛡 +'+Math.round(ov),'#9df')}}};
+const heal=(u,a,shieldOverheal=false)=>{if(u&&u.hp>0&&a>0){const next=u.hp+a;const ov=Math.max(0,next-u.max);u.hp=Math.min(u.max,next);stat(u,'heal',a-ov);if(shieldOverheal&&ov>0){const sh=ov*0.5; /* Fee-Bonus: nur 50 % der Überheilung werden zu Schild */u.shield=(u.shield||0)+sh;say(u,'🛡 +'+Math.round(sh),'#9df')}}};
 
 function checkBarrierMitigation(sx,sy,tx,ty,targetTeam){
  for(const b of B.barriers){
@@ -2583,7 +2583,35 @@ galar(g,r){hill(g,215,'#7a8590',6,.03,1);for(let i=0;i<6;i++){bld(g,40+i*60,230,
 paldea(g,r){circ(g,80,70,34,'#fff6b0');tri(g,430,240,330,150,'#c4895a');g.fillStyle='#e8a06a';g.beginPath();g.ellipse(430,95,70,12,0,0,7);g.fill();g.fillStyle='#8a5ad0';g.beginPath();g.ellipse(430,95,50,6,0,0,7);g.fill();g.fillStyle='#fff';g.fillRect(600,215,50,25);g.fillRect(660,205,40,35);g.fillStyle='#d0643a';g.fillRect(596,210,58,6);[[180,230],[300,235]].forEach(([x,y])=>{g.fillStyle='#f4f0e8';g.fillRect(x-10,y-50,20,50);g.strokeStyle='#8a6a4a';g.lineWidth=3;for(let k=0;k<4;k++){g.beginPath();g.moveTo(x,y-45);g.lineTo(x+Math.cos(k*1.57+.7)*38,y-45+Math.sin(k*1.57+.7)*38);g.stroke()}});for(let i=0;i<5;i++)tree(g,30+i*30,245,12,'#5a4a2a','#7a8a4a')},
 melmetal(g,r){g.strokeStyle='#5a4a46';g.lineWidth=14;for(let i=0;i<4;i++){g.beginPath();g.moveTo(40+i*190,0);g.lineTo(40+i*190,120+i*20);g.lineTo(200+i*190,120+i*20);g.stroke()}g.fillStyle='#ff8a2a';for(let i=0;i<30;i++){g.globalAlpha=.4+r()*.6;circ(g,r()*720,r()*514,1+r()*2,'#ffb04a')}g.globalAlpha=1;g.fillStyle='rgba(255,120,30,.6)';g.fillRect(0,240,720,10)},
 squad(g,r){g.strokeStyle='#ffe14a';g.lineWidth=10;for(let x=-20;x<740;x+=40){g.beginPath();g.moveTo(x,0);g.lineTo(x+20,0);g.stroke()}g.fillStyle='rgba(255,225,70,.5)';for(let x=-20;x<740;x+=40){g.beginPath();g.moveTo(x,0);g.lineTo(x+20,0);g.lineTo(x+40,12);g.lineTo(x+20,12);g.fill()}for(let i=0;i<4;i++){g.fillStyle='rgba(120,230,255,.15)';g.beginPath();g.moveTo(80+i*190,0);g.lineTo(40+i*190,500);g.lineTo(130+i*190,500);g.fill()}g.strokeStyle='#ff4adf';g.lineWidth=2;g.strokeRect(20,20,680,474)},
-ash(g,r){stars(g,r,50,120);for(let i=0;i<16;i++){g.fillStyle=i%2?'#3a3f6a':'#2e3358';g.fillRect(i*45,160-(i%3)*10,45,90)}g.fillStyle='#ffe28a';for(let i=0;i<24;i++)circ(g,15+i*30,150+(i%3)*-2,3,'#fff4c0');for(let i=0;i<4;i++){g.fillStyle='rgba(255,240,180,.16)';g.beginPath();g.moveTo(80+i*190,70);g.lineTo(-40+i*210,514);g.lineTo(200+i*210,514);g.fill()}[0,1,2,3,4,5,6,7].forEach(i=>{g.fillStyle=['#e0453a','#ffd84a','#3a8ae0','#4acf7a'][i%4];g.fillRect(30+i*90,172,22,10)});for(let i=0;i<50;i++){g.fillStyle=['#ffd84a','#ff6a8a','#6adfff','#fff'][i%4];g.fillRect(r()*720,r()*514,4,7)}},
+ash(g,r){stars(g,r,80,170);
+ g.lineCap='round';
+ /* Feuerwerk über dem Stadion */
+ [[110,78,46,'#ffd84a'],[300,52,38,'#ff6a8a'],[470,92,52,'#6adfff'],[622,58,40,'#9dff8a'],[205,150,28,'#ffffff'],[565,150,28,'#ffa84a']].forEach(f=>{const x=f[0],y=f[1],R0=f[2],c=f[3];
+  g.globalAlpha=.16;circ(g,x,y,R0*1.35,c);
+  g.strokeStyle=c;g.lineWidth=2;
+  for(let k=0;k<18;k++){const a=k*Math.PI/9;g.globalAlpha=.85;g.beginPath();g.moveTo(x+Math.cos(a)*R0*.45,y+Math.sin(a)*R0*.45);g.lineTo(x+Math.cos(a)*R0,y+Math.sin(a)*R0);g.stroke();g.globalAlpha=.9;circ(g,x+Math.cos(a)*(R0+6),y+Math.sin(a)*(R0+6),2,c)}
+  g.globalAlpha=1;circ(g,x,y,3,'#fff')});
+ /* Flutlichtmasten mit Lichtkegeln */
+ [60,660].forEach((x,i)=>{
+  g.fillStyle='rgba(255,246,190,.13)';g.beginPath();g.moveTo(x-22,116);g.lineTo(x+22,116);g.lineTo(i?x-330:x+330,514);g.lineTo(i?x-150:x+150,514);g.fill();
+  g.fillStyle='#10142c';g.fillRect(x-4,116,8,134);g.fillStyle='#1c2244';g.fillRect(x-28,84,56,36);
+  for(let a=0;a<4;a++)for(let b=0;b<2;b++)circ(g,x-21+a*14,95+b*16,4,'#fff6c0')});
+ /* Tribüne mit jubelndem Publikum */
+ g.fillStyle='#161a36';g.fillRect(0,206,720,44);g.fillStyle='#232a52';g.fillRect(0,200,720,6);
+ for(let i=0;i<190;i++){g.globalAlpha=.9;circ(g,r()*720,210+r()*36,2.2,['#e8c8a0','#c89870','#f0d8b8','#a87850','#ffd84a','#6adfff','#ff6a8a'][i%7])}
+ g.globalAlpha=1;
+ /* Wimpelkette */
+ for(let i=0;i<24;i++){g.fillStyle=['#e0453a','#ffd84a','#3a8ae0','#4acf7a'][i%4];g.beginPath();g.moveTo(i*30+2,192);g.lineTo(i*30+28,192);g.lineTo(i*30+15,206);g.fill()}
+ /* goldene Weltmeister-Trophäe */
+ g.globalAlpha=.22;circ(g,360,150,70,'#ffd84a');g.globalAlpha=1;
+ const tg=g.createLinearGradient(325,0,395,0);tg.addColorStop(0,'#b8860b');tg.addColorStop(.5,'#fff2a0');tg.addColorStop(1,'#b8860b');
+ g.fillStyle=tg;g.beginPath();g.moveTo(322,118);g.lineTo(398,118);g.quadraticCurveTo(398,172,360,180);g.quadraticCurveTo(322,172,322,118);g.fill();
+ g.strokeStyle='#d8a820';g.lineWidth=5;g.beginPath();g.arc(322,134,14,Math.PI*.5,Math.PI*1.5);g.stroke();g.beginPath();g.arc(398,134,14,-Math.PI*.5,Math.PI*.5);g.stroke();
+ g.fillStyle=tg;g.fillRect(353,178,14,22);g.fillRect(334,198,52,14);
+ g.fillStyle='#e0453a';g.beginPath();g.arc(360,144,9,0,7);g.fill();g.fillStyle='#fff';g.fillRect(351,143,18,3);circ(g,360,144,3,'#fff');
+ /* Konfetti */
+ for(let i=0;i<70;i++){g.fillStyle=['#ffd84a','#ff6a8a','#6adfff','#ffffff','#9dff8a'][i%5];g.globalAlpha=.85;g.fillRect(r()*720,r()*514,4,7)}
+ g.globalAlpha=1},
 swarm(g,r){hill(g,190,'#8a8aa8',12,.012,1);g.strokeStyle='#c63cff';g.lineWidth=3;for(let i=0;i<4;i++){g.globalAlpha=.7;g.beginPath();let x=100+i*180,y=10;g.moveTo(x,y);for(let k=0;k<8;k++){x+=(r()-.5)*40;y+=30;g.lineTo(x,y)}g.stroke()}g.globalAlpha=1;hill(g,225,'#e4e8f4',8,.02,2);hill(g,250,'#3a4a3a',8,.025,5);g.fillStyle='#1c1c26';for(let i=0;i<5;i++){g.fillRect(40+i*130,235-i%2*25,16,44+i%2*25);g.fillRect(40+i*130+22,245,12,34)}for(let i=0;i<7;i++)pine(g,350+i*50,260,12,'#16221a')},
 origin(g,r){stars(g,r,160,514);const C=['#cfd2d8','#e0864a','#4a9ae0','#f4d84a','#6acf7a','#8adff0','#d04a3a','#a04ad0','#c4985a','#8ab4f0','#e04ab4','#b4d04a','#a8944a','#7a5a9a','#5a6ad0','#3a3a46','#c0c0d0','#f0a0d0'];g.strokeStyle='rgba(255,215,90,.55)';g.lineWidth=3;[110,185,265].forEach(rr=>{g.beginPath();g.arc(360,257,rr,0,7);g.stroke()});C.forEach((c,i)=>{const a=i*Math.PI*2/18;circ(g,360+Math.cos(a)*300,257+Math.sin(a)*205,9,c);g.strokeStyle='#fff7c8';g.lineWidth=1.5;g.beginPath();g.arc(360+Math.cos(a)*300,257+Math.sin(a)*205,9,0,7);g.stroke()});g.globalAlpha=.25;circ(g,360,257,90,'#fff2a8');g.globalAlpha=1}
 };
@@ -2599,7 +2627,7 @@ const TH=[
 {k:'paldea',n:'Paldea',r:'41–45',note:'Terrakotta, Windmühlen, weiße Dörfer, Krater',hz:240,sky:['#4aa8e8','#bfe4f8'],gnd:'#c49a5a',top:['#c8935a','#b27e46'],bot:['#dcb27a','#c79c64'],ln:'rgba(255,245,220,.8)'},
 {k:'melmetal',n:'Finale 46',r:'46',note:'Melmetal & Meltan: Schmelzwerk',hz:240,sky:['#2a1a16','#5a2a1a'],gnd:'#3a3230',top:['#5a5658','#484446'],bot:['#706c70','#5c585c'],ln:'rgba(255,140,40,.95)'},
 {k:'squad',n:'Finale 47',r:'47',note:'FS Special Squad: Neon-Trainingsarena',hz:240,sky:['#10122a','#1c1c3a'],gnd:'#14162a',top:['#1e2240','#161a34'],bot:['#262c50','#1c2244'],ln:'rgba(80,230,255,.95)'},
-{k:'ash',n:'Finale 48',r:'48',note:'World-Champion Ash: WM-Stadion bei Nacht',hz:250,sky:['#0c1030','#2a2e5a'],gnd:'#2f7a3a',top:['#3a8a44','#2e7a38'],bot:['#4a9a52','#3c8a46'],ln:'rgba(255,215,70,.95)'},
+{k:'ash',n:'Finale 48',r:'48',note:'World-Champion Ash: Feuerwerk, Flutlicht & goldene Trophäe',hz:250,sky:['#070922','#3a1c5c','#b84a78'],gnd:'#1a2a3c',top:['#2c4c6e','#24405e'],bot:['#3c6e90','#305e7c'],ln:'rgba(255,215,70,.95)'},
 {k:'swarm',n:'Finale 49',r:'49',note:'Hisui-Swarm: Alt-Hisui mit Zeit-Rissen',hz:250,sky:['#4a3a6a','#a8a0c8'],gnd:'#3a4a3a',top:['#5a6a5a','#485848'],bot:['#2a2a38','#1e1e2a'],ln:'rgba(200,80,255,.9)'},
 {k:'origin',n:'Finale 50',r:'50',note:'Hall of Origin: Arceus-Platten im Sternenraum',hz:0,sky:['#05030f','#1a1040'],gnd:'transparent',top:['#e8dca8','#d8c888'],bot:['#fff4cc','#eedc9c'],ln:'rgba(255,215,60,.95)',al:.78}
 ];

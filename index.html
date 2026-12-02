@@ -168,6 +168,29 @@ h4{margin:8px 0 2px;color:#9ab}
 .it-foot{background:#0e1119;padding:11px 18px;border-top:1px solid #2c3556;display:flex;justify-content:center}
 .it-foot button{font-size:16px;font-weight:bold;padding:8px 22px;background:#b86b1c}
 
+
+/* ================= GLOSSAR ================= */
+#gloModal{position:fixed;inset:0;z-index:100;background:rgba(6,8,14,.82);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:12px}
+#gloModal.open{display:flex}
+#gloModal .tut-box{max-width:1000px}
+.glo-filter{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.glo-filter button{margin:0;padding:3px 11px;font-size:12px;border-radius:16px;background:#1e2436;border:1px solid #2f3959;color:#aab}
+.glo-filter button.active{background:#3b4a8a;color:#fff;border-color:#7a90e8;font-weight:bold}
+.glo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.glo-mon{background:#1b2030;border:2px solid var(--c,#2e3856);border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:6px}
+.glo-evo{display:flex;align-items:flex-end;justify-content:space-around;gap:4px}
+.glo-evo>div{text-align:center;font-size:11px;line-height:1.25;flex:1}
+.glo-evo img{width:64px;height:64px;image-rendering:pixelated;object-fit:contain;display:block;margin:0 auto}
+.glo-arrow{flex:0 0 auto!important;color:#667;font-size:16px;padding-bottom:22px}
+.glo-row{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12px}
+.glo-st{font-size:11px;color:#bcd;background:#131620;border-radius:6px;padding:4px 7px;line-height:1.5}
+.glo-cost{display:inline-block;padding:0 8px;border-radius:8px;font-weight:bold;font-size:12px;background:var(--c);color:#111}
+.glo-sec{margin:0 0 12px}
+.glo-sec .it-car{justify-content:flex-start;margin-top:6px}
+.glo-tbl{border-collapse:collapse;font-size:13px;margin-top:6px}
+.glo-tbl td,.glo-tbl th{border:1px solid #2e3856;padding:3px 9px;text-align:center}
+.glo-tbl th{background:#1e2436;color:#8bb4ff}
+
 /* ================= TUTORIAL MODAL ================= */
 #tutModal{position:fixed;inset:0;z-index:100;background:rgba(6,8,14,.82);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:12px}
 #tutModal.open{display:flex}
@@ -267,6 +290,7 @@ h4{margin:8px 0 2px;color:#9ab}
 <div id="top">
  <b class="ttl">Auto-Clearer</b>
  <button id="bTut" onclick="openTutorial(0)" title="Spielanleitung öffnen">📖 Tutorial</button>
+ <button id="bGlo" onclick="openGlossary()" title="Glossar: alle Pokémon, Typen, Klassen, Abilities, Items &amp; Kosten">📚 Glossar</button>
  <button class="red" id="bRestart" onclick="restart()" title="Match neu starten">🔄</button>
  <span id="tr"></span>
  <span id="tl"></span>
@@ -279,7 +303,7 @@ h4{margin:8px 0 2px;color:#9ab}
   <canvas id="cv" width="720" height="514"></canvas>
   <div id="ctrl">
    <div id="btns"><button id="bBattle" onclick="startBattle()">⚔️ Kampf!</button>
-   <button id="bRoll" onclick="reroll()" title="Neu würfeln (2 Gold)">🎲</button>
+   <button id="bRoll" onclick="reroll()" title="Reroll nur nach einer verlorenen Runde möglich" disabled>🎲</button>
    <span id="crownBox" class="hidden" title="Käfer-Krone: Auf ein aufgestelltes Pokémon ziehen (+25% ATK, ASPD & Mana/ATK)">👑</span>
    <span id="tokenBox" class="hidden" title="Terastallize: Auf ein Pokémon mit nur einem Typ ziehen, um einen Tera-Typ zu wählen (einmalig, dauerhaft)"><img id="teraBoxImg" alt="Tera" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/e8ddc4da-23dd-4502-b65b-378c9cfe5efa/dffvs1r-f0988057-cf62-4bd7-b837-6bd4444ba4e8.png/v1/fill/w_1280,h_1280/terastal_phenomenon_icon_by_jormxdos_dffvs1r-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi9lOGRkYzRkYS0yM2RkLTQ1MDItYjY1Yi0zNzhjOWNmZTVlZmEvZGZmdnMxci1mMDk4ODA1Ny1jZjYyLTRiZDctYjgzNy02YmQ0NDQ0YmE0ZTgucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.DW8w4JOMFTYz3rC0LFgf0yzgactmgBPENIWprFgK198" onerror="this.replaceWith(document.createTextNode('💎'))"><b id="tokenN"></b></span>
    <span id="itemBox" class="hidden"></span></div>
@@ -362,6 +386,16 @@ h4{margin:8px 0 2px;color:#9ab}
   <div class="vic-head"><h2>🏆 VICTORY! 🏆</h2><small id="vicSub"></small></div>
   <div class="vic-grid" id="vicGrid"></div>
   <div class="vic-foot"><button onclick="closeVictory()">Schließen</button><button class="red" onclick="closeVictory();newGame()">🔄 Neues Spiel</button></div>
+ </div>
+</div>
+<div id="gloModal" onclick="if(event.target===this)closeGlossary()">
+ <div class="tut-box">
+  <div class="tut-head">
+   <h3>📚 Auto-Clearer – Glossar</h3>
+   <button class="tut-close" onclick="closeGlossary()">✕</button>
+  </div>
+  <div class="tut-tabs" id="gloTabs"></div>
+  <div class="tut-body" id="gloBody"></div>
  </div>
 </div>
 <div id="tutModal" onclick="if(event.target===this)closeTutorial()">
@@ -547,7 +581,7 @@ const PROF_ROUND=10,RUSH_ROUND=40,GEN_BONUS=0.05;
 const TR='https://play.pokemonshowdown.com/sprites/trainers/';
 const PROFS=[
  {k:'eich',name:'Prof. Eich',gen:1,img:TR+'oak.png',em:'🧪',mons:['Pichu','Nebulak','Fukano','Mampfaxo']},
- {k:'lind',name:'Prof. Lind',gen:2,img:TR+'elm.png',em:'🔬',mons:['Karnimani','Evoli'/*,'Ursaluna' vorläufig entfernt*/]},
+ {k:'lind',name:'Prof. Lind',gen:2,img:TR+'elm.png',em:'🔬',mons:['Karnimani','Evoli']},
  {k:'birk',name:'Prof. Birk',gen:3,img:TR+'birch.png',em:'🌿',mons:['Samurzel','Stollunior','Wingull']},
  {k:'eibe',name:'Prof. Eibe',gen:4,img:TR+'rowan.png',em:'📚',mons:['Panflam','Rotom','Shnebedeck','Arceus']},
  {k:'esche',name:'Prof. Esche',gen:5,img:TR+'juniper.png',em:'🧬',mons:['Ganovil','Monozyto','Fermicula']},
@@ -630,7 +664,7 @@ const TUT_PAGES=[
   html:`<p>Kluges Gold-Management entscheidet darüber, wie schnell du dein Team auf 2★ und 3★ ausbaust:</p>
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl">💰 Einkommen</b>Du startest mit <b>10 Gold</b> und erhältst nach jeder Runde (egal ob Sieg oder Niederlage) pauschal <b>+5 Gold</b> Einkommen.</div>
-   <div class="tut-card"><b class="t-ttl">🎲 Reroll (2 Gold)</b>Gefällt dir das Shop-Angebot nicht, würfle mit <b>🎲</b> für <b>2 Gold</b> 5 neue Pokémon aus.</div>
+   <div class="tut-card"><b class="t-ttl">🎲 Reroll (2 Gold) – nur nach einer Niederlage</b>Mit <b>🎲</b> würfelst du für <b>2 Gold</b> 5 neue Pokémon aus – aber <b>nur, wenn du die letzte Runde verloren hast</b>. Dann kannst du beliebig oft rerollen, bis du wieder auf <b>⚔️ Kampf!</b> drückst. Danach ist der Reroll gesperrt, bis du die nächste Runde verlierst.</div>
    <div class="tut-card"><b class="t-ttl">🗑️ Verkaufen (100% Rückerstattung!)</b>Ziehe ein Pokémon auf den <b>🗑️ Mülleimer</b> (oder klicke es an und klicke auf den Mülleimer). Du erhältst den <b>vollen Goldwert</b> aller investierten Kopien zurück (z. B. 2★ 3-Cost = 9 Gold)!</div>
   </div>
   <div class="tut-note">💡 Da es beim Verkaufen keinen Goldverlust gibt, kannst du im frühen Spiel problemlos Übergangs-Einheiten kaufen und später verlustfrei wieder verkaufen.</div>`
@@ -727,6 +761,67 @@ const TUT_PAGES=[
  }
 ];
 
+
+/* ================= GLOSSAR ================= */
+const COST_COL={1:'#9aa3b5',2:'#6fdc7a',3:'#5aa9ff',4:'#c07cff',5:'#ffcf4a'};
+const GLO_TABS=[['mon','🐾 Pokémon'],['typ','🔥 Typen'],['cls','🛡️ Klassen'],['abi','✨ Abilities'],['itm','🎁 Items'],['cost','💰 Kosten']];
+let gloTab='mon',gloCost=0;
+const sprImg=(id,sh,w)=>`<img src="${url(id,sh)}" ${w?`style="width:${w}px;height:${w}px"`:''} alt="" onerror="this.style.opacity=.2">`;
+const monChips=f=>SP.filter(f).map(s=>`<span class="it-chip" style="color:${COST_COL[s.c]}"><img src="${url(s.id[2],s.sh)}" onerror="this.style.opacity=.2">${s.n[2]}</span>`).join('');
+function gloMon(s,i){
+ const cl=CLASSES[s.cls],cm=CFG.costMul[s.c]||1,sk=SKILLS[s.ab],pr=PROFS.find(x=>spInGen(i,x));
+ const st=k=>({hp:Math.round(cl.hp*cm*CFG.hpMul[k]),atk:Math.round(cl.atk*cm*CFG.atkMul[k]),ab:Math.round(cl.abDmg*cm*CFG.atkMul[k])});
+ const evo=[0,1,2].map(k=>`<div>${sprImg(s.id[k],s.sh)}<b>${s.n[k]}</b><br>${starsHtml(k+1)}</div>`).join('<div class="glo-arrow">▶</div>');
+ const its=ITEM_KEYS.filter(k=>ITEMS[k].carriers.includes(s.n[2])).map(k=>{const f=ITEM_FORMS[k]&&ITEM_FORMS[k][s.n[2]];
+  return`<span class="it-chip" title="${ITEMS[k].name}" style="padding:0 5px 0 3px;gap:3px">${ITEMS[k].icon}${f?sprImg(f.id,false,24):''}${ITEMS[k].name}</span>`}).join('');
+ return`<div class="glo-mon" style="--c:${COST_COL[s.c]}">
+  <div class="glo-evo">${evo}</div>
+  <div class="glo-row"><span class="glo-cost" style="--c:${COST_COL[s.c]}">${s.c}-Cost</span>${s.t.map(typeBadge).join('')}<span class="tut-pill">${cl.icon} ${s.cls}</span></div>
+  <div class="glo-row"><span class="tut-pill" style="color:${sk.col}">✨ ${s.ab}</span>${pr?`<span class="tut-pill" title="Generational Run: ${pr.name}">🎓 Gen ${pr.gen}</span>`:''}</div>
+  <div class="glo-st">❤️ HP: ${[0,1,2].map(k=>st(k).hp).join(' / ')}<br>⚔️ ATK: ${[0,1,2].map(k=>st(k).atk).join(' / ')}<br>✨ Ability: ${[0,1,2].map(k=>st(k).ab).join(' / ')}<span style="color:#889"> (1★ / 2★ / 3★)</span></div>
+  <div class="glo-row">🎁 ${its?its:'<span style="color:#889">keine Item-Exklusivität</span>'}</div>
+ </div>`}
+function renderGlossary(){
+ $('gloTabs').innerHTML=GLO_TABS.map(t=>`<button class="tut-tab ${t[0]===gloTab?'active':''}" onclick="gloTab='${t[0]}';renderGlossary()">${t[1]}</button>`).join('');
+ let h='';
+ if(gloTab==='mon'){
+  h=`<p>Drei gleiche Pokémon verschmelzen zur nächsten <b>Entwicklungsstufe</b> (★ → ★★ → ★★★). Stufen-Multiplikator auf HP/ATK: <b>×${CFG.hpMul.join(' / ×')}</b>. Pokémon ohne eigene Entwicklung (z. B. Arceus) zeigen in allen Stufen dieselbe Form.</p>
+  <div class="glo-filter">${[0,1,2,3,4,5].map(c=>`<button class="${c===gloCost?'active':''}" onclick="gloCost=${c};renderGlossary()">${c?c+'-Cost':'Alle'}</button>`).join('')}</div>
+  <div class="glo-grid">${SP.map((s,i)=>({s,i})).filter(x=>!gloCost||x.s.c===gloCost).map(x=>gloMon(x.s,x.i)).join('')}</div>`;
+ }else if(gloTab==='typ'){
+  h=`<div class="glo-grid" style="grid-template-columns:repeat(auto-fill,minmax(330px,1fr))">${Object.keys(TYPES).map(t=>`<div class="glo-mon" style="--c:${TYPES[t][2]}">
+   <div class="glo-row" style="font-size:14px">${typeBadge(t)}</div>
+   ${TB[t].th.map((th,k)=>`<div style="font-size:12px"><span class="tut-pill">${th} Pokémon</span> ${TB[t].d(TB[t].v[k],k)}</div>`).join('')}
+   <div class="it-car" style="justify-content:flex-start">${monChips(s=>s.t.includes(t))||'<small style="color:#889">–</small>'}</div></div>`).join('')}</div>`;
+ }else if(gloTab==='cls'){
+  h=`<div class="glo-grid">${Object.keys(CLASSES).map(k=>{const c=CLASSES[k];return`<div class="glo-mon">
+   <b style="font-size:16px;color:#ffd56b">${c.icon} ${k}</b>
+   <div class="glo-st">❤️ HP ${c.hp} · ⚔️ ATK ${c.atk} · ✨ Ability-DMG ${c.abDmg}<br>🛡️ DEF ${c.def} · ⚡ Attack Speed ${c.aspd}<br>🎯 Crit ${Math.round(c.crit*100)} % · 📏 Reichweite ${c.range} · 🔷 Mana/ATK ${c.mg}</div>
+   <div class="it-car" style="justify-content:flex-start">${monChips(s=>s.cls===k)}</div></div>`}).join('')}</div>
+  <div class="tut-note">Basiswerte bei 1★ und 1-Cost. Mit höheren Kosten und Sternen steigen HP, ATK und Ability-DMG (siehe Tab „Kosten“ und „Pokémon“).</div>`;
+ }else if(gloTab==='abi'){
+  h=`<div class="glo-grid" style="grid-template-columns:1fr">${Object.keys(SKILLS).map(k=>`<div class="glo-mon" style="--c:${SKILLS[k].col}">
+   <b style="font-size:15px;color:${SKILLS[k].col}">✨ ${k}</b><div style="font-size:13px">${SKILLS[k].desc}</div>
+   <div class="it-car" style="justify-content:flex-start">${monChips(s=>s.ab===k)}</div></div>`).join('')}</div>`;
+ }else if(gloTab==='itm'){
+  h=`<p>Items gibt es <b>einmalig ab Runde 30</b>. Nur <b>3★-Einheiten</b> können sie tragen, jede Einheit nur <b>ein</b> Item.</p>
+  <div class="glo-grid" style="grid-template-columns:1fr">${ITEM_KEYS.map(k=>`<div class="glo-mon" style="--c:${ITEMS[k].col}">
+   <b style="font-size:15px;color:${ITEMS[k].col}">${ITEMS[k].icon} ${ITEMS[k].name}</b><div style="font-size:13px">${ITEMS[k].desc}</div>
+   <div class="it-car" style="justify-content:flex-start">${k==='scarf'||k==='candy'?'<span class="tut-pill">'+(k==='candy'?'alle Pokémon':'alle außer Mega-/Z-/Dyna-Träger')+'</span>':itemChips(k)}</div></div>`).join('')}</div>`;
+ }else{
+  h=`<div class="glo-grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">${[1,2,3,4,5].map(c=>`<div class="glo-mon" style="--c:${COST_COL[c]}">
+   <b style="font-size:16px;color:${COST_COL[c]}">${c}-Cost</b>
+   <div class="glo-st">📈 Stat-Multiplikator: ×${CFG.costMul[c]}<br>📦 Kopien im Pool: ${CFG.copies[c]} je Pokémon<br>🎯 Starter-Fangchance: ${Math.round(CATCH_CHANCE[c]*100)} %<br>💰 Preis: ${c} Gold</div>
+   <div class="it-car" style="justify-content:flex-start">${monChips(s=>s.c===c)}</div></div>`).join('')}</div>
+  <h4 style="margin-top:14px;font-size:15px">🎲 Shop-Wahrscheinlichkeiten</h4>
+  <table class="glo-tbl"><tr><th>Bis Runde</th>${[1,2,3,4,5].map(c=>`<th style="color:${COST_COL[c]}">${c}-Cost</th>`).join('')}</tr>
+  ${CFG.odds.map(o=>`<tr><td>${o[0]>=999?'danach':o[0]}</td>${o[1].map(v=>`<td>${v} %</td>`).join('')}</tr>`).join('')}</table>`;
+ }
+ $('gloBody').innerHTML=h;
+}
+function openGlossary(){renderGlossary();$('gloModal').classList.add('open')}
+function closeGlossary(){$('gloModal').classList.remove('open')}
+
 let tutIdx=0;
 function renderTutorial(){
  $('tutTabs').innerHTML=TUT_PAGES.map((p,i)=>`<button class="tut-tab ${i===tutIdx?'active':''}" onclick="openTutorial(${i})">${p.tab}</button>`).join('');
@@ -778,7 +873,6 @@ const RAW=[
 [4,'Fermicula,Fermicula,Fermicula','632,632,632','Bug,Steel','Fighter','Close Combat'],
 [4,'Curelei,Curelei,Curelei','764,764,764','Fairy','Caster','Weather Ball'],
 [4,'Grolldra,Phandra,Katapuldra','885,886,887','Dragon,Ghost','Sniper','Snipe Shot'],
-/* VORLÄUFIG ENTFERNT (Ursaluna-Linie): [3,'Teddiursa,Ursaring,Ursaluna','216,217,901','Normal,Ground','Tank','Bulldoze'], */
 [5,'Arceus,Arceus,Arceus','493,493,493','Normal','Caster','Bulldoze'],
 [5,'Eisenbündel,Eisenbündel,Eisenbündel','991,991,991','Ice,Water','Caster','Snipe Shot']
 ];
@@ -1145,14 +1239,14 @@ function formOf(o){
  return f}
 
 function newGame(){
- S={round:1,gold:CFG.startGold,lives:CFG.lives,units:[],nextId:1,shop:[],phase:'prep',sel:null,speed:1,pool:{},decoyPos:null,crowns:[],tokens:0,teraInfoOffer:false,teraInfoDone:false,item:null,itemOffer:false,itemDone:false,gen:null,profOffer:false,profDone:false,rushOffer:false,rushDone:false,starterOffer:true,starterDone:false,starterOpts:null,stats:{}};
+ S={round:1,gold:CFG.startGold,lives:CFG.lives,units:[],nextId:1,shop:[],phase:'prep',sel:null,speed:1,pool:{},decoyPos:null,crowns:[],tokens:0,teraInfoOffer:false,teraInfoDone:false,item:null,itemOffer:false,itemDone:false,gen:null,profOffer:false,profDone:false,rushOffer:false,rushDone:false,starterOffer:true,starterDone:false,starterOpts:null,stats:{},canReroll:false};
  SP.forEach((s,i)=>S.pool[i]=CFG.copies[s.c]);
  stRun++;stBusy=false;$('starterModal').classList.remove('open');
  roll();save();render();showPendingEvents();
 }
 function save(){try{localStorage.setItem('pab7',JSON.stringify(S))}catch(e){}}
 function clearSave(){try{localStorage.removeItem('pab7')}catch(e){}}
-function load(){try{const s=JSON.parse(localStorage.getItem('pab7'));if(s&&s.pool&&s.units&&Object.keys(s.pool).length===SP.length){S=s;S.phase='prep';S.speed=1;if(!Array.isArray(S.crowns))S.crowns=(S.crownOn!=null?[S.crownOn]:[]);delete S.crownOn;migrateItems();fixSlots();return true}}catch(e){}return false}
+function load(){try{const s=JSON.parse(localStorage.getItem('pab7'));if(s&&s.pool&&s.units&&Object.keys(s.pool).length===SP.length){S=s;S.phase='prep';S.speed=1;S.canReroll=!!S.canReroll;if(!Array.isArray(S.crowns))S.crowns=(S.crownOn!=null?[S.crownOn]:[]);delete S.crownOn;migrateItems();fixSlots();return true}}catch(e){}return false}
 
 function migrateItems(){
  if(S.starterDone===undefined){S.starterDone=!(S.round===1&&!S.units.length&&S.lives===CFG.lives);S.starterOffer=!S.starterDone}
@@ -1178,7 +1272,7 @@ function roll(){S.shop=[];const tier=CFG.odds.find(o=>S.round<=o[0])[1];
   const cand=av.filter(x=>x.c==cost);let w=Math.random()*cand.reduce((a,x)=>a+x.w,0),pick=cand[0].i;
   for(const x of cand){w-=x.w;if(w<=0){pick=x.i;break}}
   S.shop.push(pick)}}
-function reroll(){if(!act()||S.gold<CFG.reroll)return;S.gold-=CFG.reroll;roll();render()}
+function reroll(){if(!act()||!S.canReroll){toast('Reroll ist nur nach einer verlorenen Runde möglich.');return}if(S.gold<CFG.reroll)return;S.gold-=CFG.reroll;roll();render()}
 function freeHex(){for(let r=4;r<ROWS;r++)for(let c=0;c<COLS;c++)if(!occAt({r,c})&&!(S.decoyPos&&S.decoyPos.r==r&&S.decoyPos.c==c))return{r,c};return null}
 
 function tryMerge(){let again=true;const bat=S.phase=='battle';
@@ -1442,7 +1536,7 @@ function startBattle(){
  if(S.phase!='prep'||S.starterOffer||stBusy)return;
  if(!placed().length)return;
  ensureSpecials();
- S.sel=null;S.speed=1;S.phase='battle';
+ S.sel=null;S.speed=1;S.phase='battle';S.canReroll=false;
  const playerUnits=buildPlayer(true);
  B.units=playerUnits.concat(buildEnemy());
  B.fx=[];B.proj=[];B.waves=[];B.barriers=[];B.txt=[];B.fields=[];B.flag={};B.end=0;B.time=0;
@@ -1942,6 +2036,7 @@ S.phase='prep';B.barriers=[];B.fields=[];B.proj=[];B.waves=[];B.fx=[];B.txt=[];c
  if(win&&S.round===RUSH_ROUND&&!S.rushDone)S.rushOffer=true;
  if(win)S.round++;
  else{S.lives--;if(S.lives<=0){S.phase='done';clearSave();render();return}}
+ S.canReroll=!win;
  roll();save();render();showPendingEvents()}
 
 /* ================= EINGABE (Klick + Drag & Drop) ================= */
@@ -2471,7 +2566,7 @@ function render(){if(!S)return;tipHide();ensureSpecials();const pl=placed().leng
  $('tn').innerHTML=S.phase=='done'?(S.lives<=0?'💀 <b>Game Over</b>':'🏆 <b>Gewonnen!</b> <button onclick="renderVictory();$(\'vicModal\').classList.add(\'open\')" style="padding:2px 8px;font-size:12px">Ergebnis</button>'):`Nächster Gegner: <b>${ROUND_LABEL[S.round]||EN[Math.min(S.round,EN.length)-1].map(e=>e.name).join(', ')}</b>`;
  $('gold').innerHTML=`💰 <b>${S.gold}</b> (+${income()} nächste Runde)`;
  $('plc').innerHTML=`Verfügbar: <b>${pl}/${limit()}</b>`;$('plc').title=slotInfo();$('plc').style.color=(S.phase=='prep'&&pl<limit())?'#ff5555':'';
- $('bBattle').disabled=S.phase=='battle';$('bBattle').textContent=S.phase=='done'?'🔄 Neues Spiel':'⚔️ Kampf!';$('bRoll').disabled=!act()||S.gold<CFG.reroll;
+ $('bBattle').disabled=S.phase=='battle';$('bBattle').textContent=S.phase=='done'?'🔄 Neues Spiel':'⚔️ Kampf!';$('bRoll').disabled=!act()||!S.canReroll||S.gold<CFG.reroll;$('bRoll').title=S.canReroll?'Neu würfeln ('+CFG.reroll+' Gold) – möglich bis zum nächsten Kampf':'Reroll nur nach einer verlorenen Runde möglich';
 
  const cnt=typeCounts();
  {const cn=crownCount(cnt);$('crownBox').classList.toggle('hidden',!(S.phase=='prep'&&cn>=1));$('crownBox').textContent='👑'.repeat(Math.max(1,cn))}

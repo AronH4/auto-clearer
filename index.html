@@ -482,7 +482,7 @@ const TB={
  Dark:    {th:[2,4],  v:[.40,.60],    d:(v,k)=>k===1?`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +75 % verstärkten Crit-Schaden`:`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +50 % verstärkten Crit-Schaden`},
  Ice:     {th:[2,3],  v:[.20,.30],    d:v=>`Alle Eis-Pokémon verringern mit ihren Angriffen den Attack Speed des Ziels um ${p(v)}`},
  Dragon:  {th:[1],    v:[1.00],       d:v=>`Alle Drachen-Pokémon werden nach ihrem ersten Tod mit ${p(v)} HP wiederbelebt und sind anschließend für 2 Sekunden unverwundbar`},
- Fairy:   {th:[2],    v:[.40],        d:v=>`Alle Feen-Pokémon heilen beim Casten ihrer Ability alle umliegenden Verbündeten um ${p(v)} von deren max. HP – Überheilung wird zur Hälfte (50 %) in ein Schild umgewandelt`}
+ Fairy:   {th:[2],    v:[.40],        d:v=>`Alle Feen-Pokémon heilen beim Casten ihrer Ability alle umliegenden Verbündeten um ${p(v)} von deren max. HP – Überheilung wird zur Hälfte (50 %) in ein Schild umgewandelt (max. 30 % der max. HP)`}
 };
 const tierIdx=(t,c)=>{let k=-1;TB[t].th.forEach((x,j)=>{if(c>=x)k=j});return k};
 const bonusVal=(t,c)=>{const k=tierIdx(t,c);return k<0?0:TB[t].v[k]};
@@ -1563,7 +1563,7 @@ function doSplit(u){u.splitDone=1;const occ=new Set(B.units.filter(o=>o.hp>0&&o!
   const n=mk('e',cell.r,cell.c,k.name,k.sprite,false,{hp:u.max*(k.hpX||1),atk:(u.atk*(k.atkX||1))/splitCount,aspd:u.aspd,def:u.def,crit:u.crit,range:u.range,mg:u.mg,mmax:u.mmax,skill:u.skill,big:k.big??true});
   n.hp=n.max*(k.hp!=null?k.hp:u.split.at);n.fb=k.fb??u.id;n.t=u.t;n.x=u.x;n.y=u.y;B.units.push(n);say(n,'✨')}}
 
-const heal=(u,a,shieldOverheal=false)=>{if(u&&u.hp>0&&a>0){const next=u.hp+a;const ov=Math.max(0,next-u.max);u.hp=Math.min(u.max,next);stat(u,'heal',a-ov);if(shieldOverheal&&ov>0){const sh=ov*0.5; /* Fee-Bonus: nur 50 % der Überheilung werden zu Schild */u.shield=(u.shield||0)+sh;say(u,'🛡 +'+Math.round(sh),'#9df')}}};
+const heal=(u,a,shieldOverheal=false)=>{if(u&&u.hp>0&&a>0){const next=u.hp+a;const ov=Math.max(0,next-u.max);u.hp=Math.min(u.max,next);stat(u,'heal',a-ov);if(shieldOverheal&&ov>0){const feePart=Math.min(u.feeSh||0,u.shield||0); /* noch vorhandener Fee-Schild-Anteil (Stahl-Start-Schild bleibt unberührt) */const sh=Math.min(ov*0.5,Math.max(0,u.max*0.3-feePart)); /* Fee-Bonus: 50 % der Überheilung, Fee-Schild-Anteil max. 30 % der max. HP */if(sh>0){u.shield=(u.shield||0)+sh;u.feeSh=feePart+sh;say(u,'🛡 +'+Math.round(sh),'#9df')}}}};
 
 function checkBarrierMitigation(sx,sy,tx,ty,targetTeam){
  for(const b of B.barriers){

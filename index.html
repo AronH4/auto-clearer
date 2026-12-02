@@ -174,9 +174,15 @@ h4{margin:8px 0 2px;color:#9ab}
 #gloModal{position:fixed;inset:0;z-index:100;background:rgba(6,8,14,.82);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:12px}
 #gloModal.open{display:flex}
 #gloModal .tut-box{max-width:1000px}
-.glo-filter{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
-.glo-filter button{margin:0;padding:3px 11px;font-size:12px;border-radius:16px;background:#1e2436;border:1px solid #2f3959;color:#aab}
-.glo-filter button.active{background:#3b4a8a;color:#fff;border-color:#7a90e8;font-weight:bold}
+.glo-filter{position:sticky;top:-18px;z-index:2;background:#151924;padding:8px 0 10px;margin-bottom:10px;border-bottom:1px solid #2c3556;display:flex;flex-direction:column;gap:5px}
+.glo-frow{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center}
+.glo-fl{font-size:11px;color:#889;width:50px;text-align:right;margin-right:4px}
+.glo-filter button{margin:0;padding:2px 9px;font-size:12px;border-radius:16px;background:#1e2436;border:1px solid #2f3959;color:#aab;display:inline-flex;align-items:center;gap:3px}
+.glo-filter button .tb{margin:0}
+.glo-filter button.active{background:#3b4a8a;color:#fff;border-color:#9bb0ff;font-weight:bold;box-shadow:0 0 6px #7a90e8aa}
+.glo-filter .it-ic{width:18px;height:18px}
+.glo-cnt{font-size:12px;color:#bcd}
+.glo-filter .glo-rst{background:#4a2530;border-color:#a33;color:#fcc}
 .glo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
 .glo-mon{background:#1b2030;border:2px solid var(--c,#2e3856);border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:6px}
 .glo-evo{display:flex;align-items:flex-end;justify-content:space-around;gap:4px}
@@ -776,7 +782,29 @@ function gloMon(s,i){
   <div class="glo-row"><span class="tut-pill">${CLASSES[s.cls].icon} ${s.cls}</span><span class="tut-pill" style="color:${SKILLS[s.ab].col}">${s.ab}</span>${pr?`<span class="tut-pill">🎓 Gen ${pr.gen}</span>`:''}</div>
   ${its?`<div class="glo-row glo-it">${its}</div>`:''}
  </div>`}
-function renderGlossary(){$('gloBody').innerHTML=`<div class="glo-grid">${SP.map(gloMon).join('')}</div>`}
+const gloF={c:[],t:[],cl:[],ab:[],g:[],it:[]};
+const gloGen=i=>{const pr=PROFS.find(x=>spInGen(i,x));return pr?pr.gen:0};
+const gloIts=s=>ITEM_KEYS.filter(k=>k!=='candy'&&ITEMS[k].carriers.includes(s.n[2]));
+function gloTog(cat,v){const a=gloF[cat],i=a.indexOf(v);if(i<0)a.push(v);else a.splice(i,1);renderGlossary()}
+function gloReset(){for(const k in gloF)gloF[k]=[];renderGlossary()}
+function gloMatch(s,i){
+ const f=gloF,pick=(arr,vals)=>!arr.length||vals.some(v=>arr.includes(v));
+ return pick(f.c,[s.c])&&pick(f.t,s.t)&&pick(f.cl,[s.cls])&&pick(f.ab,[s.ab])&&pick(f.g,[gloGen(i)])&&pick(f.it,gloIts(s))}
+function renderGlossary(){
+ const ch=(cat,v,label)=>`<button class="${gloF[cat].includes(v)?'active':''}" onclick="gloTog('${cat}',${typeof v==='number'?v:`'${v}'`})">${label}</button>`;
+ const row=(name,btns)=>`<div class="glo-frow"><span class="glo-fl">${name}</span>${btns}</div>`;
+ const list=SP.map((x,i)=>({x,i})).filter(o=>gloMatch(o.x,o.i));
+ const any=Object.values(gloF).some(a=>a.length);
+ $('gloBody').innerHTML=`<div class="glo-filter">
+  ${row('Cost',[1,2,3,4,5].map(c=>ch('c',c,c+'-Cost')).join(''))}
+  ${row('Typ',Object.keys(TYPES).map(t=>ch('t',t,typeBadge(t))).join(''))}
+  ${row('Klasse',Object.keys(CLASSES).map(k=>ch('cl',k,CLASSES[k].icon+' '+k)).join(''))}
+  ${row('Ability',Object.keys(SKILLS).map(k=>ch('ab',k,k)).join(''))}
+  ${row('Gen',PROFS.map(pr=>ch('g',pr.gen,'Gen '+pr.gen)).join(''))}
+  ${row('Item',['mega','zcrystal','dyna','scarf'].map(k=>ch('it',k,ITEMS[k].icon+' '+ITEMS[k].name)).join(''))}
+  <div class="glo-frow"><span class="glo-cnt">${list.length} von ${SP.length} Pokémon</span>${any?'<button class="glo-rst" onclick="gloReset()">✕ Filter zurücksetzen</button>':''}</div>
+ </div>
+ <div class="glo-grid">${list.length?list.map(o=>gloMon(o.x,o.i)).join(''):'<p style="grid-column:1/-1;text-align:center;color:#889">Kein Pokémon passt zu dieser Filter-Kombination.</p>'}</div>`}
 function openGlossary(){renderGlossary();$('gloModal').classList.add('open')}
 function closeGlossary(){$('gloModal').classList.remove('open')}
 

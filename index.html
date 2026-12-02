@@ -465,7 +465,7 @@ const DECOY_HITS=[3,6,10];
 const DECOY_PCT=[.25,.40,.60];
 const CROWN_BUFF=.25;
 const TB={
- Normal:  {th:[2,4],   v:[1.20,1.50],  d:v=>`Alle Normal-Pokémon verursachen ${String(v).replace('.',',')}x Schaden mit Angriffen und Abilities`},
+ Normal:  {th:[2,3],   v:[1.20,1.50],  d:v=>`Alle Normal-Pokémon verursachen ${String(v).replace('.',',')}x Schaden mit Angriffen und Abilities`},
  Grass:   {th:[2,4],  v:[.30,.50],    d:v=>`Alle Pflanzen-Pokémon heilen sich um ${p(v)} des verursachten Schadens`},
  Fire:    {th:[2,3],  v:[.20,.30],    d:v=>`Alle Feuer-Pokémon verringern mit ihren Angriffen den ATK des Ziels um ${p(v)}`},
  Water:   {th:[2,3],  v:[.50,1.00],   d:v=>`Alle Wasser-Pokémon erhalten +${p(v)} Mana pro Angriff`},
@@ -474,7 +474,7 @@ const TB={
  Flying:  {th:[2,3],  v:[1,2],        d:(v,k)=>`Alle Flug-Pokémon erhalten +${v} Feld${v>1?'er':''} Reichweite und +${v*5} % ATK je Distanz-Feld zum Gegner`},
  Fighting:{th:[2,4],  v:[.20,.40],    d:v=>`Alle Kampf-Pokémon erhöhen den ATK angrenzender Verbündeter (1 Feld Abstand) um ${p(v)}. Mehrere Kampf-Pokémon stapeln sich nicht, es zählt der höchste Wert`},
  Rock:    {th:[2],    v:[.9],         d:v=>`Alle Gestein-Pokémon erhalten DEF in Höhe von ${String(v).replace('.',',')} × aktueller Rundenzahl (Runde ${S?S.round:1}: +${(v*(S?S.round:1)).toFixed(1).replace('.',',')} DEF)`},
- Ground:  {th:[2],    v:[20],         d:v=>`Alle Boden-Pokémon schleichen bei Rundenbeginn ans hintere Ende der Gegner (1. Angriff: +${v} × aktueller Rundenzahl Schaden, Runde ${S?S.round:1}: +${v*(S?S.round:1)}). Danach sind sie 2 Sekunden lang unverwundbar, können aber sofort angreifen`},
+ Ground:  {th:[1],    v:[20],         d:v=>`Alle Boden-Pokémon schleichen bei Rundenbeginn ans hintere Ende der Gegner (1. Angriff: +${v} × aktueller Rundenzahl Schaden, Runde ${S?S.round:1}: +${v*(S?S.round:1)}). Danach sind sie 2 Sekunden lang unverwundbar, können aber sofort angreifen`},
  Steel:   {th:[2,3,5],v:[.20,.35,.50],d:v=>`Alle Stahl-Pokémon starten mit einem Schild von ${p(v)} der maximalen HP`},
  Psychic: {th:[1],    v:[1.5],        d:v=>`Alle Psycho-Pokémon stunnen beim Casten ihrer Ability automatisch das nächstgelegene Ziel für ${String(v).replace('.',',')} Sekunden`},
  Ghost:   {th:[2,3,5],v:DECOY_HITS,   d:(v,k)=>`1 frei platzierbarer Delegator erscheint vor Rundenstart, blockt ${v} ATKs und verursacht dann dem Killer Schaden in Höhe von ${p(DECOY_PCT[k])} seiner max. HP`},
@@ -547,7 +547,7 @@ const PROF_ROUND=10,RUSH_ROUND=40,GEN_BONUS=0.05;
 const TR='https://play.pokemonshowdown.com/sprites/trainers/';
 const PROFS=[
  {k:'eich',name:'Prof. Eich',gen:1,img:TR+'oak.png',em:'🧪',mons:['Pichu','Nebulak','Fukano','Mampfaxo']},
- {k:'lind',name:'Prof. Lind',gen:2,img:TR+'elm.png',em:'🔬',mons:['Karnimani','Evoli','Ursaluna']},
+ {k:'lind',name:'Prof. Lind',gen:2,img:TR+'elm.png',em:'🔬',mons:['Karnimani','Evoli'/*,'Ursaluna' vorläufig entfernt*/]},
  {k:'birk',name:'Prof. Birk',gen:3,img:TR+'birch.png',em:'🌿',mons:['Samurzel','Stollunior','Wingull']},
  {k:'eibe',name:'Prof. Eibe',gen:4,img:TR+'rowan.png',em:'📚',mons:['Panflam','Rotom','Shnebedeck','Arceus']},
  {k:'esche',name:'Prof. Esche',gen:5,img:TR+'juniper.png',em:'🧬',mons:['Ganovil','Monozyto','Fermicula']},
@@ -778,7 +778,7 @@ const RAW=[
 [4,'Fermicula,Fermicula,Fermicula','632,632,632','Bug,Steel','Fighter','Close Combat'],
 [4,'Curelei,Curelei,Curelei','764,764,764','Fairy','Caster','Weather Ball'],
 [4,'Grolldra,Phandra,Katapuldra','885,886,887','Dragon,Ghost','Sniper','Snipe Shot'],
-[3,'Teddiursa,Ursaring,Ursaluna','216,217,901','Normal,Ground','Tank','Bulldoze'],
+/* VORLÄUFIG ENTFERNT (Ursaluna-Linie): [3,'Teddiursa,Ursaring,Ursaluna','216,217,901','Normal,Ground','Tank','Bulldoze'], */
 [5,'Arceus,Arceus,Arceus','493,493,493','Normal','Caster','Bulldoze'],
 [5,'Eisenbündel,Eisenbündel,Eisenbündel','991,991,991','Ice,Water','Caster','Snipe Shot']
 ];

@@ -2372,10 +2372,15 @@ function closeField(){
  if(!S||!S.fieldOffer&&!S.fieldType)return;
  const key=S.fieldType,ft=FIELD_TYPES[key];if(!ft)return;
  const all=[];for(let r=4;r<ROWS;r++)for(let c=0;c<COLS;c++)if(!(S.decoyPos&&S.decoyPos.r==r&&S.decoyPos.c==c))all.push({r,c});
- let cand=all.filter(h=>{const o=occAt(h);return !o||SP[o.sp].cls===ft.cls});
- if(!cand.length)cand=all.filter(h=>!occAt(h)||freeSlot()!=null);
- const h=cand[Math.floor(Math.random()*cand.length)];
- const o=occAt(h);if(o&&SP[o.sp].cls!==ft.cls){o.pos=null;o.slot=freeSlot();dropCrown&&dropCrown(o.id)}
+ const h=all[Math.floor(Math.random()*all.length)];
+ const o=occAt(h);
+ if(o&&SP[o.sp].cls!==ft.cls){
+  /* falsche Klasse: auf das nächste freie Feld verschieben (sonst Bank) */
+  let best=null,bd=1e9;
+  for(const c of all){if((c.r==h.r&&c.c==h.c)||occAt(c))continue;const d=dist(c,h);if(d<bd){bd=d;best=c}}
+  if(best)o.pos={r:best.r,c:best.c};
+  else{o.pos=null;o.slot=freeSlot();dropCrown(o.id)}
+ }
  S.field={type:key,r:h.r,c:h.c};S.fieldOffer=false;S.fieldDone=true;S.fieldType=null;save();
  fRun++;$('fieldModal').classList.remove('open');
  toast(ft.icon+' '+ft.name+': Das Feld ist nun für '+ft.cls+' reserviert ('+ft.bonus+')');

@@ -6,7 +6,10 @@ body{margin:0;background:#14161c;color:#eee;font-family:system-ui,sans-serif;pad
 button{background:#3b4a8a;color:#fff;border:0;border-radius:6px;padding:8px 12px;margin:2px;cursor:pointer;font-size:14px}
 button:disabled{opacity:.4}button.red{background:#a33}
 #bBattle{font-size:16px;font-weight:bold;padding:7px 20px}
-#bRoll{font-size:16px;padding:7px 11px}
+#bRoll{font-size:16px;padding:7px 11px;position:relative}
+.rcnt{position:absolute;top:-7px;right:-7px;background:#ffd56b;color:#222;border-radius:9px;font-size:11px;font-weight:bold;min-width:18px;padding:1px 4px;line-height:14px;text-align:center;pointer-events:none}
+#fieldRoll{min-width:300px;padding:26px 14px;border-radius:14px;text-align:center;font-size:30px;font-weight:bold;background:#11141e;border:4px solid var(--c,#5cd6a0);color:var(--c,#fff);box-shadow:0 0 26px var(--c,#5cd6a0)}
+#fieldRoll small{display:block;font-size:14px;font-weight:normal;color:#cde;margin-top:8px}
 #bRestart{font-size:11px;padding:1px 6px;margin:0;line-height:1.4}
 #bTut{font-size:12px;padding:3px 9px;margin:0;background:#2f5d50;border:1px solid #4e9a85}
 #bTut:hover{background:#3b7565}
@@ -241,8 +244,8 @@ h4{margin:8px 0 2px;color:#9ab}
 .tut-step{font-size:12px;color:#889}
 
 /* ===== Professor-Wahl, Tera-Info & Gold Rush ===== */
-#profModal,#rushModal,#teraModal{position:fixed;inset:0;z-index:108;background:rgba(6,8,14,.92);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:12px}
-#profModal.open,#rushModal.open,#teraModal.open{display:flex}
+#profModal,#rushModal,#teraModal,#fieldModal{position:fixed;inset:0;z-index:108;background:rgba(6,8,14,.92);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:12px}
+#profModal.open,#rushModal.open,#teraModal.open,#fieldModal.open{display:flex}
 .pf-box,.rs-box,.tr-box{background:#151924;border:2px solid #5cd6a0;border-radius:14px;max-width:1180px;width:100%;max-height:94vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 40px rgba(92,214,160,.22),0 16px 48px rgba(0,0,0,.7)}
 .tr-box{max-width:560px;border-color:#b07cff;box-shadow:0 0 40px rgba(176,124,255,.25),0 16px 48px rgba(0,0,0,.7)}
 .tr-head{background:linear-gradient(180deg,#231838,#151924);padding:14px 18px 10px;text-align:center;border-bottom:1px solid #482e7a}
@@ -311,7 +314,7 @@ h4{margin:8px 0 2px;color:#9ab}
   <canvas id="cv" width="720" height="514"></canvas>
   <div id="ctrl">
    <div id="btns"><button id="bBattle" onclick="startBattle()">⚔️ Kampf!</button>
-   <button id="bRoll" onclick="reroll()" title="Reroll nur nach einer verlorenen Runde möglich" disabled>🎲</button>
+   <button id="bRoll" onclick="reroll()" title="Reroll nur nach einer verlorenen Runde möglich" disabled>🎲<span class="rcnt" id="rollCnt">0</span></button>
    <span id="crownBox" class="hidden" title="Käfer-Krone: Auf ein aufgestelltes Pokémon ziehen (+25% ATK, ASPD & Mana/ATK)">👑</span>
    <span id="tokenBox" class="hidden" title="Terastallize: Auf ein Pokémon mit nur einem Typ ziehen, um einen Tera-Typ zu wählen (einmalig, dauerhaft)"><img id="teraBoxImg" alt="Tera" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/e8ddc4da-23dd-4502-b65b-378c9cfe5efa/dffvs1r-f0988057-cf62-4bd7-b837-6bd4444ba4e8.png/v1/fill/w_1280,h_1280/terastal_phenomenon_icon_by_jormxdos_dffvs1r-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi9lOGRkYzRkYS0yM2RkLTQ1MDItYjY1Yi0zNzhjOWNmZTVlZmEvZGZmdnMxci1mMDk4ODA1Ny1jZjYyLTRiZDctYjgzNy02YmQ0NDQ0YmE0ZTgucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.DW8w4JOMFTYz3rC0LFgf0yzgactmgBPENIWprFgK198" onerror="this.replaceWith(document.createTextNode('💎'))"><b id="tokenN"></b></span>
    <span id="itemBox" class="hidden"></span></div>
@@ -379,6 +382,13 @@ h4{margin:8px 0 2px;color:#9ab}
 <div id="profModal"><div class="pf-box">
  <div class="pf-head"><h2>🎓 Generational Run</h2><small>Wähle einen Pokémon-Professor! Alle Pokémon der zugehörigen Generation erhalten dauerhaft <b>+5 % auf alle Stats</b>.</small></div>
  <div class="pf-grid" id="profGrid"></div>
+</div></div>
+<!-- FELDEFFEKT MODAL (Runde 15) -->
+<div id="fieldModal"><div class="rs-box">
+ <div class="rs-head"><h2>🌐 Feldeffekt!</h2><small id="fieldSub">Ein zufälliger Feldeffekt wird ausgelost …</small></div>
+ <div class="rs-area"><div id="fieldRoll">?</div></div>
+ <div id="fieldInfo" class="rs-info"></div>
+ <div class="it-foot" id="fieldFoot" style="display:none"><button onclick="closeField()">Feld platzieren ▶</button></div>
 </div></div>
 <!-- GOLD RUSH MODAL (Runde 40) -->
 <div id="rushModal"><div class="rs-box">
@@ -586,7 +596,26 @@ const ITEM_FORMS={
 };
 
 /* ================= GENERATIONAL RUN (Professor-Wahl nach Runde 10) ================= */
-const PROF_ROUND=10,RUSH_ROUND=40,GEN_BONUS=0.05;
+const PROF_ROUND=10,RUSH_ROUND=40,FIELD_ROUND=15,GEN_BONUS=0.05,REROLL_MAX=25;
+const FIELD_TYPES={
+ electric:{name:'Elektro-Feld',icon:'⚡',cls:'Sniper',col:'#ffe028',fill:'rgba(255,225,40,.42)',bonus:'+15 % max. HP und +15 % Crit Chance'},
+ grass:{name:'Gras-Feld',icon:'🌿',cls:'Tank',col:'#4fd05a',fill:'rgba(70,200,80,.42)',bonus:'+15 % Attack Speed und +1 Feld Reichweite'},
+ psychic:{name:'Psycho-Feld',icon:'🔮',cls:'Caster',col:'#d6246e',fill:'rgba(200,30,110,.45)',bonus:'+15 % DEF und +15 % ATK'},
+ fog:{name:'Nebel-Feld',icon:'🌫️',cls:'Fighter',col:'#ffb6d0',fill:'rgba(255,182,208,.45)',bonus:'+15 % Mana/ATK und +15 % Ability DMG'}
+};
+const FIELD_KEYS=Object.keys(FIELD_TYPES),FIELD_BONUS=0.15;
+const fieldAt=c=>(S&&S.field&&c&&S.field.r==c.r&&S.field.c==c.c)?S.field:null;
+const fieldOk=(o,c)=>{const f=fieldAt(c);return !f||SP[o.sp].cls===FIELD_TYPES[f.type].cls};
+function applyField(u,o){
+ const f=S.field;if(!f||!o.pos||o.pos.r!=f.r||o.pos.c!=f.c)return;
+ const ft=FIELD_TYPES[f.type];if(SP[o.sp].cls!==ft.cls)return;const m=1+FIELD_BONUS;
+ switch(f.type){
+  case'electric':u.max*=m;u.hp=u.max;u.crit=Math.min(1,u.crit+FIELD_BONUS);break;
+  case'grass':u.aspd*=m;u.range+=1;break;
+  case'psychic':u.def*=m;u.atk*=m;break;
+  case'fog':u.mg*=m;u.abDmg*=m;break;
+ }
+ u.fieldB=1}
 const TR='https://play.pokemonshowdown.com/sprites/trainers/';
 const PROFS=[
  {k:'eich',name:'Prof. Eich',gen:1,img:TR+'oak.png',em:'🧪',mons:['Pichu','Nebulak','Fukano','Mampfaxo']},
@@ -673,7 +702,7 @@ const TUT_PAGES=[
   html:`<p>Kluges Gold-Management entscheidet darüber, wie schnell du dein Team auf 2★ und 3★ ausbaust:</p>
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl">💰 Einkommen</b>Du startest mit <b>10 Gold</b> und erhältst nach jeder Runde (egal ob Sieg oder Niederlage) pauschal <b>+4 Gold</b> Einkommen.</div>
-   <div class="tut-card"><b class="t-ttl">🎲 Reroll (2 Gold) – nur nach einer Niederlage</b>Mit <b>🎲</b> würfelst du für <b>2 Gold</b> 5 neue Pokémon aus – aber <b>nur, wenn du die letzte Runde verloren hast</b>. Dann kannst du beliebig oft rerollen, bis du wieder auf <b>⚔️ Kampf!</b> drückst. Danach ist der Reroll gesperrt, bis du die nächste Runde verlierst.</div>
+   <div class="tut-card"><b class="t-ttl">🎲 Reroll (2 Gold) – nur nach einer Niederlage</b>Mit <b>🎲</b> würfelst du für <b>2 Gold</b> 5 neue Pokémon aus – aber <b>nur, wenn du die letzte Runde verloren hast</b>. Dann kannst du <b>maximal 25-mal</b> rerollen (die Zahl neben dem 🎲 zeigt die übrigen Rerolls). Sobald du auf <b>⚔️ Kampf!</b> drückst, ist der Reroll gesperrt – erst nach der nächsten Niederlage stehen wieder 25 Rerolls bereit.</div>
    <div class="tut-card"><b class="t-ttl">🗑️ Verkaufen (100% Rückerstattung!)</b>Ziehe ein Pokémon auf den <b>🗑️ Mülleimer</b> (oder klicke es an und klicke auf den Mülleimer). Du erhältst den <b>vollen Goldwert</b> aller investierten Kopien zurück (z. B. 2★ 3-Cost = 9 Gold)!</div>
   </div>
   <div class="tut-note">💡 Da es beim Verkaufen keinen Goldverlust gibt, kannst du im frühen Spiel problemlos Übergangs-Einheiten kaufen und später verlustfrei wieder verkaufen.</div>`
@@ -767,6 +796,14 @@ const TUT_PAGES=[
   <div class="tut-grid" style="grid-template-columns:1fr 1fr">
    <div class="tut-card"><b class="t-ttl">40 Klicks</b>💰 50 Gold</div><div class="tut-card"><b class="t-ttl">37–39 Klicks</b>💰 40 Gold</div>
    <div class="tut-card"><b class="t-ttl">35–36 Klicks</b>💰 30 Gold</div><div class="tut-card"><b class="t-ttl">unter 35 Klicks</b>💰 10 Gold</div></div>`
+ },
+ {
+  tab:'13. Feldeffekt (Runde 15)',
+  title:()=>'🌐 Feldeffekt ab Runde 15',
+  html:()=>`<p>Wenn du <b>Runde 15 erfolgreich meisterst</b>, wird ein <b>zufälliger Feldeffekt</b> ausgelost. Ein zufälliges Feld auf deiner Seite wird dadurch <b>bis zum Spielende</b> eingefärbt. Auf diesem Feld dürfen nur noch Pokémon einer bestimmten Klasse stehen – sie erhalten dort einen Bonus.</p>
+  <div class="tut-grid" style="grid-template-columns:1fr 1fr">
+   <div class="tut-card"><b class="t-ttl">⚡ Elektro-Feld (gelb)</b>Nur <b>Sniper</b>: +15 % HP, +15 % Crit Chance</div><div class="tut-card"><b class="t-ttl">🌿 Gras-Feld (grün)</b>Nur <b>Tank</b>: +15 % Attack Speed, +1 Reichweite</div>
+   <div class="tut-card"><b class="t-ttl">🔮 Psycho-Feld (dunkelrosa)</b>Nur <b>Caster</b>: +15 % DEF, +15 % ATK</div><div class="tut-card"><b class="t-ttl">🌫️ Nebel-Feld (hellrosa)</b>Nur <b>Fighter</b>: +15 % Mana/ATK, +15 % Ability DMG</div></div>`
  }
 ];
 
@@ -1227,14 +1264,14 @@ function formOf(o){
  return f}
 
 function newGame(){
- S={round:1,gold:CFG.startGold,lives:CFG.lives,units:[],nextId:1,shop:[],phase:'prep',sel:null,speed:1,pool:{},decoyPos:null,crowns:[],tokens:0,teraInfoOffer:false,teraInfoDone:false,item:null,itemOffer:false,itemDone:false,gen:null,profOffer:false,profDone:false,rushOffer:false,rushDone:false,starterOffer:true,starterDone:false,starterOpts:null,stats:{},canReroll:false};
+ S={round:1,gold:CFG.startGold,lives:CFG.lives,units:[],nextId:1,shop:[],phase:'prep',sel:null,speed:1,pool:{},decoyPos:null,crowns:[],tokens:0,teraInfoOffer:false,teraInfoDone:false,item:null,itemOffer:false,itemDone:false,gen:null,profOffer:false,profDone:false,rushOffer:false,rushDone:false,starterOffer:true,starterDone:false,starterOpts:null,stats:{},canReroll:false,rerolls:0,field:null,fieldType:null,fieldOffer:false,fieldDone:false};
  SP.forEach((s,i)=>S.pool[i]=CFG.copies[s.c]);
  stRun++;stBusy=false;$('starterModal').classList.remove('open');
  roll();save();render();showPendingEvents();
 }
 function save(){try{localStorage.setItem('pab7',JSON.stringify(S))}catch(e){}}
 function clearSave(){try{localStorage.removeItem('pab7')}catch(e){}}
-function load(){try{const s=JSON.parse(localStorage.getItem('pab7'));if(s&&s.pool&&s.units&&Object.keys(s.pool).length===SP.length){S=s;S.phase='prep';S.speed=1;S.canReroll=!!S.canReroll;if(!Array.isArray(S.crowns))S.crowns=(S.crownOn!=null?[S.crownOn]:[]);delete S.crownOn;migrateItems();fixSlots();return true}}catch(e){}return false}
+function load(){try{const s=JSON.parse(localStorage.getItem('pab7'));if(s&&s.pool&&s.units&&Object.keys(s.pool).length===SP.length){S=s;S.phase='prep';S.speed=1;S.canReroll=!!S.canReroll;if(S.rerolls===undefined)S.rerolls=S.canReroll?REROLL_MAX:0;if(!Array.isArray(S.crowns))S.crowns=(S.crownOn!=null?[S.crownOn]:[]);delete S.crownOn;migrateItems();fixSlots();return true}}catch(e){}return false}
 
 function migrateItems(){
  if(S.starterDone===undefined){S.starterDone=!(S.round===1&&!S.units.length&&S.lives===CFG.lives);S.starterOffer=!S.starterDone}
@@ -1243,6 +1280,9 @@ function migrateItems(){
  if(S.gen===undefined)S.gen=null;
  if(S.profDone===undefined)S.profDone=!!S.gen||S.round<=PROF_ROUND;
  if(!S.profDone&&!S.gen&&S.round>PROF_ROUND)S.profOffer=true;
+ if(S.field===undefined)S.field=null;
+ if(S.fieldDone===undefined)S.fieldDone=!!S.field||S.round<=FIELD_ROUND;
+ if(!S.fieldDone&&!S.field&&S.round>FIELD_ROUND)S.fieldOffer=true;
  if(S.rushDone===undefined)S.rushDone=S.round<=RUSH_ROUND;
  if(!S.rushDone&&S.round>RUSH_ROUND)S.rushOffer=true;
  if(S.item==='leftovers')S.item='candy';
@@ -1260,8 +1300,8 @@ function roll(){S.shop=[];const tier=CFG.odds.find(o=>S.round<=o[0])[1];
   const cand=av.filter(x=>x.c==cost);let w=Math.random()*cand.reduce((a,x)=>a+x.w,0),pick=cand[0].i;
   for(const x of cand){w-=x.w;if(w<=0){pick=x.i;break}}
   S.shop.push(pick)}}
-function reroll(){if(!act()||!S.canReroll){toast('Reroll ist nur nach einer verlorenen Runde möglich.');return}if(S.gold<CFG.reroll)return;S.gold-=CFG.reroll;roll();render()}
-function freeHex(){for(let r=4;r<ROWS;r++)for(let c=0;c<COLS;c++)if(!occAt({r,c})&&!(S.decoyPos&&S.decoyPos.r==r&&S.decoyPos.c==c))return{r,c};return null}
+function reroll(){if(!act()||!S.canReroll||(S.rerolls||0)<=0){toast('Reroll ist nur nach einer verlorenen Runde möglich.');return}if(S.gold<CFG.reroll)return;S.gold-=CFG.reroll;S.rerolls--;if(S.rerolls<=0)S.canReroll=false;roll();save();render()}
+function freeHex(){for(let r=4;r<ROWS;r++)for(let c=0;c<COLS;c++)if(!occAt({r,c})&&!fieldAt({r,c})&&!(S.decoyPos&&S.decoyPos.r==r&&S.decoyPos.c==c))return{r,c};return null}
 
 function tryMerge(){let again=true;const bat=S.phase=='battle';
  while(again){again=false;
@@ -1406,6 +1446,7 @@ function buildPlayer(bat){
    u.aspd*=1+CROWN_BUFF;
    u.mg*=1+CROWN_BUFF;
   }
+  applyField(u,o);
   return u;
  });
  if(bat)for(const u of L)applyBonuses(u,cnt);
@@ -1524,7 +1565,7 @@ function startBattle(){
  if(S.phase!='prep'||S.starterOffer||stBusy)return;
  if(!placed().length)return;
  ensureSpecials();
- S.sel=null;S.speed=1;S.phase='battle';S.canReroll=false;
+ S.sel=null;S.speed=1;S.phase='battle';S.canReroll=false;S.rerolls=0;
  const playerUnits=buildPlayer(true);
  B.units=playerUnits.concat(buildEnemy());
  B.fx=[];B.proj=[];B.waves=[];B.barriers=[];B.txt=[];B.fields=[];B.flag={};B.end=0;B.time=0;
@@ -2022,9 +2063,10 @@ S.phase='prep';B.barriers=[];B.fields=[];B.proj=[];B.waves=[];B.fx=[];B.txt=[];c
  if(win&&S.round===ITEM_ROUND&&!S.itemDone)S.itemOffer=true;
  if(win&&S.round===PROF_ROUND&&!S.profDone)S.profOffer=true;
  if(win&&S.round===RUSH_ROUND&&!S.rushDone)S.rushOffer=true;
+ if(win&&S.round===FIELD_ROUND&&!S.fieldDone)S.fieldOffer=true;
  if(win)S.round++;
  else{S.lives--;if(S.lives<=0){S.phase='done';clearSave();render();return}}
- S.canReroll=!win;
+ S.canReroll=!win;S.rerolls=win?0:REROLL_MAX;
  roll();save();render();showPendingEvents()}
 
 /* ================= EINGABE (Klick + Drag & Drop) ================= */
@@ -2045,6 +2087,7 @@ function moveTo(id,tgt){const o=unitById(id);if(!o)return;const bat=S.phase=='ba
   else{occ.slot=o.slot;o.slot=tgt.slot}
   return}
  if(bat)return;
+ if(!fieldOk(o,tgt)){const ft=FIELD_TYPES[S.field.type];toast(ft.icon+' Auf dem '+ft.name+' dürfen nur '+ft.cls+'-Pokémon stehen.');return}
  if(S.decoyPos&&S.decoyPos.r==tgt.r&&S.decoyPos.c==tgt.c){
   if(o.pos){S.decoyPos={r:o.pos.r,c:o.pos.c};o.pos={r:tgt.r,c:tgt.c};return}
   if(placed().length>=limit())return;
@@ -2053,7 +2096,7 @@ function moveTo(id,tgt){const o=unitById(id);if(!o)return;const bat=S.phase=='ba
  }
  const occ=occAt(tgt);
  if(occ===o)return;
- if(occ){const op=o.pos,os=o.slot;occ.pos=op;occ.slot=op?null:os;o.pos={r:tgt.r,c:tgt.c};o.slot=null;if(!op)dropCrown(occ.id);return}
+ if(occ){const op=o.pos,os=o.slot;if(op&&!fieldOk(occ,op)){const ft=FIELD_TYPES[S.field.type];toast(ft.icon+' Auf dem '+ft.name+' dürfen nur '+ft.cls+'-Pokémon stehen.');return}occ.pos=op;occ.slot=op?null:os;o.pos={r:tgt.r,c:tgt.c};o.slot=null;if(!op)dropCrown(occ.id);return}
  if(!o.pos&&placed().length>=limit())return;
  o.pos={r:tgt.r,c:tgt.c};o.slot=null}
 
@@ -2276,6 +2319,7 @@ function showPendingEvents(){
  else if(S.teraInfoOffer)showTeraInfo();
  else if(S.itemOffer)showItemOffer();
  else if(S.profOffer)showProfOffer();
+ else if(S.fieldOffer)showFieldOffer();
  else if(S.rushOffer)showRushOffer();
 }
 function showTeraInfo(){$('teraModal').classList.add('open')}
@@ -2300,6 +2344,41 @@ function pickProf(k){
  S.gen=k;S.profOffer=false;S.profDone=true;save();
  $('profModal').classList.remove('open');
  toast('🎓 Generational Run: '+pr.name+' – Generation '+pr.gen+' erhält +'+Math.round(GEN_BONUS*100)+' % auf alle Stats');
+ render();showPendingEvents();
+}
+let fRun=0;
+function showFieldOffer(){
+ if(!S.fieldType||!FIELD_TYPES[S.fieldType]){S.fieldType=FIELD_KEYS[Math.floor(Math.random()*FIELD_KEYS.length)];save()}
+ const my=++fRun,box=$('fieldRoll'),res=S.fieldType;
+ $('fieldFoot').style.display='none';$('fieldInfo').innerHTML='';
+ $('fieldSub').textContent='Ein zufälliger Feldeffekt wird ausgelost …';
+ $('fieldModal').classList.add('open');
+ const seq=[];let k=Math.floor(Math.random()*4);
+ for(let i=0;i<16;i++){seq.push(FIELD_KEYS[k%4]);k++}
+ while(seq[seq.length-1]!==res)seq.push(FIELD_KEYS[k++%4]);
+ let i=0;
+ const step=()=>{if(my!==fRun)return;
+  const key=seq[i],ft=FIELD_TYPES[key],last=i>=seq.length-1;
+  box.style.setProperty('--c',ft.col);box.innerHTML=ft.icon+' '+ft.name;
+  if(last){
+   box.innerHTML=`${ft.icon} ${ft.name}<small>Nur <b>${CLASSES[ft.cls].icon} ${ft.cls}</b> dürfen darauf stehen</small>`;
+   $('fieldSub').textContent='Das Feld wurde ausgelost!';
+   $('fieldInfo').innerHTML=`Ein zufälliges Feld deiner Seite färbt sich <b style="color:${ft.col}">bis zum Spielende</b>. Steht ein <b>${ft.cls}</b> darauf, erhält es <b>${ft.bonus}</b>.`;
+   $('fieldFoot').style.display='flex';return}
+  i++;setTimeout(step,70+i*i*1.6)};
+ step();
+}
+function closeField(){
+ if(!S||!S.fieldOffer&&!S.fieldType)return;
+ const key=S.fieldType,ft=FIELD_TYPES[key];if(!ft)return;
+ const all=[];for(let r=4;r<ROWS;r++)for(let c=0;c<COLS;c++)if(!(S.decoyPos&&S.decoyPos.r==r&&S.decoyPos.c==c))all.push({r,c});
+ let cand=all.filter(h=>{const o=occAt(h);return !o||SP[o.sp].cls===ft.cls});
+ if(!cand.length)cand=all.filter(h=>!occAt(h)||freeSlot()!=null);
+ const h=cand[Math.floor(Math.random()*cand.length)];
+ const o=occAt(h);if(o&&SP[o.sp].cls!==ft.cls){o.pos=null;o.slot=freeSlot();dropCrown&&dropCrown(o.id)}
+ S.field={type:key,r:h.r,c:h.c};S.fieldOffer=false;S.fieldDone=true;S.fieldType=null;save();
+ fRun++;$('fieldModal').classList.remove('open');
+ toast(ft.icon+' '+ft.name+': Das Feld ist nun für '+ft.cls+' reserviert ('+ft.bonus+')');
  render();showPendingEvents();
 }
 let rush={t:0,n:0,run:false,tm:null,end:0};
@@ -2415,7 +2494,7 @@ window.addEventListener('pointerup',e=>{if(!D)return;const d=D;D=null;if(d.g)d.g
  }
  if(d.type==='decoy'){
   const el=document.elementFromPoint(e.clientX,e.clientY);
-  if(el===$('cv')){const c=cellAt(e.clientX,e.clientY);if(c&&!occAt(c))S.decoyPos=c}
+  if(el===$('cv')){const c=cellAt(e.clientX,e.clientY);if(c&&!occAt(c)&&!fieldAt(c))S.decoyPos=c}
   render();return;
  }
  if(d.moved){const el=document.elementFromPoint(e.clientX,e.clientY);let tgt=null;
@@ -2554,7 +2633,7 @@ function render(){if(!S)return;tipHide();ensureSpecials();const pl=placed().leng
  $('tn').innerHTML=S.phase=='done'?(S.lives<=0?'💀 <b>Game Over</b>':'🏆 <b>Gewonnen!</b> <button onclick="renderVictory();$(\'vicModal\').classList.add(\'open\')" style="padding:2px 8px;font-size:12px">Ergebnis</button>'):`Nächster Gegner: <b>${ROUND_LABEL[S.round]||EN[Math.min(S.round,EN.length)-1].map(e=>e.name).join(', ')}</b>`;
  $('gold').innerHTML=`💰 <b>${S.gold}</b> (+${income()} nächste Runde)`;
  $('plc').innerHTML=`Verfügbar: <b>${pl}/${limit()}</b>`;$('plc').title=slotInfo();$('plc').style.color=(S.phase=='prep'&&pl<limit())?'#ff5555':'';
- $('bBattle').disabled=S.phase=='battle';$('bBattle').textContent=S.phase=='done'?'🔄 Neues Spiel':'⚔️ Kampf!';$('bRoll').disabled=!act()||!S.canReroll||S.gold<CFG.reroll;$('bRoll').title=S.canReroll?'Neu würfeln ('+CFG.reroll+' Gold) – möglich bis zum nächsten Kampf':'Reroll nur nach einer verlorenen Runde möglich';
+ $('bBattle').disabled=S.phase=='battle';$('bBattle').textContent=S.phase=='done'?'🔄 Neues Spiel':'⚔️ Kampf!';$('rollCnt').textContent=S.canReroll?(S.rerolls||0):0;$('bRoll').disabled=!act()||!S.canReroll||S.gold<CFG.reroll;$('bRoll').title=S.canReroll?'Neu würfeln ('+CFG.reroll+' Gold) – noch '+(S.rerolls||0)+' Rerolls bis zum nächsten Kampf':'Reroll nur nach einer verlorenen Runde möglich';
 
  const cnt=typeCounts();
  {const cn=crownCount(cnt);$('crownBox').classList.toggle('hidden',!(S.phase=='prep'&&cn>=1));$('crownBox').textContent='👑'.repeat(Math.max(1,cn))}
@@ -2779,6 +2858,10 @@ function drawBolt(pr){
 function draw(t){ctx.clearRect(0,0,720,514);
  const su=S&&S.sel!=null?unitById(S.sel):null,selPos=su?su.pos:null;
  ctx.drawImage(boardFor((S&&S.round)||1),0,0);
+ if(S&&S.field){const ft=FIELD_TYPES[S.field.type],[fx,fy]=px(S.field.r,S.field.c);
+  ctx.save();hexPath(fx,fy,R-2);ctx.fillStyle=ft.fill;ctx.fill();ctx.strokeStyle=ft.col;ctx.lineWidth=3;ctx.stroke();
+  if(!occAt(S.field)){ctx.globalAlpha=.55;ctx.font='22px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.fillText(CLASSES[ft.cls].icon,fx,fy)}
+  ctx.restore()}
  if(selPos){const[x,y]=px(selPos.r,selPos.c);hexPath(x,y,R-2);ctx.fillStyle='rgba(255,255,0,.18)';ctx.fill();ctx.strokeStyle='#ff0';ctx.lineWidth=3;ctx.stroke()}
  if(!S||!B.units)return;
 

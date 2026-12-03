@@ -606,6 +606,7 @@ const FIELD_TYPES={
 const FIELD_KEYS=Object.keys(FIELD_TYPES),FIELD_BONUS=0.15;
 const fieldAt=c=>(S&&S.field&&c&&S.field.r==c.r&&S.field.c==c.c)?S.field:null;
 const fieldOk=(o,c)=>{const f=fieldAt(c);return !f||SP[o.sp].cls===FIELD_TYPES[f.type].cls};
+/* Bonus wird einmalig beim Kampfstart anhand der Startposition vergeben und bleibt die ganze Runde bestehen, auch wenn die Einheit das Feld verlaesst */
 function applyField(u,o){
  const f=S.field;if(!f||!o.pos||o.pos.r!=f.r||o.pos.c!=f.c)return;
  const ft=FIELD_TYPES[f.type];if(SP[o.sp].cls!==ft.cls)return;const m=1+FIELD_BONUS;
@@ -755,7 +756,15 @@ const TUT_PAGES=[
   <div class="tut-note">💡 Pokémon, die vom Bonus profitieren, zeigen das im Tooltip an (🎓). Der Bonus gilt für alle Entwicklungsstufen des jeweiligen Pokémon.</div>`
  },
  {
-  tab:'10. Terastallize (Runde 20)',
+  tab:'10. Feldeffekt (Runde 15)',
+  title:()=>'🌐 Feldeffekt ab Runde 15',
+  html:()=>`<p>Wenn du <b>Runde 15 erfolgreich meisterst</b>, wird ein <b>zufälliger Feldeffekt</b> ausgelost. Ein zufälliges Feld auf deiner Seite wird dadurch <b>bis zum Spielende</b> eingefärbt. Auf diesem Feld dürfen nur noch Pokémon einer bestimmten Klasse stehen – sie erhalten dort einen Bonus, wenn sie zu Rundenbeginn darauf stehen (auch wenn sie das Feld im Kampf verlassen). Steht beim Auslosen ein falsches Pokémon auf dem Feld, wird es aufs nächste freie Feld geschoben.</p>
+  <div class="tut-grid" style="grid-template-columns:1fr 1fr">
+   <div class="tut-card"><b class="t-ttl">⚡ Elektro-Feld (gelb)</b>Nur <b>Sniper</b>: +15 % HP, +15 % Crit Chance</div><div class="tut-card"><b class="t-ttl">🌿 Gras-Feld (grün)</b>Nur <b>Tank</b>: +15 % Attack Speed, +1 Reichweite</div>
+   <div class="tut-card"><b class="t-ttl">🔮 Psycho-Feld (dunkelrosa)</b>Nur <b>Caster</b>: +15 % DEF, +15 % ATK</div><div class="tut-card"><b class="t-ttl">🌫️ Nebel-Feld (hellrosa)</b>Nur <b>Fighter</b>: +15 % Mana/ATK, +15 % Ability DMG</div></div>`
+ },
+ {
+  tab:'11. Terastallize (Runde 20)',
   title:`${teraImg()} Was ist Terastallize ab Runde 20?`,
   html:`<p>Wenn du <b>Runde 20 erfolgreich meisterst</b>, erhältst du als besondere Belohnung einen <b>${teraImg()} Terastallize</b>-Token (erscheint oben neben dem Kampf-Button) sowie ein Info-Fenster.</p>
   <div class="tut-grid">
@@ -768,7 +777,7 @@ const TUT_PAGES=[
   • Tera-Typ und Item-Form lassen sich <b>kombinieren</b>: <b>Impi</b> (Mega-Stein) und <b>Pikachu</b> (Dyna-Pilz) können zusätzlich zum Tera-Typ eine neue Form erhalten.</div>`
  },
  {
-  tab:'11. Items (Runde 30)',
+  tab:'12. Items (Runde 30)',
   title:()=>`🎁 Items ab Runde 30`,
   html:()=>`<p>Wenn du <b>Runde 30 erfolgreich meisterst</b>, wartet eine besondere Belohnung: <b>1 Item</b> (einmalig pro Spiel).</p>
   <div class="tut-grid">
@@ -790,20 +799,12 @@ const TUT_PAGES=[
   <div class="tut-note">💡 <b>Tipp:</b> Setze das Item, das du am dringendsten brauchst, auf Prio 1 – so ist die Chance am größten, dass die Slot-Maschine es dir gibt.</div>`
  },
  {
-  tab:'12. Gold Rush (Runde 40)',
+  tab:'13. Gold Rush (Runde 40)',
   title:()=>'💰 Gold Rush ab Runde 40',
   html:()=>`<p>Wenn du <b>Runde 40 erfolgreich meisterst</b>, startet das <b>Gold-Rush-Event</b>: Du hast <b>5 Sekunden</b> Zeit, so schnell wie möglich auf einen Kreis zu tippen. Danach werden deine Klicks gezählt.</p>
   <div class="tut-grid" style="grid-template-columns:1fr 1fr">
    <div class="tut-card"><b class="t-ttl">40 Klicks</b>💰 50 Gold</div><div class="tut-card"><b class="t-ttl">37–39 Klicks</b>💰 40 Gold</div>
    <div class="tut-card"><b class="t-ttl">35–36 Klicks</b>💰 30 Gold</div><div class="tut-card"><b class="t-ttl">unter 35 Klicks</b>💰 10 Gold</div></div>`
- },
- {
-  tab:'13. Feldeffekt (Runde 15)',
-  title:()=>'🌐 Feldeffekt ab Runde 15',
-  html:()=>`<p>Wenn du <b>Runde 15 erfolgreich meisterst</b>, wird ein <b>zufälliger Feldeffekt</b> ausgelost. Ein zufälliges Feld auf deiner Seite wird dadurch <b>bis zum Spielende</b> eingefärbt. Auf diesem Feld dürfen nur noch Pokémon einer bestimmten Klasse stehen – sie erhalten dort einen Bonus.</p>
-  <div class="tut-grid" style="grid-template-columns:1fr 1fr">
-   <div class="tut-card"><b class="t-ttl">⚡ Elektro-Feld (gelb)</b>Nur <b>Sniper</b>: +15 % HP, +15 % Crit Chance</div><div class="tut-card"><b class="t-ttl">🌿 Gras-Feld (grün)</b>Nur <b>Tank</b>: +15 % Attack Speed, +1 Reichweite</div>
-   <div class="tut-card"><b class="t-ttl">🔮 Psycho-Feld (dunkelrosa)</b>Nur <b>Caster</b>: +15 % DEF, +15 % ATK</div><div class="tut-card"><b class="t-ttl">🌫️ Nebel-Feld (hellrosa)</b>Nur <b>Fighter</b>: +15 % Mana/ATK, +15 % Ability DMG</div></div>`
  }
 ];
 
@@ -1281,8 +1282,9 @@ function migrateItems(){
  if(S.profDone===undefined)S.profDone=!!S.gen||S.round<=PROF_ROUND;
  if(!S.profDone&&!S.gen&&S.round>PROF_ROUND)S.profOffer=true;
  if(S.field===undefined)S.field=null;
- if(S.fieldDone===undefined)S.fieldDone=!!S.field||S.round<=FIELD_ROUND;
- if(!S.fieldDone&&!S.field&&S.round>FIELD_ROUND)S.fieldOffer=true;
+ S.fieldDone=!!S.field; /* nur mit gesetztem Feld erledigt (repariert auch fehlerhaft gespeicherte Staende) */
+ if(S.fieldOffer===undefined)S.fieldOffer=false;
+ if(!S.fieldDone&&S.round>FIELD_ROUND)S.fieldOffer=true;
  if(S.rushDone===undefined)S.rushDone=S.round<=RUSH_ROUND;
  if(!S.rushDone&&S.round>RUSH_ROUND)S.rushOffer=true;
  if(S.item==='leftovers')S.item='candy';
@@ -2363,13 +2365,13 @@ function showFieldOffer(){
   if(last){
    box.innerHTML=`${ft.icon} ${ft.name}<small>Nur <b>${CLASSES[ft.cls].icon} ${ft.cls}</b> dürfen darauf stehen</small>`;
    $('fieldSub').textContent='Das Feld wurde ausgelost!';
-   $('fieldInfo').innerHTML=`Ein zufälliges Feld deiner Seite färbt sich <b style="color:${ft.col}">bis zum Spielende</b>. Steht ein <b>${ft.cls}</b> darauf, erhält es <b>${ft.bonus}</b>.`;
+   $('fieldInfo').innerHTML=`Ein zufälliges Feld deiner Seite färbt sich <b style="color:${ft.col}">bis zum Spielende</b>. Steht ein <b>${ft.cls}</b> zu Rundenbeginn darauf, erhält es <b>${ft.bonus}</b>.`;
    $('fieldFoot').style.display='flex';return}
   i++;setTimeout(step,70+i*i*1.6)};
  step();
 }
 function closeField(){
- if(!S||!S.fieldOffer&&!S.fieldType)return;
+ if(!S||(!S.fieldOffer&&!S.fieldType))return;
  const key=S.fieldType,ft=FIELD_TYPES[key];if(!ft)return;
  const all=[];for(let r=4;r<ROWS;r++)for(let c=0;c<COLS;c++)if(!(S.decoyPos&&S.decoyPos.r==r&&S.decoyPos.c==c))all.push({r,c});
  const h=all[Math.floor(Math.random()*all.length)];

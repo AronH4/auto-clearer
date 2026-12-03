@@ -433,7 +433,7 @@ h4{margin:8px 0 2px;color:#9ab}
 
 <script>
 /* ================= KONFIGURATION ================= */
-const ENEMY_EASE=1.099; /* Gegner-Gesamtstaerke: nochmal +5 % (1,047 x 1,05) */
+const ENEMY_EASE=1.154; /* Gegner-Gesamtstaerke: nochmal +5 % (1,099 x 1,05) */
 /* Zusaetzlicher Early-Buff Runde 1-30: starker Aufschlag in Runde 1, linear auslaufend auf 0 in Runde 31 (kein Sprung, Kurve bleibt steigend) */
 const earlyBoost=r=>r>30?1:1+0.14*(31-r)/30;
 const MEGA_ATK=5,MEGA_CRIT=0.20,MEGA_CDMG=0.20;
@@ -596,7 +596,7 @@ const ITEM_FORMS={
 };
 
 /* ================= GENERATIONAL RUN (Professor-Wahl nach Runde 10) ================= */
-const PROF_ROUND=10,RUSH_ROUND=40,FIELD_ROUND=15,GEN_BONUS=0.05,REROLL_MAX=25;
+const PROF_ROUND=10,RUSH_ROUND=40,FIELD_ROUND=15,GEN_BONUS=0.05,REROLL_MAX=10,REROLL_BONUS_MAX=15;
 const FIELD_TYPES={
  electric:{name:'Elektro-Feld',icon:'⚡',cls:'Sniper',col:'#ffe028',fill:'rgba(255,225,40,.42)',bonus:'+15 % max. HP und +15 % Crit Chance'},
  grass:{name:'Gras-Feld',icon:'🌿',cls:'Tank',col:'#4fd05a',fill:'rgba(70,200,80,.42)',bonus:'+15 % Attack Speed und +1 Feld Reichweite'},
@@ -703,7 +703,7 @@ const TUT_PAGES=[
   html:`<p>Kluges Gold-Management entscheidet darüber, wie schnell du dein Team auf 2★ und 3★ ausbaust:</p>
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl">💰 Einkommen</b>Du startest mit <b>10 Gold</b> und erhältst nach jeder Runde (egal ob Sieg oder Niederlage) pauschal <b>+4 Gold</b> Einkommen.</div>
-   <div class="tut-card"><b class="t-ttl">🎲 Reroll (2 Gold) – nur nach einer Niederlage</b>Mit <b>🎲</b> würfelst du für <b>2 Gold</b> 5 neue Pokémon aus – aber <b>nur, wenn du die letzte Runde verloren hast</b>. Dann kannst du <b>maximal 25-mal</b> rerollen (die Zahl neben dem 🎲 zeigt die übrigen Rerolls). Sobald du auf <b>⚔️ Kampf!</b> drückst, ist der Reroll gesperrt – erst nach der nächsten Niederlage stehen wieder 25 Rerolls bereit.</div>
+   <div class="tut-card"><b class="t-ttl">🎲 Reroll (2 Gold) – nur nach einer Niederlage</b>Mit <b>🎲</b> würfelst du für <b>2 Gold</b> 5 neue Pokémon aus – aber <b>nur, wenn du die letzte Runde verloren hast</b>. Dann kannst du <b>maximal 10-mal</b> rerollen (die Zahl neben dem 🎲 zeigt die übrigen Rerolls). Sobald du auf <b>⚔️ Kampf!</b> drückst, ist der Reroll gesperrt – erst nach der nächsten Niederlage stehen wieder 10 Rerolls bereit (bei der ersten Niederlage nach dem Gold-Rush-Event einmalig 15).</div>
    <div class="tut-card"><b class="t-ttl">🗑️ Verkaufen (100% Rückerstattung!)</b>Ziehe ein Pokémon auf den <b>🗑️ Mülleimer</b> (oder klicke es an und klicke auf den Mülleimer). Du erhältst den <b>vollen Goldwert</b> aller investierten Kopien zurück (z. B. 2★ 3-Cost = 9 Gold)!</div>
   </div>
   <div class="tut-note">💡 Da es beim Verkaufen keinen Goldverlust gibt, kannst du im frühen Spiel problemlos Übergangs-Einheiten kaufen und später verlustfrei wieder verkaufen.</div>`
@@ -1028,7 +1028,7 @@ const SPAWN_OGERPON=(u,A)=>{
  }
 };
 
-const ARCEUS_ATK=2.97; /* +10 % Schaden (vorher 2.7) */
+const ARCEUS_ATK=3.267; /* nochmal +10 % Schaden (vorher 2.97) */
 const SPAWN_ARCEUS_AFTER_SILVALLY=(u,A)=>{
  if(B.flag.arceusSpawned)return;
  const liveE=A.filter(a=>a.team=='e'&&a.hp>0&&a!==u);
@@ -2069,6 +2069,7 @@ S.phase='prep';B.barriers=[];B.fields=[];B.proj=[];B.waves=[];B.fx=[];B.txt=[];c
  if(win)S.round++;
  else{S.lives--;if(S.lives<=0){S.phase='done';clearSave();render();return}}
  S.canReroll=!win;S.rerolls=win?0:REROLL_MAX;
+ if(!win&&S.rushDone&&S.round>RUSH_ROUND&&!S.rrBonus){S.rrBonus=true;S.rerolls=REROLL_BONUS_MAX} /* erste Niederlage nach dem Gold-Rush-Event: einmalig 15 statt 10 Rerolls */
  roll();save();render();showPendingEvents()}
 
 /* ================= EINGABE (Klick + Drag & Drop) ================= */

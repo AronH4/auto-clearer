@@ -423,7 +423,7 @@ h4{margin:8px 0 2px;color:#9ab}
 
 <script>
 /* ================= KONFIGURATION ================= */
-const ENEMY_EASE=1.047; /* Gegner-Gesamtstaerke: allgemein ca. +5 % gegenueber vorher (0,9975) */
+const ENEMY_EASE=1.099; /* Gegner-Gesamtstaerke: nochmal +5 % (1,047 x 1,05) */
 /* Zusaetzlicher Early-Buff Runde 1-30: starker Aufschlag in Runde 1, linear auslaufend auf 0 in Runde 31 (kein Sprung, Kurve bleibt steigend) */
 const earlyBoost=r=>r>30?1:1+0.14*(31-r)/30;
 const MEGA_ATK=5,MEGA_CRIT=0.20,MEGA_CDMG=0.20;
@@ -521,7 +521,7 @@ const TB={
  Steel:   {th:[2,3,5],v:[.20,.35,.50],d:v=>`Alle Stahl-Pokémon starten mit einem Schild von ${p(v)} der maximalen HP`},
  Psychic: {th:[1],    v:[1.5],        d:v=>`Alle Psycho-Pokémon stunnen beim Casten ihrer Ability automatisch das nächstgelegene Ziel für ${String(v).replace('.',',')} Sekunden`},
  Ghost:   {th:[2,3,5],v:DECOY_HITS,   d:(v,k)=>`1 frei platzierbarer Delegator erscheint vor Rundenstart, blockt ${v} ATKs und verursacht dann dem Killer Schaden in Höhe von ${p(DECOY_PCT[k])} seiner max. HP`},
- Poison:  {th:[1],    v:[.20],        d:v=>`Alle Gift-Pokémon vergiften nach jedem Cast ihrer Ability alle getroffenen Gegner: Sie erleiden über 4 Sekunden verteilt insgesamt ${p(v)} ihrer max. HP als Schaden (ignoriert DEF)`},
+ Poison:  {th:[1],    v:[.15],        d:v=>`Alle Gift-Pokémon vergiften nach jedem Cast ihrer Ability alle getroffenen Gegner: Sie erleiden über 4 Sekunden verteilt insgesamt ${p(v)} ihrer max. HP als Schaden (ignoriert DEF)`},
  Dark:    {th:[2,4],  v:[.40,.60],    d:(v,k)=>k===1?`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +75 % verstärkten Crit-Schaden`:`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +50 % verstärkten Crit-Schaden`},
  Ice:     {th:[2,3],  v:[.20,.30],    d:v=>`Alle Eis-Pokémon verringern mit ihren Angriffen den Attack Speed des Ziels um ${p(v)}`},
  Dragon:  {th:[1],    v:[1.00],       d:v=>`Alle Drachen-Pokémon werden nach ihrem ersten Tod mit ${p(v)} HP wiederbelebt und sind anschließend für 2 Sekunden unverwundbar`},
@@ -2123,7 +2123,7 @@ function renderItemOffer(){
    <div class="ic">${it.icon}</div><div class="nm" style="color:${it.col}">${it.name}</div>
    <div class="it-eff">${it.short}</div>
    <div class="it-lbl">Mögliche Träger (nur 3★)</div>
-   <div class="it-car">${itemChips(k)}</div>
+   <div class="it-car">${k==='candy'?'<span style="color:#ff8ad8;font-weight:bold">Frei wählbar – alle Pokémon</span>':itemChips(k)}</div>
    ${lock?'':`<div class="it-mv"><button onclick="moveItemPrio(${i},-1)" ${i==0?'disabled':''}>◀</button><button onclick="moveItemPrio(${i},1)" ${i==itemOrder.length-1?'disabled':''}>▶</button></div>`}</div>`}).join('');
 }
 function moveItemPrio(i,d){if(itemBusy)return;const j=i+d;if(j<0||j>=itemOrder.length)return;

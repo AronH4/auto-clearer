@@ -9,6 +9,7 @@ button:disabled{opacity:.4}button.red{background:#a33}
 #bRoll{font-size:16px;padding:7px 11px;position:relative}
 .rcnt{position:absolute;top:-7px;right:-7px;background:#ffd56b;color:#222;border-radius:9px;font-size:11px;font-weight:bold;min-width:18px;padding:1px 4px;line-height:14px;text-align:center;pointer-events:none}
 #fieldRoll{min-width:300px;padding:26px 14px;border-radius:14px;text-align:center;font-size:30px;font-weight:bold;background:#11141e;border:4px solid var(--c,#5cd6a0);color:var(--c,#fff);box-shadow:0 0 26px var(--c,#5cd6a0)}
+#fieldRoll .fld-ic{image-rendering:pixelated;vertical-align:middle;object-fit:contain}
 #fieldRoll small{display:block;font-size:14px;font-weight:normal;color:#cde;margin-top:8px}
 #bRestart{font-size:11px;padding:1px 6px;margin:0;line-height:1.4}
 #bTut{font-size:12px;padding:3px 9px;margin:0;background:#2f5d50;border:1px solid #4e9a85}
@@ -520,7 +521,7 @@ const CROWN_BUFF=.25;
 const TB={
  Normal:  {th:[2,3],   v:[1.20,1.50],  d:v=>`Alle Normal-Pokémon verursachen ${String(v).replace('.',',')}x Schaden mit Angriffen und Abilities`},
  Grass:   {th:[2,4],  v:[.30,.50],    d:v=>`Alle Pflanzen-Pokémon heilen sich um ${p(v)} des verursachten Schadens`},
- Fire:    {th:[2,3],  v:[.20,.30],    d:v=>`Alle Feuer-Pokémon verringern mit ihren Angriffen den ATK des Ziels um ${p(v)}`},
+ Fire:    {th:[2,3],  v:[.20,.30],    d:(v,k)=>k===0?`Stirbt ein Feuer-Pokémon, werden bis zum Ende der Runde ${p(v)} seines ATK-Stats und seines Ability-Damage-Stats auf das verbleibende Feuer-Pokémon übertragen`:`Immer wenn ein Feuer-Pokémon stirbt, werden bis zum Ende der Runde ${p(v)} seines ATK-Stats und seines Ability-Damage-Stats auf die verbleibenden Feuer-Pokémon übertragen`},
  Water:   {th:[2,3],  v:[.50,1.00],   d:v=>`Alle Wasser-Pokémon erhalten +${p(v)} Mana pro Angriff`},
  Electric:{th:[2,4],  v:[.25,.50],    d:v=>`Alle Elektro-Pokémon erhalten +${p(v)} Attack Speed`},
  Bug:     {th:[1],    v:[1],          d:v=>`${v} Käfer-Krone${v>1?'n':''} erscheint! Jeder Träger erhält +${p(CROWN_BUFF)} ATK, Attack Speed und Mana pro ATK`},
@@ -533,7 +534,7 @@ const TB={
  Ghost:   {th:[2,3,5],v:DECOY_HITS,   d:(v,k)=>`1 frei platzierbarer Delegator erscheint vor Rundenstart, blockt ${v} ATKs und verursacht dann dem Killer Schaden in Höhe von ${p(DECOY_PCT[k])} seiner max. HP`},
  Poison:  {th:[1],    v:[.15],        d:v=>`Alle Gift-Pokémon vergiften nach jedem Cast ihrer Ability alle getroffenen Gegner: Sie erleiden über 4 Sekunden verteilt insgesamt ${p(v)} ihrer max. HP als Schaden (ignoriert DEF)`},
  Dark:    {th:[2,4],  v:[.40,.60],    d:(v,k)=>k===1?`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +75 % verstärkten Crit-Schaden`:`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +50 % verstärkten Crit-Schaden`},
- Ice:     {th:[2,3],  v:[.20,.30],    d:v=>`Alle Eis-Pokémon verringern mit ihren Angriffen den Attack Speed des Ziels um ${p(v)}`},
+ Ice:     {th:[2,3],  v:[.20,.35],    d:v=>`Alle Eis-Pokémon verringern mit ihren Angriffen den Attack Speed des Ziels um ${p(v)}`},
  Dragon:  {th:[1],    v:[1.00],       d:v=>`Alle Drachen-Pokémon werden nach ihrem ersten Tod mit ${p(v)} HP wiederbelebt und sind anschließend für 2 Sekunden unverwundbar`},
  Fairy:   {th:[2],    v:[.40],        d:v=>`Alle Feen-Pokémon heilen beim Casten ihrer Ability alle umliegenden Verbündeten um ${p(v)} von deren max. HP – Überheilung wird zur Hälfte (50 %) in ein Schild umgewandelt (max. 30 % der max. HP)`}
 };
@@ -597,13 +598,15 @@ const ITEM_FORMS={
 
 /* ================= GENERATIONAL RUN (Professor-Wahl nach Runde 10) ================= */
 const PROF_ROUND=10,RUSH_ROUND=40,FIELD_ROUND=15,GEN_BONUS=0.05,REROLL_MAX=10,REROLL_BONUS_MAX=15;
+const FIELD_IMG='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/';
 const FIELD_TYPES={
- electric:{name:'Elektro-Feld',icon:'⚡',cls:'Sniper',col:'#ffe028',fill:'rgba(255,225,40,.42)',bonus:'+15 % max. HP und +15 % Crit Chance'},
- grass:{name:'Gras-Feld',icon:'🌿',cls:'Tank',col:'#4fd05a',fill:'rgba(70,200,80,.42)',bonus:'+15 % Attack Speed und +1 Feld Reichweite'},
- psychic:{name:'Psycho-Feld',icon:'🔮',cls:'Caster',col:'#d6246e',fill:'rgba(200,30,110,.45)',bonus:'+15 % DEF und +15 % ATK'},
- fog:{name:'Nebel-Feld',icon:'🌫️',cls:'Fighter',col:'#ffb6d0',fill:'rgba(255,182,208,.45)',bonus:'+15 % Mana/ATK und +15 % Ability DMG'}
+ electric:{img:'electric-seed',name:'Elektro-Feld',icon:'⚡',cls:'Sniper',col:'#ffe028',fill:'rgba(255,225,40,.42)',bonus:'+15 % max. HP und +15 % Crit Chance'},
+ grass:{img:'grassy-seed',name:'Gras-Feld',icon:'🌿',cls:'Tank',col:'#4fd05a',fill:'rgba(70,200,80,.42)',bonus:'+15 % Attack Speed und +1 Feld Reichweite'},
+ psychic:{img:'psychic-seed',name:'Psycho-Feld',icon:'🔮',cls:'Caster',col:'#d6246e',fill:'rgba(200,30,110,.45)',bonus:'+15 % DEF und +15 % ATK'},
+ fog:{img:'misty-seed',name:'Nebel-Feld',icon:'🌫️',cls:'Fighter',col:'#ffb6d0',fill:'rgba(255,182,208,.45)',bonus:'+15 % Mana/ATK und +15 % Ability DMG'}
 };
 const FIELD_KEYS=Object.keys(FIELD_TYPES),FIELD_BONUS=0.15;
+const fieldIc=(ft,px)=>`<img class="fld-ic" src="${FIELD_IMG+ft.img}.png" alt="" style="width:${px}px;height:${px}px" onerror="this.replaceWith(document.createTextNode('${ft.icon}'))">`;
 const fieldAt=c=>(S&&S.field&&c&&S.field.r==c.r&&S.field.c==c.c)?S.field:null;
 const fieldOk=(o,c)=>{const f=fieldAt(c);return !f||SP[o.sp].cls===FIELD_TYPES[f.type].cls};
 /* Bonus wird einmalig beim Kampfstart anhand der Startposition vergeben und bleibt die ganze Runde bestehen, auch wenn die Einheit das Feld verlaesst */
@@ -671,7 +674,7 @@ const TUT_PAGES=[
    <div class="tut-card"><b class="t-ttl">Stärkere Basiswerte</b>Höhere Cost-Einheiten besitzen bessere Multiplikatoren auf HP, ATK & Ability-Schaden (von <b>1,0x</b> bei 1-Cost über <b>1,15x / 1,35x / 1,55x</b> bis <b>1,75x</b> bei 5-Cost), erscheinen aber erst in späteren Runden häufiger im Shop.</div>
    <div class="tut-card"><b class="t-ttl">Geteilter Karten-Pool</b>Jedes Pokémon existiert nur begrenzt oft im Pool. Verkaufst du eine Einheit, kehren ihre Kopien in den Pool zurück.</div>
   </div>
-  <div class="tut-note">💡 <b>Tipp:</b> Fahre mit der Maus über eine beliebige Einheit im Shop, auf der Bank oder auf dem Feld, um alle Live-Werte, Typen und Fähigkeiten einzusehen. Auf dem <b>Feld</b> siehst du zusätzlich einen Block <b>📊 Live-Werte</b> mit allen Boni bereits eingerechnet.</div>`
+  <div class="tut-note">💡 <b>Tipp:</b> Fahre mit der Maus über eine beliebige Einheit im Shop, auf der Bank oder auf dem Feld, um alle Live-Werte, Typen und Fähigkeiten einzusehen. Auf dem <b>Feld</b> siehst du zusätzlich einen Block <b>📊 Live-Werte</b> mit allen Boni bereits eingerechnet – inklusive Hinweis, woher die Boni stammen (Typ-Boni, Feldeffekt, Items usw.).</div>`
  },
  {
   tab:'3. Entwickeln',
@@ -1635,6 +1638,19 @@ const asp=u=>u.aspd*(1+u.spdBuff)*(1-(u.slowT>0?u.slow:0));
 const effAtk=u=>u.atk*(1-(u.atkDownT>0?u.atkDown:0));
 const say=(t,s,col)=>B.txt.push({x:t.x,y:t.y-32,s,t:.75,col});
 
+function fireTransfer(t){
+ if(!t||!t.fire||t.team!=='p'||t.decoy)return;
+ const rec=B.units.filter(x=>x!==t&&x.hp>0&&!x.dead&&!x.decoy&&x.team===t.team&&x.fire);
+ if(!rec.length)return;
+ const dA=t.atk*t.fire,dB=t.abDmg*t.fire;
+ B.fx.push({kind:'burst',x:t.x,y:t.y,t:.4,maxT:.4,fire:1,parts:Array.from({length:10},(_,i)=>({a:i*Math.PI/5+Math.random()*.5,d:18+Math.random()*14}))});
+ B.waves.push({x:t.x,y:t.y,r:6,maxR:48,col:'#ff7a1a',t:.45,maxT:.45,fill:true});
+ for(const x of rec){
+  x.atk+=dA;x.abDmg+=dB;x.fireAtk=(x.fireAtk||0)+dA;x.fireAb=(x.fireAb||0)+dB;
+  B.fx.push({kind:'flame',x1:t.x,y1:t.y,x:x.x,y:x.y,ref:x,t:1.5,maxT:1.5});
+  B.txt.push({x:x.x,y:x.y-44,s:'🔥 +'+Math.round(dA)+' ATK',t:1.1,col:'#ffa03c'});
+ }
+}
 function dealDmg(t, d, col, pre, attacker){
  if(!t||t.hp<=0)return 0;
  if(t.decoy){
@@ -1673,6 +1689,7 @@ function dealDmg(t, d, col, pre, attacker){
   }
  }else if(t.hp<=0&&!t.dead){
   t.dead=1;
+  fireTransfer(t);
   if(t.die)t.die(t,B.units.filter(x=>x.hp>0))
  }
  return dealt;
@@ -1835,9 +1852,6 @@ function fightBuff(u,A){
 
 function applyOnHitEffects(u,t,d){
  if(u.ice){t.slow=Math.max(t.slow,u.ice);t.slowT=3}
- if(u.fire){
-  t.atkDown=Math.max(t.atkDown,u.fire);t.atkDownT=4;
- }
 }
 function poisonHit(u,f){
  if(!u||!u.pois||!f||f.hp<=0||f.decoy||f.team==u.team)return;
@@ -2362,9 +2376,9 @@ function showFieldOffer(){
  let i=0;
  const step=()=>{if(my!==fRun)return;
   const key=seq[i],ft=FIELD_TYPES[key],last=i>=seq.length-1;
-  box.style.setProperty('--c',ft.col);box.innerHTML=ft.icon+' '+ft.name;
+  box.style.setProperty('--c',ft.col);box.innerHTML=fieldIc(ft,56)+' '+ft.name;
   if(last){
-   box.innerHTML=`${ft.icon} ${ft.name}<small>Nur <b>${CLASSES[ft.cls].icon} ${ft.cls}</b> dürfen darauf stehen</small>`;
+   box.innerHTML=`${fieldIc(ft,56)} ${ft.name}<small>Nur <b>${CLASSES[ft.cls].icon} ${ft.cls}</b> dürfen darauf stehen</small>`;
    $('fieldSub').textContent='Das Feld wurde ausgelost!';
    $('fieldInfo').innerHTML=`Ein zufälliges Feld deiner Seite färbt sich <b style="color:${ft.col}">bis zum Spielende</b>. Steht ein <b>${ft.cls}</b> zu Rundenbeginn darauf, erhält es <b>${ft.bonus}</b>.`;
    $('fieldFoot').style.display='flex';return}
@@ -2569,6 +2583,7 @@ function liveBlock(c,o){
  }
  const cnt=typeCounts(),ef=[];
  if(v.genB)ef.push(`🎓 Generational Run: +${Math.round(GEN_BONUS*100)} % auf alle Stats`);
+ if(v.fieldB&&S.field&&FIELD_TYPES[S.field.type]){const ft=FIELD_TYPES[S.field.type];ef.push(`${fieldIc(ft,16)} ${ft.name}: ${ft.bonus}`)}
  if(v.crowned)ef.push(`👑 Käfer-Krone: +${Math.round(CROWN_BUFF*100)} % ATK, Attack Speed & Mana`);
  if(v.item&&ITEMS[v.item])ef.push(`${ITEMS[v.item].icon} ${ITEMS[v.item].name}: ${ITEMS[v.item].short}`);
  for(const t of (v.t||[])){const k=tierIdx(t,cnt[t]||0);if(k>=0)ef.push(`${typeBadge(t)} ${TB[t].d(TB[t].v[k],k)}`)}
@@ -2577,6 +2592,7 @@ function liveBlock(c,o){
  if(c.battle){
   if(v.slowT>0)ef.push('❄️ verlangsamt');
   if(v.atkDownT>0)ef.push('🔥 ATK-Malus');
+  if(v.fireAtk>0)ef.push(`🔥 Feuer-Übertragung: +${Math.round(v.fireAtk)} ATK und +${Math.round(v.fireAb)} Ability DMG (bis Rundenende)`);
   if(v.poisT>0)ef.push('☠ vergiftet');
   if(v.shield>0)ef.push(`🔰 Schild: ${Math.round(v.shield)}`);
  }
@@ -2825,11 +2841,38 @@ return function(round){const i=round<=45?Math.floor((Math.max(1,round)-1)/5):Mat
 })();
 
 
+function flameShape(x,y,w,h,a){
+ const g=ctx.createRadialGradient(x,y-h*.25,1,x,y-h*.25,h*.8);
+ g.addColorStop(0,'rgba(255,248,170,'+a+')');g.addColorStop(.45,'rgba(255,150,30,'+a+')');g.addColorStop(1,'rgba(220,40,0,0)');
+ ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x-w,y);
+ ctx.quadraticCurveTo(x-w*1.1,y-h*.55,x,y-h);ctx.quadraticCurveTo(x+w*1.1,y-h*.55,x+w,y);
+ ctx.quadraticCurveTo(x,y+w*.6,x-w,y);ctx.fill()}
+function drawFlameFx(f){
+ const p=1-Math.max(0,f.t/f.maxT),T=.4; /* Phase 1: Feuerball fliegt, Phase 2: Flammen am Empfänger */
+ const tx=f.ref&&f.ref.hp>0?f.ref.x:f.x,ty=f.ref&&f.ref.hp>0?f.ref.y:f.y;
+ ctx.save();ctx.globalCompositeOperation='lighter';ctx.shadowColor='#ff7a1a';ctx.shadowBlur=16;
+ if(p<T){
+  const q=p/T,e=q*q*(3-2*q);
+  for(let i=0;i<7;i++){
+   const qq=Math.max(0,e-i*.045),px=f.x1+(tx-f.x1)*qq,py=f.y1+(ty-f.y1)*qq-Math.sin(qq*Math.PI)*26;
+   flameShape(px+Math.sin(p*40+i)*2,py+8,9-i*.9,20-i*2,1-i*.12)}
+ }else{
+  const q=(p-T)/(1-T),a=Math.min(1,(1-q)*1.6);
+  ctx.globalAlpha=a;
+  ctx.lineWidth=3;ctx.strokeStyle='rgba(255,140,30,'+(a*.8)+')';
+  ctx.beginPath();ctx.arc(tx,ty,14+q*14,0,Math.PI*2);ctx.stroke();
+  for(let i=0;i<7;i++){
+   const ang=i/7*Math.PI*2+q*2,rr=16+Math.sin(q*9+i)*3,bx=tx+Math.cos(ang)*rr,by=ty+8+Math.sin(ang)*rr*.45-q*10;
+   flameShape(bx,by,5+Math.sin(q*14+i)*1.5,18+Math.sin(q*11+i*2)*5,1)}
+  flameShape(tx,ty+14,15,40*(1-q*.4),.9);
+ }
+ ctx.restore()}
 function drawFxKind(f){
  const p=1-Math.max(0,f.t/f.maxT);
  ctx.save();ctx.strokeStyle='#fff';ctx.fillStyle='#fff';ctx.lineCap='round';
  ctx.shadowColor='#cfe8ff';ctx.shadowBlur=10;
- if(f.kind==='slash'){
+ if(f.kind==='flame'){drawFlameFx(f)
+ }else if(f.kind==='slash'){
   const dx=Math.cos(f.ang),dy=Math.sin(f.ang),h=f.len/2;
   const head=Math.min(1,p*2.4),tail=Math.max(0,(p-.2)*1.25);
   ctx.globalAlpha=Math.max(0,1-p*p);
@@ -2851,6 +2894,7 @@ function drawFxKind(f){
   ctx.globalAlpha=1-p;ctx.lineWidth=2;const r0=3+p*4,r1=6+p*10;
   for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4;ctx.beginPath();ctx.moveTo(f.x+Math.cos(a)*r0,f.y+Math.sin(a)*r0);ctx.lineTo(f.x+Math.cos(a)*r1,f.y+Math.sin(a)*r1);ctx.stroke()}
  }else if(f.kind==='burst'){
+  if(f.fire){ctx.fillStyle='#ff9a2a';ctx.shadowColor='#ff5a00';ctx.shadowBlur=14}
   for(const q of f.parts){const d=q.d*Math.sqrt(p);ctx.globalAlpha=Math.max(0,1-p);ctx.beginPath();ctx.arc(f.x+Math.cos(q.a)*d,f.y+Math.sin(q.a)*d,3*(1-p*.7),0,Math.PI*2);ctx.fill()}
  }
  ctx.restore();

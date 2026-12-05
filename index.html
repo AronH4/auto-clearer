@@ -305,9 +305,8 @@ h4{margin:8px 0 2px;color:#9ab}
 .sup-card{--c:#7ef0b8;background:linear-gradient(180deg,#1b2433,#141926);border:2px solid var(--c);border-radius:12px;padding:12px 12px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;transition:transform .14s,box-shadow .14s}
 .sup-card:hover{transform:translateY(-4px);box-shadow:0 0 24px var(--c)}
 .sup-top{font-size:13px;font-weight:bold;letter-spacing:.1em;text-transform:uppercase;color:var(--c);background:rgba(0,0,0,.35);border:1px solid var(--c);border-radius:10px;padding:2px 12px}
-.sup-img{position:relative;width:170px;height:150px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
-.sup-img img{width:104px;height:104px;image-rendering:pixelated;margin-bottom:28px;animation:supBob 2.2s ease-in-out infinite}
-.sup-img::after{content:'';position:absolute;left:0;right:0;bottom:0;height:72px;background:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAACjElEQVR42u1YsW4aQRB9niaKUkRchaLESawUMXIiIaUhBUrtUNpym44iPZUlFInKf+BUtBGUmBqlSYmEI3AFdoQsqkM0jlKRak57uzt7e4AxBa/z3uyb996MjpOBLbbYYov14cnH3fmmaaJNN0wqWSaffZAUXT3pvpJZlWFiskfBYwDA3nFurSkmGaFVEy5rWK+lZceaNm21XjKi1pAPoXoxidDXoHQnk8/GR+ybjH5RP/cV+frL+8RadYUIADgVxt5xLkaYBFW8bzKS4bubWYyLMvks/oV/Y0XDRt8kfBN4EdoMA8C0O0Hw6TkA4PCshGl3Yg1G1yLuoE44bPStjW3Qm6TFtDsBT46kZBYlXEbksNE334N8uKhr2z2fvdXvquLUyZFKOO1OrETtSguFatGLUBUp8dkmIBkj3bUtZt21ixAAZtehYYRNqIbVFCUuKlSLGNV7RgJMOKr38PLkAABQa5ZTjVHl88F+bteYHOkH3DzsjBMJR/VeLBkdg/4fQ6RkeFTvoV1pGXzEhZyizYkkjsFmeHRhZ4zZdRirSZs0G4klyHuRhjAp6XalhcOzkrOOa2ycxou6UC1Go5ZI9dHxHqujCzvjyDDzLWIkJvD2KjQuclOGvg5JqfNzV4q6EZXT+lOnLq/LMYv//G7fWsOGa81y1Nxm+Ne3n6Jhq8CLy4Eo8vToPCK5+fE7OtMbLwKbYZJcu3B7FUYiVfdSrcuwKu7Z20D+Jak1y1EirjPfVfDlOz06j/2trwtJhReXg1TJJDX2Ga3tLrmWW3fNu2ZLxseMxAfAGC/X0TJL7tM4DWxvg3v938wqsHPwvTTXP5WevgrEz6h1PzMS5GL1m+4hn+28+Pphvskj/g/Yb7dfOU0GSAAAAABJRU5ErkJggg==') center bottom/120px 120px repeat-x;image-rendering:pixelated}
+.sup-img{position:relative;width:150px;height:120px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.sup-img img{width:104px;height:104px;image-rendering:pixelated;margin-bottom:6px;animation:supBob 2.2s ease-in-out infinite}
 .sup-card:hover .sup-img img{animation-duration:.9s}
 @keyframes supBob{0%,100%{transform:translateY(4px)}50%{transform:translateY(-4px)}}
 .sup-n{font-size:18px;color:#fff}
@@ -2927,7 +2926,7 @@ function slotInfo(){const T=CFG.slotAfter.find(t=>t>=S.round),b=limitFor(S.round
 function render(){if(!S)return;tipHide();ensureSpecials();const pl=placed().length;
  try{PREP_FIGHT=S.phase==='prep'?buildPlayer(true).filter(u=>u.fight>0&&!u.decoy).map(u=>({r:u.r,c:u.c})):[]}catch(e){PREP_FIGHT=[]}
  $('tr').innerHTML=`Runde <b>${S.round}/${EN.length}</b>`;
- {const g=genActive();$('tl').innerHTML=`❤️ <b>${S.lives}</b>`+(g?` <span title="Generational Run: Alle Pokémon der Generation ${g.gen} (${g.mons.join(', ')}) erhalten +5 % auf alle Stats" style="cursor:help;margin-left:10px;color:#7ef0b8">🎓 ${g.name} · Gen ${g.gen} (+5 % Stats)</span>`:'')+supHud()}
+ {const g=genActive();$('tl').innerHTML=`❤️ <b>${S.lives}</b>`+(g?` <span title="Generational Run: Alle Pokémon der Generation ${g.gen} (${g.mons.join(', ')}) erhalten +5 % auf alle Stats" style="cursor:help;margin-left:10px;color:#7ef0b8">🎓 ${g.name} · Gen ${g.gen} (+5 % Stats)</span>`:'')}
  $('tn').innerHTML=S.phase=='done'?(S.lives<=0?'💀 <b>Game Over</b>':'🏆 <b>Gewonnen!</b> <button onclick="renderVictory();$(\'vicModal\').classList.add(\'open\')" style="padding:2px 8px;font-size:12px">Ergebnis</button>'):`Nächster Gegner: <b>${ROUND_LABEL[S.round]||EN[Math.min(S.round,EN.length)-1].map(e=>e.name).join(', ')}</b>`;
  $('gold').innerHTML=`💰 <b>${S.gold}</b> (+${income()} nächste Runde)`;
  $('plc').innerHTML=`Verfügbar: <b>${pl}/${limit()}</b>`;$('plc').title=slotInfo();$('plc').style.color=(S.phase=='prep'&&pl<limit())?'#ff5555':'';

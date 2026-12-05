@@ -129,6 +129,16 @@ h4{margin:8px 0 2px;color:#9ab}
 /* ================= ITEMS (Runde 30) ================= */
 #itemBox{display:inline-flex;align-items:center;justify-content:center;background:#2a1d10;border:2px solid #ff9f43;border-radius:8px;padding:8px 12px;cursor:grab;user-select:none;touch-action:none;font-size:26px;line-height:1;box-shadow:0 0 8px #ff9f4388}
 #itemBox.hidden{display:none}
+#pinBox{display:inline-flex;align-items:center;justify-content:center;background:#241a33;border:2px solid #ffd84a;border-radius:8px;padding:5px 9px;margin:2px;cursor:grab;user-select:none;touch-action:none;font-size:22px;line-height:1;box-shadow:0 0 10px #ffd84a88}
+#pinBox img{width:28px;height:28px;image-rendering:pixelated}
+#pinBox.hidden{display:none}
+#pinModal .pin-big{display:block;margin:4px auto 10px;width:64px;height:64px;image-rendering:pixelated;filter:drop-shadow(0 0 10px #ffd84a);font-size:52px;text-align:center}
+#turboModal .tr-box,#pinModal .tr-box{border-color:#ffd84a;box-shadow:0 0 40px rgba(255,216,74,.25),0 16px 48px rgba(0,0,0,.7)}
+#turboModal .tr-head,#pinModal .tr-head{background:linear-gradient(180deg,#3a2f14,#151924);border-bottom-color:#7a6226}
+#turboModal .tr-head h2,#pinModal .tr-head h2{color:#ffe28a}
+#shop.turbo{max-width:860px}
+.card.free{box-shadow:0 0 12px #ffd84a;outline:2px solid #ffd84a;outline-offset:-2px}
+.card .co.fr{color:#ffd84a;font-weight:bold;letter-spacing:.05em}
 .ibadge{position:absolute;top:1px;right:2px;font-size:13px;line-height:1;filter:drop-shadow(0 0 2px #000);pointer-events:none}
 #itemModal{position:fixed;inset:0;z-index:105;background:rgba(6,8,14,.9);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:12px}
 #itemModal.open{display:flex}
@@ -245,8 +255,8 @@ h4{margin:8px 0 2px;color:#9ab}
 .tut-step{font-size:12px;color:#889}
 
 /* ===== Professor-Wahl, Tera-Info & Gold Rush ===== */
-#profModal,#rushModal,#teraModal,#fieldModal,#supModal{position:fixed;inset:0;z-index:108;background:rgba(6,8,14,.92);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:12px}
-#profModal.open,#rushModal.open,#teraModal.open,#fieldModal.open,#supModal.open{display:flex}
+#profModal,#rushModal,#teraModal,#fieldModal,#supModal,#pinModal,#turboModal{position:fixed;inset:0;z-index:108;background:rgba(6,8,14,.92);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:12px}
+#profModal.open,#rushModal.open,#teraModal.open,#fieldModal.open,#supModal.open,#pinModal.open,#turboModal.open{display:flex}
 .pf-box,.rs-box,.tr-box{background:#151924;border:2px solid #5cd6a0;border-radius:14px;max-width:1180px;width:100%;max-height:94vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 40px rgba(92,214,160,.22),0 16px 48px rgba(0,0,0,.7)}
 .tr-box{max-width:560px;border-color:#b07cff;box-shadow:0 0 40px rgba(176,124,255,.25),0 16px 48px rgba(0,0,0,.7)}
 .tr-head{background:linear-gradient(180deg,#231838,#151924);padding:14px 18px 10px;text-align:center;border-bottom:1px solid #482e7a}
@@ -340,11 +350,12 @@ h4{margin:8px 0 2px;color:#9ab}
    <button id="bRoll" onclick="reroll()" title="Reroll nur nach einer verlorenen Runde möglich" disabled>🎲<span class="rcnt" id="rollCnt">0</span></button>
    <span id="crownBox" class="hidden" title="Käfer-Krone: Auf ein aufgestelltes Pokémon ziehen (+25% ATK, ASPD & Mana/ATK)">👑</span>
    <span id="tokenBox" class="hidden" title="Terastallize: Auf ein Pokémon mit nur einem Typ ziehen, um einen Tera-Typ zu wählen (einmalig, dauerhaft)"><img id="teraBoxImg" alt="Tera" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/e8ddc4da-23dd-4502-b65b-378c9cfe5efa/dffvs1r-f0988057-cf62-4bd7-b837-6bd4444ba4e8.png/v1/fill/w_1280,h_1280/terastal_phenomenon_icon_by_jormxdos_dffvs1r-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi9lOGRkYzRkYS0yM2RkLTQ1MDItYjY1Yi0zNzhjOWNmZTVlZmEvZGZmdnMxci1mMDk4ODA1Ny1jZjYyLTRiZDctYjgzNy02YmQ0NDQ0YmE0ZTgucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.DW8w4JOMFTYz3rC0LFgf0yzgactmgBPENIWprFgK198" onerror="this.replaceWith(document.createTextNode('💎'))"><b id="tokenN"></b></span>
-   <span id="itemBox" class="hidden"></span></div>
+   <span id="itemBox" class="hidden"></span>
+   <span id="pinBox" class="hidden" title="Schiller-Pin: Per Drag &amp; Drop auf ein Pokémon ziehen. Es (und alle Entwicklungen) wird dauerhaft Shiny und startet jede Runde mit 100 Mana. Meikro-Linie: wird zur normalen Form."></span></div>
    <div id="stat"><span id="gold"></span><span id="plc"></span></div>
   </div>
   <div id="under">
-   <h4>Shop</h4><div id="shopRow"><div id="oddsBox"></div><div id="shop"></div></div>
+   <h4 id="shopTitle">Shop</h4><div id="shopRow"><div id="oddsBox"></div><div id="shop"></div></div>
    <h4>Bank</h4>
    <div id="benchRow"><div id="bench"></div><div id="trash" onclick="trashClick()" title="Pokémon hierher ziehen, um sie zu verkaufen">🗑️<small>Verkaufen</small></div></div>
   </div>
@@ -386,6 +397,35 @@ h4{margin:8px 0 2px;color:#9ab}
  </div>
 </div>
 
+<!-- SCHILLER-PIN MODAL (nach Runde 5) -->
+<div id="pinModal">
+ <div class="tr-box">
+  <div class="tr-head"><h2>✨ Der Schiller-Pin erscheint!</h2></div>
+  <div class="tr-body">
+   <div class="pin-big" id="pinBig"></div>
+   <p>Du hast <b>Runde 5</b> gemeistert und den <b>Schiller-Pin</b> erhalten!</p>
+   <div class="tut-grid" style="grid-template-columns:1fr">
+    <div class="tut-card"><b class="t-ttl">Anwendung</b>Ziehe den Pin in der Vorbereitungsphase per <b>Drag &amp; Drop</b> auf ein Pokémon deiner Wahl (auf dem Feld oder auf der Bank). Die Übergabe ist <b>einmalig und endgültig</b>.</div>
+    <div class="tut-card"><b class="t-ttl">Wirkung</b>Das Pokémon und <b>alle daraus entstehenden Einheiten</b> sind dauerhaft in ihrer <b>Shiny-Form</b> (die Meikro-Linie, die bereits Shiny ist, wird zur normalen Form). Außerdem startet es <b>jede Runde mit 100 Mana</b> und kann seine Fähigkeit direkt zu Rundenbeginn einsetzen.</div>
+   </div>
+  </div>
+  <div class="it-foot"><button onclick="closePinOffer()">Pin einsammeln ✓</button></div>
+ </div>
+</div>
+<!-- TURBO SALE MODAL (nach Runde 45) -->
+<div id="turboModal">
+ <div class="tr-box">
+  <div class="tr-head"><h2>🛒 Turbo Sale!</h2></div>
+  <div class="tr-body">
+   <p>Du hast <b>Runde 45</b> gemeistert – der <b>Turbo Sale</b> startet!</p>
+   <div class="tut-grid" style="grid-template-columns:1fr">
+    <div class="tut-card"><b class="t-ttl">15 statt 5 Karten</b>Der Shop ist <b>einmalig</b> auf <b>15 Karten</b> erweitert. Nach dem nächsten Kampf gilt wieder der normale Shop.</div>
+    <div class="tut-card"><b class="t-ttl">Die ersten 2 Käufe gratis</b>Die <b>ersten beiden Einheiten, die du kaufst</b>, sind <b>kostenlos</b> – egal, welche Karten du wählst. Jede weitere Einheit kostet ihren normalen Gold-Betrag.</div>
+   </div>
+  </div>
+  <div class="it-foot"><button onclick="closeTurboOffer()">Zum Shop ▶</button></div>
+ </div>
+</div>
 <!-- ITEM MODAL (Runde 30) -->
 <div id="itemModal">
  <div class="it-box">
@@ -799,14 +839,27 @@ const TUT_PAGES=[
   <div class="tut-note">✨ Klappt der Fang, startest du Runde 1 mit dem Pokémon auf der <b>Bank</b> (kostenlos). Bricht es aus, startest du ohne Pokémon.</div>`
  },
  {
-  tab:'9. Generational Run (Runde 10)',
+  tab:'9. Schiller-Pin (Runde 5)',
+  title:()=>`✨ Schiller-Pin ab Runde 5`,
+  html:()=>`<p>Wenn du <b>Runde 5 erfolgreich meisterst</b>, erscheint der <b>Schiller-Pin</b> (einmalig pro Spiel).</p>
+  <div style="text-align:center;margin:6px 0 10px">${pinImg('width:56px;height:56px;image-rendering:pixelated;filter:drop-shadow(0 0 8px #ffd84a)')}</div>
+  <div class="tut-grid" style="grid-template-columns:1fr">
+   <div class="tut-card"><b class="t-ttl">1. Einsammeln</b>Nach dem Event erscheint der Pin als <b>Icon</b> neben dem Kampf-Button – nur in der Vorbereitungsphase.</div>
+   <div class="tut-card"><b class="t-ttl">2. Vergeben</b>Ziehe den Pin per <b>Drag &amp; Drop</b> auf ein <b>Pokémon deiner Wahl</b> – auf dem Feld oder auf der Bank. Die Übergabe ist <b>einmalig und endgültig</b>.</div>
+   <div class="tut-card"><b class="t-ttl">3. Shiny-Form</b>Das Pokémon und <b>alle daraus entstehenden Einheiten</b> (Entwicklungen) sind ab sofort dauerhaft in ihrer <b>Shiny-Form</b>. Die <b>Meikro-Linie</b> ist bereits Shiny und wird dadurch zur <b>normalen Form</b>.</div>
+   <div class="tut-card"><b class="t-ttl">4. 100 Mana</b>Das Pokémon startet <b>jede Runde mit 100 Mana</b> und kann seine <b>Fähigkeit direkt zu Rundenbeginn</b> einsetzen.</div>
+  </div>
+  <div class="tut-note">💡 <b>Tipp:</b> Der Pin lohnt sich bei Pokémon, deren Ability im Kampf viel ausmacht. Verkaufst du den Träger, geht die Wirkung verloren.</div>`
+ },
+ {
+  tab:'10. Generational Run (Runde 10)',
   title:()=>'🎓 Generational Run ab Runde 10',
   html:()=>`<p>Wenn du <b>Runde 10 erfolgreich meisterst</b>, öffnet sich ein Auswahlfenster: Du entscheidest dich für einen <b>Pokémon-Professor</b> (einmalig pro Spiel). Alle Pokémon seiner Generation erhalten dauerhaft <b>+5 % auf alle Stats</b> – das nennt sich <b>Generational Run</b>.</p>
   <div class="tut-grid" style="grid-template-columns:1fr 1fr">${PROFS.map(pr=>`<div class="tut-card"><b class="t-ttl">${pr.name} · Gen ${pr.gen}</b>${pr.mons.join(', ')}</div>`).join('')}</div>
   <div class="tut-note">💡 Pokémon, die vom Bonus profitieren, zeigen das im Tooltip an (🎓). Der Bonus gilt für alle Entwicklungsstufen des jeweiligen Pokémon.</div>`
  },
  {
-  tab:'10. Feldeffekt (Runde 15)',
+  tab:'11. Feldeffekt (Runde 15)',
   title:()=>'🌐 Feldeffekt ab Runde 15',
   html:()=>`<p>Wenn du <b>Runde 15 erfolgreich meisterst</b>, wird ein <b>zufälliger Feldeffekt</b> ausgelost. Ein zufälliges Feld auf deiner Seite wird dadurch <b>bis zum Spielende</b> eingefärbt. Auf diesem Feld dürfen nur noch Pokémon einer bestimmten Klasse stehen – sie erhalten dort einen Bonus, wenn sie zu Rundenbeginn darauf stehen (auch wenn sie das Feld im Kampf verlassen). Steht beim Auslosen ein falsches Pokémon auf dem Feld, wird es aufs nächste freie Feld geschoben.</p>
   <div class="tut-grid" style="grid-template-columns:1fr 1fr">
@@ -814,7 +867,7 @@ const TUT_PAGES=[
    <div class="tut-card"><b class="t-ttl">🔮 Psycho-Feld (dunkelrosa)</b>Nur <b>Caster</b>: +15 % DEF, +15 % ATK</div><div class="tut-card"><b class="t-ttl">🌫️ Nebel-Feld (hellrosa)</b>Nur <b>Fighter</b>: +15 % Mana/ATK, +15 % Ability DMG</div></div>`
  },
  {
-  tab:'11. Terastallize (Runde 20)',
+  tab:'12. Terastallize (Runde 20)',
   title:`${teraImg()} Was ist Terastallize ab Runde 20?`,
   html:`<p>Wenn du <b>Runde 20 erfolgreich meisterst</b>, erhältst du als besondere Belohnung einen <b>${teraImg()} Terastallize</b>-Token (erscheint oben neben dem Kampf-Button) sowie ein Info-Fenster.</p>
   <div class="tut-grid">
@@ -827,7 +880,7 @@ const TUT_PAGES=[
   • Tera-Typ und Item-Form lassen sich <b>kombinieren</b>: <b>Impi</b> (Mega-Stein) und <b>Pikachu</b> (Dyna-Pilz) können zusätzlich zum Tera-Typ eine neue Form erhalten.</div>`
  },
  {
-  tab:'12. Supporter-Event (Runde 25)',
+  tab:'13. Supporter-Event (Runde 25)',
   title:()=>'🌿 Supporter-Event ab Runde 25',
   html:()=>`<p>Wenn du <b>Runde 25 erfolgreich meisterst</b>, startet das <b>Supporter-Event</b> (einmalig pro Spiel). Ein Supporter versteckt sich ab sofort in <b>hohem Gras</b> auf deinem Spielfeld und hilft dir in <b>jeder weiteren Runde</b>: <b>5 Sekunden</b> nach Kampfbeginn taucht er aus dem Gras auf.</p>
   <div class="tut-grid">
@@ -842,7 +895,7 @@ const TUT_PAGES=[
   <div class="tut-note">💡 <b>Tipp:</b> Die Utility-Aura wirkt nur im <b>Radius von 2 Feldern</b> um das Gras. Wähle das Versteck daher in der Nähe deiner wichtigsten Einheiten. Der Supporter zählt <b>nicht</b> zu deinem Platz-Limit und taucht auch in Runden auf, die du wiederholen musst.</div>`
  },
  {
-  tab:'13. Items (Runde 30)',
+  tab:'14. Items (Runde 30)',
   title:()=>`🎁 Items ab Runde 30`,
   html:()=>`<p>Wenn du <b>Runde 30 erfolgreich meisterst</b>, wartet eine besondere Belohnung: <b>1 Item</b> (einmalig pro Spiel).</p>
   <div class="tut-grid">
@@ -864,12 +917,22 @@ const TUT_PAGES=[
   <div class="tut-note">💡 <b>Tipp:</b> Setze das Item, das du am dringendsten brauchst, auf Prio 1 – so ist die Chance am größten, dass die Slot-Maschine es dir gibt.</div>`
  },
  {
-  tab:'14. Gold Rush (Runde 40)',
+  tab:'15. Gold Rush (Runde 40)',
   title:()=>'💰 Gold Rush ab Runde 40',
   html:()=>`<p>Wenn du <b>Runde 40 erfolgreich meisterst</b>, startet das <b>Gold-Rush-Event</b>: Du hast <b>5 Sekunden</b> Zeit, so schnell wie möglich auf einen Kreis zu tippen. Danach werden deine Klicks gezählt.</p>
   <div class="tut-grid" style="grid-template-columns:1fr 1fr">
    <div class="tut-card"><b class="t-ttl">40 Klicks</b>💰 50 Gold</div><div class="tut-card"><b class="t-ttl">37–39 Klicks</b>💰 40 Gold</div>
    <div class="tut-card"><b class="t-ttl">35–36 Klicks</b>💰 30 Gold</div><div class="tut-card"><b class="t-ttl">unter 35 Klicks</b>💰 10 Gold</div></div>`
+ },
+ {
+  tab:'16. Turbo Sale (Runde 45)',
+  title:()=>'🛒 Turbo Sale ab Runde 45',
+  html:()=>`<p>Wenn du <b>Runde 45 erfolgreich meisterst</b>, findet der <b>Turbo Sale</b> statt (einmalig pro Spiel).</p>
+  <div class="tut-grid" style="grid-template-columns:1fr 1fr">
+   <div class="tut-card"><b class="t-ttl">🛒 15 statt 5 Karten</b>Der Shop ist <b>einmalig</b> von 5 auf <b>15 Karten</b> ausgeweitet.</div>
+   <div class="tut-card"><b class="t-ttl">🎁 2 Käufe gratis</b>Die <b>ersten beiden Einheiten, die du kaufst</b>, kosten <b>0 Gold</b> – du wählst frei aus allen 15 Karten.</div>
+   <div class="tut-card" style="grid-column:1/-1"><b class="t-ttl">💰 Alle weiteren Karten</b>Jede weitere Einheit kostet ihren <b>normalen Gold-Betrag</b>.</div></div>
+  <div class="tut-note">💡 <b>Hinweis:</b> Der Turbo Sale gilt nur für den Shop direkt nach Runde 45. Nach dem nächsten Kampf ist der Shop wieder normal (5 Karten).</div>`
  }
 ];
 
@@ -1315,6 +1378,9 @@ function enforceLimit(){let ex=placed().length-limit();if(ex<=0)return;
  toast('Das Sonderbonbon fehlt – überzählige Pokémon wurden auf die Bank gestellt.')}
 const income=()=>CFG.income;
 const TOKEN_ROUND=20;const ITEM_ROUND=30;
+const PIN_ROUND=5,TURBO_ROUND=45,TURBO_SIZE=15,TURBO_FREE=2;
+const PIN_IMG='https://www.pokewiki.de/images/9/94/Itemsprite_Schillerpin_S2W2.png';
+const pinImg=(st)=>`<img src="${PIN_IMG}" alt="Schiller-Pin" style="${st||''}" onerror="this.replaceWith(document.createTextNode('✨'))">`;
 const act=()=>!!S&&(S.phase=='prep'||S.phase=='battle');
 function freeSlot(){for(let k=0;k<CFG.benchMax;k++)if(!S.units.some(u=>!u.pos&&u.slot===k))return k;return null}
 function fixSlots(){const used=new Set();S.units.forEach(u=>{if(u.pos){u.slot=null;return}
@@ -1322,15 +1388,16 @@ function fixSlots(){const used=new Set();S.units.forEach(u=>{if(u.pos){u.slot=nu
  S.units.filter(u=>!u.pos&&u.slot==null).forEach(u=>{u.slot=freeSlot()})}
 const unitById=id=>S.units.find(u=>u.id==id);
 const FOUR_STAR_ITEMS=['mega','zcrystal','dyna','scarf'];
+const shOf=o=>(!!SP[o.sp].sh)!==(!!o.shiny); /* Schiller-Pin dreht die Form um (Meikro-Linie: shiny -> normal) */
 function formOf(o){
- const s=SP[o.sp],f={name:s.n[o.star-1],id:s.id[o.star-1],sh:s.sh,fb:null,star:o.star};
+ const s=SP[o.sp],f={name:s.n[o.star-1],id:s.id[o.star-1],sh:shOf(o),fb:null,star:o.star};
  const x=o.item&&ITEM_FORMS[o.item]&&ITEM_FORMS[o.item][s.n[2]];
  if(x){f.name=x.n;f.id=x.id;f.fb=s.id[2]}
  if(FOUR_STAR_ITEMS.includes(o.item))f.star=4; /* nur Darstellung, Werte siehe buildUnit */
  return f}
 
 function newGame(){
- S={round:1,gold:CFG.startGold,lives:CFG.lives,units:[],nextId:1,shop:[],phase:'prep',sel:null,speed:1,pool:{},decoyPos:null,crowns:[],tokens:0,teraInfoOffer:false,teraInfoDone:false,item:null,itemOffer:false,itemDone:false,gen:null,profOffer:false,profDone:false,rushOffer:false,rushDone:false,starterOffer:true,starterDone:false,starterOpts:null,stats:{},canReroll:false,rerolls:0,field:null,fieldType:null,fieldOffer:false,fieldDone:false,grass:null,supporter:null,supPending:null,supOffer:false,supDone:false};
+ S={round:1,gold:CFG.startGold,lives:CFG.lives,units:[],nextId:1,shop:[],phase:'prep',sel:null,speed:1,pool:{},decoyPos:null,crowns:[],tokens:0,teraInfoOffer:false,teraInfoDone:false,item:null,itemOffer:false,itemDone:false,gen:null,profOffer:false,profDone:false,rushOffer:false,rushDone:false,starterOffer:true,starterDone:false,starterOpts:null,stats:{},canReroll:false,rerolls:0,field:null,fieldType:null,fieldOffer:false,fieldDone:false,grass:null,supporter:null,supPending:null,supOffer:false,supDone:false,pinOffer:false,pinOwned:false,pinDone:false,turboOffer:false,turboDone:false,turbo:false,turboFree:0};
  SP.forEach((s,i)=>S.pool[i]=CFG.copies[s.c]);
  stRun++;stBusy=false;$('starterModal').classList.remove('open');
  roll();save();render();showPendingEvents();
@@ -1358,13 +1425,21 @@ function migrateItems(){
  if(!S.supDone&&S.round>SUP_ROUND)S.supOffer=true;
  if(S.rushDone===undefined)S.rushDone=S.round<=RUSH_ROUND;
  if(!S.rushDone&&S.round>RUSH_ROUND)S.rushOffer=true;
+ if(S.pinDone===undefined)S.pinDone=false;
+ if(S.pinOwned===undefined)S.pinOwned=false;
+ if(S.pinOffer===undefined)S.pinOffer=false;
+ if(!S.pinDone&&!S.pinOwned&&!S.pinOffer&&S.round>PIN_ROUND)S.pinOffer=true;
+ if(S.turboDone===undefined)S.turboDone=S.round>TURBO_ROUND+1;
+ if(S.turboOffer===undefined)S.turboOffer=false;
+ if(S.turbo===undefined)S.turbo=false;
+ if(S.turboFree===undefined)S.turboFree=S.turbo?TURBO_FREE:0;
  if(S.item==='leftovers')S.item='candy';
  S.units.forEach(u=>{if(u.item==='leftovers')u.item='candy'});
  if(S.itemDone===undefined)S.itemDone=!!(S.item||S.round>40||S.units.some(u=>u.item));
  if(!S.itemDone&&!S.itemOffer&&S.round>ITEM_ROUND)S.itemOffer=true}
 
 function roll(){S.shop=[];const tier=CFG.odds.find(o=>S.round<=o[0])[1];
- for(let k=0;k<5;k++){
+ for(let k=0;k<(S.turbo?TURBO_SIZE:5);k++){
   const av=SP.map((s,i)=>({i,c:s.c,w:S.pool[i]})).filter(x=>x.w>0&&!S.units.some(u=>u.sp==x.i&&u.star==3));
   const costs=[1,2,3,4,5].filter(c=>av.some(x=>x.c==c)&&tier[c-1]>0);
   if(!costs.length){S.shop.push(null);continue}
@@ -1383,17 +1458,21 @@ function tryMerge(){let again=true;const bat=S.phase=='battle';
    if(L.length>=CFG.mergeNeeded){const t=L.slice(0,CFG.mergeNeeded),pos=t[0].pos,keep=t.find(x=>!x.pos&&x.slot!=null);
     const hadCrown=t.some(x=>S.crowns.includes(x.id));
     const xt=(t.find(x=>x.xt)||{}).xt;
+    const shy=t.some(x=>x.shiny);
     const nid=S.nextId++;
     S.stats=S.stats||{};const ns={dmg:0,heal:0,blk:0,casts:0};
     for(const x of t){const o=S.stats[x.id];if(o){for(const k in ns)ns[k]+=o[k]||0;delete S.stats[x.id]}}
     S.stats[nid]=ns;
     S.units=S.units.filter(u=>!t.includes(u));
-    S.units.push({id:nid,sp,star:st+1,pos,slot:pos?null:(keep?keep.slot:freeSlot()),...(xt?{xt}:{})});
+    S.units.push({id:nid,sp,star:st+1,pos,slot:pos?null:(keep?keep.slot:freeSlot()),...(xt?{xt}:{}),...(shy?{shiny:true}:{})});
     if(hadCrown){S.crowns=S.crowns.filter(c=>!t.some(x=>x.id===c));S.crowns.push(nid)}
     again=true}}}}
 
+const freeLeft=()=>!!(S.turbo&&S.turboFree>0);
+const shopPrice=(k,s)=>freeLeft()?0:s.c;
 function buy(k){if(!act())return;const i=S.shop[k];if(i==null)return;const s=SP[i];
- if(S.gold<s.c)return;
+ const price=shopPrice(k,s);
+ if(S.gold<price)return;
  if(S.units.some(u=>u.sp==i&&u.star==3))return;
  const bat=S.phase=='battle';
  const wouldMerge=S.units.filter(u=>u.sp==i&&u.star==1&&(!bat||!u.pos)).length>=CFG.mergeNeeded-1;
@@ -1401,7 +1480,7 @@ function buy(k){if(!act())return;const i=S.shop[k];if(i==null)return;const s=SP[
  if(benchCount()>=CFG.benchMax&&!wouldMerge){
   if(!bat&&placed().length<limit())autoPos=freeHex();
   if(!autoPos)return}
- S.gold-=s.c;S.pool[i]--;S.shop[k]=null;
+ S.gold-=price;if(S.turbo&&price===0&&S.turboFree>0)S.turboFree--;S.pool[i]--;S.shop[k]=null;
  S.units.push({id:S.nextId++,sp:i,star:1,pos:autoPos,slot:autoPos?null:freeSlot()});
  tryMerge();
  render()}
@@ -1491,6 +1570,7 @@ function buildUnit(o,pos){
   uid:o.id
  });
  u.fb=f.fb;
+ if(o.shiny){u.pin=1;u.mana=u.mmax} /* Schiller-Pin: startet jede Runde mit vollem Mana */
  if(isMega)u.critMult=(u.critMult||2)+MEGA_CDMG;
  u.t=o.xt?s.t.concat(o.xt):s.t;u.xt=o.xt||null;
  u.item=o.item||null;
@@ -2174,6 +2254,9 @@ S.phase='prep';B.sup=null;B.taunt=null;B.barriers=[];B.fields=[];B.proj=[];B.wav
  if(win&&S.round===RUSH_ROUND&&!S.rushDone)S.rushOffer=true;
  if(win&&S.round===FIELD_ROUND&&!S.fieldDone)S.fieldOffer=true;
  if(win&&S.round===SUP_ROUND&&!S.supDone)S.supOffer=true;
+ if(win&&S.round===PIN_ROUND&&!S.pinDone&&!S.pinOwned)S.pinOffer=true;
+ S.turbo=false;S.turboFree=0; /* Turbo Sale gilt nur für den einen Shop nach Runde 45 */
+ if(win&&S.round===TURBO_ROUND&&!S.turboDone){S.turboOffer=true;S.turboDone=true;S.turbo=true;S.turboFree=TURBO_FREE}
  if(win)S.round++;
  else{S.lives--;if(S.lives<=0){S.phase='done';clearSave();render();return}}
  S.canReroll=!win;S.rerolls=win?0:REROLL_MAX;
@@ -2240,7 +2323,7 @@ function itemTip(e){
  if(!S||!S.item||S.phase!='prep')return;
  const it=ITEMS[S.item];
  const cand=placed().filter(o=>it.carriers.includes(SP[o.sp].n[2])&&!o.item);
- const chip=(o,dim)=>{const sp=SP[o.sp];return`<span class="it-chip ${dim?'dim':''}"><img src="${url(sp.id[o.star-1],sp.sh)}" onerror="this.style.opacity=.2">${sp.n[o.star-1]} ${starsHtml(o.star)}</span>`};
+ const chip=(o,dim)=>{const sp=SP[o.sp];return`<span class="it-chip ${dim?'dim':''}"><img src="${url(sp.id[o.star-1],shOf(o))}" onerror="this.style.opacity=.2">${sp.n[o.star-1]} ${starsHtml(o.star)}</span>`};
  const ok=cand.filter(o=>o.star>=3),low=cand.filter(o=>o.star<3);
  let h=`<div class="it-tip-h">${it.icon} ${it.name}</div><div style="max-width:300px">${it.short}</div>
   <div class="it-tip-l">Kann von diesen Pokémon auf dem Feld getragen werden:</div>`;
@@ -2256,6 +2339,13 @@ $('itemBox').addEventListener('pointerdown',e=>{
  if(S.phase!='prep'||!S.item)return;e.preventDefault();
  D={type:'item',x:e.clientX,y:e.clientY,moved:false};
  const g=document.createElement('div');g.id='ghost';g.style.fontSize='36px';g.innerHTML=itemIcon(S.item,'width:36px;height:36px');document.body.appendChild(g);D.g=g;
+});
+
+$('pinBox').addEventListener('pointerdown',e=>{
+ tipHide();
+ if(S.phase!='prep'||!S.pinOwned||S.pinDone)return;e.preventDefault();
+ D={type:'pin',x:e.clientX,y:e.clientY,moved:false};
+ const g=document.createElement('div');g.id='ghost';g.style.fontSize='36px';g.innerHTML=pinImg('width:36px;height:36px;image-rendering:pixelated');document.body.appendChild(g);D.g=g;
 });
 
 /* ===== Items: Ziel prüfen & übergeben ===== */
@@ -2436,6 +2526,29 @@ function showPendingEvents(){
  else if(S.profOffer)showProfOffer();
  else if(S.fieldOffer)showFieldOffer();
  else if(S.rushOffer)showRushOffer();
+ else if(S.pinOffer)showPinOffer();
+ else if(S.turboOffer)showTurboOffer();
+}
+function showPinOffer(){$('pinBig').innerHTML=pinImg('width:64px;height:64px;image-rendering:pixelated');$('pinModal').classList.add('open')}
+function closePinOffer(){
+ if(S){S.pinOffer=false;if(!S.pinDone)S.pinOwned=true;save()}
+ $('pinModal').classList.remove('open');
+ render();showPendingEvents();
+}
+function showTurboOffer(){$('turboModal').classList.add('open')}
+function closeTurboOffer(){
+ if(S){S.turboOffer=false;save()}
+ $('turboModal').classList.remove('open');
+ render();showPendingEvents();
+}
+/* Schiller-Pin vergeben */
+function usePin(o){
+ if(!o||S.phase!='prep'||!S.pinOwned||S.pinDone)return;
+ const nm=SP[o.sp].n[o.star-1];
+ if(!confirm(`Schiller-Pin dauerhaft an ${nm} übergeben? Das ist endgültig.`))return;
+ if(S.phase!='prep'||!S.pinOwned||S.pinDone)return;
+ o.shiny=true;S.pinOwned=false;S.pinDone=true;save();render();
+ toast('✨ '+nm+' erstrahlt jetzt in Shiny-Form und startet jede Runde mit 100 Mana!');
 }
 function showTeraInfo(){$('teraModal').classList.add('open')}
 function closeTeraInfo(){
@@ -2733,7 +2846,7 @@ function useToken(o,x,y){
  const opts=Object.keys(TYPES).filter(t=>!s.t.includes(t)),n=opts.length;
  const R=Math.round(n*47/(2*Math.PI)),m=document.createElement('div');m.id='tmenu';
  const cx=Math.max(R+34,Math.min(x,innerWidth-R-34)),cy=Math.max(R+34,Math.min(y,innerHeight-R-34));
- let h=`<div class="tm-c" style="left:${cx}px;top:${cy}px"><img src="${url(s.id[o.star-1],s.sh)}"><div>Tera-Typ für<br><b id="tmName">${s.n[o.star-1]}</b></div></div>`;
+ let h=`<div class="tm-c" style="left:${cx}px;top:${cy}px"><img src="${url(s.id[o.star-1],shOf(o))}"><div>Tera-Typ für<br><b id="tmName">${s.n[o.star-1]}</b></div></div>`;
  opts.forEach((t,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;
   h+=`<button class="tm-o" data-t="${t}" title="${TYPES[t][1]}" style="left:${cx+R*Math.cos(a)}px;top:${cy+R*Math.sin(a)}px;background:${TYPES[t][2]}"><img src="${TYPE_URL[t]}" onerror="this.parentNode.textContent='${TYPES[t][1][0]}'"></button>`});
  m.innerHTML=h;
@@ -2763,13 +2876,13 @@ $('cv').addEventListener('pointerdown',e=>{
 });
 
 window.addEventListener('pointermove',e=>{if(!D)return;
- if(D.type==='crown'||D.type==='decoy'||D.type==='token'||D.type==='item'){
+ if(D.type==='crown'||D.type==='decoy'||D.type==='token'||D.type==='item'||D.type==='pin'){
   D.moved=true;
   if(D.g){D.g.style.left=e.clientX-18+'px';D.g.style.top=e.clientY-18+'px'}
   return;
  }
  if(!D.moved&&D.id!=null&&Math.hypot(e.clientX-D.x,e.clientY-D.y)>6){D.moved=true;S.sel=null;
-  const g=document.createElement('img');g.id='ghost';const u=unitById(D.id),sp=SP[u.sp];g.src=url(sp.id[u.star-1],sp.sh);document.body.appendChild(g);D.g=g}
+  const g=document.createElement('img');g.id='ghost';const u=unitById(D.id),sp=SP[u.sp];g.src=url(sp.id[u.star-1],shOf(u));document.body.appendChild(g);D.g=g}
  if(D.g){D.g.style.left=e.clientX-32+'px';D.g.style.top=e.clientY-32+'px';
   const el=document.elementFromPoint(e.clientX,e.clientY);$('trash').classList.toggle('over',!!(el&&el.closest('#trash')))}});
 
@@ -2793,6 +2906,13 @@ window.addEventListener('pointerup',e=>{if(!D)return;const d=D;D=null;if(d.g)d.g
   if(o)useItem(o);
   return;
  }
+ if(d.type==='pin'){
+  const el=document.elementFromPoint(e.clientX,e.clientY);let o=null;
+  if(el===$('cv')){const c=cellAt(e.clientX,e.clientY);o=c?occAt(c):null}
+  else if(el&&el.closest('[data-slot]')){const k=+el.closest('[data-slot]').dataset.slot;o=S.units.find(u=>!u.pos&&u.slot===k)}
+  if(o)usePin(o);
+  return;
+ }
  if(d.type==='decoy'){
   const el=document.elementFromPoint(e.clientX,e.clientY);
   if(el===$('cv')){const c=cellAt(e.clientX,e.clientY);if(c&&!occAt(c)&&!fieldAt(c))S.decoyPos=c}
@@ -2814,9 +2934,9 @@ function tip(t,e){const cnt=typeCounts()[t]||0,k=tierIdx(t,cnt),tb=TB[t];
   SP.map((s,i)=>s.t.includes(t)?`<div class="pc ${onB.has(i)?'on':own.has(i)?'own':''}"><img src="${url(s.id[0],s.sh)}">${s.n[0]}</div>`:'').join('')+'</div>';
  const el=$('tip');el.innerHTML=h;el.style.display='block';tipMove(e)}
 
-function tipPoke(spIdx,star,e,xt,item){
+function tipPoke(spIdx,star,e,xt,item,shiny){
  const s=SP[spIdx],cl=CLASSES[s.cls],sk=SKILLS[s.ab];
- const f=formOf({sp:spIdx,star,item:item||null}),it=item&&ITEMS[item];
+ const f=formOf({sp:spIdx,star,item:item||null,shiny:!!shiny}),it=item&&ITEMS[item];
  const cMul=CFG.costMul[s.c]||1,isMega=item==='mega';
  const sMulHp=isMega?CFG.hpMul[2]:(CFG.hpMul[star-1]||1);
  const sMulAtk=isMega?CFG.atkMul[0]*MEGA_ATK:(CFG.atkMul[star-1]||1);
@@ -2863,6 +2983,7 @@ function liveBlock(c,o){
  const cnt=typeCounts(),ef=[];
  if(v.genB)ef.push(`🎓 Generational Run: +${Math.round(GEN_BONUS*100)} % auf alle Stats`);
  if(v.fieldB&&S.field&&FIELD_TYPES[S.field.type]){const ft=FIELD_TYPES[S.field.type];ef.push(`${fieldIc(ft,16)} ${ft.name}: ${ft.bonus}`)}
+ if(v.pin)ef.push('✨ Schiller-Pin: Shiny-Form, startet jede Runde mit vollem Mana (100)');
  if(v.crowned)ef.push(`👑 Käfer-Krone: +${Math.round(CROWN_BUFF*100)} % ATK, Attack Speed & Mana`);
  if(v.item&&ITEMS[v.item])ef.push(`${ITEMS[v.item].icon} ${ITEMS[v.item].name}: ${ITEMS[v.item].short}`);
  for(const t of (v.t||[])){const k=tierIdx(t,cnt[t]||0);if(k>=0)ef.push(`${typeBadge(t)} ${TB[t].d(TB[t].v[k],k)}`)}
@@ -2882,7 +3003,7 @@ function showUnitTip(u,e){
  if(u.sup){tipSup(u,e);return}
  const o=(u.team=='p'&&u.uid!=null)?unitById(u.uid):null;
  if(o){
-  tipPoke(o.sp,o.star,e,o.xt,o.item);
+  tipPoke(o.sp,o.star,e,o.xt,o.item,o.shiny);
   const c=liveCtx(u);
   if(c)$('tip').insertAdjacentHTML('beforeend',liveBlock(c,o));
   tipMove(e);
@@ -2947,14 +3068,17 @@ function render(){if(!S)return;tipHide();ensureSpecials();const pl=placed().leng
  const ib=$('itemBox');
  if(S.item&&S.phase=='prep'){const it=ITEMS[S.item];ib.innerHTML=it.icon;ib.removeAttribute('title');ib.classList.remove('hidden')}
  else ib.classList.add('hidden');
+ {const pb=$('pinBox'),show=!!(S.pinOwned&&!S.pinDone&&S.phase=='prep');if(show&&!pb.firstChild)pb.innerHTML=pinImg();pb.classList.toggle('hidden',!show)}
 
  $('shop').innerHTML=S.shop.map((i,k)=>{if(i==null)return`<div class="card sold">–</div>`;const s=SP[i],cl=CLASSES[s.cls];
-  return`<div class="card c${s.c}" onclick="buy(${k})" onmouseenter="tipPoke(${i},1,event)" onmousemove="tipMove(event)" onmouseleave="tipHide()">
+  return`<div class="card c${s.c}${freeLeft()?' free':''}" onclick="buy(${k})" onmouseenter="tipPoke(${i},1,event)" onmousemove="tipMove(event)" onmouseleave="tipHide()">
    <img class="sp" src="${url(s.id[0],s.sh)}" onerror="this.style.opacity=.2">
    <b>${s.n[0]}</b>
    <span class="cl">${cl.icon} ${s.cls}</span>
    <div class="tys">${s.t.map(typeIcon).join('')}</div>
-   <span class="co">${s.c} 💰</span></div>`}).join('');
+   ${freeLeft()?'<span class="co fr">GRATIS</span>':`<span class="co">${s.c} 💰</span>`}</div>`}).join('');
+ $('shop').classList.toggle('turbo',!!S.turbo);
+ $('shopTitle').innerHTML=S.turbo?`🛒 Turbo Sale – ${S.turboFree>0?`noch <b style="color:#ffd84a">${S.turboFree}</b> Gratis-${S.turboFree>1?'Käufe':'Kauf'}`:'alle Gratis-Käufe genutzt'}`:'Shop';
 
  {const OC=['#ddd','#4c4','#48f','#a5f','#f93'],od=CFG.odds,ci=od.findIndex(o=>S.round<=o[0]);
   $('oddsBox').innerHTML=od.slice(ci,ci+3).map((o,j)=>{const a=ci+j,from=a?od[a-1][0]+1:1,lb=o[0]>=999?`ab ${from}`:`${from}–${o[0]}`;
@@ -2963,7 +3087,7 @@ function render(){if(!S)return;tipHide();ensureSpecials();const pl=placed().leng
  for(let k=0;k<CFG.benchMax;k++){const u=bn.find(x=>x.slot===k);
   if(!u){bh+=`<div class="card empty" data-slot="${k}" onclick="slotClick(${k})"></div>`;continue}
   const s=SP[u.sp],fm=formOf(u);
-  bh+=`<div class="card c${s.c} ${S.sel==u.id?'sel':''}" data-slot="${k}" onmouseenter="tipPoke(${u.sp},${u.star},event,'${u.xt||''}','${u.item||''}')" onmousemove="tipMove(event)" onmouseleave="tipHide()" onpointerdown="bdown(event,${u.id})">
+  bh+=`<div class="card c${s.c} ${S.sel==u.id?'sel':''}" data-slot="${k}" onmouseenter="tipPoke(${u.sp},${u.star},event,'${u.xt||''}','${u.item||''}',${u.shiny?1:0})" onmousemove="tipMove(event)" onmouseleave="tipHide()" onpointerdown="bdown(event,${u.id})">
    <img class="sp" src="${url(fm.id,fm.sh)}" onerror="${fm.fb!=null?`if(!this.dataset.f){this.dataset.f=1;this.src='${url(fm.fb,fm.sh)}'}else this.style.opacity=.2`:'this.style.opacity=.2'}" draggable="false">${u.item?`<span class="ibadge" title="${ITEMS[u.item].name}">${ITEMS[u.item].icon}</span>`:''}
    <div class="tys">${s.t.map(typeIcon).join('')}${u.xt?typeIcon(u.xt).replace('class="ti"','class="ti xt"'):''}</div>${starsHtml(fm.star)}</div>`}
  $('bench').innerHTML=bh;

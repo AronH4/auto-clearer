@@ -774,7 +774,7 @@ const TUT_PAGES=[
   <h4 style="margin-top:14px;font-size:15px">🧭 Was zeigt die obere Leiste an?</h4>
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl">Runde 1/50</b>Zeigt deinen aktuellen Fortschritt bis zum Endboss in Runde 50.</div>
-   <div class="tut-card"><b class="t-ttl">❤️ 10 (Lebensanzeige)</b>Du startest mit <b>10 Leben</b>. Verlierst du einen Kampf, büßt du 1 Leben ein. Bei 0 Leben ist das Match vorbei.</div>
+   <div class="tut-card"><b class="t-ttl">❤️ 10 (Lebensanzeige)</b>Du startest mit <b>10 Leben</b>. Verlierst du einen Kampf, büßt du 1 Leben ein (Ausnahme: Strafe aus dem <b>Team Rocket Pech-Rad</b>, Runde 35). Bei 0 Leben ist das Match vorbei.</div>
    <div class="tut-card"><b class="t-ttl">Nächster Gegner</b>Zeigt dir vorab wie die Gegner in der kommenden Runde heißen.</div>
    <div class="tut-card"><b class="t-ttl">👁️ Toggle</b>Blendet die beiden Seitenleisten (<b>Typ-Boni</b> links und <b>DMG/DPS-Chart</b> rechts) gemeinsam ein oder aus.</div>
   </div>`
@@ -951,7 +951,19 @@ const TUT_PAGES=[
   <div class="tut-note">💡 <b>Tipp:</b> Setze das Item, das du am dringendsten brauchst, auf Prio 1 – so ist die Chance am größten, dass die Slot-Maschine es dir gibt.</div>`
  },
  {
-  tab:'15. Gold Rush (Runde 40)',
+  tab:'15. Team Rocket (Runde 35)',
+  title:()=>'🚀 Team Rocket Pech-Rad ab Runde 35',
+  html:()=>`<p>Wenn du <b>Runde 35 erfolgreich meisterst</b>, lauert dir <b>Team Rocket</b> auf (einmalig pro Spiel). Du drehst das <b>Pech-Rad</b>: Es läuft 5 Sekunden und rollt dann langsam aus. Alle <b>5 Felder</b> sind gleich wahrscheinlich.</p>
+  <div class="tut-grid" style="grid-template-columns:1fr">
+   <div class="tut-card"><b class="t-ttl">1. 😮‍💨 Glück gehabt</b>Es passiert nichts.</div>
+   <div class="tut-card"><b class="t-ttl">2. 🎒 Diebstahl</b><b>Zwei zufällige Pokémon auf der Bank</b> werden geklaut und kehren in den <b>Shop-Pool</b> zurück. Getragene Items gehen verloren. Bei nur einem Pokémon auf der Bank wird nur dieses geklaut, bei leerer Bank nichts.</div>
+   <div class="tut-card"><b class="t-ttl">3. 💔 Doppelte Niederlage</b>Deine <b>nächste Niederlage</b> kostet <b>2 Leben</b> statt 1.</div>
+   <div class="tut-card"><b class="t-ttl">4. 💰 Raubzug</b>Sofort werden <b>${RK_GOLD} Gold</b> geklaut (dein Gold wird nie negativ). Bei der nächsten Reroll-Möglichkeit fehlen dir außerdem <b>${RK_REROLLS} Rerolls</b>.</div>
+   <div class="tut-card"><b class="t-ttl">5. 😼 Gigadynamax-Mauzi</b>Ab sofort hat <b>jedes Gegnerteam</b> zusätzlich ein Gigadynamax-Mauzi mit Werten passend zur Runde. Es fällt nach <b>3 Treffern</b> (Gift-Schaden zählt nicht).</div></div>
+  <div class="tut-note">💡 Noch aktive Strafen werden oben neben deinen <b>Leben</b> angezeigt.</div>`
+ },
+ {
+  tab:'16. Gold Rush (Runde 40)',
   title:()=>'💰 Gold Rush ab Runde 40',
   html:()=>`<p>Wenn du <b>Runde 40 erfolgreich meisterst</b>, startet das <b>Gold-Rush-Event</b>: Du hast <b>5 Sekunden</b> Zeit, so schnell wie möglich auf einen Kreis zu tippen. Danach werden deine Klicks gezählt.</p>
   <div class="tut-grid" style="grid-template-columns:1fr 1fr">
@@ -959,7 +971,7 @@ const TUT_PAGES=[
    <div class="tut-card"><b class="t-ttl">35–36 Klicks</b>💰 30 Gold</div><div class="tut-card"><b class="t-ttl">unter 35 Klicks</b>💰 10 Gold</div></div>`
  },
  {
-  tab:'16. Turbo Sale (Runde 45)',
+  tab:'17. Turbo Sale (Runde 45)',
   title:()=>'🛒 Turbo Sale ab Runde 45',
   html:()=>`<p>Wenn du <b>Runde 45 erfolgreich meisterst</b>, findet der <b>Turbo Sale</b> statt (einmalig pro Spiel).</p>
   <div class="tut-grid" style="grid-template-columns:1fr 1fr">

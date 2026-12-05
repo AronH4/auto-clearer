@@ -733,8 +733,8 @@ const SUPPORTERS={
   short:'Lädt sich 3 Sekunden lang auf (nicht angreifbar). Danach verschwindet es mit einer Schockwelle: Alle Gegner verlieren für den Rest des Kampfes 10 % ihres ATK-Werts und werden zu Meltans Feld gezogen.',
   desc:'Taucht nach <b>5 Sekunden</b> auf und <b>lädt sich 3 Sekunden lang auf</b>. Dabei kann es nicht angegriffen werden. Danach verschwindet es mit einer <b>Schockwelle</b>: Alle gegnerischen Einheiten verlieren für den Rest des Kampfes <b>10 % ihres ATK-Werts</b> und werden <b>sofort zu Meltans Feld gezogen</b>, von wo aus sie normal weiterangreifen.'},
  utility:{k:'utility',topic:'Utility',icon:'🌿',name:'Bisasam',id:1,col:'#6fe08a',t:['Grass','Poison'],
-  short:'Buff-Aura (Radius 2) für 6 s: +30 % Attack Speed & +50 % Mana pro ATK. Zum Schluss Ranken-Stun (3 s) auf die 2 Gegner mit den meisten HP.',
-  desc:'Erscheint nach <b>5 Sekunden</b> und bleibt <b>6 Sekunden</b>. Alle deine Einheiten im <b>Radius von 2 Feldern</b> erhalten <b>+30 % Attack Speed</b> und <b>+50 % Mana pro ATK</b>. Zum <b>Ende seiner Anwesenheit</b> (nach 6 Sekunden) kettet es <b>zwei Ranken</b> auf die Gegner mit den meisten HP (oder eine, wenn nur ein Gegner da ist) und <b>betäubt</b> sie für <b>3 Sekunden</b>. Danach verschwindet Bisasam, der Buff endet.'}
+  short:'Buff-Aura (Radius 2) für 5 s: +30 % Attack Speed & +50 % Mana pro ATK. Zum Schluss Ranken-Stun (2 s) auf die 2 Gegner mit den meisten HP.',
+  desc:'Erscheint nach <b>5 Sekunden</b> und bleibt <b>5 Sekunden</b>. Alle deine Einheiten im <b>Radius von 2 Feldern</b> erhalten <b>+30 % Attack Speed</b> und <b>+50 % Mana pro ATK</b>. Zum <b>Ende seiner Anwesenheit</b> (nach 5 Sekunden) kettet es <b>zwei Ranken</b> auf die Gegner mit den meisten HP (oder eine, wenn nur ein Gegner da ist) und <b>betäubt</b> sie für <b>2 Sekunden</b>. Danach verschwindet Bisasam, der Buff endet.'}
 };
 const SUP_KEYS=Object.keys(SUPPORTERS);
 const grassAt=c=>(S&&S.grass&&c&&S.grass.r==c.r&&S.grass.c==c.c)?S.grass:null;
@@ -2843,7 +2843,7 @@ function tipSup(u,e){
  const d=SUPPORTERS[u.sup],el=$('tip');if(!d)return;
  let ex='';
  if(u.sup==='tenacity')ex=`<div style="color:#d9c2ff;margin-top:3px">Schockwelle in <b>${Math.max(0,3*(1-(u.lifeFrac||0))).toFixed(1).replace('.',',')} s</b></div>`;
- else if(u.sup==='utility')ex=`<div style="color:#cde;margin-top:3px">Verschwindet in <b>${Math.max(0,6-(B.sup&&B.sup.age||0)).toFixed(1).replace('.',',')} s</b></div>`;
+ else if(u.sup==='utility')ex=`<div style="color:#cde;margin-top:3px">Verschwindet in <b>${Math.max(0,5-(B.sup&&B.sup.age||0)).toFixed(1).replace('.',',')} s</b></div>`;
  else ex=`<div style="color:#cde;margin-top:3px">ATK: <b>100</b> · ASPD: <b>1,0</b> · Crit: <b>0 %</b> · Range: <b>unbegrenzt</b></div>`;
  el.innerHTML=`<div><b style="color:${d.col}">${d.icon} ${d.name}</b> – Supporter (${d.topic})</div><div style="margin:3px 0">${d.t.map(typeBadge).join(' ')}</div><div style="color:#cde">${d.short}</div>${ex}`;
  el.style.display='block';tipMove(e)}
@@ -2903,11 +2903,11 @@ function meltanBurst(m){
 function supVines(u){
    const tg=B.units.filter(e=>e.team==='e'&&e.hp>0&&!e.decoy).sort((a,b)=>b.hp-a.hp).slice(0,2);
    tg.forEach((e,i)=>{
-    e.stun=Math.max(e.stun,3);
+    e.stun=Math.max(e.stun,2);
     B.fx.push({kind:'vine',x1:u.x,y1:u.y-12,x:e.x,y:e.y,ref:e,t:.75,maxT:.75,sd:Math.random()*6+i*3});
-    B.fx.push({kind:'vinewrap',x:e.x,y:e.y,ref:e,t:3,maxT:3,sd:Math.random()*6+i});
+    B.fx.push({kind:'vinewrap',x:e.x,y:e.y,ref:e,t:2,maxT:2,sd:Math.random()*6+i});
     B.waves.push({x:e.x,y:e.y,r:6,maxR:W*.9,col:'#4cc35a',t:.4,maxT:.4,fill:true});
-    B.txt.push({x:e.x,y:e.y-44,s:'🌿 Stun 3s',t:1.1,col:'#7fe08a'});
+    B.txt.push({x:e.x,y:e.y-44,s:'🌿 Stun 2s',t:1.1,col:'#7fe08a'});
    });
    if(tg.length)say(u,'🌿 Ranken!','#7fe08a');
 }
@@ -2929,14 +2929,14 @@ function supporterTick(dt){
  }
  if(S.supporter==='utility'&&!bs.ended){
   bs.age+=dt;
-  if(bs.age>=6||u.dead){
+  if(bs.age>=5||u.dead){
    bs.ended=true;
    if(!u.dead)supVines(u);
    for(const a of B.units)a.aura=0;
    supPoof(u);u.dead=1;u.hp=0;
    return;
   }
-  u.lifeFrac=1-bs.age/6;
+  u.lifeFrac=1-bs.age/5;
   for(const a of B.units)if(a.team==='p'&&!a.decoy&&a.hp>0)a.aura=dist(a,u)<=2?1:0;
   bs.pulse-=dt;
   if(bs.pulse<=0){bs.pulse=1.3;

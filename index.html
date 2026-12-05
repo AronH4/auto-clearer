@@ -696,8 +696,8 @@ const SUPPORTERS={
   short:'Sniper-Unterstützung mit lila Schüssen. Stirbt nach einem Gegnertreffer.',
   desc:'Taucht <b>5 Sekunden</b> nach Kampfbeginn aus dem hohen Gras auf und greift mit <b>lila Sniper-Attacks</b> an: <b>100 ATK</b>, <b>1,0 Attack Speed</b>, <b>0 % Crit Chance</b>. Es stirbt bereits nach <b>einem Gegner-Angriff</b>, hat dafür aber eine <b>reduzierte Gegner-Aggro-Priorität</b>.'},
  tenacity:{k:'tenacity',topic:'Tenacity',icon:'🛡️',name:'Meltan',id:808,col:'#9fc4e8',t:['Steel'],
-  short:'Zieht 3 Sekunden lang die Gegner-Aggro auf sich (Gegner greifen es von ihrem Platz aus an). Danach verschwindet es mit einer Schockwelle: Alle Gegner verlieren 5 % ihrer Max-HP und werden zu Meltans Feld gezogen.',
-  desc:'Zieht nach <b>5 Sekunden</b> <b>die gesamte Gegner-Aggro</b> für <b>3 Sekunden</b> auf sich. Gegner können es <b>unabhängig von ihrer Reichweite</b> von ihrem Platz aus angreifen. Danach verschwindet es mit einer <b>Schockwelle</b>: Alle gegnerischen Einheiten verlieren <b>5 % ihrer Max-HP</b> und werden <b>sofort zu Meltans Feld gezogen</b>, von wo aus sie normal weiterangreifen.'},
+  short:'Zieht 2 Sekunden lang die Gegner-Aggro auf sich (Gegner greifen es von ihrem Platz aus an). Danach verschwindet es mit einer Schockwelle: Alle Gegner verlieren 5 % ihrer Max-HP und werden zu Meltans Feld gezogen.',
+  desc:'Zieht nach <b>5 Sekunden</b> <b>die gesamte Gegner-Aggro</b> für <b>2 Sekunden</b> auf sich. Gegner können es <b>unabhängig von ihrer Reichweite</b> von ihrem Platz aus angreifen. Danach verschwindet es mit einer <b>Schockwelle</b>: Alle gegnerischen Einheiten verlieren <b>5 % ihrer Max-HP</b> und werden <b>sofort zu Meltans Feld gezogen</b>, von wo aus sie normal weiterangreifen.'},
  utility:{k:'utility',topic:'Utility',icon:'🌿',name:'Bisasam',id:1,col:'#6fe08a',t:['Grass','Poison'],
   short:'Buff-Aura (Radius 2) für 6 s: +30 % Attack Speed & +50 % Mana pro ATK. Zum Schluss Ranken-Stun (3 s) auf die 2 Gegner mit den meisten HP.',
   desc:'Erscheint nach <b>5 Sekunden</b> und bleibt <b>6 Sekunden</b>. Alle deine Einheiten im <b>Radius von 2 Feldern</b> erhalten <b>+30 % Attack Speed</b> und <b>+50 % Mana pro ATK</b>. Zum <b>Ende seiner Anwesenheit</b> (nach 6 Sekunden) kettet es <b>zwei Ranken</b> auf die Gegner mit den meisten HP (oder eine, wenn nur ein Gegner da ist) und <b>betäubt</b> sie für <b>3 Sekunden</b>. Danach verschwindet Bisasam, der Buff endet.'}
@@ -2692,7 +2692,7 @@ function tipGrass(e){
 function tipSup(u,e){
  const d=SUPPORTERS[u.sup],el=$('tip');if(!d)return;
  let ex='';
- if(u.sup==='tenacity')ex=`<div style="color:#d9c2ff;margin-top:3px">Verbleibende Aggro-Zeit: <b>${Math.max(0,3*(u.lifeFrac??1)).toFixed(1)} s</b></div>`;
+ if(u.sup==='tenacity')ex=`<div style="color:#d9c2ff;margin-top:3px">Verbleibende Aggro-Zeit: <b>${Math.max(0,2*(u.lifeFrac??1)).toFixed(1)} s</b></div>`;
  else if(u.sup==='utility')ex=`<div style="color:#cde;margin-top:3px">Verschwindet in <b>${Math.max(0,6-(B.sup&&B.sup.age||0)).toFixed(1).replace('.',',')} s</b></div>`;
  else ex=`<div style="color:#cde;margin-top:3px">ATK: <b>100</b> · ASPD: <b>1,0</b> · Crit: <b>0 %</b> · Range: <b>unbegrenzt</b></div>`;
  el.innerHTML=`<div><b style="color:${d.col}">${d.icon} ${d.name}</b> – Supporter (${d.topic})</div><div style="margin:3px 0">${d.t.map(typeBadge).join(' ')}</div><div style="color:#cde">${d.short}</div>${ex}`;
@@ -2774,8 +2774,8 @@ function supporterTick(dt){
  if(u.hp>0&&!u.dead)u.popT+=dt;
  if(S.supporter==='tenacity'&&!bs.ended){
   bs.age+=dt;
-  if(bs.age>=3){bs.ended=true;meltanBurst(u);u.dead=1;u.hp=0;return}
-  u.lifeFrac=1-bs.age/3;
+  if(bs.age>=2){bs.ended=true;meltanBurst(u);u.dead=1;u.hp=0;return}
+  u.lifeFrac=1-bs.age/2;
  }
  if(S.supporter==='utility'&&!bs.ended){
   bs.age+=dt;

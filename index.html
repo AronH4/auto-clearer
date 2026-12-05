@@ -656,8 +656,8 @@ const SUPPORTERS={
   short:'Sniper-Unterstützung mit lila Schüssen. Stirbt nach einem Gegnertreffer.',
   desc:'Taucht <b>5 Sekunden</b> nach Kampfbeginn aus dem hohen Gras auf und greift mit <b>lila Sniper-Attacks</b> an: <b>100 ATK</b>, <b>1,0 Attack Speed</b>, <b>0 % Crit Chance</b>. Es stirbt bereits nach <b>einem Gegner-Angriff</b>, hat dafür aber eine <b>reduzierte Gegner-Aggro-Priorität</b>.'},
  tenacity:{k:'tenacity',topic:'Tenacity',icon:'🛡️',name:'Meltan',id:808,col:'#9fc4e8',t:['Steel'],
-  short:'Zieht die Gegner-Aggro auf sich (400 HP). Wird es besiegt, erhalten alle Verbündeten +10 DEF.',
-  desc:'Zieht nach <b>5 Sekunden</b> <b>einmalig die gesamte Gegner-Aggro</b> auf sich und hat <b>400 HP</b>. Sobald es besiegt wird, sendet es eine <b>magnetische Schockwelle</b> über das Spielfeld: Alle deine Einheiten erhalten <b>+10 DEF</b> für den Rest der Runde.'},
+  short:'Zieht die Gegner-Aggro auf sich (400 HP). Wird es besiegt, verlieren alle Gegner 5 % ihrer Max-HP.',
+  desc:'Zieht nach <b>5 Sekunden</b> <b>einmalig die gesamte Gegner-Aggro</b> auf sich und hat <b>400 HP</b>. Sobald es besiegt wird, sendet es eine <b>Schockwelle</b> über das Spielfeld: Alle gegnerischen Einheiten verlieren <b>5 % ihrer Max-HP</b>.'},
  utility:{k:'utility',topic:'Utility',icon:'🌿',name:'Bisasam',id:1,col:'#6fe08a',t:['Grass','Poison'],
   short:'Buff-Aura (Radius 2): +30 % Attack Speed & +50 % Mana/ATK, danach Ranken-Stun auf die 2 stärksten Gegner.',
   desc:'Erscheint nach <b>5 Sekunden</b> und bleibt <b>10 Sekunden</b>. Alle deine Einheiten im <b>Radius von 2 Feldern</b> erhalten <b>+30 % Attack Speed</b> und <b>+50 % Mana pro ATK</b>. <b>5 Sekunden nach dem Auftauchen</b> (also nach der Hälfte der Buff-Zeit) kettet es <b>zwei Ranken</b> auf die Gegner mit den meisten HP (oder eine, wenn nur ein Gegner da ist) und <b>betäubt</b> sie für <b>3 Sekunden</b>. Der Buff läuft währenddessen weiter, bis Bisasam nach den 10 Sekunden verschwindet.'}
@@ -2612,7 +2612,7 @@ function supSpawn(bs){
  B.units.push(u);bs.unit=u;bs.spawned=true;
  B.fx.push({kind:'grassleaf',x:gx,y:gy+8,t:1.1,maxT:1.1,sd:Math.random()*6,big:1});
  B.waves.push({x:gx,y:gy,r:6,maxR:W*1.1,col:d.col,t:.5,maxT:.5,fill:true});
- B.txt.push({x:gx,y:gy-44,s:(k==='tenacity'?'🧲 Aggro!':d.icon+' '+d.name+'!'),t:1.2,col:d.col});
+ if(k!=='tenacity')B.txt.push({x:gx,y:gy-44,s:d.icon+' '+d.name+'!',t:1.2,col:d.col});
 }
 function supPoof(u){
  const d=SUPPORTERS[u.sup];
@@ -2624,13 +2624,9 @@ function meltanBurst(m){
  supPoof(m);
  B.fx.push({kind:'magwave',x:m.x,y:m.y,t:1.3,maxT:1.3,sd:Math.random()*6});
  B.waves.push({x:m.x,y:m.y,r:6,maxR:W*2.4,col:'#bfe3ff',t:.55,maxT:.55,fill:true});
- B.txt.push({x:m.x,y:m.y-48,s:'🧲 Schockwelle!',t:1.3,col:'#bfe3ff'});
- for(const u of B.units){
-  if(u.team!=='p'||u.decoy||u.hp<=0)continue;
-  u.def+=10;u.magDef=(u.magDef||0)+10;
-  const dl=Math.min(.7,dist(u,m)*.1);
-  B.fx.push({kind:'magaura',x:u.x,y:u.y,ref:u,dl,t:1.5+dl,maxT:1.5+dl});
-  B.txt.push({x:u.x,y:u.y-44,s:'🧲 +10 DEF',t:1.2,col:'#8fd0ff'});
+ for(const e of B.units){
+  if(e.team!=='e'||e.decoy||e.untarget||e.hp<=0||e.dead)continue;
+  dealDmg(e,e.max*.05,'#bfe3ff','',null);
  }
 }
 function supporterTick(dt){
@@ -2926,7 +2922,7 @@ function slotInfo(){const T=CFG.slotAfter.find(t=>t>=S.round),b=limitFor(S.round
 function render(){if(!S)return;tipHide();ensureSpecials();const pl=placed().length;
  try{PREP_FIGHT=S.phase==='prep'?buildPlayer(true).filter(u=>u.fight>0&&!u.decoy).map(u=>({r:u.r,c:u.c})):[]}catch(e){PREP_FIGHT=[]}
  $('tr').innerHTML=`Runde <b>${S.round}/${EN.length}</b>`;
- {const g=genActive();$('tl').innerHTML=`❤️ <b>${S.lives}</b>`+(g?` <span title="Generational Run: Alle Pokémon der Generation ${g.gen} (${g.mons.join(', ')}) erhalten +5 % auf alle Stats" style="cursor:help;margin-left:10px;color:#7ef0b8">🎓 ${g.name} · Gen ${g.gen} (+5 % Stats)</span>`:'')}
+ {const g=genActive();$('tl').innerHTML=`❤️ <b>${S.lives}</b>`+(g?` <span title="Generational Run: Alle Pokémon der Generation ${g.gen} (${g.mons.join(', ')}) erhalten +5 % auf alle Stats" style="cursor:help;margin-left:10px;color:#7ef0b8">🎓 Gen ${g.gen}</span>`:'')}
  $('tn').innerHTML=S.phase=='done'?(S.lives<=0?'💀 <b>Game Over</b>':'🏆 <b>Gewonnen!</b> <button onclick="renderVictory();$(\'vicModal\').classList.add(\'open\')" style="padding:2px 8px;font-size:12px">Ergebnis</button>'):`Nächster Gegner: <b>${ROUND_LABEL[S.round]||EN[Math.min(S.round,EN.length)-1].map(e=>e.name).join(', ')}</b>`;
  $('gold').innerHTML=`💰 <b>${S.gold}</b> (+${income()} nächste Runde)`;
  $('plc').innerHTML=`Verfügbar: <b>${pl}/${limit()}</b>`;$('plc').title=slotInfo();$('plc').style.color=(S.phase=='prep'&&pl<limit())?'#ff5555':'';
@@ -3713,14 +3709,12 @@ function draw(t){ctx.clearRect(0,0,720,514);
    const s='★'.repeat(u.star);ctx.strokeText(s,u.x,by-6);ctx.fillText(s,u.x,by-6);ctx.restore()}
   if(u.crowned){ctx.font='16px sans-serif';ctx.textAlign='center';ctx.fillText('👑',u.x,by-20)}
   if(u.aura){ctx.save();ctx.strokeStyle='rgba(120,235,140,.85)';ctx.lineWidth=2;ctx.setLineDash([4,4]);ctx.lineDashOffset=-t/60;ctx.beginPath();ctx.ellipse(u.x,u.y+22*sc,27*sc,10*sc,0,0,7);ctx.stroke();ctx.restore();ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillText('🌿',u.x-28,by+6)}
-  if(u.magDef){ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillText('🧲',u.x+28,by+20)}
   if(u.berserk>0){ctx.font='15px sans-serif';ctx.textAlign='center';ctx.fillText('💢',u.x+24,by-10)}
   else if(u.stun>0){ctx.font='16px sans-serif';ctx.textAlign='center';ctx.fillText('💫',u.x,by-20)}
   if(u.invuln>0)drawInvuln(u,t);
   if(u.poisT>0){ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillText('☠',u.x+28,by+6)}
  }
 
- if(S.grass)drawGrassFront(t);
  for(const w of B.waves){
   const a=Math.max(0,w.t/w.maxT);
   ctx.save();

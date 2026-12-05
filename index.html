@@ -656,8 +656,8 @@ const SUPPORTERS={
   short:'Sniper-Unterstützung mit lila Schüssen. Stirbt nach einem Gegnertreffer.',
   desc:'Taucht <b>5 Sekunden</b> nach Kampfbeginn aus dem hohen Gras auf und greift mit <b>lila Sniper-Attacks</b> an: <b>100 ATK</b>, <b>1,0 Attack Speed</b>, <b>0 % Crit Chance</b>. Es stirbt bereits nach <b>einem Gegner-Angriff</b>, hat dafür aber eine <b>reduzierte Gegner-Aggro-Priorität</b>.'},
  tenacity:{k:'tenacity',topic:'Tenacity',icon:'🛡️',name:'Meltan',id:808,col:'#9fc4e8',t:['Steel'],
-  short:'Zieht 3 Sekunden lang die Gegner-Aggro auf sich (Gegner greifen es von ihrem Platz aus an). Danach verschwindet es mit einer Schockwelle: Alle Gegner verlieren 5 % ihrer Max-HP.',
-  desc:'Zieht nach <b>5 Sekunden</b> <b>die gesamte Gegner-Aggro</b> für <b>3 Sekunden</b> auf sich. Gegner können es <b>unabhängig von ihrer Reichweite</b> von ihrem Platz aus angreifen. Danach verschwindet es mit einer <b>Schockwelle</b>: Alle gegnerischen Einheiten verlieren <b>5 % ihrer Max-HP</b>.'},
+  short:'Zieht 3 Sekunden lang die Gegner-Aggro auf sich (Gegner greifen es von ihrem Platz aus an). Danach verschwindet es mit einer Schockwelle: Alle Gegner verlieren 5 % ihrer Max-HP und werden zu Meltans Feld gezogen.',
+  desc:'Zieht nach <b>5 Sekunden</b> <b>die gesamte Gegner-Aggro</b> für <b>3 Sekunden</b> auf sich. Gegner können es <b>unabhängig von ihrer Reichweite</b> von ihrem Platz aus angreifen. Danach verschwindet es mit einer <b>Schockwelle</b>: Alle gegnerischen Einheiten verlieren <b>5 % ihrer Max-HP</b> und werden <b>sofort zu Meltans Feld gezogen</b>, von wo aus sie normal weiterangreifen.'},
  utility:{k:'utility',topic:'Utility',icon:'🌿',name:'Bisasam',id:1,col:'#6fe08a',t:['Grass','Poison'],
   short:'Buff-Aura (Radius 2) für 6 s: +30 % Attack Speed & +50 % Mana pro ATK. Zum Schluss Ranken-Stun (3 s) auf die 2 Gegner mit den meisten HP.',
   desc:'Erscheint nach <b>5 Sekunden</b> und bleibt <b>6 Sekunden</b>. Alle deine Einheiten im <b>Radius von 2 Feldern</b> erhalten <b>+30 % Attack Speed</b> und <b>+50 % Mana pro ATK</b>. Zum <b>Ende seiner Anwesenheit</b> (nach 6 Sekunden) kettet es <b>zwei Ranken</b> auf die Gegner mit den meisten HP (oder eine, wenn nur ein Gegner da ist) und <b>betäubt</b> sie für <b>3 Sekunden</b>. Danach verschwindet Bisasam, der Buff endet.'}
@@ -2623,6 +2623,18 @@ function meltanBurst(m){
  for(const e of B.units){
   if(e.team!=='e'||e.decoy||e.untarget||e.hp<=0||e.dead)continue;
   dealDmg(e,e.max*.05,'#bfe3ff','',null);
+ }
+ /* Alle überlebenden Gegner werden an Meltans Feld gezogen */
+ const pulled=B.units.filter(e=>e.team==='e'&&!e.decoy&&!e.untarget&&e.hp>0&&!e.dead).sort((a,b)=>dist(a,m)-dist(b,m));
+ const occ=new Set(B.units.filter(o=>o.hp>0&&!o.dead&&!pulled.includes(o)&&o!==m).map(o=>o.r*100+o.c));
+ if(S.grass)occ.add(S.grass.r*100+S.grass.c);
+ const cells=[];for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)cells.push({r,c});
+ cells.sort((a,b)=>dist(a,m)-dist(b,m));
+ for(const e of pulled){
+  const cell=cells.find(x=>!occ.has(x.r*100+x.c));if(!cell)break;
+  occ.add(cell.r*100+cell.c);
+  B.fx.push({x1:e.x,y1:e.y,x2:px(cell.r,cell.c)[0],y2:px(cell.r,cell.c)[1],t:.35,maxT:.35,col:'#bfe3ff',w:6,glow:'#6fa8dc'});
+  e.r=cell.r;e.c=cell.c;e.mv=CFG.moveDelay;
  }
 }
 function supVines(u){

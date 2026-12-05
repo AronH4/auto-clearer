@@ -305,9 +305,9 @@ h4{margin:8px 0 2px;color:#9ab}
 .sup-card{--c:#7ef0b8;background:linear-gradient(180deg,#1b2433,#141926);border:2px solid var(--c);border-radius:12px;padding:12px 12px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;transition:transform .14s,box-shadow .14s}
 .sup-card:hover{transform:translateY(-4px);box-shadow:0 0 24px var(--c)}
 .sup-top{font-size:13px;font-weight:bold;letter-spacing:.1em;text-transform:uppercase;color:var(--c);background:rgba(0,0,0,.35);border:1px solid var(--c);border-radius:10px;padding:2px 12px}
-.sup-img{position:relative;width:150px;height:128px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
-.sup-img img{width:104px;height:104px;image-rendering:pixelated;margin-bottom:12px;animation:supBob 2.2s ease-in-out infinite}
-.sup-img::after{content:'';position:absolute;left:0;right:0;bottom:0;height:46px;background:url('https://www.pokewiki.de/images/c/c1/Hohes_Gras_RSS.png') center bottom/150px 150px no-repeat;image-rendering:pixelated}
+.sup-img{position:relative;width:170px;height:150px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.sup-img img{width:104px;height:104px;image-rendering:pixelated;margin-bottom:28px;animation:supBob 2.2s ease-in-out infinite}
+.sup-img::after{content:'';position:absolute;left:0;right:0;bottom:0;height:72px;background:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAACjElEQVR42u1YsW4aQRB9niaKUkRchaLESawUMXIiIaUhBUrtUNpym44iPZUlFInKf+BUtBGUmBqlSYmEI3AFdoQsqkM0jlKRak57uzt7e4AxBa/z3uyb996MjpOBLbbYYov14cnH3fmmaaJNN0wqWSaffZAUXT3pvpJZlWFiskfBYwDA3nFurSkmGaFVEy5rWK+lZceaNm21XjKi1pAPoXoxidDXoHQnk8/GR+ybjH5RP/cV+frL+8RadYUIADgVxt5xLkaYBFW8bzKS4bubWYyLMvks/oV/Y0XDRt8kfBN4EdoMA8C0O0Hw6TkA4PCshGl3Yg1G1yLuoE44bPStjW3Qm6TFtDsBT46kZBYlXEbksNE334N8uKhr2z2fvdXvquLUyZFKOO1OrETtSguFatGLUBUp8dkmIBkj3bUtZt21ixAAZtehYYRNqIbVFCUuKlSLGNV7RgJMOKr38PLkAABQa5ZTjVHl88F+bteYHOkH3DzsjBMJR/VeLBkdg/4fQ6RkeFTvoV1pGXzEhZyizYkkjsFmeHRhZ4zZdRirSZs0G4klyHuRhjAp6XalhcOzkrOOa2ycxou6UC1Go5ZI9dHxHqujCzvjyDDzLWIkJvD2KjQuclOGvg5JqfNzV4q6EZXT+lOnLq/LMYv//G7fWsOGa81y1Nxm+Ne3n6Jhq8CLy4Eo8vToPCK5+fE7OtMbLwKbYZJcu3B7FUYiVfdSrcuwKu7Z20D+Jak1y1EirjPfVfDlOz06j/2trwtJhReXg1TJJDX2Ga3tLrmWW3fNu2ZLxseMxAfAGC/X0TJL7tM4DWxvg3v938wqsHPwvTTXP5WevgrEz6h1PzMS5GL1m+4hn+28+Pphvskj/g/Yb7dfOU0GSAAAAABJRU5ErkJggg==') center bottom/120px 120px repeat-x;image-rendering:pixelated}
 .sup-card:hover .sup-img img{animation-duration:.9s}
 @keyframes supBob{0%,100%{transform:translateY(4px)}50%{transform:translateY(-4px)}}
 .sup-n{font-size:18px;color:#fff}
@@ -651,17 +651,17 @@ function applyField(u,o){
  u.fieldB=1}
 /* ================= SUPPORTER-EVENT (Runde 25) ================= */
 const SUP_ROUND=25,SUP_SPAWN=5;
-const GRASS_IMG='https://www.pokewiki.de/images/c/c1/Hohes_Gras_RSS.png';
+const GRASS_IMG='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAACjElEQVR42u1YsW4aQRB9niaKUkRchaLESawUMXIiIaUhBUrtUNpym44iPZUlFInKf+BUtBGUmBqlSYmEI3AFdoQsqkM0jlKRak57uzt7e4AxBa/z3uyb996MjpOBLbbYYov14cnH3fmmaaJNN0wqWSaffZAUXT3pvpJZlWFiskfBYwDA3nFurSkmGaFVEy5rWK+lZceaNm21XjKi1pAPoXoxidDXoHQnk8/GR+ybjH5RP/cV+frL+8RadYUIADgVxt5xLkaYBFW8bzKS4bubWYyLMvks/oV/Y0XDRt8kfBN4EdoMA8C0O0Hw6TkA4PCshGl3Yg1G1yLuoE44bPStjW3Qm6TFtDsBT46kZBYlXEbksNE334N8uKhr2z2fvdXvquLUyZFKOO1OrETtSguFatGLUBUp8dkmIBkj3bUtZt21ixAAZtehYYRNqIbVFCUuKlSLGNV7RgJMOKr38PLkAABQa5ZTjVHl88F+bteYHOkH3DzsjBMJR/VeLBkdg/4fQ6RkeFTvoV1pGXzEhZyizYkkjsFmeHRhZ4zZdRirSZs0G4klyHuRhjAp6XalhcOzkrOOa2ycxou6UC1Go5ZI9dHxHqujCzvjyDDzLWIkJvD2KjQuclOGvg5JqfNzV4q6EZXT+lOnLq/LMYv//G7fWsOGa81y1Nxm+Ne3n6Jhq8CLy4Eo8vToPCK5+fE7OtMbLwKbYZJcu3B7FUYiVfdSrcuwKu7Z20D+Jak1y1EirjPfVfDlOz06j/2trwtJhReXg1TJJDX2Ga3tLrmWW3fNu2ZLxseMxAfAGC/X0TJL7tM4DWxvg3v938wqsHPwvTTXP5WevgrEz6h1PzMS5GL1m+4hn+28+Pphvskj/g/Yb7dfOU0GSAAAAABJRU5ErkJggg==';
 const SUPPORTERS={
- strength:{k:'strength',topic:'Strength',icon:'💪',name:'Venicro',id:543,col:'#c07cff',t:['Bug','Poison'],
+ strength:{k:'strength',topic:'Strength',icon:'💪',name:'Venicro',id:803,col:'#c07cff',t:['Poison'],
   short:'Sniper-Unterstützung mit lila Schüssen. Stirbt nach einem Gegnertreffer.',
   desc:'Taucht <b>5 Sekunden</b> nach Kampfbeginn aus dem hohen Gras auf und greift mit <b>lila Sniper-Attacks</b> an: <b>100 ATK</b>, <b>1,0 Attack Speed</b>, <b>0 % Crit Chance</b>. Es stirbt bereits nach <b>einem Gegner-Angriff</b>, hat dafür aber eine <b>reduzierte Gegner-Aggro-Priorität</b>.'},
  tenacity:{k:'tenacity',topic:'Tenacity',icon:'🛡️',name:'Meltan',id:808,col:'#9fc4e8',t:['Steel'],
-  short:'Zieht die Gegner-Aggro auf sich, blockt 5 Angriffe und gibt danach allen Verbündeten +5 DEF.',
-  desc:'Zieht nach <b>5 Sekunden</b> <b>einmalig die gesamte Gegner-Aggro</b> auf sich und blockt wie der Geist-Delegator <b>5 Angriffe</b>. Nach dem letzten Treffer sendet es eine <b>magnetische Schockwelle</b> über das Spielfeld: Alle deine Einheiten erhalten <b>+5 DEF</b> für den Rest der Runde.'},
+  short:'Zieht die Gegner-Aggro auf sich (400 HP). Wird es besiegt, erhalten alle Verbündeten +10 DEF.',
+  desc:'Zieht nach <b>5 Sekunden</b> <b>einmalig die gesamte Gegner-Aggro</b> auf sich und hat <b>400 HP</b>. Sobald es besiegt wird, sendet es eine <b>magnetische Schockwelle</b> über das Spielfeld: Alle deine Einheiten erhalten <b>+10 DEF</b> für den Rest der Runde.'},
  utility:{k:'utility',topic:'Utility',icon:'🌿',name:'Bisasam',id:1,col:'#6fe08a',t:['Grass','Poison'],
   short:'Buff-Aura (Radius 2): +30 % Attack Speed & +50 % Mana/ATK, danach Ranken-Stun auf die 2 stärksten Gegner.',
-  desc:'Erscheint nach <b>5 Sekunden</b> für <b>10 Sekunden</b>. Alle deine Einheiten im <b>Radius von 2 Feldern</b> erhalten <b>+30 % Attack Speed</b> und <b>+50 % Mana pro ATK</b>. Nach weiteren 5 Sekunden kettet es <b>zwei Ranken</b> auf die Gegner mit den meisten HP (oder eine, wenn nur ein Gegner da ist) und <b>betäubt</b> sie für <b>3 Sekunden</b>.'}
+  desc:'Erscheint nach <b>5 Sekunden</b> und bleibt <b>10 Sekunden</b>. Alle deine Einheiten im <b>Radius von 2 Feldern</b> erhalten <b>+30 % Attack Speed</b> und <b>+50 % Mana pro ATK</b>. <b>5 Sekunden nach dem Auftauchen</b> (also nach der Hälfte der Buff-Zeit) kettet es <b>zwei Ranken</b> auf die Gegner mit den meisten HP (oder eine, wenn nur ein Gegner da ist) und <b>betäubt</b> sie für <b>3 Sekunden</b>. Der Buff läuft währenddessen weiter, bis Bisasam nach den 10 Sekunden verschwindet.'}
 };
 const SUP_KEYS=Object.keys(SUPPORTERS);
 const grassAt=c=>(S&&S.grass&&c&&S.grass.r==c.r&&S.grass.c==c.c)?S.grass:null;
@@ -1728,6 +1728,13 @@ function fireTransfer(t){
 function dealDmg(t, d, col, pre, attacker){
  const dkCrit=!!B.dk;B.dk=false;
  if(!t||t.hp<=0)return 0;
+ if(t.decoy&&t.realHp){
+  const dl=Math.max(1,Math.round(d));
+  t.hp-=dl;
+  B.txt.push({x:t.x,y:t.y-30,s:(pre||'')+dl,t:.7,col:col||'#fff'});
+  if(t.hp<=0&&!t.dead){t.dead=1;t.hp=0;meltanBurst(t)}
+  return dl;
+ }
  if(t.decoy){
   t.decoyHitsLeft=(t.decoyHitsLeft||1)-1;
   t.hp=Math.max(0,t.decoyHitsLeft);
@@ -2509,8 +2516,7 @@ function showSupOffer(){
    <span class="sup-top">${d.icon} ${d.topic}</span>
    <div class="sup-img"><img src="${url(d.id,false)}" alt="" onerror="this.style.opacity=.2"></div>
    <b class="sup-n">${d.name}</b>
-   <div class="tys">${d.t.map(typeIcon).join('')}</div>
-   <div class="sup-d">${d.desc}</div></div>`}).join('');
+   </div>`}).join('');
  $('supModal').classList.add('open');
 }
 function pickSupporter(k){
@@ -2578,7 +2584,7 @@ function tipGrass(e){
 function tipSup(u,e){
  const d=SUPPORTERS[u.sup],el=$('tip');if(!d)return;
  let ex='';
- if(u.sup==='tenacity')ex=`<div style="color:#d9c2ff;margin-top:3px">Verbleibende Blocks: <b>${u.decoyHitsLeft}</b></div>`;
+ if(u.sup==='tenacity')ex=`<div style="color:#d9c2ff;margin-top:3px">HP: <b>${Math.max(0,Math.round(u.hp))} / ${u.max}</b></div>`;
  else if(u.sup==='utility')ex=`<div style="color:#cde;margin-top:3px">Verschwindet in <b>${Math.max(0,10-(B.sup&&B.sup.age||0)).toFixed(1).replace('.',',')} s</b></div>`;
  else ex=`<div style="color:#cde;margin-top:3px">ATK: <b>100</b> · ASPD: <b>1,0</b> · Crit: <b>0 %</b> · Range: <b>5</b></div>`;
  el.innerHTML=`<div><b style="color:${d.col}">${d.icon} ${d.name}</b> – Supporter (${d.topic})</div><div style="margin:3px 0">${d.t.map(typeBadge).join(' ')}</div><div style="color:#cde">${d.short}</div>${ex}`;
@@ -2597,8 +2603,8 @@ function supSpawn(bs){
   u=mk('p',pos.r,pos.c,d.name,d.id,false,{hp:1,atk:100,aspd:1.0,def:0,crit:0,range:5,mg:0,mmax:1e9,cls:'Sniper',skill:1});
   u.aggroPen=5;u.supCol=d.col;u.cd=.2;
  }else if(k==='tenacity'){
-  u=mk('p',pos.r,pos.c,d.name,d.id,false,{hp:5,atk:0,aspd:1,def:0,crit:0,range:0,mg:0,skill:1});
-  u.decoy=true;u.decoyHitsLeft=5;u.decoyPct=0;B.taunt=u;
+  u=mk('p',pos.r,pos.c,d.name,d.id,false,{hp:400,atk:0,aspd:1,def:0,crit:0,range:0,mg:0,skill:1});
+  u.decoy=true;u.decoyHitsLeft=0;u.decoyPct=0;u.realHp=true;B.taunt=u;
  }else{
   u=mk('p',pos.r,pos.c,d.name,d.id,false,{hp:9999,atk:0,aspd:1,def:0,crit:0,range:0,mg:0,skill:1});
   u.decoy=true;u.decoyHitsLeft=9999;u.untarget=true;u.lifeFrac=1;bs.age=0;bs.pulse=0;
@@ -2622,10 +2628,10 @@ function meltanBurst(m){
  B.txt.push({x:m.x,y:m.y-48,s:'🧲 Schockwelle!',t:1.3,col:'#bfe3ff'});
  for(const u of B.units){
   if(u.team!=='p'||u.decoy||u.hp<=0)continue;
-  u.def+=5;u.magDef=(u.magDef||0)+5;
+  u.def+=10;u.magDef=(u.magDef||0)+10;
   const dl=Math.min(.7,dist(u,m)*.1);
   B.fx.push({kind:'magaura',x:u.x,y:u.y,ref:u,dl,t:1.5+dl,maxT:1.5+dl});
-  B.txt.push({x:u.x,y:u.y-44,s:'🧲 +5 DEF',t:1.2,col:'#8fd0ff'});
+  B.txt.push({x:u.x,y:u.y-44,s:'🧲 +10 DEF',t:1.2,col:'#8fd0ff'});
  }
 }
 function supporterTick(dt){
@@ -3444,7 +3450,7 @@ function drawGrassSprite(x,y,sway,alpha,lowerOnly,pk){
  hexPath(x,y,(R-2)*pk);ctx.clip();
  if(lowerOnly){ctx.beginPath();ctx.rect(x-60,y+6,120,60);ctx.clip()}
  else{const g=ctx.createLinearGradient(x,y-R,x,y+R);g.addColorStop(0,'#2f7a3a');g.addColorStop(1,'#1d5a2a');ctx.fillStyle=g;ctx.fillRect(x-R,y-R,2*R,2*R)}
- if(ok){const sz=(R-2)*2.3*pk;ctx.imageSmoothingEnabled=false;ctx.drawImage(im,x-sz/2+sway,y-sz/2+3,sz,sz)}
+ if(ok){const sz=80*pk;ctx.imageSmoothingEnabled=false;ctx.drawImage(im,x-sz/2+sway,y-sz/2+2,sz,sz)}
  else{
   ctx.lineCap='round';
   for(let i=0;i<13;i++){const bx=x-R*.8+i*(R*1.6/12),h=R*(.55+.5*(((i*37)%7)/7)),lean=(i%3-1)*7+sway*1.5;

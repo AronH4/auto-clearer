@@ -1778,7 +1778,7 @@ function dealDmg(t, d, col, pre, attacker){
 
 function morph(u,f){if(f.sprite!=null){u.fb=f.fb??u.id;u.id=f.sprite}if(f.name)u.name=f.name;if(f.atkX)u.atk*=f.atkX;if(f.big!=null)u.big=f.big;say(u,'✨')}
 
-function doSplit(u){u.splitDone=1;const occ=new Set(B.units.filter(o=>o.hp>0&&o!==u).map(o=>o.r*100+o.c)),cells=[];
+function doSplit(u){u.splitDone=1;const occ=new Set(B.units.filter(o=>o.hp>0&&o!==u).map(o=>o.r*100+o.c)),cells=[];if(S.grass)occ.add(S.grass.r*100+S.grass.c);
  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)cells.push({r,c});cells.sort((a,b)=>dist(a,u)-dist(b,u));
  u.hp=0;u.dead=1;
  const splitCount = u.split.into.length;
@@ -1873,7 +1873,7 @@ function castPlayerSkill(u,t,A){
    let boss=foes[0];
    for(const f of foes)if(f.hp<boss.hp)boss=f;
    if(!boss)break;
-   const occ=new Set(A.filter(o=>o!==u&&o.hp>0).map(o=>o.r+','+o.c));
+   const occ=new Set(A.filter(o=>o!==u&&o.hp>0).map(o=>o.r+','+o.c));if(S.grass)occ.add(S.grass.r+','+S.grass.c);
    let bestCell=null,bestD=99;
    for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
     if(occ.has(r+','+c))continue;
@@ -1988,7 +1988,7 @@ function hit(u,t,A){
  const crit=Math.random()<u.crit;
  if(crit)baseD*=(u.critMult||2);
 
- {const lf=u.team=='p'?(u.cls==='Tank'?.32:u.cls==='Fighter'?.24:.18):.18;u.lx=(t.x-u.x)*lf;u.ly=(t.y-u.y)*lf}
+ if(!u.sup){const lf=u.team=='p'?(u.cls==='Tank'?.32:u.cls==='Fighter'?.24:.18):.18;u.lx=(t.x-u.x)*lf;u.ly=(t.y-u.y)*lf}
 
  if(u.team=='e'){
   B.fx.push({x1:u.x,y1:u.y,x2:t.x,y2:t.y,t:.18,maxT:.18,col:'#ff3838',w:cast?5:2.5,glow:'#aa0000'});
@@ -2050,7 +2050,7 @@ function hit(u,t,A){
  }
 }
 
-function stepToward(u,t,A){const occ=new Set();for(const o of A)if(o!==u&&o.hp>0)occ.add(o.r*100+o.c);
+function stepToward(u,t,A){const occ=new Set();for(const o of A)if(o!==u&&o.hp>0)occ.add(o.r*100+o.c);if(S.grass)occ.add(S.grass.r*100+S.grass.c);
  const key=(r,c)=>r*COLS+c,prev=new Map([[key(u.r,u.c),null]]),q=[{r:u.r,c:u.c}];let goal=null,fb=null,fbd=dist(u,t);
  for(let i=0;i<q.length;i++){const n=q[i];
   if(i>0){const dd=dist(n,t);if(dd<=u.range){goal=n;break}if(dd<fbd){fbd=dd;fb=n}}

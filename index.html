@@ -696,8 +696,8 @@ const SUPPORTERS={
   short:'Sniper-Unterstützung mit lila Schüssen. Stirbt nach einem Gegnertreffer.',
   desc:'Taucht <b>5 Sekunden</b> nach Kampfbeginn aus dem hohen Gras auf und greift mit <b>lila Sniper-Attacks</b> an: <b>100 ATK</b>, <b>1,0 Attack Speed</b>, <b>0 % Crit Chance</b>. Es stirbt bereits nach <b>einem Gegner-Angriff</b>, hat dafür aber eine <b>reduzierte Gegner-Aggro-Priorität</b>.'},
  tenacity:{k:'tenacity',topic:'Tenacity',icon:'🛡️',name:'Meltan',id:808,col:'#9fc4e8',t:['Steel'],
-  short:'Zieht 2 Sekunden lang die Gegner-Aggro auf sich (Gegner greifen es von ihrem Platz aus an). Danach verschwindet es mit einer Schockwelle: Alle Gegner verlieren 5 % ihrer Max-HP und werden zu Meltans Feld gezogen.',
-  desc:'Zieht nach <b>5 Sekunden</b> <b>die gesamte Gegner-Aggro</b> für <b>2 Sekunden</b> auf sich. Gegner können es <b>unabhängig von ihrer Reichweite</b> von ihrem Platz aus angreifen. Danach verschwindet es mit einer <b>Schockwelle</b>: Alle gegnerischen Einheiten verlieren <b>5 % ihrer Max-HP</b> und werden <b>sofort zu Meltans Feld gezogen</b>, von wo aus sie normal weiterangreifen.'},
+  short:'Lädt sich 3 Sekunden lang auf (nicht angreifbar). Danach verschwindet es mit einer Schockwelle: Alle Gegner verlieren 10 % ihrer Max-HP und werden zu Meltans Feld gezogen.',
+  desc:'Taucht nach <b>5 Sekunden</b> auf und <b>lädt sich 3 Sekunden lang auf</b>. Dabei kann es nicht angegriffen werden. Danach verschwindet es mit einer <b>Schockwelle</b>: Alle gegnerischen Einheiten verlieren <b>10 % ihrer Max-HP</b> und werden <b>sofort zu Meltans Feld gezogen</b>, von wo aus sie normal weiterangreifen.'},
  utility:{k:'utility',topic:'Utility',icon:'🌿',name:'Bisasam',id:1,col:'#6fe08a',t:['Grass','Poison'],
   short:'Buff-Aura (Radius 2) für 6 s: +30 % Attack Speed & +50 % Mana pro ATK. Zum Schluss Ranken-Stun (3 s) auf die 2 Gegner mit den meisten HP.',
   desc:'Erscheint nach <b>5 Sekunden</b> und bleibt <b>6 Sekunden</b>. Alle deine Einheiten im <b>Radius von 2 Feldern</b> erhalten <b>+30 % Attack Speed</b> und <b>+50 % Mana pro ATK</b>. Zum <b>Ende seiner Anwesenheit</b> (nach 6 Sekunden) kettet es <b>zwei Ranken</b> auf die Gegner mit den meisten HP (oder eine, wenn nur ein Gegner da ist) und <b>betäubt</b> sie für <b>3 Sekunden</b>. Danach verschwindet Bisasam, der Buff endet.'}
@@ -1722,7 +1722,7 @@ function startBattle(){
  S.sel=null;S.speed=1;S.phase='battle';S.canReroll=false;S.rerolls=0;
  const playerUnits=buildPlayer(true);
  B.units=playerUnits.concat(buildEnemy());
- B.fx=[];B.proj=[];B.waves=[];B.barriers=[];B.txt=[];B.fields=[];B.flag={};B.sup=null;B.taunt=null;B.fireDead=0;B.end=0;B.time=0;
+ B.fx=[];B.proj=[];B.waves=[];B.barriers=[];B.txt=[];B.fields=[];B.flag={};B.sup=null;B.fireDead=0;B.end=0;B.time=0;
  B.dps=playerUnits.map(u=>({uid:u.uid,name:u.name,spriteId:u.id,sh:u.sh,star:u.star,t:u.t||[],dmg:0,heal:0,blk:0,casts:0}));
  B.dpsTimer=0;
  B.cnt=typeCounts();
@@ -2184,9 +2184,8 @@ function step(dt){
 
   let t=foes[0],sc0=1e9;
   for(const f of foes){const x=dist(u,f)+(u.team=='e'&&u.berserk<=0?(f.aggroPen||0):0);if(x<sc0){sc0=x;t=f}}
-  if(u.team=='e'&&u.berserk<=0&&B.taunt&&B.taunt.hp>0&&!B.taunt.dead)t=B.taunt;
   const d=dist(u,t);
-  if(d<=u.range||(u.team=='e'&&t===B.taunt&&t.sup==='tenacity')){if(u.cd<=0)hit(u,t,A)}
+  if(d<=u.range){if(u.cd<=0)hit(u,t,A)}
   else if(u.mv<=0&&!u.sup){stepToward(u,t,A);u.mv=CFG.moveDelay}
  }
 
@@ -2245,7 +2244,7 @@ function finish(win){if(S.phase!='battle')return;renderDpsChart();
  S.stats=S.stats||{};
  for(const e of B.dps||[]){if(!unitById(e.uid))continue;const o=S.stats[e.uid]||(S.stats[e.uid]={dmg:0,heal:0,blk:0,casts:0});
   o.dmg+=e.dmg||0;o.heal+=e.heal||0;o.blk+=e.blk||0;o.casts+=e.casts||0}
-S.phase='prep';B.sup=null;B.taunt=null;B.barriers=[];B.fields=[];B.proj=[];B.waves=[];B.fx=[];B.txt=[];const last=S.round>=EN.length;
+S.phase='prep';B.sup=null;B.barriers=[];B.fields=[];B.proj=[];B.waves=[];B.fx=[];B.txt=[];const last=S.round>=EN.length;
  if(win&&last){S.phase='done';clearSave();showVictory();B.units=[];render();return}
  S.gold+=income();tryMerge();
  if(win&&S.round===TOKEN_ROUND){S.tokens=(S.tokens||0)+1;if(!S.teraInfoDone)S.teraInfoOffer=true}
@@ -2692,7 +2691,7 @@ function tipGrass(e){
 function tipSup(u,e){
  const d=SUPPORTERS[u.sup],el=$('tip');if(!d)return;
  let ex='';
- if(u.sup==='tenacity')ex=`<div style="color:#d9c2ff;margin-top:3px">Verbleibende Aggro-Zeit: <b>${Math.max(0,2*(u.lifeFrac??1)).toFixed(1)} s</b></div>`;
+ if(u.sup==='tenacity')ex=`<div style="color:#d9c2ff;margin-top:3px">Schockwelle in <b>${Math.max(0,3*(1-(u.lifeFrac||0))).toFixed(1).replace('.',',')} s</b></div>`;
  else if(u.sup==='utility')ex=`<div style="color:#cde;margin-top:3px">Verschwindet in <b>${Math.max(0,6-(B.sup&&B.sup.age||0)).toFixed(1).replace('.',',')} s</b></div>`;
  else ex=`<div style="color:#cde;margin-top:3px">ATK: <b>100</b> · ASPD: <b>1,0</b> · Crit: <b>0 %</b> · Range: <b>unbegrenzt</b></div>`;
  el.innerHTML=`<div><b style="color:${d.col}">${d.icon} ${d.name}</b> – Supporter (${d.topic})</div><div style="margin:3px 0">${d.t.map(typeBadge).join(' ')}</div><div style="color:#cde">${d.short}</div>${ex}`;
@@ -2712,7 +2711,7 @@ function supSpawn(bs){
   u.aggroPen=5;u.supCol=d.col;u.cd=.2;
  }else if(k==='tenacity'){
   u=mk('p',pos.r,pos.c,d.name,d.id,false,{hp:9999,atk:0,aspd:1,def:0,crit:0,range:0,mg:0,skill:1});
-  u.decoy=true;u.decoyHitsLeft=9999;u.decoyPct=0;u.realHp=true;u.lifeFrac=1;bs.age=0;B.taunt=u;
+  u.decoy=true;u.decoyHitsLeft=9999;u.decoyPct=0;u.realHp=true;u.untarget=true;u.lifeFrac=0;bs.age=0;
  }else{
   u=mk('p',pos.r,pos.c,d.name,d.id,false,{hp:9999,atk:0,aspd:1,def:0,crit:0,range:0,mg:0,skill:1});
   u.decoy=true;u.decoyHitsLeft=9999;u.untarget=true;u.lifeFrac=1;bs.age=0;bs.pulse=0;
@@ -2729,13 +2728,12 @@ function supPoof(u){
  B.waves.push({x:u.x,y:u.y,r:6,maxR:W*.8,col:d?d.col:'#7fe08a',t:.4,maxT:.4,fill:true});
 }
 function meltanBurst(m){
- B.taunt=null;
  supPoof(m);
  B.fx.push({kind:'magwave',x:m.x,y:m.y,t:1.3,maxT:1.3,sd:Math.random()*6});
  B.waves.push({x:m.x,y:m.y,r:6,maxR:W*2.4,col:'#bfe3ff',t:.55,maxT:.55,fill:true});
  for(const e of B.units){
   if(e.team!=='e'||e.decoy||e.untarget||e.hp<=0||e.dead)continue;
-  dealDmg(e,e.max*.05,'#bfe3ff','',null);
+  dealDmg(e,e.max*.10,'#bfe3ff','',null);
  }
  /* Alle überlebenden Gegner werden an Meltans Feld gezogen */
  const pulled=B.units.filter(e=>e.team==='e'&&!e.decoy&&!e.untarget&&e.hp>0&&!e.dead).sort((a,b)=>dist(a,m)-dist(b,m));
@@ -2774,8 +2772,8 @@ function supporterTick(dt){
  if(u.hp>0&&!u.dead)u.popT+=dt;
  if(S.supporter==='tenacity'&&!bs.ended){
   bs.age+=dt;
-  if(bs.age>=2){bs.ended=true;meltanBurst(u);u.dead=1;u.hp=0;return}
-  u.lifeFrac=1-bs.age/2;
+  if(bs.age>=3){bs.ended=true;meltanBurst(u);u.dead=1;u.hp=0;return}
+  u.lifeFrac=bs.age/3;
  }
  if(S.supporter==='utility'&&!bs.ended){
   bs.age+=dt;
@@ -3822,7 +3820,7 @@ function draw(t){ctx.clearRect(0,0,720,514);
   if(u.poisT>0&&!u.decoy)drawPoison(u,x,y,sz,t);
   if(!u.decoy&&(u.vDark||u.vNormal||u.vWater||u.vElectric||u.crowned||u.flyBonus>0||u.vRock||(u.vSteel&&(u.shield||0)-(u.feeSh||0)>.5)))drawAmbient(u,x,y,sz,t);
   const bw=50,by=u.y-46-(sc>1?(sz-96)/2:0);ctx.fillStyle='#000';ctx.fillRect(u.x-bw/2,by,bw,6);
-  ctx.fillStyle=u.team=='p'?'#4d4':'#d44';ctx.fillRect(u.x-bw/2,by,bw*((u.sup==='utility'||u.sup==='tenacity')?Math.max(0,u.lifeFrac??1):Math.max(0,u.hp/u.max)),6);
+  ctx.fillStyle=u.sup==='tenacity'?'#7fd4ff':u.team=='p'?'#4d4':'#d44';ctx.fillRect(u.x-bw/2,by,bw*((u.sup==='utility'||u.sup==='tenacity')?Math.max(0,u.lifeFrac??1):Math.max(0,u.hp/u.max)),6);
   if(u.shield>0){ctx.fillStyle='#9df';ctx.fillRect(u.x-bw/2,by-3,bw*Math.min(1,u.shield/u.max),3)}
   if(!u.decoy&&!u.sup){ctx.fillStyle='#38f';ctx.fillRect(u.x-bw/2,by+7,bw*Math.min(1,u.mana/u.mmax),3)}
   if(u.cls&&CLASSES[u.cls]){

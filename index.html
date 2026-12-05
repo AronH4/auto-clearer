@@ -245,8 +245,8 @@ h4{margin:8px 0 2px;color:#9ab}
 .tut-step{font-size:12px;color:#889}
 
 /* ===== Professor-Wahl, Tera-Info & Gold Rush ===== */
-#profModal,#rushModal,#teraModal,#fieldModal{position:fixed;inset:0;z-index:108;background:rgba(6,8,14,.92);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:12px}
-#profModal.open,#rushModal.open,#teraModal.open,#fieldModal.open{display:flex}
+#profModal,#rushModal,#teraModal,#fieldModal,#supModal{position:fixed;inset:0;z-index:108;background:rgba(6,8,14,.92);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:12px}
+#profModal.open,#rushModal.open,#teraModal.open,#fieldModal.open,#supModal.open{display:flex}
 .pf-box,.rs-box,.tr-box{background:#151924;border:2px solid #5cd6a0;border-radius:14px;max-width:1180px;width:100%;max-height:94vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 40px rgba(92,214,160,.22),0 16px 48px rgba(0,0,0,.7)}
 .tr-box{max-width:560px;border-color:#b07cff;box-shadow:0 0 40px rgba(176,124,255,.25),0 16px 48px rgba(0,0,0,.7)}
 .tr-head{background:linear-gradient(180deg,#231838,#151924);padding:14px 18px 10px;text-align:center;border-bottom:1px solid #482e7a}
@@ -298,6 +298,28 @@ h4{margin:8px 0 2px;color:#9ab}
 #stFlash{position:absolute;left:72%;top:150px;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:radial-gradient(circle,#fff 0%,#ffd6d6 40%,transparent 70%);opacity:0;pointer-events:none}
 .st-star{position:absolute;font-size:22px;color:#ffd700;pointer-events:none;opacity:0}
 #stMsg{text-align:center;padding:12px 16px;color:#dce2f2;font-size:16px;min-height:48px;line-height:1.5}
+
+/* ===== SUPPORTER-EVENT ===== */
+.sup-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:16px;overflow:auto}
+@media(max-width:860px){.sup-grid{grid-template-columns:1fr}}
+.sup-card{--c:#7ef0b8;background:linear-gradient(180deg,#1b2433,#141926);border:2px solid var(--c);border-radius:12px;padding:12px 12px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;transition:transform .14s,box-shadow .14s}
+.sup-card:hover{transform:translateY(-4px);box-shadow:0 0 24px var(--c)}
+.sup-top{font-size:13px;font-weight:bold;letter-spacing:.1em;text-transform:uppercase;color:var(--c);background:rgba(0,0,0,.35);border:1px solid var(--c);border-radius:10px;padding:2px 12px}
+.sup-img{position:relative;width:150px;height:128px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.sup-img img{width:104px;height:104px;image-rendering:pixelated;margin-bottom:12px;animation:supBob 2.2s ease-in-out infinite}
+.sup-img::after{content:'';position:absolute;left:0;right:0;bottom:0;height:46px;background:url('https://www.pokewiki.de/images/c/c1/Hohes_Gras_RSS.png') center bottom/150px 150px no-repeat;image-rendering:pixelated}
+.sup-card:hover .sup-img img{animation-duration:.9s}
+@keyframes supBob{0%,100%{transform:translateY(4px)}50%{transform:translateY(-4px)}}
+.sup-n{font-size:18px;color:#fff}
+.sup-d{font-size:13px;line-height:1.5;color:#cfd8f0;text-align:left}
+#supBar{display:none;margin:0 0 6px;padding:8px 12px;background:linear-gradient(180deg,#14281f,#151924);border:2px solid #5cd6a0;border-radius:10px;box-shadow:0 0 18px rgba(92,214,160,.25);font-size:13px;color:#cde;align-items:center;gap:6px 14px;flex-wrap:wrap}
+#supBar.on{display:flex}
+#supBar .sb-t{font-size:15px;color:#7ef0b8;font-weight:bold;width:100%}
+#supBar .sb-s{flex:1;min-width:220px;line-height:1.45}
+#supBar .sb-b{display:flex;gap:8px}
+#supBar button{padding:6px 12px}
+#supBar #supOk{background:#1f7a4f}
+#supBar #supOk:disabled{opacity:.45;cursor:not-allowed}
 </style></head><body>
 <div id="top">
  <b class="ttl">Auto-Clearer</b>
@@ -312,6 +334,7 @@ h4{margin:8px 0 2px;color:#9ab}
 <div id="main">
  <div id="left"><h4 style="margin-top:0">Typ-Boni</h4><div id="buffs"></div><small style="color:#889">Maus über Typ/Pokémon = Details</small></div>
  <div id="mid">
+  <div id="supBar"><div class="sb-t" id="supBarT"></div><div class="sb-s" id="supBarS"></div><div class="sb-b"><button id="supBack" onclick="supBack()">↩ Anderer Supporter</button><button id="supOk" onclick="supConfirm()" disabled>✔ Hier verstecken</button></div></div>
   <canvas id="cv" width="720" height="514"></canvas>
   <div id="ctrl">
    <div id="btns"><button id="bBattle" onclick="startBattle()">⚔️ Kampf!</button>
@@ -390,6 +413,11 @@ h4{margin:8px 0 2px;color:#9ab}
  <div class="rs-area"><div id="fieldRoll">?</div></div>
  <div id="fieldInfo" class="rs-info"></div>
  <div class="it-foot" id="fieldFoot" style="display:none"><button onclick="closeField()">Feld platzieren ▶</button></div>
+</div></div>
+<!-- SUPPORTER MODAL (Runde 25) -->
+<div id="supModal"><div class="pf-box" style="max-width:1000px">
+ <div class="pf-head"><h2>🌿 Supporter-Event!</h2><small>Wähle einen Supporter, der sich im <b>hohen Gras</b> versteckt. Ab der nächsten Runde taucht er <b>5 Sekunden nach Kampfbeginn</b> auf und hilft dir. Anschließend bestimmst du sein Versteck auf dem Spielfeld.</small></div>
+ <div class="sup-grid" id="supGrid"></div>
 </div></div>
 <!-- GOLD RUSH MODAL (Runde 40) -->
 <div id="rushModal"><div class="rs-box">
@@ -621,6 +649,25 @@ function applyField(u,o){
   case'fog':u.mg*=m;u.abDmg*=m;break;
  }
  u.fieldB=1}
+/* ================= SUPPORTER-EVENT (Runde 25) ================= */
+const SUP_ROUND=25,SUP_SPAWN=5;
+const GRASS_IMG='https://www.pokewiki.de/images/c/c1/Hohes_Gras_RSS.png';
+const SUPPORTERS={
+ strength:{k:'strength',topic:'Strength',icon:'💪',name:'Venicro',id:543,col:'#c07cff',t:['Bug','Poison'],
+  short:'Sniper-Unterstützung mit lila Schüssen. Stirbt nach einem Gegnertreffer.',
+  desc:'Taucht <b>5 Sekunden</b> nach Kampfbeginn aus dem hohen Gras auf und greift mit <b>lila Sniper-Attacks</b> an: <b>100 ATK</b>, <b>1,0 Attack Speed</b>, <b>0 % Crit Chance</b>. Es stirbt bereits nach <b>einem Gegner-Angriff</b>, hat dafür aber eine <b>reduzierte Gegner-Aggro-Priorität</b>.'},
+ tenacity:{k:'tenacity',topic:'Tenacity',icon:'🛡️',name:'Meltan',id:808,col:'#9fc4e8',t:['Steel'],
+  short:'Zieht die Gegner-Aggro auf sich, blockt 5 Angriffe und gibt danach allen Verbündeten +5 DEF.',
+  desc:'Zieht nach <b>5 Sekunden</b> <b>einmalig die gesamte Gegner-Aggro</b> auf sich und blockt wie der Geist-Delegator <b>5 Angriffe</b>. Nach dem letzten Treffer sendet es eine <b>magnetische Schockwelle</b> über das Spielfeld: Alle deine Einheiten erhalten <b>+5 DEF</b> für den Rest der Runde.'},
+ utility:{k:'utility',topic:'Utility',icon:'🌿',name:'Bisasam',id:1,col:'#6fe08a',t:['Grass','Poison'],
+  short:'Buff-Aura (Radius 2): +30 % Attack Speed & +50 % Mana/ATK, danach Ranken-Stun auf die 2 stärksten Gegner.',
+  desc:'Erscheint nach <b>5 Sekunden</b> für <b>10 Sekunden</b>. Alle deine Einheiten im <b>Radius von 2 Feldern</b> erhalten <b>+30 % Attack Speed</b> und <b>+50 % Mana pro ATK</b>. Nach weiteren 5 Sekunden kettet es <b>zwei Ranken</b> auf die Gegner mit den meisten HP (oder eine, wenn nur ein Gegner da ist) und <b>betäubt</b> sie für <b>3 Sekunden</b>.'}
+};
+const SUP_KEYS=Object.keys(SUPPORTERS);
+const grassAt=c=>(S&&S.grass&&c&&S.grass.r==c.r&&S.grass.c==c.c)?S.grass:null;
+const supDef=()=>(S&&S.supporter&&SUPPORTERS[S.supporter])||null;
+const hexA=(h,a)=>{const n=parseInt(h.slice(1),16);return`rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`};
+function supHud(){const d=supDef();return d?` <span title="Supporter: ${d.name} (${d.topic}) – ${d.short.replace(/"/g,'')}" style="cursor:help;margin-left:10px;color:${d.col}">${d.icon} ${d.name} (${d.topic})</span>`:''}
 const TR='https://play.pokemonshowdown.com/sprites/trainers/';
 const PROFS=[
  {k:'eich',name:'Prof. Eich',gen:1,img:TR+'oak.png',em:'🧪',mons:['Pichu','Nebulak','Fukano','Mampfaxo']},
@@ -781,7 +828,22 @@ const TUT_PAGES=[
   • Tera-Typ und Item-Form lassen sich <b>kombinieren</b>: <b>Impi</b> (Mega-Stein) und <b>Pikachu</b> (Dyna-Pilz) können zusätzlich zum Tera-Typ eine neue Form erhalten.</div>`
  },
  {
-  tab:'12. Items (Runde 30)',
+  tab:'12. Supporter-Event (Runde 25)',
+  title:()=>'🌿 Supporter-Event ab Runde 25',
+  html:()=>`<p>Wenn du <b>Runde 25 erfolgreich meisterst</b>, startet das <b>Supporter-Event</b> (einmalig pro Spiel). Ein Supporter versteckt sich ab sofort in <b>hohem Gras</b> auf deinem Spielfeld und hilft dir in <b>jeder weiteren Runde</b>: <b>5 Sekunden</b> nach Kampfbeginn taucht er aus dem Gras auf.</p>
+  <div class="tut-grid">
+   <div class="tut-card"><b class="t-ttl">1. Supporter wählen</b>Entscheide dich für eines von drei Topics: <b>💪 Strength</b> (Venicro), <b>🛡️ Tenacity</b> (Meltan) oder <b>🌿 Utility</b> (Bisasam).</div>
+   <div class="tut-card"><b class="t-ttl">2. Feld wählen</b>Klicke auf ein beliebiges Feld deiner Seite. Nur das <b>Feldeffekt-Feld</b> ist tabu. Vor der Bestätigung kannst du noch den Supporter wechseln. Steht ein Pokémon auf dem Feld, wird es aufs nächste freie Feld verschoben.</div>
+   <div class="tut-card"><b class="t-ttl">3. Hohes Gras</b>Das Feld wird zu <b>hohem Gras</b> und kann <b>nie wieder</b> von einer Einheit belegt werden. Im Kampf zählt ein grüner Ring am Gras die 5 Sekunden herunter, bevor der Supporter auftaucht.</div>
+  </div>
+  <h4 style="margin-top:14px;font-size:15px">🧰 Die 3 Supporter</h4>
+  <div class="tut-grid" style="grid-template-columns:1fr">
+  ${SUP_KEYS.map(k=>{const d=SUPPORTERS[k];return`<div class="tut-card" style="border-color:${d.col}"><b class="t-ttl" style="color:${d.col};font-size:14px"><img src="${url(d.id,false)}" alt="" style="height:38px;vertical-align:middle;image-rendering:pixelated" onerror="this.style.display='none'"> ${d.icon} ${d.topic} – ${d.name}</b>${d.desc}</div>`}).join('')}
+  </div>
+  <div class="tut-note">💡 <b>Tipp:</b> Die Utility-Aura wirkt nur im <b>Radius von 2 Feldern</b> um das Gras. Wähle das Versteck daher in der Nähe deiner wichtigsten Einheiten. Der Supporter zählt <b>nicht</b> zu deinem Platz-Limit und taucht auch in Runden auf, die du wiederholen musst.</div>`
+ },
+ {
+  tab:'13. Items (Runde 30)',
   title:()=>`🎁 Items ab Runde 30`,
   html:()=>`<p>Wenn du <b>Runde 30 erfolgreich meisterst</b>, wartet eine besondere Belohnung: <b>1 Item</b> (einmalig pro Spiel).</p>
   <div class="tut-grid">
@@ -803,7 +865,7 @@ const TUT_PAGES=[
   <div class="tut-note">💡 <b>Tipp:</b> Setze das Item, das du am dringendsten brauchst, auf Prio 1 – so ist die Chance am größten, dass die Slot-Maschine es dir gibt.</div>`
  },
  {
-  tab:'13. Gold Rush (Runde 40)',
+  tab:'14. Gold Rush (Runde 40)',
   title:()=>'💰 Gold Rush ab Runde 40',
   html:()=>`<p>Wenn du <b>Runde 40 erfolgreich meisterst</b>, startet das <b>Gold-Rush-Event</b>: Du hast <b>5 Sekunden</b> Zeit, so schnell wie möglich auf einen Kreis zu tippen. Danach werden deine Klicks gezählt.</p>
   <div class="tut-grid" style="grid-template-columns:1fr 1fr">
@@ -1269,7 +1331,7 @@ function formOf(o){
  return f}
 
 function newGame(){
- S={round:1,gold:CFG.startGold,lives:CFG.lives,units:[],nextId:1,shop:[],phase:'prep',sel:null,speed:1,pool:{},decoyPos:null,crowns:[],tokens:0,teraInfoOffer:false,teraInfoDone:false,item:null,itemOffer:false,itemDone:false,gen:null,profOffer:false,profDone:false,rushOffer:false,rushDone:false,starterOffer:true,starterDone:false,starterOpts:null,stats:{},canReroll:false,rerolls:0,field:null,fieldType:null,fieldOffer:false,fieldDone:false};
+ S={round:1,gold:CFG.startGold,lives:CFG.lives,units:[],nextId:1,shop:[],phase:'prep',sel:null,speed:1,pool:{},decoyPos:null,crowns:[],tokens:0,teraInfoOffer:false,teraInfoDone:false,item:null,itemOffer:false,itemDone:false,gen:null,profOffer:false,profDone:false,rushOffer:false,rushDone:false,starterOffer:true,starterDone:false,starterOpts:null,stats:{},canReroll:false,rerolls:0,field:null,fieldType:null,fieldOffer:false,fieldDone:false,grass:null,supporter:null,supPending:null,supOffer:false,supDone:false};
  SP.forEach((s,i)=>S.pool[i]=CFG.copies[s.c]);
  stRun++;stBusy=false;$('starterModal').classList.remove('open');
  roll();save();render();showPendingEvents();
@@ -1289,6 +1351,12 @@ function migrateItems(){
  S.fieldDone=!!S.field; /* nur mit gesetztem Feld erledigt (repariert auch fehlerhaft gespeicherte Staende) */
  if(S.fieldOffer===undefined)S.fieldOffer=false;
  if(!S.fieldDone&&S.round>FIELD_ROUND)S.fieldOffer=true;
+ if(S.grass===undefined)S.grass=null;
+ if(S.supporter===undefined)S.supporter=null;
+ if(S.supPending===undefined)S.supPending=null;
+ S.supDone=!!(S.grass&&S.supporter);
+ if(S.supOffer===undefined)S.supOffer=false;
+ if(!S.supDone&&S.round>SUP_ROUND)S.supOffer=true;
  if(S.rushDone===undefined)S.rushDone=S.round<=RUSH_ROUND;
  if(!S.rushDone&&S.round>RUSH_ROUND)S.rushOffer=true;
  if(S.item==='leftovers')S.item='candy';
@@ -1307,7 +1375,7 @@ function roll(){S.shop=[];const tier=CFG.odds.find(o=>S.round<=o[0])[1];
   for(const x of cand){w-=x.w;if(w<=0){pick=x.i;break}}
   S.shop.push(pick)}}
 function reroll(){if(!act()||!S.canReroll||(S.rerolls||0)<=0){toast('Reroll ist nur nach einer verlorenen Runde möglich.');return}if(S.gold<CFG.reroll)return;S.gold-=CFG.reroll;S.rerolls--;if(S.rerolls<=0)S.canReroll=false;roll();save();render()}
-function freeHex(){for(let r=4;r<ROWS;r++)for(let c=0;c<COLS;c++)if(!occAt({r,c})&&!fieldAt({r,c})&&!(S.decoyPos&&S.decoyPos.r==r&&S.decoyPos.c==c))return{r,c};return null}
+function freeHex(){for(let r=4;r<ROWS;r++)for(let c=0;c<COLS;c++)if(!occAt({r,c})&&!fieldAt({r,c})&&!grassAt({r,c})&&!(S.decoyPos&&S.decoyPos.r==r&&S.decoyPos.c==c))return{r,c};return null}
 
 function tryMerge(){let again=true;const bat=S.phase=='battle';
  while(again){again=false;
@@ -1364,7 +1432,7 @@ function typeCounts(){const c={},seen=new Map();placed().forEach(u=>{const ts=se
 function ensureSpecials(){
  const cnt=typeCounts();
  if((cnt.Ghost||0)>=2){
-  if(!S.decoyPos||occAt(S.decoyPos)){
+  if(!S.decoyPos||occAt(S.decoyPos)||grassAt(S.decoyPos)){
    const h=freeHex();
    S.decoyPos=h||{r:4,c:4};
   }
@@ -1569,12 +1637,13 @@ function restart(){if(!confirm('Match wirklich neu starten? Der aktuelle Fortsch
 function startBattle(){
  if(S.phase=='done'){newGame();return}
  if(S.phase!='prep'||S.starterOffer||stBusy)return;
+ if(S.supOffer){toast('🌿 Wähle zuerst das Versteck für deinen Supporter!');return}
  if(!placed().length)return;
  ensureSpecials();
  S.sel=null;S.speed=1;S.phase='battle';S.canReroll=false;S.rerolls=0;
  const playerUnits=buildPlayer(true);
  B.units=playerUnits.concat(buildEnemy());
- B.fx=[];B.proj=[];B.waves=[];B.barriers=[];B.txt=[];B.fields=[];B.flag={};B.fireDead=0;B.end=0;B.time=0;
+ B.fx=[];B.proj=[];B.waves=[];B.barriers=[];B.txt=[];B.fields=[];B.flag={};B.sup=null;B.taunt=null;B.fireDead=0;B.end=0;B.time=0;
  B.dps=playerUnits.map(u=>({uid:u.uid,name:u.name,spriteId:u.id,sh:u.sh,star:u.star,t:u.t||[],dmg:0,heal:0,blk:0,casts:0}));
  B.dpsTimer=0;
  B.cnt=typeCounts();
@@ -1637,7 +1706,7 @@ function startBattle(){
  render();
 }
 
-const asp=u=>u.aspd*(1+u.spdBuff)*(1-(u.slowT>0?u.slow:0));
+const asp=u=>u.aspd*(1+u.spdBuff+(u.aura?.3:0))*(1-(u.slowT>0?u.slow:0));
 const effAtk=u=>u.atk*(1-(u.atkDownT>0?u.atkDown:0));
 const say=(t,s,col)=>B.txt.push({x:t.x,y:t.y-32,s,t:.75,col});
 
@@ -1665,6 +1734,7 @@ function dealDmg(t, d, col, pre, attacker){
   B.txt.push({x:t.x,y:t.y-30,s:'🛡 ATK ('+t.decoyHitsLeft+')',t:.65,col:'#d9c2ff'});
   if(t.decoyHitsLeft<=0&&!t.dead){
    t.dead=1;t.hp=0;
+   if(t.sup==='tenacity')meltanBurst(t);
    const killer=(attacker&&attacker.hp>0)?attacker:B.units.find(x=>x.team=='e'&&x.hp>0);
    if(killer&&t.decoyPct>0){
     B.waves.push({x:t.x,y:t.y,r:6,maxR:52,col:'#735797',t:.45,maxT:.45,fill:true});
@@ -1697,6 +1767,7 @@ function dealDmg(t, d, col, pre, attacker){
   }
  }else if(t.hp<=0&&!t.dead){
   t.dead=1;
+  if(t.sup)supPoof(t);
   fireTransfer(t);
   if(t.die)t.die(t,B.units.filter(x=>x.hp>0))
  }
@@ -1876,7 +1947,7 @@ function poisonHit(u,f){
 function hit(u,t,A){
  const reflectAs=reflectPw(u.team,u.r,u.c);
  u.cd=1/(asp(u)*(1+reflectAs));
- u.mana+=u.mg;
+ u.mana+=u.mg*(u.aura?1.5:1);
  u.atkN++;
 
  const cast=(u.mana>=u.mmax);
@@ -1955,13 +2026,14 @@ function hit(u,t,A){
    });
   }else if(cls==='Sniper'){
    /* Sniper: schneller weisser Leuchtstreifen + duenne Nachgluehlinie, Muendungsblitz & Einschlagfunke */
-   B.fx.push({kind:'tracer',x1:u.x,y1:u.y,x2:t.x,y2:t.y,t:.2,maxT:.2});
-   B.waves.push({x:u.x+dx0/len0*18,y:u.y+dy0/len0*18,r:3,maxR:16,col:'#ffffff',t:.12,maxT:.12});
+   const scol=u.supCol||null;
+   B.fx.push({kind:'tracer',x1:u.x,y1:u.y,x2:t.x,y2:t.y,t:.2,maxT:.2,col:scol});
+   B.waves.push({x:u.x+dx0/len0*18,y:u.y+dy0/len0*18,r:3,maxR:16,col:scol||'#ffffff',t:.12,maxT:.12});
    B.proj.push({
     x:u.x,y:u.y,sx:u.x,sy:u.y,tx:t.x,ty:t.y,target:t,
-    t:0,dur:.1,kind:'bolt',r:2.5,team:u.team,
+    t:0,dur:.1,kind:'bolt',r:2.5,team:u.team,bcol:scol,
     onHit:(bx,by)=>{
-     B.fx.push({kind:'spark',x:bx,y:by,t:.2,maxT:.2});
+     B.fx.push({kind:'spark',x:bx,y:by,t:.2,maxT:.2,col:scol});
      applyHit(true);
     }
    });
@@ -1992,6 +2064,7 @@ function step(dt){
  B.dpsTimer=(B.dpsTimer||0)+dt;
  if(B.dpsTimer>=0.25){B.dpsTimer=0;renderDpsChart();}
  if(B.time>=CFG.speedUpAfter&&S.round!==CFG.noSpeedRound&&S.speed<CFG.speedUpTo)S.speed=CFG.speedUpTo;
+ supporterTick(dt);
  const A=B.units.filter(u=>u.hp>0);
 
  for(const u of A){
@@ -2021,14 +2094,16 @@ function step(dt){
   let foes;
   if(u.berserk>0){
    foes=A.filter(f=>f.team==u.team&&f!==u&&!f.decoy&&f.hp>0);
-   if(!foes.length)foes=A.filter(f=>f.team!=u.team&&f.hp>0);
+   if(!foes.length)foes=A.filter(f=>f.team!=u.team&&f.hp>0&&!f.untarget);
   }else{
-   foes=A.filter(f=>f.team!=u.team&&f.hp>0);
+   foes=A.filter(f=>f.team!=u.team&&f.hp>0&&!f.untarget);
   }
   if(!foes.length)continue;
 
-  let t=foes[0],d=1e9;
-  for(const f of foes){const x=dist(u,f);if(x<d){d=x;t=f}}
+  let t=foes[0],sc0=1e9;
+  for(const f of foes){const x=dist(u,f)+(u.team=='e'&&u.berserk<=0?(f.aggroPen||0):0);if(x<sc0){sc0=x;t=f}}
+  if(u.team=='e'&&u.berserk<=0&&B.taunt&&B.taunt.hp>0&&!B.taunt.dead)t=B.taunt;
+  const d=dist(u,t);
   if(d<=u.range){if(u.cd<=0)hit(u,t,A)}
   else if(u.mv<=0){stepToward(u,t,A);u.mv=CFG.moveDelay}
  }
@@ -2050,7 +2125,7 @@ function step(dt){
  B.fx.forEach(f=>f.t-=dt);B.fx=B.fx.filter(f=>f.t>0);
  B.txt.forEach(f=>{f.t-=dt;f.y-=dt*25});B.txt=B.txt.filter(f=>f.t>0);
 
- const pl=B.units.some(u=>u.team=='p'&&!u.decoy&&u.hp>0),en=B.units.some(u=>u.team=='e'&&u.hp>0);
+ const pl=B.units.some(u=>u.team=='p'&&!u.decoy&&!u.sup&&u.hp>0),en=B.units.some(u=>u.team=='e'&&u.hp>0);
  if(B.time>120){finish(false);return}
  if(!pl||!en){B.end+=dt;if(B.end>1.2)finish(pl)}
 }
@@ -2088,7 +2163,7 @@ function finish(win){if(S.phase!='battle')return;renderDpsChart();
  S.stats=S.stats||{};
  for(const e of B.dps||[]){if(!unitById(e.uid))continue;const o=S.stats[e.uid]||(S.stats[e.uid]={dmg:0,heal:0,blk:0,casts:0});
   o.dmg+=e.dmg||0;o.heal+=e.heal||0;o.blk+=e.blk||0;o.casts+=e.casts||0}
-S.phase='prep';B.barriers=[];B.fields=[];B.proj=[];B.waves=[];B.fx=[];B.txt=[];const last=S.round>=EN.length;
+S.phase='prep';B.sup=null;B.taunt=null;B.barriers=[];B.fields=[];B.proj=[];B.waves=[];B.fx=[];B.txt=[];const last=S.round>=EN.length;
  if(win&&last){S.phase='done';clearSave();showVictory();B.units=[];render();return}
  S.gold+=income();tryMerge();
  if(win&&S.round===TOKEN_ROUND){S.tokens=(S.tokens||0)+1;if(!S.teraInfoDone)S.teraInfoOffer=true}
@@ -2096,6 +2171,7 @@ S.phase='prep';B.barriers=[];B.fields=[];B.proj=[];B.waves=[];B.fx=[];B.txt=[];c
  if(win&&S.round===PROF_ROUND&&!S.profDone)S.profOffer=true;
  if(win&&S.round===RUSH_ROUND&&!S.rushDone)S.rushOffer=true;
  if(win&&S.round===FIELD_ROUND&&!S.fieldDone)S.fieldOffer=true;
+ if(win&&S.round===SUP_ROUND&&!S.supDone)S.supOffer=true;
  if(win)S.round++;
  else{S.lives--;if(S.lives<=0){S.phase='done';clearSave();render();return}}
  S.canReroll=!win;S.rerolls=win?0:REROLL_MAX;
@@ -2103,9 +2179,12 @@ S.phase='prep';B.barriers=[];B.fields=[];B.proj=[];B.waves=[];B.fx=[];B.txt=[];c
  roll();save();render();showPendingEvents()}
 
 /* ================= EINGABE (Klick + Drag & Drop) ================= */
-function cellAt(cx,cy){const cv=$('cv'),b=cv.getBoundingClientRect(),mx=(cx-b.left)*cv.width/b.width,my=(cy-b.top)*cv.height/b.height;
+function cellAt(cx,cy){return cellAtRaw(cx,cy,true)}
+function cellAtRaw(cx,cy,skipGrass){const cv=$('cv'),b=cv.getBoundingClientRect(),mx=(cx-b.left)*cv.width/b.width,my=(cy-b.top)*cv.height/b.height;
  let hr=-1,hc=-1,bd=R;for(let r=4;r<ROWS;r++)for(let c=0;c<COLS;c++){const[x,y]=px(r,c),d=Math.hypot(x-mx,y-my);if(d<bd){bd=d;hr=r;hc=c}}
- return hr<0?null:{r:hr,c:hc}}
+ if(hr<0)return null;
+ if(skipGrass&&grassAt({r:hr,c:hc}))return null; /* Hohes Gras ist nicht anklickbar/belegbar */
+ return{r:hr,c:hc}}
 const occAt=c=>placed().find(u=>u.pos.r==c.r&&u.pos.c==c.c);
 
 function moveTo(id,tgt){const o=unitById(id);if(!o)return;const bat=S.phase=='battle';
@@ -2350,6 +2429,7 @@ function showPendingEvents(){
  if(!S)return;
  if(S.starterOffer)showStartScreen();
  else if(S.teraInfoOffer)showTeraInfo();
+ else if(S.supOffer)showSupOffer();
  else if(S.itemOffer)showItemOffer();
  else if(S.profOffer)showProfOffer();
  else if(S.fieldOffer)showFieldOffer();
@@ -2404,7 +2484,7 @@ function showFieldOffer(){
 function closeField(){
  if(!S||(!S.fieldOffer&&!S.fieldType))return;
  const key=S.fieldType,ft=FIELD_TYPES[key];if(!ft)return;
- const all=[];for(let r=4;r<ROWS;r++)for(let c=0;c<COLS;c++)if(!(S.decoyPos&&S.decoyPos.r==r&&S.decoyPos.c==c))all.push({r,c});
+ const all=[];for(let r=4;r<ROWS;r++)for(let c=0;c<COLS;c++)if(!(S.decoyPos&&S.decoyPos.r==r&&S.decoyPos.c==c)&&!grassAt({r,c}))all.push({r,c});
  const h=all[Math.floor(Math.random()*all.length)];
  const o=occAt(h);
  if(o&&SP[o.sp].cls!==ft.cls){
@@ -2418,6 +2498,174 @@ function closeField(){
  fRun++;$('fieldModal').classList.remove('open');
  toast(ft.icon+' '+ft.name+': Das Feld ist nun für '+ft.cls+' reserviert ('+ft.bonus+')');
  render();showPendingEvents();
+}
+/* ===== Supporter-Event (Runde 25) ===== */
+let SUP_SEL=null,SUP_HOV=null,GRASS_POP=0,tipG=0;
+const supPicking=()=>!!S&&!!S.supOffer&&!!S.supPending&&!!SUPPORTERS[S.supPending];
+function showSupOffer(){
+ if(supPicking()){startSupPick();return}
+ $('supGrid').innerHTML=SUP_KEYS.map(k=>{const d=SUPPORTERS[k];
+  return`<div class="sup-card" style="--c:${d.col}" onclick="pickSupporter('${k}')">
+   <span class="sup-top">${d.icon} ${d.topic}</span>
+   <div class="sup-img"><img src="${url(d.id,false)}" alt="" onerror="this.style.opacity=.2"></div>
+   <b class="sup-n">${d.name}</b>
+   <div class="tys">${d.t.map(typeIcon).join('')}</div>
+   <div class="sup-d">${d.desc}</div></div>`}).join('');
+ $('supModal').classList.add('open');
+}
+function pickSupporter(k){
+ if(!S||!S.supOffer||!SUPPORTERS[k])return;
+ S.supPending=k;save();$('supModal').classList.remove('open');startSupPick();
+}
+function startSupPick(){
+ if(!SUPPORTERS[S.supPending])return;
+ const bar=$('supBar');
+ if(!bar.classList.contains('on')){SUP_SEL=null;SUP_HOV=null}
+ bar.classList.add('on');updateSupBar();render();
+ try{bar.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}
+}
+function updateSupBar(){
+ const d=SUPPORTERS[S.supPending];if(!d)return;
+ $('supBarT').innerHTML=`🌿 Wähle das Versteck für <b style="color:${d.col}">${d.name}</b> (${d.topic})`;
+ let t;
+ if(!SUP_SEL)t='Klicke auf ein Feld deiner Seite (untere 4 Reihen). Das <b>Feldeffekt-Feld</b> ist tabu. Das gewählte Feld wird <b>dauerhaft zu hohem Gras</b> und kann nie wieder von Einheiten belegt werden.';
+ else{const o=occAt(SUP_SEL);t=`Feld ausgewählt${o?` – <b>${SP[o.sp].n[o.star-1]}</b> steht dort und wird auf das nächste freie Feld verschoben`:''}. Klicke ein anderes Feld, um zu wechseln, oder bestätige.`}
+ $('supBarS').innerHTML=t;$('supOk').disabled=!SUP_SEL;
+}
+function supBoardClick(e){
+ const c=cellAtRaw(e.clientX,e.clientY,false);if(!c)return;
+ if(S.field&&S.field.r==c.r&&S.field.c==c.c){toast('🚫 Das Feldeffekt-Feld kann nicht gewählt werden.');return}
+ SUP_SEL=c;updateSupBar();
+}
+function supBack(){
+ if(!S)return;
+ S.supPending=null;save();SUP_SEL=null;SUP_HOV=null;
+ $('supBar').classList.remove('on');render();showSupOffer();
+}
+function supConfirm(){
+ if(!supPicking()||!SUP_SEL)return;
+ const h={r:SUP_SEL.r,c:SUP_SEL.c},d=SUPPORTERS[S.supPending];
+ if(S.field&&S.field.r==h.r&&S.field.c==h.c)return;
+ const o=occAt(h);
+ if(o){
+  /* Einheit auf das nächste freie, erlaubte Feld verschieben (sonst Bank) */
+  let best=null,bd=1e9;
+  for(let r=4;r<ROWS;r++)for(let c=0;c<COLS;c++){
+   const cc={r,c};
+   if((r==h.r&&c==h.c)||occAt(cc)||(S.decoyPos&&S.decoyPos.r==r&&S.decoyPos.c==c)||!fieldOk(o,cc))continue;
+   const dd=dist(cc,h);if(dd<bd){bd=dd;best=cc}
+  }
+  if(best){o.pos=best;o.slot=null}
+  else{o.pos=null;o.slot=freeSlot();dropCrown(o.id)}
+ }
+ S.grass=h;S.supporter=S.supPending;S.supPending=null;S.supOffer=false;S.supDone=true;save();
+ SUP_SEL=null;SUP_HOV=null;GRASS_POP=performance.now();
+ $('supBar').classList.remove('on');
+ toast(`🌿 ${d.name} (${d.topic}) versteckt sich im hohen Gras – ab der nächsten Runde taucht er ${SUP_SPAWN} Sekunden nach Kampfbeginn auf!`);
+ render();showPendingEvents();
+}
+$('cv').addEventListener('mousemove',e=>{if(supPicking())SUP_HOV=cellAtRaw(e.clientX,e.clientY,false)});
+$('cv').addEventListener('mouseleave',()=>{SUP_HOV=null});
+function overGrass(e){
+ if(!S||!S.grass)return false;
+ const cv=$('cv'),b=cv.getBoundingClientRect(),mx=(e.clientX-b.left)*cv.width/b.width,my=(e.clientY-b.top)*cv.height/b.height,[gx,gy]=px(S.grass.r,S.grass.c);
+ return Math.hypot(gx-mx,gy-my)<R-4}
+function tipGrass(e){
+ const d=supDef();if(!d)return;
+ const el=$('tip');
+ el.innerHTML=`<div><b>🌿 Hohes Gras</b> – Versteck von <b style="color:${d.col}">${d.name}</b> (${d.icon} ${d.topic})</div><div style="color:#cde;margin-top:3px">${d.short}</div><div style="color:#9ab;margin-top:3px">Dieses Feld kann nicht mehr von Einheiten betreten werden.</div>`;
+ el.style.display='block';tipMove(e)}
+function tipSup(u,e){
+ const d=SUPPORTERS[u.sup],el=$('tip');if(!d)return;
+ let ex='';
+ if(u.sup==='tenacity')ex=`<div style="color:#d9c2ff;margin-top:3px">Verbleibende Blocks: <b>${u.decoyHitsLeft}</b></div>`;
+ else if(u.sup==='utility')ex=`<div style="color:#cde;margin-top:3px">Verschwindet in <b>${Math.max(0,10-(B.sup&&B.sup.age||0)).toFixed(1).replace('.',',')} s</b></div>`;
+ else ex=`<div style="color:#cde;margin-top:3px">ATK: <b>100</b> · ASPD: <b>1,0</b> · Crit: <b>0 %</b> · Range: <b>5</b></div>`;
+ el.innerHTML=`<div><b style="color:${d.col}">${d.icon} ${d.name}</b> – Supporter (${d.topic})</div><div style="margin:3px 0">${d.t.map(typeBadge).join(' ')}</div><div style="color:#cde">${d.short}</div>${ex}`;
+ el.style.display='block';tipMove(e)}
+
+/* ----- Kampf: Supporter taucht auf ----- */
+function supCellFree(g){
+ const occ=new Set(B.units.filter(o=>o.hp>0).map(o=>o.r*100+o.c));
+ if(!occ.has(g.r*100+g.c))return{r:g.r,c:g.c};
+ const cells=[];for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)if(!occ.has(r*100+c))cells.push({r,c});
+ cells.sort((a,b)=>dist(a,g)-dist(b,g));return cells[0]||{r:g.r,c:g.c}}
+function supSpawn(bs){
+ const k=S.supporter,d=SUPPORTERS[k],g=S.grass,[gx,gy]=px(g.r,g.c),pos=supCellFree(g);
+ let u;
+ if(k==='strength'){
+  u=mk('p',pos.r,pos.c,d.name,d.id,false,{hp:1,atk:100,aspd:1.0,def:0,crit:0,range:5,mg:0,mmax:1e9,cls:'Sniper',skill:1});
+  u.aggroPen=5;u.supCol=d.col;u.cd=.2;
+ }else if(k==='tenacity'){
+  u=mk('p',pos.r,pos.c,d.name,d.id,false,{hp:5,atk:0,aspd:1,def:0,crit:0,range:0,mg:0,skill:1});
+  u.decoy=true;u.decoyHitsLeft=5;u.decoyPct=0;B.taunt=u;
+ }else{
+  u=mk('p',pos.r,pos.c,d.name,d.id,false,{hp:9999,atk:0,aspd:1,def:0,crit:0,range:0,mg:0,skill:1});
+  u.decoy=true;u.decoyHitsLeft=9999;u.untarget=true;u.lifeFrac=1;bs.age=0;bs.pulse=0;
+ }
+ u.sup=k;u.popT=0;u.t=d.t.slice();u.x=gx;u.y=gy;
+ B.units.push(u);bs.unit=u;bs.spawned=true;
+ B.fx.push({kind:'grassleaf',x:gx,y:gy+8,t:1.1,maxT:1.1,sd:Math.random()*6,big:1});
+ B.waves.push({x:gx,y:gy,r:6,maxR:W*1.1,col:d.col,t:.5,maxT:.5,fill:true});
+ B.txt.push({x:gx,y:gy-44,s:(k==='tenacity'?'🧲 Aggro!':d.icon+' '+d.name+'!'),t:1.2,col:d.col});
+}
+function supPoof(u){
+ const d=SUPPORTERS[u.sup];
+ B.fx.push({kind:'grassleaf',x:u.x,y:u.y+8,t:.9,maxT:.9,sd:Math.random()*6,big:1});
+ B.waves.push({x:u.x,y:u.y,r:6,maxR:W*.8,col:d?d.col:'#7fe08a',t:.4,maxT:.4,fill:true});
+}
+function meltanBurst(m){
+ B.taunt=null;
+ supPoof(m);
+ B.fx.push({kind:'magwave',x:m.x,y:m.y,t:1.3,maxT:1.3,sd:Math.random()*6});
+ B.waves.push({x:m.x,y:m.y,r:6,maxR:W*2.4,col:'#bfe3ff',t:.55,maxT:.55,fill:true});
+ B.txt.push({x:m.x,y:m.y-48,s:'🧲 Schockwelle!',t:1.3,col:'#bfe3ff'});
+ for(const u of B.units){
+  if(u.team!=='p'||u.decoy||u.hp<=0)continue;
+  u.def+=5;u.magDef=(u.magDef||0)+5;
+  const dl=Math.min(.7,dist(u,m)*.1);
+  B.fx.push({kind:'magaura',x:u.x,y:u.y,ref:u,dl,t:1.5+dl,maxT:1.5+dl});
+  B.txt.push({x:u.x,y:u.y-44,s:'🧲 +5 DEF',t:1.2,col:'#8fd0ff'});
+ }
+}
+function supporterTick(dt){
+ if(!S||!S.supporter||!S.grass||S.phase!=='battle'||!SUPPORTERS[S.supporter])return;
+ const bs=B.sup||(B.sup={spawned:false,leaf:0});
+ if(!bs.spawned){
+  if(B.end>0)return;
+  if(B.time>=SUP_SPAWN){supSpawn(bs);return}
+  if(B.time>=3){bs.leaf-=dt;if(bs.leaf<=0){bs.leaf=.3;const[gx,gy]=px(S.grass.r,S.grass.c);B.fx.push({kind:'grassleaf',x:gx,y:gy+8,t:.8,maxT:.8,sd:Math.random()*6})}}
+  return;
+ }
+ const u=bs.unit;if(!u)return;
+ if(u.hp>0&&!u.dead)u.popT+=dt;
+ if(S.supporter==='utility'&&!bs.ended){
+  bs.age+=dt;
+  if(bs.age>=10||u.dead){
+   bs.ended=true;
+   for(const a of B.units)a.aura=0;
+   supPoof(u);u.dead=1;u.hp=0;
+   return;
+  }
+  u.lifeFrac=1-bs.age/10;
+  for(const a of B.units)if(a.team==='p'&&!a.decoy&&a.hp>0)a.aura=dist(a,u)<=2?1:0;
+  bs.pulse-=dt;
+  if(bs.pulse<=0){bs.pulse=1.3;
+   B.waves.push({x:u.x,y:u.y,r:6,maxR:W*2.4,col:'#7fe08a',t:.9,maxT:.9});
+   B.fx.push({kind:'grassleaf',x:u.x+(Math.random()-.5)*W*2.4,y:u.y+8,t:.9,maxT:.9,sd:Math.random()*6})}
+  if(bs.age>=5&&!bs.vined){
+   bs.vined=true;
+   const tg=B.units.filter(e=>e.team==='e'&&e.hp>0&&!e.decoy).sort((a,b)=>b.hp-a.hp).slice(0,2);
+   tg.forEach((e,i)=>{
+    e.stun=Math.max(e.stun,3);
+    B.fx.push({kind:'vine',x1:u.x,y1:u.y-12,x:e.x,y:e.y,ref:e,t:.75,maxT:.75,sd:Math.random()*6+i*3});
+    B.fx.push({kind:'vinewrap',x:e.x,y:e.y,ref:e,t:3,maxT:3,sd:Math.random()*6+i});
+    B.waves.push({x:e.x,y:e.y,r:6,maxR:W*.9,col:'#4cc35a',t:.4,maxT:.4,fill:true});
+    B.txt.push({x:e.x,y:e.y-44,s:'🌿 Stun 3s',t:1.1,col:'#7fe08a'});
+   });
+   if(tg.length)say(u,'🌿 Ranken!','#7fe08a');
+  }
+ }
 }
 let rush={t:0,n:0,run:false,tm:null,end:0};
 function rushReward(n){return n>=40?50:n>=37?40:n>=35?30:10}
@@ -2488,6 +2736,7 @@ window.addEventListener('keydown',e=>{
 });
 
 $('cv').addEventListener('pointerdown',e=>{
+ if(supPicking()){e.preventDefault();supBoardClick(e);return}
  if(S.phase!='prep')return;e.preventDefault();
  const c=cellAt(e.clientX,e.clientY);
  if(c&&S.decoyPos&&S.decoyPos.r==c.r&&S.decoyPos.c==c.c&&(typeCounts().Ghost||0)>=2){
@@ -2616,6 +2865,7 @@ function liveBlock(c,o){
  return h;
 }
 function showUnitTip(u,e){
+ if(u.sup){tipSup(u,e);return}
  const o=(u.team=='p'&&u.uid!=null)?unitById(u.uid):null;
  if(o){
   tipPoke(o.sp,o.star,e,o.xt,o.item);
@@ -2653,7 +2903,8 @@ $('cv').addEventListener('mousemove',e=>{
  lastTipEv=e;
  if(typeof D!=='undefined'&&D&&D.moved)return;
  const u=unitAtPoint(e.clientX,e.clientY);
- if(!u){if(tipU)tipHide();return}
+ if(!u){if(!supPicking()&&overGrass(e)){tipG=1;tipU=null;tipGrass(e);return}if(tipU||tipG){tipG=0;tipHide()}return}
+ tipG=0;
  if(u!==tipU){
   tipU=u;
   showUnitTip(u,e);
@@ -2670,7 +2921,7 @@ function slotInfo(){const T=CFG.slotAfter.find(t=>t>=S.round),b=limitFor(S.round
 function render(){if(!S)return;tipHide();ensureSpecials();const pl=placed().length;
  try{PREP_FIGHT=S.phase==='prep'?buildPlayer(true).filter(u=>u.fight>0&&!u.decoy).map(u=>({r:u.r,c:u.c})):[]}catch(e){PREP_FIGHT=[]}
  $('tr').innerHTML=`Runde <b>${S.round}/${EN.length}</b>`;
- {const g=genActive();$('tl').innerHTML=`❤️ <b>${S.lives}</b>`+(g?` <span title="Generational Run: Alle Pokémon der Generation ${g.gen} (${g.mons.join(', ')}) erhalten +5 % auf alle Stats" style="cursor:help;margin-left:10px;color:#7ef0b8">🎓 ${g.name} · Gen ${g.gen} (+5 % Stats)</span>`:'')}
+ {const g=genActive();$('tl').innerHTML=`❤️ <b>${S.lives}</b>`+(g?` <span title="Generational Run: Alle Pokémon der Generation ${g.gen} (${g.mons.join(', ')}) erhalten +5 % auf alle Stats" style="cursor:help;margin-left:10px;color:#7ef0b8">🎓 ${g.name} · Gen ${g.gen} (+5 % Stats)</span>`:'')+supHud()}
  $('tn').innerHTML=S.phase=='done'?(S.lives<=0?'💀 <b>Game Over</b>':'🏆 <b>Gewonnen!</b> <button onclick="renderVictory();$(\'vicModal\').classList.add(\'open\')" style="padding:2px 8px;font-size:12px">Ergebnis</button>'):`Nächster Gegner: <b>${ROUND_LABEL[S.round]||EN[Math.min(S.round,EN.length)-1].map(e=>e.name).join(', ')}</b>`;
  $('gold').innerHTML=`💰 <b>${S.gold}</b> (+${income()} nächste Runde)`;
  $('plc').innerHTML=`Verfügbar: <b>${pl}/${limit()}</b>`;$('plc').title=slotInfo();$('plc').style.color=(S.phase=='prep'&&pl<limit())?'#ff5555':'';
@@ -3180,6 +3431,136 @@ function drawFightArea(cells,t,k){
  ctx.shadowColor='rgba(255,120,60,.9)';ctx.shadowBlur=(6+6*pul)*k;
  ctx.setLineDash([9,6]);ctx.lineDashOffset=-t/55;ctx.strokeStyle='rgba(255,170,120,'+((.62+.30*pul)*k)+')';ctx.lineWidth=2.4;ctx.stroke();
  ctx.restore()}
+/* ================= SUPPORTER: HOHES GRAS & EFFEKTE ================= */
+const easeOutBack=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function leafShape(x,y,s,ang,col){
+ ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.fillStyle=col;
+ ctx.beginPath();ctx.moveTo(0,-s);ctx.quadraticCurveTo(s*.85,-s*.1,0,s);ctx.quadraticCurveTo(-s*.85,-s*.1,0,-s);ctx.fill();
+ ctx.strokeStyle='rgba(0,40,10,.45)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,-s*.8);ctx.lineTo(0,s*.8);ctx.stroke();
+ ctx.restore()}
+function drawGrassSprite(x,y,sway,alpha,lowerOnly,pk){
+ const im=imgOf(GRASS_IMG,false),ok=im.complete&&im.naturalWidth&&!im.bad;
+ ctx.save();ctx.globalAlpha=alpha;
+ hexPath(x,y,(R-2)*pk);ctx.clip();
+ if(lowerOnly){ctx.beginPath();ctx.rect(x-60,y+6,120,60);ctx.clip()}
+ else{const g=ctx.createLinearGradient(x,y-R,x,y+R);g.addColorStop(0,'#2f7a3a');g.addColorStop(1,'#1d5a2a');ctx.fillStyle=g;ctx.fillRect(x-R,y-R,2*R,2*R)}
+ if(ok){const sz=(R-2)*2.3*pk;ctx.imageSmoothingEnabled=false;ctx.drawImage(im,x-sz/2+sway,y-sz/2+3,sz,sz)}
+ else{
+  ctx.lineCap='round';
+  for(let i=0;i<13;i++){const bx=x-R*.8+i*(R*1.6/12),h=R*(.55+.5*(((i*37)%7)/7)),lean=(i%3-1)*7+sway*1.5;
+   ctx.strokeStyle=i%2?'#3fae4e':'#6fd878';ctx.lineWidth=4;
+   ctx.beginPath();ctx.moveTo(bx,y+R*.7);ctx.quadraticCurveTo(bx+lean*.5,y+R*.7-h*.6,bx+lean,y+R*.7-h);ctx.stroke()}
+ }
+ ctx.restore()}
+function drawGrassBlades(x,y,t,amp,alpha){
+ ctx.save();ctx.globalAlpha=alpha;ctx.lineCap='round';
+ for(let i=0;i<9;i++){
+  const bx=x-R*.62+i*(R*1.24/8),sw=Math.sin(t/(170+i*13)+i*1.7)*(2+amp*5),h=11+((i*5)%4)*3;
+  ctx.strokeStyle=i%2?'#4cc35a':'#8be08f';ctx.lineWidth=2.4;
+  ctx.beginPath();ctx.moveTo(bx,y+R*.62);ctx.quadraticCurveTo(bx+sw*.4,y+R*.62-h*.6,bx+sw,y+R*.62-h);ctx.stroke()}
+ ctx.restore()}
+function drawGrassTile(t){
+ const g=S.grass;if(!g)return;const[x,y]=px(g.r,g.c);
+ const bs=B.sup,battle=S.phase==='battle',wait=battle&&!(bs&&bs.spawned),warn=wait?Math.max(0,Math.min(1,(B.time-3)/2)):0;
+ let pk=1,pa=-1;
+ if(GRASS_POP){pa=(performance.now()-GRASS_POP)/700;if(pa>=1){GRASS_POP=0;pa=-1}else pk=Math.max(.2,easeOutBack(Math.min(1,pa/.7)))}
+ const sw=Math.sin(t/(wait&&warn>0?55:420)+g.c)*(1.4+warn*5);
+ drawGrassSprite(x,y,sw,1,false,pk);
+ ctx.save();hexPath(x,y,R-2);ctx.strokeStyle='rgba(130,235,140,.85)';ctx.lineWidth=2.5;ctx.stroke();ctx.restore();
+ if(!(battle&&bs&&bs.spawned))drawGrassBlades(x,y,t,warn,.9);
+ if(wait&&B.time<SUP_SPAWN){
+  ctx.save();ctx.lineWidth=4;ctx.lineCap='round';ctx.strokeStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.arc(x,y,R-9,0,Math.PI*2);ctx.stroke();
+  ctx.strokeStyle='#b8ffb0';ctx.shadowColor='#5fe06a';ctx.shadowBlur=8;ctx.beginPath();ctx.arc(x,y,R-9,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,B.time/SUP_SPAWN));ctx.stroke();ctx.restore()}
+ if(pa>=0){
+  ctx.save();ctx.globalAlpha=Math.max(0,1-pa);ctx.strokeStyle='#9bf0a6';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x,y,10+pa*60,0,Math.PI*2);ctx.stroke();
+  for(let i=0;i<8;i++){const a=i*Math.PI/4+.4,d=14+pa*48;leafShape(x+Math.cos(a)*d,y+Math.sin(a)*d-pa*14,5,a+pa*6,i%2?'#5fd16b':'#9be28a')}
+  ctx.restore()}
+}
+function drawGrassFront(t){
+ const g=S.grass;if(!g||S.phase!=='battle')return;const[x,y]=px(g.r,g.c);
+ if(!B.units.some(u=>u.sup&&u.hp>0&&Math.hypot(u.x-x,u.y-y)<R+6))return;
+ drawGrassSprite(x,y,Math.sin(t/300+g.c)*1.4,1,true,1);
+ drawGrassBlades(x,y,t,.4,1);
+}
+function drawSupPick(t){
+ const pul=.5+.5*Math.sin(t/260);
+ for(let r=4;r<ROWS;r++)for(let c=0;c<COLS;c++){
+  const[x,y]=px(r,c),isF=S.field&&S.field.r==r&&S.field.c==c;
+  ctx.save();
+  if(isF){
+   hexPath(x,y,R-3);ctx.fillStyle='rgba(20,20,30,.6)';ctx.fill();ctx.strokeStyle='rgba(255,90,90,.85)';ctx.lineWidth=2;ctx.stroke();
+   ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-12,y-12);ctx.lineTo(x+12,y+12);ctx.moveTo(x+12,y-12);ctx.lineTo(x-12,y+12);ctx.stroke();
+  }else{
+   hexPath(x,y,R-3);ctx.fillStyle='rgba(90,230,130,'+(.07+.06*pul)+')';ctx.fill();
+   ctx.strokeStyle='rgba(120,240,150,'+(.35+.3*pul)+')';ctx.lineWidth=1.5;ctx.setLineDash([5,4]);ctx.lineDashOffset=-t/60;ctx.stroke();
+  }
+  ctx.restore()}
+ const hv=SUP_HOV,sl=SUP_SEL;
+ if(hv&&!(S.field&&S.field.r==hv.r&&S.field.c==hv.c)&&!(sl&&sl.r==hv.r&&sl.c==hv.c)){
+  const[x,y]=px(hv.r,hv.c);drawGrassSprite(x,y,Math.sin(t/200)*2,.6,false,1);
+  ctx.save();hexPath(x,y,R-3);ctx.strokeStyle='rgba(190,255,200,.95)';ctx.lineWidth=2.5;ctx.stroke();ctx.restore()}
+ if(sl){
+  const[x,y]=px(sl.r,sl.c);drawGrassSprite(x,y,Math.sin(t/160)*3,1,false,1);drawGrassBlades(x,y,t,.6,1);
+  ctx.save();hexPath(x,y,R-2);ctx.strokeStyle='#ffe066';ctx.lineWidth=3.5;ctx.shadowColor='#ffe066';ctx.shadowBlur=10;ctx.stroke();ctx.restore()}
+}
+function drawGrassLeafFx(f){
+ const p=1-Math.max(0,f.t/f.maxT),n=f.big?14:5,cols=['#5fd16b','#2f9e44','#9be28a','#c6f0a8'];
+ ctx.save();ctx.shadowBlur=0;
+ for(let i=0;i<n;i++){
+  const a=f.sd+i*2.399,spread=(10+p*(f.big?46:20))*(i%2?1:-1)*.9+Math.cos(a*1.7)*6*p;
+  const lx=f.x+Math.sin(a)*spread,ly=f.y-p*(26+(i%4)*9)*(f.big?1.5:1)+p*p*(f.big?26:10);
+  ctx.globalAlpha=Math.max(0,1-p*p);
+  leafShape(lx,ly,f.big?6:4.5,a+p*(5+i%3),cols[i%4]);
+ }
+ ctx.restore()}
+function drawVineFx(f){
+ const p=1-Math.max(0,f.t/f.maxT),r=(f.ref&&f.ref.hp>0)?f.ref:null,tx=r?r.x:f.x,ty=(r?r.y:f.y)-8;
+ const g=Math.min(1,p/.5),al=p<.7?1:Math.max(0,(1-p)/.3);
+ const dx=tx-f.x1,dy=ty-f.y1,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,N=24,pts=[];
+ for(let i=0;i<=N;i++){const s=i/N*g,env=Math.sin(Math.min(1,s)*Math.PI)*.9+.1,w=Math.sin(s*Math.PI*3.2+f.sd+p*6)*20*env;pts.push([f.x1+dx*s+nx*w,f.y1+dy*s+ny*w])}
+ ctx.save();ctx.globalAlpha=al;ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor='#3fd05a';ctx.shadowBlur=8;
+ for(const[w,c]of[[7.5,'#0f3a1a'],[5,'#2f9e44'],[2,'#a8f0a0']]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.stroke()}
+ ctx.shadowBlur=0;
+ const ang=Math.atan2(dy,dx);
+ for(let i=4;i<pts.length;i+=4){const q=pts[i];leafShape(q[0],q[1],5,ang+((i/4)%2?1.1:-1.1),'#6fd878')}
+ const tp=pts[pts.length-1];leafShape(tp[0],tp[1],8,ang+Math.PI/2,'#9be28a');
+ ctx.restore()}
+function drawVineWrapFx(f){
+ const r=f.ref;if(!r||r.hp<=0)return;
+ const p=1-Math.max(0,f.t/f.maxT),gr=Math.min(1,p/.12),al=Math.max(0,Math.min(1,(1-p)/.1));
+ const cx=r.x,cy=r.y-4;
+ ctx.save();ctx.globalAlpha=al;ctx.lineCap='round';ctx.lineJoin='round';
+ for(let k=0;k<2;k++){
+  const pts=[],M=30;
+  for(let i=0;i<=M*gr;i++){const s=i/M,a=s*Math.PI*4+k*Math.PI+f.sd+p*1.4;pts.push([cx+Math.cos(a)*(22-s*3),cy+22-s*48,Math.sin(a)])}
+  if(pts.length<2)continue;
+  for(const[w,c]of[[6,'#0f3a1a'],[3.6,'#2f9e44'],[1.4,'#a8f0a0']]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.stroke()}
+  for(let i=3;i<pts.length;i+=6){const q=pts[i];leafShape(q[0],q[1],4.5,q[2]*1.2+i,'#6fd878')}
+ }
+ ctx.restore()}
+function drawMagWaveFx(f){
+ const p=1-Math.max(0,f.t/f.maxT),maxR=Math.hypot(720,514)*.82;
+ ctx.save();ctx.lineCap='round';
+ for(const[d,c,w]of[[0,'#8fd0ff',6],[.09,'#ff8a8a',4],[.18,'#fff3a0',3]]){
+  const q=(p-d)/(1-d);if(q<=0)continue;
+  ctx.globalAlpha=Math.max(0,1-q)*.9;ctx.strokeStyle=c;ctx.lineWidth=w*(1-q*.5)+1;ctx.shadowColor=c;ctx.shadowBlur=14;
+  ctx.beginPath();ctx.arc(f.x,f.y,q*maxR,0,Math.PI*2);ctx.stroke()}
+ const rad=p*maxR;
+ ctx.shadowBlur=8;ctx.shadowColor='#bfe3ff';ctx.strokeStyle='#e8f6ff';ctx.lineWidth=1.8;ctx.globalAlpha=Math.max(0,1-p);
+ for(let i=0;i<16;i++){
+  const a=f.sd+i*Math.PI/8+Math.sin(i*3.1)*.12,jt=Math.sin((p*14+i)*2.7)*7,ca=Math.cos(a),sa=Math.sin(a);
+  const x0=f.x+ca*(rad-8),y0=f.y+sa*(rad-8),x1=f.x+ca*(rad+10),y1=f.y+sa*(rad+10);
+  ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo((x0+x1)/2-sa*jt,(y0+y1)/2+ca*jt);ctx.lineTo(x1,y1);ctx.stroke()}
+ if(p<.35){const k=p/.35;ctx.globalAlpha=1-k;ctx.shadowBlur=18;ctx.fillStyle='#e8f6ff';ctx.beginPath();ctx.arc(f.x,f.y,10+k*26,0,Math.PI*2);ctx.fill()}
+ ctx.restore()}
+function drawMagAuraFx(f){
+ const u=f.ref;if(!u||u.hp<=0)return;
+ const el=(f.maxT-f.t)-f.dl,dur=f.maxT-f.dl;if(el<0)return;
+ const p=el/dur,x=u.x,y=u.y-6,al=p<.2?p/.2:Math.max(0,(1-p)/.8);
+ ctx.save();ctx.globalAlpha=al;ctx.lineWidth=2.4;ctx.shadowColor='#8fd0ff';ctx.shadowBlur=10;
+ hexPath(x,y,30+Math.sin(p*9)*1.5);ctx.strokeStyle='#8fd0ff';ctx.stroke();ctx.fillStyle='rgba(143,208,255,.14)';ctx.fill();
+ for(let i=0;i<4;i++){const a=p*7+i*Math.PI/2;ctx.fillStyle=i%2?'#ff8a8a':'#8fd0ff';ctx.beginPath();ctx.arc(x+Math.cos(a)*32,y+Math.sin(a)*32,3,0,Math.PI*2);ctx.fill()}
+ ctx.restore()}
 function drawFxKind(f){
  const p=1-Math.max(0,f.t/f.maxT);
  ctx.save();ctx.strokeStyle='#fff';ctx.fillStyle='#fff';ctx.lineCap='round';
@@ -3192,6 +3573,11 @@ function drawFxKind(f){
  }else if(f.kind==='ghost'){drawGhostFx(f)
  }else if(f.kind==='dragon'){drawDragonFx(f)
  }else if(f.kind==='rupture'){drawRuptureFx(f)
+ }else if(f.kind==='vine'){drawVineFx(f)
+ }else if(f.kind==='vinewrap'){drawVineWrapFx(f)
+ }else if(f.kind==='magwave'){drawMagWaveFx(f)
+ }else if(f.kind==='magaura'){drawMagAuraFx(f)
+ }else if(f.kind==='grassleaf'){drawGrassLeafFx(f)
  }else if(f.kind==='slash'){
   const dx=Math.cos(f.ang),dy=Math.sin(f.ang),h=f.len/2;
   const head=Math.min(1,p*2.4),tail=Math.max(0,(p-.2)*1.25);
@@ -3208,13 +3594,16 @@ function drawFxKind(f){
    ctx.closePath();ctx.fill();
   }
  }else if(f.kind==='tracer'){
-  ctx.globalAlpha=Math.max(0,1-p)*.4;ctx.lineWidth=1.6;
+  if(f.col){ctx.strokeStyle=f.col;ctx.shadowColor=f.col}
+  ctx.globalAlpha=Math.max(0,1-p)*(f.col?.65:.4);ctx.lineWidth=f.col?2.2:1.6;
   ctx.beginPath();ctx.moveTo(f.x1,f.y1);ctx.lineTo(f.x2,f.y2);ctx.stroke();
  }else if(f.kind==='spark'){
+  if(f.col){ctx.strokeStyle=f.col;ctx.shadowColor=f.col}
   ctx.globalAlpha=1-p;ctx.lineWidth=2;const r0=3+p*4,r1=6+p*10;
   for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4;ctx.beginPath();ctx.moveTo(f.x+Math.cos(a)*r0,f.y+Math.sin(a)*r0);ctx.lineTo(f.x+Math.cos(a)*r1,f.y+Math.sin(a)*r1);ctx.stroke()}
  }else if(f.kind==='burst'){
   if(f.fire){ctx.fillStyle='#ff9a2a';ctx.shadowColor='#ff5a00';ctx.shadowBlur=14}
+  if(f.col){ctx.fillStyle=f.col;ctx.shadowColor=f.col}
   for(const q of f.parts){const d=q.d*Math.sqrt(p);ctx.globalAlpha=Math.max(0,1-p);ctx.beginPath();ctx.arc(f.x+Math.cos(q.a)*d,f.y+Math.sin(q.a)*d,3*(1-p*.7),0,Math.PI*2);ctx.fill()}
  }
  ctx.restore();
@@ -3222,8 +3611,9 @@ function drawFxKind(f){
 function drawBolt(pr){
  const dx=pr.x-pr.sx,dy=pr.y-pr.sy,tr=Math.hypot(dx,dy);if(tr<1)return;
  const ux=dx/tr,uy=dy/tr,Ln=Math.min(tr,70),tx=pr.x-ux*Ln,ty=pr.y-uy*Ln;
- ctx.save();ctx.lineCap='round';ctx.shadowColor='#cfe8ff';ctx.shadowBlur=12;
- const g=ctx.createLinearGradient(tx,ty,pr.x,pr.y);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(255,255,255,1)');
+ const bc=pr.bcol||null;
+ ctx.save();ctx.lineCap='round';ctx.shadowColor=bc||'#cfe8ff';ctx.shadowBlur=12;
+ const g=ctx.createLinearGradient(tx,ty,pr.x,pr.y);g.addColorStop(0,bc?hexA(bc,0):'rgba(255,255,255,0)');g.addColorStop(1,bc?hexA(bc,1):'rgba(255,255,255,1)');
  ctx.strokeStyle=g;ctx.lineWidth=3.2;ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(pr.x,pr.y);ctx.stroke();
  ctx.restore();
 }
@@ -3234,6 +3624,8 @@ function draw(t){ctx.clearRect(0,0,720,514);
   ctx.save();hexPath(fx,fy,R-2);ctx.fillStyle=ft.fill;ctx.fill();ctx.strokeStyle=ft.col;ctx.lineWidth=3;ctx.stroke();
   if(!occAt(S.field)){ctx.globalAlpha=.55;ctx.font='22px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.fillText(CLASSES[ft.cls].icon,fx,fy)}
   ctx.restore()}
+ if(S&&S.grass)drawGrassTile(t);
+ if(S&&supPicking())drawSupPick(t);
  if(selPos){const[x,y]=px(selPos.r,selPos.c);hexPath(x,y,R-2);ctx.fillStyle='rgba(255,255,0,.18)';ctx.fill();ctx.strokeStyle='#ff0';ctx.lineWidth=3;ctx.stroke()}
  if(S&&S.phase==='prep'&&PREP_FIGHT.length)drawFightArea(fightCells(PREP_FIGHT),t,.5);
  if(!S||!B.units)return;
@@ -3265,11 +3657,16 @@ function draw(t){ctx.clearRect(0,0,720,514);
   ctx.restore();
  }
 
+ if(S.phase==='battle'&&S.supporter==='utility'&&B.sup&&B.sup.unit&&!B.sup.ended&&B.sup.unit.hp>0){
+  const au=B.sup.unit,pul=.5+.5*Math.sin(t/300);
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)if(dist({r,c},au)<=2){const[ax,ay]=px(r,c);ctx.save();hexPath(ax,ay,R-3);ctx.fillStyle='rgba(90,230,120,'+(.10+.06*pul)+')';ctx.fill();ctx.strokeStyle='rgba(140,255,160,.35)';ctx.lineWidth=1.2;ctx.stroke();ctx.restore()}
+ }
  const us=[...B.units].filter(u=>u.hp>0).sort((a,b)=>a.y-b.y);
  for(const u of us){const[tx,ty]=px(u.r,u.c);u.x+=(tx-u.x)*.18;u.y+=(ty-u.y)*.18;u.lx*=.85;u.ly*=.85;
-  const bob=Math.sin(t/220+u.r*3+u.c)*2,x=u.x+u.lx,y=u.y+u.ly-8+bob,sz=(u.big?96:80)*(u.scale||1),sc=u.scale||1;
+  const popK=u.sup?Math.min(1,(u.popT||0)/.65):1,bob=Math.sin(t/220+u.r*3+u.c)*2,x=u.x+u.lx,y=u.y+u.ly-8+bob+(1-popK)*34,sz=(u.big?96:80)*(u.scale||1),sc=u.scale||1;
   ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(u.x,u.y+22*sc,22*sc,8*sc,0,0,7);ctx.fill();
-  if(u.decoy){
+  if(u.sup&&popK<1){ctx.save();ctx.beginPath();ctx.rect(u.x-70,u.y-120,140,120+R*.55);ctx.clip();ctx.globalAlpha=.35+.65*popK}
+  if(u.decoy&&!u.sup){
    const sim=imgOf(SUB_URL,false);
    if(sim.complete&&sim.naturalWidth&&!sim.bad){const sw=sim.naturalWidth*1.3,sh2=sim.naturalHeight*1.3;ctx.drawImage(sim,x-sw/2,u.y+20-sh2+bob,sw,sh2)}
    else{
@@ -3282,13 +3679,14 @@ function draw(t){ctx.clearRect(0,0,720,514);
    if(im.complete&&im.naturalWidth&&!im.bad)ctx.drawImage(im,x-sz/2,y-sz/2,sz,sz);
    else{ctx.fillStyle=u.team=='p'?'#4a8':'#a54';ctx.beginPath();ctx.arc(x,y,24,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='11px sans-serif';ctx.textAlign='center';ctx.fillText(u.name.slice(0,7),x,y+4)}
   }
+  if(u.sup&&popK<1)ctx.restore();
   if(u.slowT>0&&!u.decoy)drawFrost(u,x,y,sz,t);
   if(u.poisT>0&&!u.decoy)drawPoison(u,x,y,sz,t);
   if(!u.decoy&&(u.vDark||u.vNormal||u.vWater||u.vElectric||u.crowned||u.flyBonus>0||u.vRock||(u.vSteel&&(u.shield||0)-(u.feeSh||0)>.5)))drawAmbient(u,x,y,sz,t);
   const bw=50,by=u.y-46-(sc>1?(sz-96)/2:0);ctx.fillStyle='#000';ctx.fillRect(u.x-bw/2,by,bw,6);
-  ctx.fillStyle=u.team=='p'?'#4d4':'#d44';ctx.fillRect(u.x-bw/2,by,bw*Math.max(0,u.hp/u.max),6);
+  ctx.fillStyle=u.team=='p'?'#4d4':'#d44';ctx.fillRect(u.x-bw/2,by,bw*(u.sup==='utility'?Math.max(0,u.lifeFrac??1):Math.max(0,u.hp/u.max)),6);
   if(u.shield>0){ctx.fillStyle='#9df';ctx.fillRect(u.x-bw/2,by-3,bw*Math.min(1,u.shield/u.max),3)}
-  if(!u.decoy){ctx.fillStyle='#38f';ctx.fillRect(u.x-bw/2,by+7,bw*Math.min(1,u.mana/u.mmax),3)}
+  if(!u.decoy&&!u.sup){ctx.fillStyle='#38f';ctx.fillRect(u.x-bw/2,by+7,bw*Math.min(1,u.mana/u.mmax),3)}
   if(u.cls&&CLASSES[u.cls]){
    ctx.save();
    ctx.fillStyle='rgba(14,16,22,0.85)';
@@ -3309,12 +3707,16 @@ function draw(t){ctx.clearRect(0,0,720,514);
    if(u.star>=4){ctx.shadowColor='#8fe9ff';ctx.shadowBlur=10}
    const s='★'.repeat(u.star);ctx.strokeText(s,u.x,by-6);ctx.fillText(s,u.x,by-6);ctx.restore()}
   if(u.crowned){ctx.font='16px sans-serif';ctx.textAlign='center';ctx.fillText('👑',u.x,by-20)}
+  if(u.sup&&SUPPORTERS[u.sup]){ctx.font='15px sans-serif';ctx.textAlign='center';ctx.fillText(SUPPORTERS[u.sup].icon,u.x,by-8)}
+  if(u.aura){ctx.save();ctx.strokeStyle='rgba(120,235,140,.85)';ctx.lineWidth=2;ctx.setLineDash([4,4]);ctx.lineDashOffset=-t/60;ctx.beginPath();ctx.ellipse(u.x,u.y+22*sc,27*sc,10*sc,0,0,7);ctx.stroke();ctx.restore();ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillText('🌿',u.x-28,by+6)}
+  if(u.magDef){ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillText('🧲',u.x+28,by+20)}
   if(u.berserk>0){ctx.font='15px sans-serif';ctx.textAlign='center';ctx.fillText('💢',u.x+24,by-10)}
   else if(u.stun>0){ctx.font='16px sans-serif';ctx.textAlign='center';ctx.fillText('💫',u.x,by-20)}
   if(u.invuln>0)drawInvuln(u,t);
   if(u.poisT>0){ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillText('☠',u.x+28,by+6)}
  }
 
+ if(S.grass)drawGrassFront(t);
  for(const w of B.waves){
   const a=Math.max(0,w.t/w.maxT);
   ctx.save();

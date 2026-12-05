@@ -533,7 +533,7 @@ const TB={
  Steel:   {th:[2,3,5],v:[.20,.35,.50],d:v=>`Alle Stahl-Pokémon starten mit einem Schild von ${p(v)} der maximalen HP`},
  Psychic: {th:[1],    v:[1.5],        d:v=>`Alle Psycho-Pokémon stunnen beim Casten ihrer Ability automatisch das nächstgelegene Ziel für ${String(v).replace('.',',')} Sekunden`},
  Ghost:   {th:[2,3,5],v:DECOY_HITS,   d:(v,k)=>`1 frei platzierbarer Delegator erscheint vor Rundenstart, blockt ${v} ATKs und verursacht dann dem Killer Schaden in Höhe von ${p(DECOY_PCT[k])} seiner max. HP`},
- Poison:  {th:[1],    v:[.15],        d:v=>`Alle Gift-Pokémon vergiften nach jedem Cast ihrer Ability alle getroffenen Gegner: Sie erleiden über 4 Sekunden verteilt insgesamt ${p(v)} ihrer max. HP als Schaden (ignoriert DEF)`},
+ Poison:  {th:[1],    v:[.20],        d:v=>`Alle Gift-Pokémon vergiften nach jedem Cast ihrer Ability die 2 Gegner mit den meisten HP (zum Cast-Zeitpunkt): Sie erleiden über 4 Sekunden verteilt insgesamt ${p(v)} ihrer max. HP als Schaden (ignoriert DEF)`},
  Dark:    {th:[2,4],  v:[.40,.60],    d:(v,k)=>k===1?`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +75 % verstärkten Crit-Schaden`:`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +50 % verstärkten Crit-Schaden`},
  Ice:     {th:[2,3],  v:[.20,.35],    d:v=>`Alle Eis-Pokémon verringern mit ihren Angriffen den Attack Speed des Ziels um ${p(v)}`},
  Dragon:  {th:[1],    v:[1.00],       d:v=>`Alle Drachen-Pokémon werden nach ihrem ersten Tod mit ${p(v)} HP wiederbelebt und sind anschließend für 2 Sekunden unverwundbar`},
@@ -1746,6 +1746,11 @@ function castPlayerSkill(u,t,A){
  const mult=u.dm*(1+fightBuff(u,A));
  const rawAb=u.abDmg*mult;
 
+ /* Gift-Bonus: die 2 Gegner mit den meisten HP zum Cast-Zeitpunkt werden vergiftet */
+ if(u.pois){
+  foes.filter(f=>!f.decoy).sort((a,b)=>b.hp-a.hp).slice(0,2).forEach(f=>poisonHit(u,f));
+ }
+
  switch(u.abName){
   case 'Close Combat':{
    if(!foes.length)break;
@@ -1755,7 +1760,7 @@ function castPlayerSkill(u,t,A){
     const effDef=f.def*wMul(f);
     const d=splitDmg*100/(100+effDef);
     B.waves.push({x:f.x,y:f.y,r:6,maxR:W*0.9,col:'#ff3b3b',t:.35,maxT:.35,fill:true});
-    dealDmg(f,d,'#ff4d4d','🥊',u);poisonHit(u,f);
+    dealDmg(f,d,'#ff4d4d','🥊',u);
    }
    break;
   }
@@ -1767,7 +1772,7 @@ function castPlayerSkill(u,t,A){
     if(segDist(f.x,f.y,u.x,u.y,ex,ey)<=W*0.58){
      const effDef=f.def*wMul(f);
      const d=(rawAb*2*(u.zc?2:1))*100/(100+effDef);
-     dealDmg(f,d,'#ffe63b','⚡',u);poisonHit(u,f);
+     dealDmg(f,d,'#ffe63b','⚡',u);
     }
    }
    break;
@@ -1808,7 +1813,7 @@ function castPlayerSkill(u,t,A){
    B.waves.push({x:boss.x,y:boss.y,r:8,maxR:W*1.1,col:'#c87d32',t:.4,maxT:.4,fill:true});
    const effDef=boss.def*wMul(boss);
    const d=(rawAb*2.25*(u.zc?2:1))*100/(100+effDef);
-   dealDmg(boss,d,'#e09a48','🪨',u);poisonHit(u,boss);
+   dealDmg(boss,d,'#e09a48','🪨',u);
    break;
   }
   case 'Weather Ball':{
@@ -1828,7 +1833,7 @@ function castPlayerSkill(u,t,A){
      for(const f of foes){
       if(f.hp>0&&dist(f,field)<=1){
        const effDef=f.def*(1-field.pw);
-       dealDmg(f,rawAb*zMult*100/(100+effDef),'#ffffff','❄️',u);poisonHit(u,f);
+       dealDmg(f,rawAb*zMult*100/(100+effDef),'#ffffff','❄️',u);
       }
      }
     }
@@ -1842,7 +1847,7 @@ function castPlayerSkill(u,t,A){
     onHit:(bx,by)=>{
      B.waves.push({x:bx,y:by,r:6,maxR:44,col:'#b86bff',t:.35,maxT:.35,fill:true});
      const d=rawAb*100/(100+t.def);
-     const dealt=dealDmg(t,d,'#d896ff','🔮',u);poisonHit(u,t);
+     const dealt=dealDmg(t,d,'#d896ff','🔮',u);
      heal(u,dealt*0.8);
     }
    });

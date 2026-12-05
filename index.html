@@ -656,8 +656,8 @@ const SUPPORTERS={
   short:'Sniper-Unterstützung mit lila Schüssen. Stirbt nach einem Gegnertreffer.',
   desc:'Taucht <b>5 Sekunden</b> nach Kampfbeginn aus dem hohen Gras auf und greift mit <b>lila Sniper-Attacks</b> an: <b>100 ATK</b>, <b>1,0 Attack Speed</b>, <b>0 % Crit Chance</b>. Es stirbt bereits nach <b>einem Gegner-Angriff</b>, hat dafür aber eine <b>reduzierte Gegner-Aggro-Priorität</b>.'},
  tenacity:{k:'tenacity',topic:'Tenacity',icon:'🛡️',name:'Meltan',id:808,col:'#9fc4e8',t:['Steel'],
-  short:'Zieht die Gegner-Aggro auf sich (400 HP). Wird es besiegt, verlieren alle Gegner 5 % ihrer Max-HP.',
-  desc:'Zieht nach <b>5 Sekunden</b> <b>einmalig die gesamte Gegner-Aggro</b> auf sich und hat <b>400 HP</b>. Sobald es besiegt wird, sendet es eine <b>Schockwelle</b> über das Spielfeld: Alle gegnerischen Einheiten verlieren <b>5 % ihrer Max-HP</b>.'},
+  short:'Zieht die Gegner-Aggro auf sich (500 HP). Gegner greifen es von ihrem Platz aus an, ohne sich bewegen zu müssen. Wird es besiegt, verlieren alle Gegner 5 % ihrer Max-HP.',
+  desc:'Zieht nach <b>5 Sekunden</b> <b>einmalig die gesamte Gegner-Aggro</b> auf sich und hat <b>500 HP</b>. Gegner können es <b>unabhängig von ihrer Reichweite</b> von ihrem Platz aus angreifen. Sobald es besiegt wird, sendet es eine <b>Schockwelle</b> über das Spielfeld: Alle gegnerischen Einheiten verlieren <b>5 % ihrer Max-HP</b>.'},
  utility:{k:'utility',topic:'Utility',icon:'🌿',name:'Bisasam',id:1,col:'#6fe08a',t:['Grass','Poison'],
   short:'Buff-Aura (Radius 2): +30 % Attack Speed & +50 % Mana/ATK, danach Ranken-Stun auf die 2 stärksten Gegner.',
   desc:'Erscheint nach <b>5 Sekunden</b> und bleibt <b>10 Sekunden</b>. Alle deine Einheiten im <b>Radius von 2 Feldern</b> erhalten <b>+30 % Attack Speed</b> und <b>+50 % Mana pro ATK</b>. <b>5 Sekunden nach dem Auftauchen</b> (also nach der Hälfte der Buff-Zeit) kettet es <b>zwei Ranken</b> auf die Gegner mit den meisten HP (oder eine, wenn nur ein Gegner da ist) und <b>betäubt</b> sie für <b>3 Sekunden</b>. Der Buff läuft währenddessen weiter, bis Bisasam nach den 10 Sekunden verschwindet.'}
@@ -2110,7 +2110,7 @@ function step(dt){
   for(const f of foes){const x=dist(u,f)+(u.team=='e'&&u.berserk<=0?(f.aggroPen||0):0);if(x<sc0){sc0=x;t=f}}
   if(u.team=='e'&&u.berserk<=0&&B.taunt&&B.taunt.hp>0&&!B.taunt.dead)t=B.taunt;
   const d=dist(u,t);
-  if(d<=u.range){if(u.cd<=0)hit(u,t,A)}
+  if(d<=u.range||(u.team=='e'&&t===B.taunt&&t.sup==='tenacity')){if(u.cd<=0)hit(u,t,A)}
   else if(u.mv<=0&&!u.sup){stepToward(u,t,A);u.mv=CFG.moveDelay}
  }
 
@@ -2602,7 +2602,7 @@ function supSpawn(bs){
   u=mk('p',pos.r,pos.c,d.name,d.id,false,{hp:1,atk:100,aspd:1.0,def:0,crit:0,range:999,mg:0,mmax:1e9,cls:'Sniper',skill:1});
   u.aggroPen=5;u.supCol=d.col;u.cd=.2;
  }else if(k==='tenacity'){
-  u=mk('p',pos.r,pos.c,d.name,d.id,false,{hp:400,atk:0,aspd:1,def:0,crit:0,range:0,mg:0,skill:1});
+  u=mk('p',pos.r,pos.c,d.name,d.id,false,{hp:500,atk:0,aspd:1,def:0,crit:0,range:0,mg:0,skill:1});
   u.decoy=true;u.decoyHitsLeft=0;u.decoyPct=0;u.realHp=true;B.taunt=u;
  }else{
   u=mk('p',pos.r,pos.c,d.name,d.id,false,{hp:9999,atk:0,aspd:1,def:0,crit:0,range:0,mg:0,skill:1});

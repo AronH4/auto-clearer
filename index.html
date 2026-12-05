@@ -2111,7 +2111,7 @@ function step(dt){
   if(u.team=='e'&&u.berserk<=0&&B.taunt&&B.taunt.hp>0&&!B.taunt.dead)t=B.taunt;
   const d=dist(u,t);
   if(d<=u.range){if(u.cd<=0)hit(u,t,A)}
-  else if(u.mv<=0){stepToward(u,t,A);u.mv=CFG.moveDelay}
+  else if(u.mv<=0&&!u.sup){stepToward(u,t,A);u.mv=CFG.moveDelay}
  }
 
  for(const pr of B.proj){
@@ -2599,7 +2599,7 @@ function supSpawn(bs){
  const k=S.supporter,d=SUPPORTERS[k],g=S.grass,[gx,gy]=px(g.r,g.c),pos=supCellFree(g);
  let u;
  if(k==='strength'){
-  u=mk('p',pos.r,pos.c,d.name,d.id,false,{hp:1,atk:100,aspd:1.0,def:0,crit:0,range:5,mg:0,mmax:1e9,cls:'Sniper',skill:1});
+  u=mk('p',pos.r,pos.c,d.name,d.id,false,{hp:1,atk:100,aspd:1.0,def:0,crit:0,range:999,mg:0,mmax:1e9,cls:'Sniper',skill:1});
   u.aggroPen=5;u.supCol=d.col;u.cd=.2;
  }else if(k==='tenacity'){
   u=mk('p',pos.r,pos.c,d.name,d.id,false,{hp:400,atk:0,aspd:1,def:0,crit:0,range:0,mg:0,skill:1});
@@ -3712,7 +3712,6 @@ function draw(t){ctx.clearRect(0,0,720,514);
    if(u.star>=4){ctx.shadowColor='#8fe9ff';ctx.shadowBlur=10}
    const s='★'.repeat(u.star);ctx.strokeText(s,u.x,by-6);ctx.fillText(s,u.x,by-6);ctx.restore()}
   if(u.crowned){ctx.font='16px sans-serif';ctx.textAlign='center';ctx.fillText('👑',u.x,by-20)}
-  if(u.sup&&SUPPORTERS[u.sup]){ctx.font='15px sans-serif';ctx.textAlign='center';ctx.fillText(SUPPORTERS[u.sup].icon,u.x,by-8)}
   if(u.aura){ctx.save();ctx.strokeStyle='rgba(120,235,140,.85)';ctx.lineWidth=2;ctx.setLineDash([4,4]);ctx.lineDashOffset=-t/60;ctx.beginPath();ctx.ellipse(u.x,u.y+22*sc,27*sc,10*sc,0,0,7);ctx.stroke();ctx.restore();ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillText('🌿',u.x-28,by+6)}
   if(u.magDef){ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillText('🧲',u.x+28,by+20)}
   if(u.berserk>0){ctx.font='15px sans-serif';ctx.textAlign='center';ctx.fillText('💢',u.x+24,by-10)}

@@ -282,6 +282,30 @@ h4{margin:8px 0 2px;color:#9ab}
 #rushCircle.done{cursor:default;background:radial-gradient(circle at 35% 30%,#d6ffe9,#4fcf92 60%,#1f7a52);border-color:#c9ffe5;color:#063;font-size:64px;box-shadow:0 0 30px rgba(80,220,150,.5)}
 .rs-info{text-align:center;padding:0 16px 16px;color:#cde;font-size:15px;min-height:44px}
 
+/* ===== Team Rocket Pech-Rad (nach Runde 35) ===== */
+#rocketModal{position:fixed;inset:0;z-index:108;background:radial-gradient(circle at 50% 35%,rgba(110,8,22,.94),rgba(5,3,5,.97) 72%);display:none;align-items:center;justify-content:center;padding:12px}
+#rocketModal.open{display:flex}
+.rk-box{background:#121014;border:3px solid #e3182d;border-radius:14px;max-width:560px;width:100%;max-height:94vh;display:flex;flex-direction:column;overflow:auto;text-align:center;box-shadow:0 0 0 3px #000,0 0 46px rgba(227,24,45,.55)}
+.rk-stripe{height:12px;flex:none;background:repeating-linear-gradient(-45deg,#e3182d 0 14px,#0b090c 14px 28px)}
+.rk-head{padding:10px 16px 8px;border-bottom:2px solid #4a1019;background:linear-gradient(180deg,#2a0b11,#121014)}
+.rk-head h2{margin:0;font-size:24px;color:#fff;font-style:italic;font-weight:900;letter-spacing:1px;text-transform:uppercase;text-shadow:2px 2px 0 #e3182d,4px 4px 0 #000}
+.rk-head small{color:#e7c9cd;font-size:13px}
+.rk-head img{width:64px;height:64px;image-rendering:pixelated;vertical-align:middle}
+.rk-wheelwrap{position:relative;width:min(270px,70vw,36vh);aspect-ratio:1;margin:18px auto 8px;flex:none}
+#rkWheel{position:absolute;inset:0;border-radius:50%;border:7px solid #f2f2f2;box-shadow:0 0 0 4px #000,0 0 30px rgba(227,24,45,.7)}
+.rk-lbl{position:absolute;left:50%;top:50%;width:64px;margin:-24px 0 0 -32px;font-size:25px;line-height:1.1;color:#fff;font-weight:900;text-shadow:0 1px 3px #000}
+.rk-lbl span{display:block;font-size:13px}
+.rk-hub{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:#0b090c;border:4px solid #f2f2f2;display:flex;align-items:center;justify-content:center;font-size:22px}
+.rk-pointer{position:absolute;left:50%;top:-12px;margin-left:-15px;border:15px solid transparent;border-top:30px solid #ffd23f;border-bottom:0;filter:drop-shadow(0 2px 2px #000);z-index:2}
+.rk-list{list-style:none;margin:6px 14px;padding:0;text-align:left;font-size:12.5px;color:#d9cfd1}
+.rk-list li{display:flex;gap:8px;align-items:center;padding:3px 6px;border-radius:6px;border:1px solid transparent}
+.rk-list li b{flex:none;width:20px;height:20px;border-radius:5px;display:flex;align-items:center;justify-content:center;color:#fff;border:1px solid #fff6}
+.rk-list li.hit{border-color:#ffd23f;background:#3a2a10;color:#fff}
+#rkInfo{min-height:24px;padding:4px 14px;color:#fff;font-size:15px}
+.rk-foot{padding:8px 14px 12px}
+.rk-foot button{background:#e3182d;border:2px solid #fff;color:#fff;font-weight:900;text-transform:uppercase;font-size:16px;padding:9px 26px}
+.rk-foot button:disabled{opacity:.4}
+
 /* ===== Starter-Fang (vor Runde 1) ===== */
 #tip{z-index:130}
 #starterModal{position:fixed;inset:0;z-index:108;background:rgba(6,8,14,.92);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:12px}
@@ -465,6 +489,16 @@ h4{margin:8px 0 2px;color:#9ab}
  <div class="rs-area"><div id="rushCircle" tabindex="0" role="button" aria-label="Klick-Kreis"><span>START</span></div></div>
  <div id="rushInfo" class="rs-info"></div>
  <div class="it-foot" id="rushFoot" style="display:none"><button onclick="closeRush()">Weiter ▶</button></div>
+</div></div>
+<!-- TEAM ROCKET PECH-RAD (nach Runde 35) -->
+<div id="rocketModal"><div class="rk-box">
+ <div class="rk-stripe"></div>
+ <div class="rk-head"><h2>Team Rocket Pech-Rad</h2><img id="rkMon" alt="Mauzi"><br><small>Team Rocket hat dich erwischt! Dreh am Rad und hoffe, dass du davonkommst.</small></div>
+ <div class="rk-wheelwrap"><div class="rk-pointer"></div><div id="rkWheel"></div><div class="rk-hub">😼</div></div>
+ <div id="rkInfo"></div>
+ <ul class="rk-list" id="rkList"></ul>
+ <div class="rk-foot"><button id="rkBtn" onclick="rocketBtn()">Rad drehen</button></div>
+ <div class="rk-stripe"></div>
 </div></div>
 <!-- TUTORIAL MODAL -->
 <div id="vicModal" onclick="if(event.target===this)closeVictory()">
@@ -1063,7 +1097,7 @@ const ON_MEWTU_DOWN=(u,A)=>{
 
 const ON_CELEBI_ALLIES_DOWN=(u,A)=>{
  if(B.flag.celebiDefBuff)return;
- const liveE=A.filter(a=>a.team=='e'&&a.hp>0&&a!==u);
+ const liveE=A.filter(a=>a.team=='e'&&a.hp>0&&a!==u&&!a.rocket);
  if(liveE.length===1&&liveE[0].name==='Celebi'){
   const cel=liveE[0];
   B.flag.celebiDefBuff=1;
@@ -1117,7 +1151,7 @@ const ON_TWO_FRIGOMETRI_DOWN=(u,A)=>{
 
 const CALY_MERGE_V2=(u,A)=>{
  if(B.flag.calyMerged)return;
- const liveE=A.filter(a=>a.team=='e'&&a.hp>0&&a!==u);
+ const liveE=A.filter(a=>a.team=='e'&&a.hp>0&&a!==u&&!a.rocket);
  if(liveE.length===2){
   B.flag.calyMerged=1;
   const caly=liveE.find(x=>x.name==='Coronospa')||liveE[0];
@@ -1140,7 +1174,7 @@ const CALY_MERGE_V2=(u,A)=>{
 
 const SPAWN_OGERPON=(u,A)=>{
  if(B.flag.ogerponSpawned)return;
- const liveE=A.filter(a=>a.team=='e'&&a.hp>0&&a!==u);
+ const liveE=A.filter(a=>a.team=='e'&&a.hp>0&&a!==u&&!a.rocket);
  if(liveE.length===0){
   B.flag.ogerponSpawned=1;
   const base=B.units.find(x=>x.team=='e');
@@ -1159,7 +1193,7 @@ const SPAWN_OGERPON=(u,A)=>{
 const ARCEUS_ATK=3.267; /* nochmal +10 % Schaden (vorher 2.97) */
 const SPAWN_ARCEUS_AFTER_SILVALLY=(u,A)=>{
  if(B.flag.arceusSpawned)return;
- const liveE=A.filter(a=>a.team=='e'&&a.hp>0&&a!==u);
+ const liveE=A.filter(a=>a.team=='e'&&a.hp>0&&a!==u&&!a.rocket);
  if(liveE.length===0){
   B.flag.arceusSpawned=1;
   const ref=B.units.find(x=>x.team=='e')||{max:2500,atk:220};
@@ -1425,6 +1459,8 @@ function migrateItems(){
  if(!S.supDone&&S.round>SUP_ROUND)S.supOffer=true;
  if(S.rushDone===undefined)S.rushDone=S.round<=RUSH_ROUND;
  if(!S.rushDone&&S.round>RUSH_ROUND)S.rushOffer=true;
+ if(S.rocketDone===undefined)S.rocketDone=false;
+ if(!S.rocketDone&&S.round>ROCKET_ROUND)S.rocketOffer=true;
  if(S.pinDone===undefined)S.pinDone=false;
  if(S.pinOwned===undefined)S.pinOwned=false;
  if(S.pinOffer===undefined)S.pinOffer=false;
@@ -1628,7 +1664,7 @@ function buildEnemy(){
  const rm=Math.sqrt(((CFG.roundMul&&CFG.roundMul[r-1])||1)*ENEMY_EASE*earlyBoost(r));
  const dmgF=e.dmg*(1+e.dmgGrow*q)*rm;
  const wH=g.reduce((s,d)=>s+(d.hpX||1),0),wA=g.reduce((s,d)=>s+(d.atkX||1),0);
- return g.map((d,j)=>{const pos=d.pos||[1,Math.floor((COLS-m)/2)+j];
+ const list=g.map((d,j)=>{const pos=d.pos||[1,Math.floor((COLS-m)/2)+j];
   const u=mk('e',pos[0],pos[1],d.name,d.sprite,!!d.shiny,{
    hp:d.hp??totalHP*(d.hpX||1)/wH,
    atk:d.atk??totalDPS*dmgF*(d.atkX||1)/wA/(e.aspd*1.15),
@@ -1643,6 +1679,9 @@ function buildEnemy(){
   });
   u.t=Object.keys(d.bonus||{});for(const t of u.t)applyBonus(u,t,d.bonus[t],0);
   u.onCast=d.cast||null;u.fb=d.fb??null;u.reviveTo=d.revive||null;u.split=d.split||null;u.die=d.die||null;return u});
+ if(S.rocketMeowth){const share=Math.max(wH,n),shareA=Math.max(wA,n);
+  rocketMeowthUnit(list,totalHP/share,totalDPS*dmgF/shareA/(e.aspd*1.15),e.def+r*e.defPerRound)}
+ return list;
 }
 
 function mkDecoy(pos,cnt){
@@ -1717,6 +1756,7 @@ function startBattle(){
  if(S.phase=='done'){newGame();return}
  if(S.phase!='prep'||S.starterOffer||stBusy)return;
  if(S.supOffer){toast('🌿 Wähle zuerst das Versteck für deinen Supporter!');return}
+ if(S.rocketOffer){showRocketOffer();return}
  if(!placed().length)return;
  ensureSpecials();
  S.sel=null;S.speed=1;S.phase='battle';S.canReroll=false;S.rerolls=0;
@@ -1825,6 +1865,15 @@ function dealDmg(t, d, col, pre, attacker){
    }
   }
   return 0;
+ }
+ if(t.hitsLeft!=null&&!(t.invuln>0)){
+  if(pre==='☠')return 0;
+  t.hitsLeft--;
+  const part=t.hitsLeft<=0?t.hp:t.hp-t.max*t.hitsLeft/3;
+  const done=Math.max(0,part);t.hp-=done;recordDamage(attacker,done);
+  B.txt.push({x:t.x,y:t.y-30,s:'😼 '+Math.max(0,t.hitsLeft)+'/3',t:.7,col:'#ff6b7a'});
+  if(t.hp<=0&&!t.dead){t.hp=0;t.dead=1;fireTransfer(t)}
+  return done;
  }
  if(t.invuln>0){stat(t,'blk',d);B.txt.push({x:t.x,y:t.y-30,s:'🛡 0',t:.5,col:'#c9a24a'});return 0}
   if(t.team=='p'){
@@ -2250,6 +2299,7 @@ S.phase='prep';B.sup=null;B.barriers=[];B.fields=[];B.proj=[];B.waves=[];B.fx=[]
  if(win&&S.round===TOKEN_ROUND){S.tokens=(S.tokens||0)+1;if(!S.teraInfoDone)S.teraInfoOffer=true}
  if(win&&S.round===ITEM_ROUND&&!S.itemDone)S.itemOffer=true;
  if(win&&S.round===PROF_ROUND&&!S.profDone)S.profOffer=true;
+ if(win&&S.round===ROCKET_ROUND&&!S.rocketDone)S.rocketOffer=true;
  if(win&&S.round===RUSH_ROUND&&!S.rushDone)S.rushOffer=true;
  if(win&&S.round===FIELD_ROUND&&!S.fieldDone)S.fieldOffer=true;
  if(win&&S.round===SUP_ROUND&&!S.supDone)S.supOffer=true;
@@ -2257,9 +2307,10 @@ S.phase='prep';B.sup=null;B.barriers=[];B.fields=[];B.proj=[];B.waves=[];B.fx=[]
  S.turbo=false;S.turboFree=0; /* Turbo Sale gilt nur für den einen Shop nach Runde 45 */
  if(win&&S.round===TURBO_ROUND&&!S.turboDone){S.turboOffer=true;S.turboDone=true;S.turbo=true;S.turboFree=TURBO_FREE}
  if(win)S.round++;
- else{S.lives--;if(S.lives<=0){S.phase='done';clearSave();render();return}}
+ else{S.lives=Math.max(0,S.lives-(S.rocketDouble?2:1));S.rocketDouble=false;if(S.lives<=0){S.phase='done';clearSave();render();return}}
  S.canReroll=!win;S.rerolls=win?0:REROLL_MAX;
  if(!win&&S.rushDone&&S.round>RUSH_ROUND&&!S.rrBonus){S.rrBonus=true;S.rerolls=REROLL_BONUS_MAX} /* erste Niederlage nach dem Gold-Rush-Event: einmalig 15 statt 10 Rerolls */
+ if(!win&&S.rocketRerolls){S.rerolls=Math.max(0,S.rerolls-S.rocketRerolls);S.rocketRerolls=0;S.canReroll=S.rerolls>0} /* Team Rocket */
  roll();save();render();showPendingEvents()}
 
 /* ================= EINGABE (Klick + Drag & Drop) ================= */
@@ -2515,6 +2566,93 @@ async function playCatch(s,caught,run){
 }
 function closeStarter(){stRun++;stBusy=false;$('starterModal').classList.remove('open');render();showPendingEvents()}
 
+/* ================= TEAM ROCKET PECH-RAD (nach Runde 35) ================= */
+const ROCKET_ROUND=35,RK_GOLD=20,RK_REROLLS=3,RK_FULL=5000,RK_SLOW=3000,RK_SPEED=.72 /* Grad pro ms */;
+const RK_FIELDS=[
+ {ic:'😮‍💨',col:'#3d3a42',t:'Es passiert nichts.'},
+ {ic:'🎒',col:'#b3122a',t:'Zwei zufällige Pokémon von deiner Bank werden geklaut (sie kehren in den Shop-Pool zurück).'},
+ {ic:'💔',col:'#17141a',t:'Bei der nächsten Niederlage verlierst du 2 Leben statt 1.'},
+ {ic:'💰',col:'#e3182d',t:`${RK_GOLD} Gold werden sofort geklaut, dazu ${RK_REROLLS} Rerolls bei der nächsten Reroll-Möglichkeit.`},
+ {ic:'😼',col:'#6d0f1d',t:'Ab sofort hat jedes Gegnerteam ein Gigadynamax-Mauzi (fällt nach 3 Treffern).'}
+];
+let rk={run:false,done:false,raf:0};
+function rkSetAngle(a){$('rkWheel').style.transform=`rotate(${a}deg)`}
+function rkBuild(){
+ const n=RK_FIELDS.length,w=360/n,wh=$('rkWheel');
+ wh.style.background=`conic-gradient(${RK_FIELDS.map((f,i)=>`#fff ${i*w}deg ${i*w+1.2}deg,${f.col} ${i*w+1.2}deg ${(i+1)*w}deg`).join(',')})`;
+ wh.innerHTML=RK_FIELDS.map((f,i)=>`<div class="rk-lbl" style="transform:rotate(${i*w+w/2}deg) translateY(calc(min(270px,70vw,36vh) * -.31))">${f.ic}<span>${i+1}</span></div>`).join('');
+ $('rkList').innerHTML=RK_FIELDS.map((f,i)=>`<li id="rkLi${i}"><b style="background:${f.col}">${i+1}</b><span>${f.t}</span></li>`).join('');
+}
+function showRocketOffer(){
+ if($('rocketModal').classList.contains('open'))return;
+ cancelAnimationFrame(rk.raf);rk={run:false,done:false,raf:0};
+ rkBuild();rkSetAngle(0);
+ $('rkMon').src=url(52,false);$('rkInfo').textContent='';
+ $('rkBtn').textContent='Rad drehen';$('rkBtn').disabled=false;
+ $('rocketModal').classList.add('open');
+}
+function rocketBtn(){
+ if(rk.done){$('rocketModal').classList.remove('open');rk.done=false;render();showPendingEvents();return}
+ if(!S||!S.rocketOffer||rk.run)return;
+ /* Ergebnis wird vor dem Drehen gespeichert, damit Neuladen nichts ändert */
+ if(S.rocketRes==null){S.rocketRes=Math.floor(Math.random()*RK_FIELDS.length);save()}
+ rk.run=true;$('rkBtn').disabled=true;$('rkInfo').textContent='Das Rad dreht sich …';
+ const w=360/RK_FIELDS.length,res=S.rocketRes;
+ const target=(360-(res*w+w/2+(Math.random()-.5)*w*.6))%360;
+ /* 5 s volle Fahrt, danach gleichmäßig ausrollen; die Geschwindigkeit wird so gewählt, dass das Rad genau im Zielfeld stehen bleibt */
+ const eff=RK_FULL+RK_SLOW/2,turns=Math.round((RK_SPEED*eff-target)/360),total=turns*360+target,v=total/eff,t0=performance.now();
+ const frame=now=>{
+  const t=Math.max(0,Math.min(RK_FULL+RK_SLOW,now-t0)),d=Math.max(0,t-RK_FULL);
+  rkSetAngle(v*Math.min(t,RK_FULL)+v*(d-d*d/(2*RK_SLOW)));
+  if(t<RK_FULL+RK_SLOW)rk.raf=requestAnimationFrame(frame);else rocketResolve();
+ };
+ rk.raf=requestAnimationFrame(frame);
+}
+function rocketResolve(){
+ if(!S||!S.rocketOffer)return;
+ const res=S.rocketRes,msg=rocketApply(res);
+ S.rocketOffer=false;S.rocketDone=true;S.rocketRes=null;save();
+ rk.run=false;rk.done=true;
+ $('rkInfo').innerHTML=msg;$('rkLi'+res).classList.add('hit');
+ $('rkBtn').textContent='Weiter ▶';$('rkBtn').disabled=false;
+ render();
+}
+function rocketApply(res){
+ if(res===0)return'😮‍💨 <b>Glück gehabt!</b> Es passiert nichts.';
+ if(res===1){
+  const bench=S.units.filter(u=>!u.pos),taken=[];
+  while(taken.length<2&&bench.length)taken.push(bench.splice(Math.floor(Math.random()*bench.length),1)[0]);
+  if(!taken.length)return'🎒 Deine Bank ist leer – Team Rocket geht leer aus!';
+  const names=taken.map(u=>formOf(u).name+(u.item?` (mit ${ITEMS[u.item].name})`:''));
+  for(const u of taken){dropCrown(u.id);S.pool[u.sp]+=cardsEq(u);if(S.stats)delete S.stats[u.id]}
+  S.units=S.units.filter(u=>!taken.includes(u));S.sel=null;enforceLimit();
+  return`🎒 <b>Geklaut:</b> ${names.join(' und ')}`;
+ }
+ if(res===2){S.rocketDouble=true;return'💔 <b>Die nächste Niederlage kostet 2 Leben.</b>'}
+ if(res===3){
+  const g=Math.min(RK_GOLD,S.gold);S.gold-=g;S.rocketRerolls=RK_REROLLS;
+  return`💰 <b>${g} Gold geklaut!</b> Bei der nächsten Reroll-Möglichkeit fehlen dir ${RK_REROLLS} Rerolls.`;
+ }
+ S.rocketMeowth=true;return'😼 <b>Gigadynamax-Mauzi</b> schließt sich ab jetzt jedem Gegnerteam an!';
+}
+function rocketHud(){
+ const a=[];
+ if(S.rocketDouble)a.push(['💔×2','Die nächste Niederlage kostet 2 Leben']);
+ if(S.rocketRerolls)a.push(['🎲−'+S.rocketRerolls,'Bei der nächsten Reroll-Möglichkeit fehlen Rerolls']);
+ if(S.rocketMeowth)a.push(['😼','Jedes Gegnerteam hat ein Gigadynamax-Mauzi']);
+ return a.map(([x,t])=>` <span title="Team Rocket: ${t}" style="cursor:help;margin-left:10px;color:#ff6b7a">${x}</span>`).join('');
+}
+/* Zusatz-Gegner: durchschnittliche Werte der Runde, fällt nach 3 Treffern */
+function rocketMeowthUnit(list,hp,atk,def){
+ const used=new Set(list.map(u=>u.r*100+u.c));if(S.grass)used.add(S.grass.r*100+S.grass.c);
+ let cell=null;
+ for(let r=0;r<ROWS&&!cell;r++)for(let c=COLS-1;c>=0;c--)if(!used.has(r*100+c)){cell={r,c};break}
+ if(!cell)return;
+ const e=CFG.enemy;
+ const u=mk('e',cell.r,cell.c,'Gigadynamax-Mauzi',10200,false,{hp,atk,aspd:e.aspd,def,crit:.12,range:CFG.base.range,mg:0,mmax:1e9,skill:1,big:true});
+ u.t=[];u.fb=52;u.rocket=true;u.hitsLeft=3;list.push(u);
+}
+
 /* ================= EVENTS: Tera-Info, Professor-Wahl & Gold Rush ================= */
 function showPendingEvents(){
  if(!S)return;
@@ -2524,6 +2662,7 @@ function showPendingEvents(){
  else if(S.itemOffer)showItemOffer();
  else if(S.profOffer)showProfOffer();
  else if(S.fieldOffer)showFieldOffer();
+ else if(S.rocketOffer)showRocketOffer();
  else if(S.rushOffer)showRushOffer();
  else if(S.pinOffer)showPinOffer();
  else if(S.turboOffer)showTurboOffer();
@@ -3055,8 +3194,8 @@ function slotInfo(){const T=CFG.slotAfter.find(t=>t>=S.round),b=limitFor(S.round
 function render(){if(!S)return;tipHide();ensureSpecials();const pl=placed().length;
  try{PREP_FIGHT=S.phase==='prep'?buildPlayer(true).filter(u=>u.fight>0&&!u.decoy).map(u=>({r:u.r,c:u.c})):[]}catch(e){PREP_FIGHT=[]}
  $('tr').innerHTML=`Runde <b>${S.round}/${EN.length}</b>`;
- {const g=genActive();$('tl').innerHTML=`❤️ <b>${S.lives}</b>`+(g?` <span title="Generational Run: Alle Pokémon der Generation ${g.gen} (${g.mons.join(', ')}) erhalten +5 % auf alle Stats" style="cursor:help;margin-left:10px;color:#7ef0b8">🎓 Gen ${g.gen}</span>`:'')}
- $('tn').innerHTML=S.phase=='done'?(S.lives<=0?'💀 <b>Game Over</b>':'🏆 <b>Gewonnen!</b> <button onclick="renderVictory();$(\'vicModal\').classList.add(\'open\')" style="padding:2px 8px;font-size:12px">Ergebnis</button>'):`Nächster Gegner: <b>${ROUND_LABEL[S.round]||EN[Math.min(S.round,EN.length)-1].map(e=>e.name).join(', ')}</b>`;
+ {const g=genActive();$('tl').innerHTML=`❤️ <b>${S.lives}</b>`+(g?` <span title="Generational Run: Alle Pokémon der Generation ${g.gen} (${g.mons.join(', ')}) erhalten +5 % auf alle Stats" style="cursor:help;margin-left:10px;color:#7ef0b8">🎓 Gen ${g.gen}</span>`:'')+rocketHud()}
+ $('tn').innerHTML=S.phase=='done'?(S.lives<=0?'💀 <b>Game Over</b>':'🏆 <b>Gewonnen!</b> <button onclick="renderVictory();$(\'vicModal\').classList.add(\'open\')" style="padding:2px 8px;font-size:12px">Ergebnis</button>'):`Nächster Gegner: <b>${ROUND_LABEL[S.round]||EN[Math.min(S.round,EN.length)-1].map(e=>e.name).join(', ')}${S.rocketMeowth?' + 😼 Gigadynamax-Mauzi':''}</b>`;
  $('gold').innerHTML=`💰 <b>${S.gold}</b> (+${income()} nächste Runde)`;
  $('plc').innerHTML=`Verfügbar: <b>${pl}/${limit()}</b>`;$('plc').title=slotInfo();$('plc').style.color=(S.phase=='prep'&&pl<limit())?'#ff5555':'';
  $('bBattle').disabled=S.phase=='battle';$('bBattle').textContent=S.phase=='done'?'🔄 Neues Spiel':'⚔️ Kampf!';$('rollCnt').textContent=S.canReroll?(S.rerolls||0):0;$('bRoll').disabled=!act()||!S.canReroll||S.gold<CFG.reroll;$('bRoll').title=S.canReroll?'Neu würfeln ('+CFG.reroll+' Gold) – noch '+(S.rerolls||0)+' Rerolls bis zum nächsten Kampf':'Reroll nur nach einer verlorenen Runde möglich';

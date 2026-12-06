@@ -599,7 +599,7 @@ const SKILLS={
  'Close Combat':{col:'#ff3b3b',desc:'Rote Explosion: Verursacht insgesamt 1,75x Ability DMG aufgeteilt auf alle Gegner auf dem Feld.'},
  'Snipe Shot':  {col:'#ffe63b',desc:'Gelber Laserstrahl: Trifft alle Gegner auf der Linie zum Ziel für 2x Ability DMG.'},
  'Reflect':     {col:'#ff66cc',desc:'Pinke Barriere: Baut links, mittig und rechts für 2s eine Barriere auf (-50% eingehender Schaden & +50% Attack Speed für Verbündete auf diesen Feldern).'},
- 'Bulldoze':    {col:'#c87d32',desc:'Brauner Ansturm: Dasht in möglichst gerader Linie durch den Gegner mit den wenigsten HP, verursacht 2,25x Ability DMG und kommt am nächsten Spielfeldrand hinter ihm wieder heraus.'},
+ 'Bulldoze':    {col:'#c87d32',desc:'Brauner Ansturm: Dasht sofort zum Gegner mit den wenigsten HP und verursacht 2,25x Ability DMG. Caster und Sniper sind nach dem Cast 1 s lang für Gegner nicht anvisierbar, solange noch andere Pokémon von dir auf dem Feld stehen.'},
  'Weather Ball':{col:'#ffffff',desc:'Weiße Energiekugel: Greift Gegner mit den wenigsten HP an und erzeugt für 2s ein weißes Feld auf der Wabe des Ziels und allen umliegenden Waben. Gegner dort verlieren 50% DEF und erleiden 1x Ability Damage.'}
 };
 
@@ -848,7 +848,7 @@ const TUT_PAGES=[
    <div><span class="tut-pill" style="color:#ff6b6b">🥊 Close Combat</span> Rote Explosion: 1,75× Ability-DMG aufgeteilt auf alle Gegner.</div>
    <div><span class="tut-pill" style="color:#ffe63b">⚡ Snipe Shot</span> Gelber Laser: Durchschlägt alle Gegner in einer Linie für 2× Ability-DMG.</div>
    <div><span class="tut-pill" style="color:#ff85d8">🛡️ Reflect</span> Pinke Barriere (2s) für 3 Felder: -50% erlittener Schaden & +50% Attack Speed.</div>
-   <div><span class="tut-pill" style="color:#e09a48">🪨 Bulldoze</span> Brauner Ansturm: Dasht in gerader Linie durch den Gegner mit den wenigsten HP (2,25× Ability-DMG) und kommt am Spielfeldrand dahinter heraus.</div>
+   <div><span class="tut-pill" style="color:#e09a48">🪨 Bulldoze</span> Brauner Ansturm: Springt zum Gegner mit den wenigsten HP (2,25× Ability-DMG). Caster &amp; Sniper sind danach 1 s lang nicht anvisierbar, solange noch andere Pokémon auf dem Feld stehen.</div>
    <div><span class="tut-pill" style="color:#ffffff">❄️ Weather Ball</span> Weiße Fläche: Greift Gegner mit wenigsten HP an & erzeugt ein weißes Feld auf dem Ziel und allen umliegenden Waben (-50% DEF & 1× Ability DMG).</div>
   </div>`
  },
@@ -2017,34 +2017,24 @@ function castPlayerSkill(u,t,A){
    for(const f of foes)if(f.hp<boss.hp)boss=f;
    if(!boss)break;
    const occ=new Set(A.filter(o=>o!==u&&o.hp>0).map(o=>o.r+','+o.c));if(S.grass)occ.add(S.grass.r+','+S.grass.c);
+   let bestCell=null,bestD=99;
+   for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+    if(occ.has(r+','+c))continue;
+    const dd=dist({r,c},boss);
+    if(dd>=1&&dd<bestD){bestD=dd;bestCell={r,c}}
+   }
    const ox=u.x,oy=u.y;
-   /* Dash in möglichst gerader Linie durch das Ziel, Landung am Spielfeldrand hinter dem Ziel */
-   const cellNear=(x,y)=>{let best=null,bd=R*1.02;for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const[cx,cy]=px(r,c),dd=Math.hypot(cx-x,cy-y);if(dd<bd){bd=dd;best={r,c}}}return best};
-   const ddx=boss.x-ox,ddy=boss.y-oy,dl=Math.hypot(ddx,ddy)||1,ux=ddx/dl,uy=ddy/dl;
-   let bestCell=null,miss=0;
-   for(let s2=dl;s2<dl+W*14;s2+=W*.2){
-    const cc=cellNear(ox+ux*s2,oy+uy*s2);
-    if(!cc){miss+=W*.2;if(miss>W*.5)break;continue}
-    miss=0;
-    if((cc.r===boss.r&&cc.c===boss.c)||occ.has(cc.r+','+cc.c))continue;
-    bestCell=cc;
-   }
-   if(!bestCell){ /* Ziel steht am Rand / kein freies Feld dahinter: nächstes freies Feld neben dem Ziel */
-    let bestD=99;
-    for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
-     if(occ.has(r+','+c))continue;
-     const dd=dist({r,c},boss);
-     if(dd>=1&&dd<bestD){bestD=dd;bestCell={r,c}}
-    }
-   }
-   let nx=ox,ny=oy;
-   if(bestCell){u.r=bestCell.r;u.c=bestCell.c;[nx,ny]=px(u.r,u.c)}
-   B.fx.push({x1:ox,y1:oy,x2:nx,y2:ny,t:.4,maxT:.4,col:'#c87d32',w:12,glow:'#8a4b14'});
-   for(let k=1;k<=4;k++)B.waves.push({x:ox+(nx-ox)*k/5,y:oy+(ny-oy)*k/5,r:4,maxR:26,col:'#c87d32',t:.3,maxT:.3,fill:true});
+   if(bestCell){u.r=bestCell.r;u.c=bestCell.c;const[nx,ny]=px(u.r,u.c);u.x=nx;u.y=ny}
+   B.fx.push({x1:ox,y1:oy,x2:u.x,y2:u.y,t:.35,maxT:.35,col:'#c87d32',w:10,glow:'#8a4b14'});
    B.waves.push({x:boss.x,y:boss.y,r:8,maxR:W*1.1,col:'#c87d32',t:.4,maxT:.4,fill:true});
    const effDef=boss.def*wMul(boss);
    const d=(rawAb*2.25*(u.zc?2:1))*100/(100+effDef);
    dealDmg(boss,d,'#e09a48','🪨',u);
+   if((u.cls==='Caster'||u.cls==='Sniper')&&A.some(o=>o!==u&&o.team===u.team&&!o.decoy&&!o.sup&&o.hp>0)){
+    /* nur solange noch andere Pokémon des Teams im Kampf sind: 1 s lang nicht anvisierbar */
+    u.hideT=1;
+    B.waves.push({x:u.x,y:u.y,r:6,maxR:W*1.1,col:'#b8c4ff',t:.4,maxT:.4,fill:true});
+   }
    break;
   }
   case 'Weather Ball':{
@@ -2233,6 +2223,7 @@ function step(dt){
   if(u.invuln>0)u.invuln-=dt;
   if(u.berserk>0)u.berserk-=dt;
   if(u.slowT>0)u.slowT-=dt;
+  if(u.hideT>0)u.hideT-=dt;
   if(u.atkDownT>0)u.atkDownT-=dt;
   if(u.poisT>0){
    const ps=Math.min(dt,u.poisT);u.poisT-=dt;u.pAcc+=ps;
@@ -2257,10 +2248,11 @@ function step(dt){
   let foes;
   if(u.berserk>0){
    foes=A.filter(f=>f.team==u.team&&f!==u&&!f.decoy&&f.hp>0);
-   if(!foes.length)foes=A.filter(f=>f.team!=u.team&&f.hp>0&&!f.untarget);
+   if(!foes.length)foes=A.filter(f=>f.team!=u.team&&f.hp>0&&!f.untarget&&!(f.hideT>0));
   }else{
-   foes=A.filter(f=>f.team!=u.team&&f.hp>0&&!f.untarget);
+   foes=A.filter(f=>f.team!=u.team&&f.hp>0&&!f.untarget&&!(f.hideT>0));
   }
+  if(!foes.length&&u.team=='e')foes=A.filter(f=>f.team!=u.team&&f.hp>0&&!f.untarget); /* sicherheitshalber: ist kein anderes Ziel übrig, darf auch ein getarntes Pokémon angegriffen werden */
   if(!foes.length)continue;
 
   let t=foes[0],sc0=1e9;
@@ -4030,7 +4022,7 @@ function draw(t){ctx.clearRect(0,0,720,514);
    }
   }else{
    let im=imgOf(u.id,u.sh);if(im.bad&&u.fb!=null)im=imgOf(u.fb,u.sh);
-   if(im.complete&&im.naturalWidth&&!im.bad)ctx.drawImage(im,x-sz/2,y-sz/2,sz,sz);
+   if(im.complete&&im.naturalWidth&&!im.bad)(u.hideT>0?(ctx.globalAlpha=.4,ctx.drawImage(im,x-sz/2,y-sz/2,sz,sz),ctx.globalAlpha=1):ctx.drawImage(im,x-sz/2,y-sz/2,sz,sz));
    else{ctx.fillStyle=u.team=='p'?'#4a8':'#a54';ctx.beginPath();ctx.arc(x,y,24,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='11px sans-serif';ctx.textAlign='center';ctx.fillText(u.name.slice(0,7),x,y+4)}
   }
   if(u.sup&&popK<1)ctx.restore();

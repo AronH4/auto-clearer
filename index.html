@@ -621,16 +621,16 @@ const DECOY_PCT=[.25,.40,.60];
 const CROWN_BUFF=.25;
 const FIRE_SECOND=.60;
 const TB={
- Normal:  {th:[2,3],   v:[1.20,1.50],  d:v=>`Alle Normal-Pokémon verursachen ${String(v).replace('.',',')}x Schaden mit Angriffen und Abilities`},
+ Normal:  {th:[2,4],   v:[1.20,1.50],  d:v=>`Alle Normal-Pokémon verursachen ${String(v).replace('.',',')}x Schaden mit Angriffen und Abilities`},
  Grass:   {th:[2,4],  v:[.30,.50],    d:v=>`Alle Pflanzen-Pokémon heilen sich um ${p(v)} des verursachten Schadens`},
  Fire:    {th:[2,3],  v:[.30,.30],    d:(v,k)=>k===0?`Scheidet ein Feuer-Pokémon aus, erhält das andere bis zum Ende der Runde einen ATK-Buff von ${p(v)}`:`Scheidet ein Feuer-Pokémon aus, erhalten die übrigen Feuer-Pokémon bis zum Ende der Runde einen ATK-Buff von ${p(v)}. Scheidet auch ein zweites aus, erhält das übrige Feuer-Pokémon zusätzlich einen ATK-Buff von ${p(FIRE_SECOND)} (multiplikativ auf den aktuellen ATK)`},
  Water:   {th:[2,3],  v:[.50,1.00],   d:v=>`Alle Wasser-Pokémon erhalten +${p(v)} Mana pro Angriff`},
  Electric:{th:[2,4],  v:[.25,.50],    d:v=>`Alle Elektro-Pokémon erhalten +${p(v)} Attack Speed`},
  Bug:     {th:[1],    v:[1],          d:v=>`${v} Käfer-Krone${v>1?'n':''} erscheint! Jeder Träger erhält +${p(CROWN_BUFF)} ATK, Attack Speed und Mana pro ATK`},
  Flying:  {th:[2,4],  v:[1,2],        d:(v,k)=>`Alle Flug-Pokémon erhalten +${v} Feld${v>1?'er':''} Reichweite und +${v*5} % ATK je Distanz-Feld zum Gegner`},
- Fighting:{th:[2,4],  v:[.20,.40],    d:v=>`Alle Kampf-Pokémon erhöhen den ATK angrenzender Verbündeter (1 Feld Abstand) um ${p(v)}. Mehrere Kampf-Pokémon stapeln sich nicht, es zählt der höchste Wert`},
+ Fighting:{th:[2,4],  v:[.10,.20],    d:v=>`Alle Kampf-Pokémon erhöhen alle Stats (HP, ATK, Ability DMG, DEF, Attack Speed, Mana pro ATK) angrenzender Verbündeter (1 Feld Abstand) um ${p(v)}. Mehrere Kampf-Pokémon stapeln sich nicht, es zählt der höchste Wert`},
  Rock:    {th:[2],    v:[.9],         d:v=>`Alle Gestein-Pokémon erhalten DEF in Höhe von ${String(v).replace('.',',')} × aktueller Rundenzahl (Runde ${S?S.round:1}: +${(v*(S?S.round:1)).toFixed(1).replace('.',',')} DEF)`},
- Ground:  {th:[1],    v:[20],         d:v=>`Alle Boden-Pokémon schleichen bei Rundenbeginn ans hintere Ende der Gegner (1. Angriff: +${v} × aktueller Rundenzahl Schaden, Runde ${S?S.round:1}: +${v*(S?S.round:1)}). Danach sind sie 2 Sekunden lang unverwundbar, können aber sofort angreifen`},
+ Ground:  {th:[2],    v:[20],         d:v=>`Alle Boden-Pokémon schleichen bei Rundenbeginn ans hintere Ende der Gegner (1. Angriff: +${v} × aktueller Rundenzahl Schaden, Runde ${S?S.round:1}: +${v*(S?S.round:1)}). Danach sind sie 2 Sekunden lang unverwundbar, können aber sofort angreifen`},
  Steel:   {th:[2,3,5],v:[.20,.35,.50],d:v=>`Alle Stahl-Pokémon starten mit einem Schild von ${p(v)} der maximalen HP`},
  Psychic: {th:[1],    v:[1.5],        d:v=>`Alle Psycho-Pokémon stunnen beim Casten ihrer Ability automatisch das nächstgelegene Ziel für ${String(v).replace('.',',')} Sekunden`},
  Ghost:   {th:[2,3,5],v:DECOY_HITS,   d:(v,k)=>`1 frei platzierbarer Delegator erscheint vor Rundenstart, blockt ${v} ATKs und verursacht dann dem Killer Schaden in Höhe von ${p(DECOY_PCT[k])} seiner max. HP`},
@@ -733,8 +733,8 @@ const SUPPORTERS={
   short:'Lädt sich 3 Sekunden lang auf (nicht angreifbar). Danach verschwindet es mit einer Schockwelle: Alle Gegner verlieren für den Rest des Kampfes 10 % ihres ATK-Werts und werden zu Meltans Feld gezogen.',
   desc:'Taucht nach <b>5 Sekunden</b> auf und <b>lädt sich 3 Sekunden lang auf</b>. Dabei kann es nicht angegriffen werden. Danach verschwindet es mit einer <b>Schockwelle</b>: Alle gegnerischen Einheiten verlieren für den Rest des Kampfes <b>10 % ihres ATK-Werts</b> und werden <b>sofort zu Meltans Feld gezogen</b>, von wo aus sie normal weiterangreifen.'},
  utility:{k:'utility',topic:'Utility',icon:'🌿',name:'Bisasam',id:1,col:'#6fe08a',t:['Grass','Poison'],
-  short:'Buff-Aura (Radius 2) für 5 s: +30 % Attack Speed & +50 % Mana pro ATK. Zum Schluss Ranken-Stun (2 s) auf die 2 Gegner mit den meisten HP.',
-  desc:'Erscheint nach <b>5 Sekunden</b> und bleibt <b>5 Sekunden</b>. Alle deine Einheiten im <b>Radius von 2 Feldern</b> erhalten <b>+30 % Attack Speed</b> und <b>+50 % Mana pro ATK</b>. Zum <b>Ende seiner Anwesenheit</b> (nach 5 Sekunden) kettet es <b>zwei Ranken</b> auf die Gegner mit den meisten HP (oder eine, wenn nur ein Gegner da ist) und <b>betäubt</b> sie für <b>2 Sekunden</b>. Danach verschwindet Bisasam, der Buff endet.'}
+  short:'Buff-Aura (Radius 2) für 5 s: +25 % Attack Speed & +50 % Mana pro ATK. Zum Schluss Ranken-Stun (2 s) auf die 2 Gegner mit den meisten HP.',
+  desc:'Erscheint nach <b>5 Sekunden</b> und bleibt <b>5 Sekunden</b>. Alle deine Einheiten im <b>Radius von 2 Feldern</b> erhalten <b>+25 % Attack Speed</b> und <b>+50 % Mana pro ATK</b>. Zum <b>Ende seiner Anwesenheit</b> (nach 5 Sekunden) kettet es <b>zwei Ranken</b> auf die Gegner mit den meisten HP (oder eine, wenn nur ein Gegner da ist) und <b>betäubt</b> sie für <b>2 Sekunden</b>. Die <b>Ranken</b> bleiben während des gesamten Stuns sichtbar und halten die Gegner in einem <b>Dornenkäfig</b> fest. Bisasam selbst verschwindet nach dem Zugriff, der Buff endet.'}
 };
 const SUP_KEYS=Object.keys(SUPPORTERS);
 const grassAt=c=>(S&&S.grass&&c&&S.grass.r==c.r&&S.grass.c==c.c)?S.grass:null;
@@ -744,7 +744,7 @@ function supHud(){const d=supDef();return d?` <span title="Supporter: ${d.name} 
 const TR='https://play.pokemonshowdown.com/sprites/trainers/';
 const PROFS=[
  {k:'eich',name:'Prof. Eich',gen:1,img:TR+'oak.png',em:'🧪',mons:['Pichu','Nebulak','Fukano','Mampfaxo']},
- {k:'lind',name:'Prof. Lind',gen:2,img:TR+'elm.png',em:'🔬',mons:['Karnimani','Evoli']},
+ {k:'lind',name:'Prof. Lind',gen:2,img:TR+'elm.png',em:'🔬',mons:['Karnimani','Evoli','Teddiursa']},
  {k:'birk',name:'Prof. Birk',gen:3,img:TR+'birch.png',em:'🌿',mons:['Samurzel','Stollunior','Wingull']},
  {k:'eibe',name:'Prof. Eibe',gen:4,img:TR+'rowan.png',em:'📚',mons:['Panflam','Rotom','Shnebedeck','Arceus']},
  {k:'esche',name:'Prof. Esche',gen:5,img:TR+'juniper.png',em:'🧬',mons:['Ganovil','Monozyto','Fermicula']},
@@ -1069,6 +1069,7 @@ const RAW=[
 [3,'Pichu,Pichu,Pikachu','172,172,25','Electric','Sniper','Bulldoze'],
 [3,'Igamaro,Igastarnish,Brigaron','650,651,652','Grass,Fighting','Tank','Close Combat'],
 [3,'Bauz,Arboretoss,Silvarro','722,723,724','Grass,Ghost','Sniper','Snipe Shot'],
+[3,'Teddiursa,Ursaring,Ursaluna','216,217,901','Ground,Normal','Tank','Bulldoze'],
 [4,'Rotom,Rotom,Rotom','479,479,479','Electric,Ghost','Sniper','Reflect'],
 [4,'Fermicula,Fermicula,Fermicula','632,632,632','Bug,Steel','Fighter','Close Combat'],
 [4,'Curelei,Curelei,Curelei','764,764,764','Fairy','Caster','Weather Ball'],
@@ -1837,7 +1838,7 @@ function startBattle(){
  render();
 }
 
-const asp=u=>u.aspd*(1+u.spdBuff+(u.aura?.3:0))*(1-(u.slowT>0?u.slow:0));
+const asp=(u,A)=>u.aspd*(1+u.spdBuff+(u.aura?.25:0))*(1+fightBuff(u,A||B.units))*(1-(u.slowT>0?u.slow:0));
 const effAtk=u=>u.atk*(1-(u.atkDownT>0?u.atkDown:0));
 const say=(t,s,col)=>B.txt.push({x:t.x,y:t.y-32,s,t:.75,col});
 
@@ -2089,8 +2090,8 @@ function poisonHit(u,f){
 
 function hit(u,t,A){
  const reflectAs=reflectPw(u.team,u.r,u.c);
- u.cd=1/(asp(u)*(1+reflectAs));
- u.mana+=u.mg*(u.aura?1.5:1);
+ u.cd=1/(asp(u,A)*(1+reflectAs));
+ u.mana+=u.mg*(u.aura?1.5:1)*(1+fightBuff(u,A));
  u.atkN++;
 
  const cast=(u.mana>=u.mmax);
@@ -2133,7 +2134,7 @@ function hit(u,t,A){
 
  if(u.team=='e'){
   B.fx.push({x1:u.x,y1:u.y,x2:t.x,y2:t.y,t:.18,maxT:.18,col:'#ff3838',w:cast?5:2.5,glow:'#aa0000'});
-  const d=Math.max(1,Math.round(baseD*100/(100+t.def)));
+  const d=Math.max(1,Math.round(baseD*100/(100+t.def*(1+fightBuff(t,A)))));
   stat(t,'blk',baseD-d);
   dealDmg(t,d,cast?'#ff5555':crit?'#ff9944':'#ffcccc',cast?'💥':crit?'!':'',u);
   applyOnHitEffects(u,t,d);
@@ -2169,14 +2170,15 @@ function hit(u,t,A){
    });
   }else if(cls==='Sniper'){
    /* Sniper: schneller weisser Leuchtstreifen + duenne Nachgluehlinie, Muendungsblitz & Einschlagfunke */
-   const scol=u.supCol||null;
-   B.fx.push({kind:'tracer',x1:u.x,y1:u.y,x2:t.x,y2:t.y,t:.2,maxT:.2,col:scol});
-   B.waves.push({x:u.x+dx0/len0*18,y:u.y+dy0/len0*18,r:3,maxR:16,col:scol||'#ffffff',t:.12,maxT:.12});
+   const scol=u.supCol||null,big=!!u.sup;
+   B.fx.push({kind:'tracer',x1:u.x,y1:u.y,x2:t.x,y2:t.y,t:big?.32:.2,maxT:big?.32:.2,col:scol,w:big?7:0});
+   B.waves.push({x:u.x+dx0/len0*18,y:u.y+dy0/len0*18,r:3,maxR:big?30:16,col:scol||'#ffffff',t:.14,maxT:.14,fill:big});
    B.proj.push({
     x:u.x,y:u.y,sx:u.x,sy:u.y,tx:t.x,ty:t.y,target:t,
-    t:0,dur:.1,kind:'bolt',r:2.5,team:u.team,bcol:scol,
+    t:0,dur:.1,kind:'bolt',r:big?5:2.5,team:u.team,bcol:scol,
     onHit:(bx,by)=>{
-     B.fx.push({kind:'spark',x:bx,y:by,t:.2,maxT:.2,col:scol});
+     B.fx.push({kind:'spark',x:bx,y:by,t:big?.32:.2,maxT:big?.32:.2,col:scol,big:big?1:0});
+     if(big)B.waves.push({x:bx,y:by,r:4,maxR:34,col:scol,t:.25,maxT:.25,fill:true});
      applyHit(true);
     }
    });
@@ -2221,6 +2223,8 @@ function step(dt){
    while(u.pAcc>=1-1e-9&&u.hp>0){u.pAcc-=1;dealDmg(u,Math.round(u.poisD),'#44dd55','☠',u.poisOwner)}
   }
  }
+ for(const u of A){if(u.team!=='p'||u.decoy||u.sup)continue;const fb=fightBuff(u,A),old=u.fbHp||0;u.fbOn=fb>0;
+  if(Math.abs(fb-old)>1e-9){const nm=u.max/(1+old)*(1+fb),k=nm/u.max;u.max=nm;u.hp*=k;u.fbHp=fb}}
  for(const u of A)if(u.split&&!u.splitDone&&u.hp>0&&u.hp<=u.max*u.split.at)doSplit(u);
 
  B.barriers.forEach(b=>b.t-=dt);
@@ -2871,7 +2875,6 @@ function supSpawn(bs){
  B.units.push(u);bs.unit=u;bs.spawned=true;
  B.fx.push({kind:'grassleaf',x:gx,y:gy+8,t:1.1,maxT:1.1,sd:Math.random()*6,big:1});
  B.waves.push({x:gx,y:gy,r:6,maxR:W*1.1,col:d.col,t:.5,maxT:.5,fill:true});
- if(k!=='tenacity')B.txt.push({x:gx,y:gy-44,s:d.icon+' '+d.name+'!',t:1.2,col:d.col});
 }
 function supPoof(u){
  const d=SUPPORTERS[u.sup];
@@ -2904,7 +2907,7 @@ function supVines(u){
    const tg=B.units.filter(e=>e.team==='e'&&e.hp>0&&!e.decoy).sort((a,b)=>b.hp-a.hp).slice(0,2);
    tg.forEach((e,i)=>{
     e.stun=Math.max(e.stun,2);
-    B.fx.push({kind:'vine',x1:u.x,y1:u.y-12,x:e.x,y:e.y,ref:e,t:.75,maxT:.75,sd:Math.random()*6+i*3});
+    B.fx.push({kind:'vine',x1:u.x,y1:u.y-12,x:e.x,y:e.y,ref:e,t:2,maxT:2,sd:Math.random()*6+i*3});
     B.fx.push({kind:'vinewrap',x:e.x,y:e.y,ref:e,t:2,maxT:2,sd:Math.random()*6+i});
     B.waves.push({x:e.x,y:e.y,r:6,maxR:W*.9,col:'#4cc35a',t:.4,maxT:.4,fill:true});
     B.txt.push({x:e.x,y:e.y-44,s:'🌿 Stun 2s',t:1.1,col:'#7fe08a'});
@@ -3118,12 +3121,13 @@ function liveBlock(c,o){
   return(b&&Math.abs(live-base)>Math.max(.005*Math.abs(base),.004))?`<b style="color:#7f7">${f(live)}</b> <small style="color:#9ab">(Basis ${f(base)})</small>`:`<b>${f(live)}</b>`};
  const f2=x=>(+x).toFixed(2),f1=x=>(+x).toFixed(1);
  const rp=c.battle?reflectPw(v.team,v.r,v.c):0;
- const atk=effAtk(v)*v.dm*(1+fb),ab=v.abDmg*v.dm*(1+fb),as=asp(v)*(1+rp);
- const hpTxt=c.battle?`<b>${Math.round(v.hp)}</b>/${cmp(v.max,b?b.max:0)}`:cmp(v.max,b?b.max:0);
+ const atk=effAtk(v)*v.dm*(1+fb),ab=v.abDmg*v.dm*(1+fb),as=asp(v,A)*(1+rp);
+ const hpMax=c.battle?v.max:v.max*(1+fb);
+ const hpTxt=c.battle?`<b>${Math.round(v.hp)}</b>/${cmp(hpMax,b?b.max:0)}`:cmp(hpMax,b?b.max:0);
  let h=`<div style="margin-top:7px;padding-top:5px;border-top:1px solid #3a4258"><b style="color:#8fd">📊 Live-Werte ${c.battle?'(im Kampf)':'(inkl. aller Boni)'}</b></div>`;
  h+=`<div style="color:#cde">HP: ${hpTxt} · ATK: ${cmp(atk,b?b.atk:0)} · Ability: ${cmp(ab,b?b.abDmg:0)}</div>`;
- h+=`<div style="color:#cde">DEF: ${cmp(v.def,b?b.def:0)} · ASPD: ${cmp(as,b?b.aspd:0,f2)} · Range: ${cmp(v.range,b?b.range:0)}</div>`;
- h+=`<div style="color:#cde">Crit: ${cmp(v.crit,b?b.crit:0,x=>p(x))} (×${v.critMult}) · Mana/ATK: ${cmp(v.mg,b?b.mg:0,f1)} / ${Math.round(v.mmax)}</div>`;
+ h+=`<div style="color:#cde">DEF: ${cmp(v.def*(1+fb),b?b.def:0)} · ASPD: ${cmp(as,b?b.aspd:0,f2)} · Range: ${cmp(v.range,b?b.range:0)}</div>`;
+ h+=`<div style="color:#cde">Crit: ${cmp(v.crit,b?b.crit:0,x=>p(x))} (×${v.critMult}) · Mana/ATK: ${cmp(v.mg*(1+fb),b?b.mg:0,f1)} / ${Math.round(v.mmax)}</div>`;
  const m=SKILL_MULT[v.abName];
  if(m){const z=v.zc?2:1;
   h+=`<div style="color:#fd6">${v.abName}: ca. <b>${Math.round(ab*m*z)}</b> Schaden${v.abName==='Close Combat'?' (aufgeteilt auf alle Gegner)':v.abName==='Snipe Shot'?' (pro Gegner in der Linie)':''} <small style="color:#9ab">vor DEF${z>1?' · 💠 ×2':''}</small></div>`;
@@ -3137,7 +3141,7 @@ function liveBlock(c,o){
  if(v.crowned)ef.push(`👑 Käfer-Krone: +${Math.round(CROWN_BUFF*100)} % ATK, Attack Speed & Mana`);
  if(v.item&&ITEMS[v.item])ef.push(`${ITEMS[v.item].icon} ${ITEMS[v.item].name}: ${ITEMS[v.item].short}`);
  for(const t of (v.t||[])){const k=tierIdx(t,cnt[t]||0);if(k>=0)ef.push(`${typeBadge(t)} ${TB[t].d(TB[t].v[k],k)}`)}
- if(fb>0)ef.push(`🥊 Angrenzende Kampf-Pokémon: +${p(fb)} Schaden`);
+ if(fb>0)ef.push(`🥊 Angrenzende Kampf-Pokémon: +${p(fb)} auf alle Stats`);
  if(rp>0)ef.push(`🛡️ Reflect-Zone: −${Math.round(rp*100)} % Schaden & +${Math.round(rp*100)} % ASPD`);
  if(c.battle){
   if(v.slowT>0)ef.push('❄️ verlangsamt');
@@ -3180,7 +3184,7 @@ function tipLive(u,e){
  const h=`<div><b>${u.name}</b>${cl?` (${cl.icon} ${u.cls})`:''}</div>
   ${u.t&&u.t.length?`<div style="margin:3px 0">${u.t.map(typeBadge).join(' ')}</div>`:''}
   <div style="color:#cde">HP: <b>${Math.round(u.hp)}/${Math.round(u.max)}</b> · ATK: <b>${Math.round(u.atk)}</b></div>
-  <div style="color:#cde">DEF: <b>${Math.round(u.def)}</b> · ASPD: <b>${(+u.aspd).toFixed(2)}</b> · Crit: <b>${p(u.crit)}</b> · Range: <b>${u.range}</b></div>${u.aura?`<div style="color:#7fe08a;margin-top:3px">🌿 Bisasam-Buff: <b>+30 % Attack Speed</b>, <b>+50 % Mana pro ATK</b></div>`:''}`;
+  <div style="color:#cde">DEF: <b>${Math.round(u.def)}</b> · ASPD: <b>${(+u.aspd).toFixed(2)}</b> · Crit: <b>${p(u.crit)}</b> · Range: <b>${u.range}</b></div>${u.aura?`<div style="color:#7fe08a;margin-top:3px">🌿 Bisasam-Buff: <b>+25 % Attack Speed</b>, <b>+50 % Mana pro ATK</b></div>`:''}`;
  const el=$('tip');el.innerHTML=h;el.style.display='block';tipMove(e);
 }
 
@@ -3559,6 +3563,20 @@ function drawAmbient(u,x,y,sz,t){
    ctx.globalAlpha=Math.sin(ph*Math.PI)*.62;ctx.fillStyle='rgba(14,10,22,.9)';ctx.strokeStyle='rgba(150,135,175,.35)';ctx.lineWidth=.8;
    for(const[ox,oy,rm]of[[-.6,0,.8],[.55,-.3,.7],[0,-.75,.6]]){ctx.beginPath();ctx.arc(bx+ox*r,by+oy*r,r*rm,0,7);ctx.fill();ctx.stroke()}}
  }
+ if(u.fight>0||u.fbOn){ /* Kampf-Bonus: Schockringe am Boden der Kampf-Pokémon, aufsteigende Chevrons bei den Verstärkten */
+  ctx.globalAlpha=1;ctx.shadowBlur=0;ctx.setLineDash([]);ctx.lineCap='round';ctx.lineJoin='round';
+  if(u.fight>0){
+   for(let k=0;k<2;k++){const ph=((t/1800)+k*.5+seed)%1,rx=12+ph*38;
+    ctx.globalAlpha=(1-ph)*.75;ctx.strokeStyle='rgba(255,130,80,.95)';ctx.lineWidth=2.4*(1-ph*.5);
+    ctx.beginPath();ctx.ellipse(u.x,u.y+21,rx,rx*.36,0,0,7);ctx.stroke()}
+  }
+  if(u.fbOn){
+   ctx.shadowColor='#ff6a3a';ctx.shadowBlur=6;ctx.lineWidth=2.2;
+   for(let i=0;i<3;i++){const ph=((t/1200)+i/3+seed*.6)%1,cx=x+(i-1)*sz*.24,cy=y+sz*.22-ph*sz*.62;
+    ctx.globalAlpha=Math.sin(ph*Math.PI)*.9;ctx.strokeStyle=i%2?'#ffb27a':'#ff7a4a';
+    for(let j=0;j<2;j++){ctx.beginPath();ctx.moveTo(cx-4.5,cy+3.5+j*5);ctx.lineTo(cx,cy-1+j*5);ctx.lineTo(cx+4.5,cy+3.5+j*5);ctx.stroke()}}
+  }
+ }
  ctx.restore()}
 function drawPsyFx(f){
  const p=1-Math.max(0,f.t/f.maxT),x=f.ref&&f.ref.hp>0?f.ref.x:f.x,y=f.ref&&f.ref.hp>0?f.ref.y:f.y;
@@ -3802,29 +3820,54 @@ function drawGrassLeafFx(f){
  }
  ctx.restore()}
 function drawVineFx(f){
- const p=1-Math.max(0,f.t/f.maxT),r=(f.ref&&f.ref.hp>0)?f.ref:null,tx=r?r.x:f.x,ty=(r?r.y:f.y)-8;
- const g=Math.min(1,p/.5),al=p<.7?1:Math.max(0,(1-p)/.3);
- const dx=tx-f.x1,dy=ty-f.y1,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,N=24,pts=[];
- for(let i=0;i<=N;i++){const s=i/N*g,env=Math.sin(Math.min(1,s)*Math.PI)*.9+.1,w=Math.sin(s*Math.PI*3.2+f.sd+p*6)*20*env;pts.push([f.x1+dx*s+nx*w,f.y1+dy*s+ny*w])}
- ctx.save();ctx.globalAlpha=al;ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor='#3fd05a';ctx.shadowBlur=8;
- for(const[w,c]of[[7.5,'#0f3a1a'],[5,'#2f9e44'],[2,'#a8f0a0']]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.stroke()}
+ /* Ranke bleibt über die gesamte Stun-Dauer sichtbar, verbindet Ursprung und Ziel und folgt dem Gegner */
+ const r=(f.ref&&f.ref.hp>0)?f.ref:null;
+ if(!r&&f.ref&&!f.cut){f.cut=1;f.t=Math.min(f.t,.25)}
+ if(r){f.lx=r.x;f.ly=r.y}
+ const el=f.maxT-f.t,tx=r?r.x:(f.lx??f.x),ty=(r?r.y:(f.ly??f.y))-8;
+ const g=Math.min(1,el/.4),eg=1-Math.pow(1-g,3),al=Math.min(1,f.t/.2),pul=.5+.5*Math.sin(el*8+f.sd);
+ const dx=tx-f.x1,dy=ty-f.y1,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,N=26,pts=[],amp=22-10*eg;
+ for(let i=0;i<=N;i++){const s=i/N*eg,env=Math.sin(Math.min(1,s)*Math.PI)*.9+.1,w=Math.sin(s*Math.PI*3.2+f.sd+el*4.5)*amp*env;pts.push([f.x1+dx*s+nx*w,f.y1+dy*s+ny*w])}
+ ctx.save();ctx.globalAlpha=al;ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor='#3fd05a';ctx.shadowBlur=8+6*pul;
+ for(const[w,c]of[[8,'#0f3a1a'],[5.4,'#2f9e44'],[2,'#a8f0a0']]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.stroke()}
  ctx.shadowBlur=0;
  const ang=Math.atan2(dy,dx);
- for(let i=4;i<pts.length;i+=4){const q=pts[i];leafShape(q[0],q[1],5,ang+((i/4)%2?1.1:-1.1),'#6fd878')}
- const tp=pts[pts.length-1];leafShape(tp[0],tp[1],8,ang+Math.PI/2,'#9be28a');
+ /* Dornen */
+ ctx.fillStyle='#d8ffb8';
+ for(let i=3;i<pts.length-1;i+=3){const q=pts[i],q2=pts[i+1],ux=q2[0]-q[0],uy=q2[1]-q[1],ul=Math.hypot(ux,uy)||1,sd=(i/3)%2?1:-1,ax=ux/ul,ay=uy/ul;
+  ctx.beginPath();ctx.moveTo(q[0]-ax*2,q[1]-ay*2);ctx.lineTo(q[0]+ax*2,q[1]+ay*2);ctx.lineTo(q[0]-ay*6*sd,q[1]+ax*6*sd);ctx.closePath();ctx.fill()}
+ for(let i=5;i<pts.length-1;i+=6){const q=pts[i];leafShape(q[0],q[1],5,ang+((i/6)%2?1.1:-1.1),'#6fd878')}
+ const tp=pts[pts.length-1];if(eg>.5)leafShape(tp[0],tp[1],8,ang+Math.PI/2,'#9be28a');
+ /* Energie fließt entlang der Ranke zum Gegner */
+ if(eg>=1){ctx.shadowColor='#d8ffc8';ctx.shadowBlur=10;ctx.fillStyle='#e6ffd8';
+  for(let k=0;k<3;k++){const q=pts[Math.min(N,Math.floor((((el*1.3)+k/3)%1)*N))];ctx.globalAlpha=al*.9;ctx.beginPath();ctx.arc(q[0],q[1],3,0,7);ctx.fill()}}
  ctx.restore()}
 function drawVineWrapFx(f){
+ /* Dornenkäfig: Wurzelring am Boden und aufragende, gekrümmte Dornenranken um den gestunnten Gegner */
  const r=f.ref;if(!r||r.hp<=0)return;
- const p=1-Math.max(0,f.t/f.maxT),gr=Math.min(1,p/.12),al=Math.max(0,Math.min(1,(1-p)/.1));
- const cx=r.x,cy=r.y-4;
+ const el=f.maxT-f.t,gr=Math.min(1,el/.35),eg=1-Math.pow(1-gr,3),al=Math.min(1,f.t/.2),pul=.5+.5*Math.sin(el*7+f.sd);
+ const cx=r.x,gy=r.y+20;
  ctx.save();ctx.globalAlpha=al;ctx.lineCap='round';ctx.lineJoin='round';
- for(let k=0;k<2;k++){
-  const pts=[],M=30;
-  for(let i=0;i<=M*gr;i++){const s=i/M,a=s*Math.PI*4+k*Math.PI+f.sd+p*1.4;pts.push([cx+Math.cos(a)*(22-s*3),cy+22-s*48,Math.sin(a)])}
-  if(pts.length<2)continue;
-  for(const[w,c]of[[6,'#0f3a1a'],[3.6,'#2f9e44'],[1.4,'#a8f0a0']]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.stroke()}
-  for(let i=3;i<pts.length;i+=6){const q=pts[i];leafShape(q[0],q[1],4.5,q[2]*1.2+i,'#6fd878')}
+ ctx.shadowColor='#3fd05a';ctx.shadowBlur=10;
+ ctx.fillStyle='rgba(50,160,70,.22)';ctx.strokeStyle='rgba(130,245,150,'+(.55+.3*pul)+')';ctx.lineWidth=2.2;
+ ctx.beginPath();ctx.ellipse(cx,gy,14+12*eg+pul*2,5+4.5*eg+pul*.6,0,0,7);ctx.fill();ctx.stroke();
+ ctx.shadowBlur=0;
+ const N=7;
+ for(let i=0;i<N;i++){
+  const a=i/N*Math.PI*2+f.sd*.3,bx=cx+Math.cos(a)*25,by=gy+Math.sin(a)*8.5;
+  const h=(46+((i*5)%3)*5)*eg,sw=Math.sin(el*3+i*1.3)*3;
+  const kx=cx+Math.cos(a)*31+sw,ky=by-h*.55,ex=cx+Math.cos(a)*7+sw*1.5,ey=by-h;
+  for(const[w,c]of[[6,'#0f3a1a'],[3.6,'#2f9e44'],[1.3,'#a8f0a0']]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(bx,by);ctx.quadraticCurveTo(kx,ky,ex,ey);ctx.stroke()}
+  ctx.fillStyle='#d8ffb8';
+  for(const tt of[.35,.65]){
+   const u1=1-tt,qx=u1*u1*bx+2*u1*tt*kx+tt*tt*ex,qy=u1*u1*by+2*u1*tt*ky+tt*tt*ey;
+   let tdx=2*u1*(kx-bx)+2*tt*(ex-kx),tdy=2*u1*(ky-by)+2*tt*(ey-ky);const tl=Math.hypot(tdx,tdy)||1;tdx/=tl;tdy/=tl;
+   const side=Math.cos(a)>=0?1:-1;
+   ctx.beginPath();ctx.moveTo(qx-tdx*2.4,qy-tdy*2.4);ctx.lineTo(qx+tdx*2.4,qy+tdy*2.4);ctx.lineTo(qx-tdy*5.5*side,qy+tdx*5.5*side);ctx.closePath();ctx.fill()}
+  if(eg>.7)leafShape(ex,ey,4.2,Math.atan2(ey-ky,ex-kx)+Math.PI/2,'#6fd878');
  }
+ ctx.shadowColor='#b8ffb0';ctx.shadowBlur=6;ctx.fillStyle='#d4ffc8';
+ for(let i=0;i<6;i++){const ph=((el*.8)+i/6)%1,sx=cx+Math.sin(i*2.1+el*2)*18,sy=gy-ph*50;ctx.globalAlpha=al*Math.sin(ph*Math.PI)*.9;ctx.beginPath();ctx.arc(sx,sy,1.8,0,7);ctx.fill()}
  ctx.restore()}
 function drawMagWaveFx(f){
  const p=1-Math.max(0,f.t/f.maxT),maxR=Math.hypot(720,514)*.82;
@@ -3883,11 +3926,17 @@ function drawFxKind(f){
   }
  }else if(f.kind==='tracer'){
   if(f.col){ctx.strokeStyle=f.col;ctx.shadowColor=f.col}
+  if(f.w){ /* Supporter-Strahl: breit, mit Glühen und hellem Kern */
+   const a0=Math.max(0,1-p);ctx.shadowBlur=20;
+   ctx.globalAlpha=a0*.45;ctx.lineWidth=f.w*1.9;ctx.beginPath();ctx.moveTo(f.x1,f.y1);ctx.lineTo(f.x2,f.y2);ctx.stroke();
+   ctx.globalAlpha=a0*.95;ctx.lineWidth=f.w;ctx.beginPath();ctx.moveTo(f.x1,f.y1);ctx.lineTo(f.x2,f.y2);ctx.stroke();
+   ctx.shadowBlur=0;ctx.strokeStyle='#f6e6ff';ctx.globalAlpha=a0;ctx.lineWidth=f.w*.35;ctx.beginPath();ctx.moveTo(f.x1,f.y1);ctx.lineTo(f.x2,f.y2);ctx.stroke();
+  }else{
   ctx.globalAlpha=Math.max(0,1-p)*(f.col?.65:.4);ctx.lineWidth=f.col?2.2:1.6;
-  ctx.beginPath();ctx.moveTo(f.x1,f.y1);ctx.lineTo(f.x2,f.y2);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(f.x1,f.y1);ctx.lineTo(f.x2,f.y2);ctx.stroke();}
  }else if(f.kind==='spark'){
   if(f.col){ctx.strokeStyle=f.col;ctx.shadowColor=f.col}
-  ctx.globalAlpha=1-p;ctx.lineWidth=2;const r0=3+p*4,r1=6+p*10;
+  ctx.globalAlpha=1-p;ctx.lineWidth=f.big?3.6:2;const r0=f.big?5+p*6:3+p*4,r1=f.big?11+p*20:6+p*10;
   for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4;ctx.beginPath();ctx.moveTo(f.x+Math.cos(a)*r0,f.y+Math.sin(a)*r0);ctx.lineTo(f.x+Math.cos(a)*r1,f.y+Math.sin(a)*r1);ctx.stroke()}
  }else if(f.kind==='burst'){
   if(f.fire){ctx.fillStyle='#ff9a2a';ctx.shadowColor='#ff5a00';ctx.shadowBlur=14}
@@ -3898,11 +3947,12 @@ function drawFxKind(f){
 }
 function drawBolt(pr){
  const dx=pr.x-pr.sx,dy=pr.y-pr.sy,tr=Math.hypot(dx,dy);if(tr<1)return;
- const ux=dx/tr,uy=dy/tr,Ln=Math.min(tr,70),tx=pr.x-ux*Ln,ty=pr.y-uy*Ln;
+ const bc0=!!pr.bcol,ux=dx/tr,uy=dy/tr,Ln=Math.min(tr,bc0?120:70),tx=pr.x-ux*Ln,ty=pr.y-uy*Ln;
  const bc=pr.bcol||null;
  ctx.save();ctx.lineCap='round';ctx.shadowColor=bc||'#cfe8ff';ctx.shadowBlur=12;
  const g=ctx.createLinearGradient(tx,ty,pr.x,pr.y);g.addColorStop(0,bc?hexA(bc,0):'rgba(255,255,255,0)');g.addColorStop(1,bc?hexA(bc,1):'rgba(255,255,255,1)');
- ctx.strokeStyle=g;ctx.lineWidth=3.2;ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(pr.x,pr.y);ctx.stroke();
+ ctx.strokeStyle=g;ctx.lineWidth=bc0?8:3.2;ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(pr.x,pr.y);ctx.stroke();
+ if(bc0){ctx.fillStyle='#f6e6ff';ctx.beginPath();ctx.arc(pr.x,pr.y,5,0,7);ctx.fill()}
  ctx.restore();
 }
 function draw(t){ctx.clearRect(0,0,720,514);
@@ -3970,7 +4020,7 @@ function draw(t){ctx.clearRect(0,0,720,514);
   if(u.sup&&popK<1)ctx.restore();
   if(u.slowT>0&&!u.decoy)drawFrost(u,x,y,sz,t);
   if(u.poisT>0&&!u.decoy)drawPoison(u,x,y,sz,t);
-  if(!u.decoy&&(u.vDark||u.vNormal||u.vWater||u.vElectric||u.crowned||u.flyBonus>0||u.vRock||(u.vSteel&&(u.shield||0)-(u.feeSh||0)>.5)))drawAmbient(u,x,y,sz,t);
+  if(!u.decoy&&(u.vDark||u.vNormal||u.vWater||u.vElectric||u.crowned||u.flyBonus>0||u.vRock||u.fbOn||u.fight>0||(u.vSteel&&(u.shield||0)-(u.feeSh||0)>.5)))drawAmbient(u,x,y,sz,t);
   const bw=50,by=u.y-46-(sc>1?(sz-96)/2:0);ctx.fillStyle='#000';ctx.fillRect(u.x-bw/2,by,bw,6);
   ctx.fillStyle=u.sup==='tenacity'?'#7fd4ff':u.team=='p'?'#4d4':'#d44';ctx.fillRect(u.x-bw/2,by,bw*((u.sup==='utility'||u.sup==='tenacity')?Math.max(0,u.lifeFrac??1):Math.max(0,u.hp/u.max)),6);
   if(u.shield>0){ctx.fillStyle='#9df';ctx.fillRect(u.x-bw/2,by-3,bw*Math.min(1,u.shield/u.max),3)}

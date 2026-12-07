@@ -365,7 +365,7 @@ h4{margin:8px 0 2px;color:#9ab}
  <button id="bToggle" onclick="toggleSidebars()" title="Typ-Boni & DPS-Anzeige ein-/ausblenden">👁️ Toggle</button>
 </div>
 <div id="main">
- <div id="left"><h4 style="margin-top:0">Typ-Boni</h4><div id="buffs"></div><small style="color:#889">Maus über Typ/Pokémon = Details</small></div>
+ <div id="left"><h4 style="margin-top:0">Typ-Boni</h4><div id="buffs"></div><small style="color:#889">Maus über Typ = Details</small></div>
  <div id="mid">
   <div id="supBar"><div class="sb-t" id="supBarT"></div><div class="sb-s" id="supBarS"></div><div class="sb-b"><button id="supBack" onclick="supBack()">↩ Anderer Supporter</button><button id="supOk" onclick="supConfirm()" disabled>✔ Hier verstecken</button></div></div>
   <canvas id="cv" width="720" height="514"></canvas>
@@ -384,7 +384,7 @@ h4{margin:8px 0 2px;color:#9ab}
    <div id="benchRow"><div id="bench"></div><div id="trash" onclick="trashClick()" title="Pokémon hierher ziehen, um sie zu verkaufen">🗑️<small>Verkaufen</small></div></div>
   </div>
  </div>
- <div id="right"><h4 style="margin-top:0">📊 DMG / DPS (Runde)</h4><div id="dpsChart"><small style="color:#889">Starte einen Kampf, um den Schaden zu sehen.</small></div></div>
+ <div id="right"><h4 style="margin-top:0">📊 DPS-Chart)</h4><div id="dpsChart"><small style="color:#889">Starte einen Kampf, um den Schaden zu sehen.</small></div></div>
 </div>
 <div id="tip"></div><div id="toast"></div>
 
@@ -429,8 +429,8 @@ h4{margin:8px 0 2px;color:#9ab}
    <div class="pin-big" id="pinBig"></div>
    <p>Du hast <b>Runde 5</b> gemeistert und den <b>Schiller-Pin</b> erhalten!</p>
    <div class="tut-grid" style="grid-template-columns:1fr">
-    <div class="tut-card"><b class="t-ttl">Anwendung</b>Ziehe den Pin in der Vorbereitungsphase per <b>Drag &amp; Drop</b> auf ein Pokémon deiner Wahl (auf dem Feld oder auf der Bank). Die Übergabe ist <b>einmalig und endgültig</b>.</div>
-    <div class="tut-card"><b class="t-ttl">Wirkung</b>Das Pokémon und <b>alle daraus entstehenden Einheiten</b> sind dauerhaft in ihrer <b>Shiny-Form</b> (die Meikro-Linie, die bereits Shiny ist, wird zur normalen Form). Außerdem startet es <b>jede Runde mit 100 Mana</b> und kann seine Fähigkeit direkt zu Rundenbeginn einsetzen.</div>
+    <div class="tut-card"><b class="t-ttl">Anwendung</b>Ziehe den Pin in der Vorbereitungsphase per <b>Drag &amp; Drop</b> auf ein Pokémon deiner Wahl. Die Übergabe ist <b>einmalig und endgültig</b>.</div>
+    <div class="tut-card"><b class="t-ttl">Wirkung</b>Das Pokémon und <b>alle daraus entstehenden Einheiten</b> sind dauerhaft in ihrer <b>Shiny-Form</b>. Außerdem startet es <b>jede Runde mit 100 Mana</b> und kann seine Fähigkeit direkt zu Rundenbeginn einsetzen.</div>
    </div>
   </div>
   <div class="it-foot"><button onclick="closePinOffer()">Pin einsammeln ✓</button></div>
@@ -2574,14 +2574,14 @@ async function playCatch(s,caught,run){
   for(let k=0;k<7;k++){const el=document.createElement('span');el.className='st-star';el.textContent='★';
    el.style.left=(tx-11)+'px';el.style.top=(ground-16)+'px';scene.appendChild(el);
    const a=Math.PI*(1+k/6);anim(el,[{opacity:1,transform:'translate(0,0) scale(.5)'},{opacity:0,transform:`translate(${Math.cos(a)*85}px,${Math.sin(a)*75}px) scale(1.3)`}],800,'ease-out')}
-  msg.innerHTML=`🎉 <b style="color:#7ef0b8;font-size:19px">Gefangen!</b><br><b>${s.n[0]}</b> wartet auf deiner Bank.`;
+  msg.innerHTML=`<b style="color:#7ef0b8;font-size:19px">Gefangen!</b><br><b>${s.n[0]}</b> wartet auf deiner Bank.`;
  }else{
   anim(flash,[{opacity:0,transform:'translateY(46px) scale(1)'},{opacity:1,transform:'translateY(30px) scale(7)'},{opacity:0,transform:'scale(10)'}],450);
   anim(ball,[{transform:at(tx,ground),opacity:1},{transform:at(tx,ground,0,1.6),opacity:0}],350);
   await anim(mon,[{transform:`translate(0px,${ground-153}px) scale(0)`,filter:'brightness(4)',opacity:0},{transform:'scale(1.15)',filter:'brightness(2)',opacity:1,offset:.7},{transform:'scale(1)',filter:'brightness(1)',opacity:1}],500,'ease-out');if(!alive())return;
   await wait(500);if(!alive())return;
   anim(mon,[{transform:'translateX(0)',opacity:1},{transform:'translateX(190px)',opacity:0}],600,'ease-in');
-  msg.innerHTML=`💨 <b style="color:#ff8f8f;font-size:19px">Ausgebrochen!</b><br><b>${s.n[0]}</b> ist entkommen – du startest ohne Pokémon.`;
+  msg.innerHTML=`<b style="color:#ff8f8f;font-size:19px">Ausgebrochen!</b><br><b>${s.n[0]}</b> ist entkommen...`;
  }
  $('stFoot').style.display='flex';
 }
@@ -3210,7 +3210,7 @@ $('cv').addEventListener('mouseleave',tipHide);
 /* ================= ANZEIGE ================= */
 function slotInfo(){const T=CFG.slotAfter.find(t=>t>=S.round),b=limitFor(S.round),cx=candyOn()?' 🍬 Sonderbonbon: +1 Platz aktiv.':'';
  if(b>=CFG.maxUnits||T==null)return`Alle ${CFG.maxUnits} Plätze freigeschaltet.${cx}`;
- const k=T-S.round+1;return`Nächster Platz (${b+1}.) nach Runde ${T} – noch ${k} Runde${k==1?'':'n'} (inkl. dieser).${cx}`}
+ const k=T-S.round+1;return`Nächster Platz nach Runde ${T} – noch ${k} Runde${k==1?'':'n'} (inkl. dieser).${cx}`}
 
 function render(){if(!S)return;tipHide();ensureSpecials();const pl=placed().length;
  try{PREP_FIGHT=S.phase==='prep'?buildPlayer(true).filter(u=>u.fight>0&&!u.decoy).map(u=>({r:u.r,c:u.c})):[]}catch(e){PREP_FIGHT=[]}

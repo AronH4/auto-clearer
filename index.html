@@ -384,7 +384,7 @@ h4{margin:8px 0 2px;color:#9ab}
    <div id="benchRow"><div id="bench"></div><div id="trash" onclick="trashClick()" title="Pokémon hierher ziehen, um sie zu verkaufen">🗑️<small>Verkaufen</small></div></div>
   </div>
  </div>
- <div id="right"><h4 style="margin-top:0">📊 DPS-Chart)</h4><div id="dpsChart"><small style="color:#889">Starte einen Kampf, um den Schaden zu sehen.</small></div></div>
+ <div id="right"><h4 style="margin-top:0">📊 DPS-Chart</h4><div id="dpsChart"><small style="color:#889">Starte einen Kampf, um den Schaden zu sehen.</small></div></div>
 </div>
 <div id="tip"></div><div id="toast"></div>
 
@@ -475,7 +475,7 @@ h4{margin:8px 0 2px;color:#9ab}
  <div class="rs-head"><h2>🌐 Feldeffekt!</h2><small id="fieldSub">Ein zufälliger Feldeffekt wird ausgelost …</small></div>
  <div class="rs-area"><div id="fieldRoll">?</div></div>
  <div id="fieldInfo" class="rs-info"></div>
- <div class="it-foot" id="fieldFoot" style="display:none"><button onclick="closeField()">Feld platzieren ▶</button></div>
+ <div class="it-foot" id="fieldFoot" style="display:none"><button onclick="closeField()">Feldbeschichtung sprühen ▶</button></div>
 </div></div>
 <!-- SUPPORTER MODAL (Runde 25) -->
 <div id="supModal"><div class="pf-box" style="max-width:1000px">
@@ -2748,7 +2748,7 @@ function showFieldOffer(){
   const key=seq[i],ft=FIELD_TYPES[key],last=i>=seq.length-1;
   box.style.setProperty('--c',ft.col);box.innerHTML=fieldIc(ft,56)+' '+ft.name;
   if(last){
-   box.innerHTML=`${fieldIc(ft,56)} ${ft.name}<small>Nur <b>${CLASSES[ft.cls].icon} ${ft.cls}</b> dürfen darauf stehen</small>`;
+   box.innerHTML=`${fieldIc(ft,56)} ${ft.name}<small>Nur <b>${CLASSES[ft.cls].icon} ${ft.cls}</b> -Einheiten dürfen darauf stehen</small>`;
    $('fieldSub').textContent='Das Feld wurde ausgelost!';
    $('fieldInfo').innerHTML=`Ein zufälliges Feld deiner Seite färbt sich <b style="color:${ft.col}">bis zum Spielende</b>. Steht ein <b>${ft.cls}</b> zu Rundenbeginn darauf, erhält es <b>${ft.bonus}</b>.`;
    $('fieldFoot').style.display='flex';return}

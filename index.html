@@ -367,7 +367,7 @@ h4{margin:8px 0 2px;color:#9ab}
 <div id="main">
  <div id="left"><h4 style="margin-top:0">Typ-Boni</h4><div id="buffs"></div><small style="color:#889">Maus über Typ = Details</small></div>
  <div id="mid">
-  <div id="supBar"><div class="sb-t" id="supBarT"></div><div class="sb-s" id="supBarS"></div><div class="sb-b"><button id="supBack" onclick="supBack()">↩ Anderer Supporter</button><button id="supOk" onclick="supConfirm()" disabled>✔ Hier verstecken</button></div></div>
+  <div id="supBar"><div class="sb-t" id="supBarT"></div><div class="sb-s" id="supBarS"></div><div class="sb-b"><button id="supBack" onclick="supBack()">↩ Anderer Helfer</button><button id="supOk" onclick="supConfirm()" disabled>▶ Hier verstecken</button></div></div>
   <canvas id="cv" width="720" height="514"></canvas>
   <div id="ctrl">
    <div id="btns"><button id="bBattle" onclick="startBattle()">⚔️ Kampf!</button>
@@ -462,7 +462,7 @@ h4{margin:8px 0 2px;color:#9ab}
     <div id="slotRes"></div>
    </div>
   </div>
-  <div class="it-foot" id="itemFoot" style="display:none"><button id="itemConfirm" onclick="confirmPrio()">🎰 Priorisierung bestätigen &amp; Slot-Maschine starten</button><button id="itemTake" onclick="closeItemOffer()" style="display:none">Item übernehmen ✓</button></div>
+  <div class="it-foot" id="itemFoot" style="display:none"><button id="itemConfirm" onclick="confirmPrio()">🎰 Priorisierung bestätigen &amp; Slot-Maschine starten▶</button><button id="itemTake" onclick="closeItemOffer()" style="display:none">Vielen Dank!▶</button></div>
  </div>
 </div>
 <!-- PROFESSOR MODAL (Runde 10) -->
@@ -479,7 +479,7 @@ h4{margin:8px 0 2px;color:#9ab}
 </div></div>
 <!-- SUPPORTER MODAL (Runde 25) -->
 <div id="supModal"><div class="pf-box" style="max-width:1000px">
- <div class="pf-head"><h2>🌿 Supporter-Event!</h2><small>Wähle einen Supporter, der sich im <b>hohen Gras</b> versteckt. Ab der nächsten Runde taucht er <b>5 Sekunden nach Kampfbeginn</b> auf und hilft dir. Anschließend bestimmst du sein Versteck auf dem Spielfeld.</small></div>
+ <div class="pf-head"><h2>🌿 Freundliche Helfer!</h2><small>Wähle einen Helfer, und wo er sich im <b>hohen Gras</b> verstecken soll. Ab der nächsten Runde taucht er <b>5 Sekunden nach Kampfbeginn</b> auf und hilft dir.</small></div>
  <div class="sup-grid" id="supGrid"></div>
 </div></div>
 <!-- GOLD RUSH MODAL (Runde 40) -->
@@ -662,11 +662,11 @@ const itemIcon=(k,st='')=>`<img class="it-ic" src="${ITEM_IMGS[k]}" alt="" ${st?
 
 const ITEMS={
  mega:{icon:itemIcon('mega'),name:'Mega-Stein',col:'#7fe9ff',
-  short:'Werte wie 3★-Einheiten, aber 5× ATK einer 1★-Einheit, +20 % Crit Chance und +20 % Crit Damage.',
+  short:'5-facher ATK einer 1★-Einheit, +20 % Crit Chance und +20 % Crit Damage.',
   desc:'Steigert den <b>ATK auf das Fünfache einer 1★-Einheit</b>, und gibt <b>+20 % Crit Chance</b> und <b>+20 % Crit Damage</b>.',
   carriers:['Rexblisar','Gengar','Stolloss','Brigaron','Impi']},
  zcrystal:{icon:itemIcon('zcrystal'),name:'Z-Kristall',col:'#ffb347',
-  short:'Verdoppelt Schaden von Close Combat, Snipe Shot, Bulldoze & Weather Ball. Reflect auf 80 %, +30 % Mana/ATK.',
+  short:'Verdoppelt Schaden aller Damage-Abilites und gibt +30 % Man/ATK. Reflect-Werte werden auf 80 % erhöht.',
   desc:'Verdoppelt den Schaden von <b>Close Combat, Snipe Shot, Bulldoze und Weather Ball</b>. Die Werte von <b>Reflect</b> werden von 50 % auf <b>80 %</b> erhöht und der Träger generiert <b>+30 % mehr Mana pro ATK</b>.',
   carriers:['Pelipper','Fermicula','Durengard','Silvarro','Sandamer']},
  dyna:{icon:itemIcon('dyna'),name:'Dyna-Pilz',col:'#ff6b81',
@@ -678,7 +678,7 @@ const ITEMS={
   desc:'Steigert den <b>Attack Speed um 50 %</b>.',
   carriers:[]}, /* alle außer Mega-/Z-/Dyna-Träger – wird nach SP berechnet */
  candy:{icon:itemIcon('candy'),name:'Sonderbonbon',col:'#ff8ad8',
-  short:'Solange ein Pokémon es trägt: +1 Platz auf dem Spielfeld (bis max. 9).',
+  short:'Schaltet +1 Platz auf dem Spielfeld frei.',
   desc:'Schaltet <b>1 zusätzlichen Platz auf dem Spielfeld</b> frei (insgesamt bis zu <b>9 Plätze</b>).',
   carriers:[]}
 };
@@ -728,13 +728,13 @@ const SUP_ROUND=25,SUP_SPAWN=5;
 const GRASS_IMG='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAACjElEQVR42u1YsW4aQRB9niaKUkRchaLESawUMXIiIaUhBUrtUNpym44iPZUlFInKf+BUtBGUmBqlSYmEI3AFdoQsqkM0jlKRak57uzt7e4AxBa/z3uyb996MjpOBLbbYYov14cnH3fmmaaJNN0wqWSaffZAUXT3pvpJZlWFiskfBYwDA3nFurSkmGaFVEy5rWK+lZceaNm21XjKi1pAPoXoxidDXoHQnk8/GR+ybjH5RP/cV+frL+8RadYUIADgVxt5xLkaYBFW8bzKS4bubWYyLMvks/oV/Y0XDRt8kfBN4EdoMA8C0O0Hw6TkA4PCshGl3Yg1G1yLuoE44bPStjW3Qm6TFtDsBT46kZBYlXEbksNE334N8uKhr2z2fvdXvquLUyZFKOO1OrETtSguFatGLUBUp8dkmIBkj3bUtZt21ixAAZtehYYRNqIbVFCUuKlSLGNV7RgJMOKr38PLkAABQa5ZTjVHl88F+bteYHOkH3DzsjBMJR/VeLBkdg/4fQ6RkeFTvoV1pGXzEhZyizYkkjsFmeHRhZ4zZdRirSZs0G4klyHuRhjAp6XalhcOzkrOOa2ycxou6UC1Go5ZI9dHxHqujCzvjyDDzLWIkJvD2KjQuclOGvg5JqfNzV4q6EZXT+lOnLq/LMYv//G7fWsOGa81y1Nxm+Ne3n6Jhq8CLy4Eo8vToPCK5+fE7OtMbLwKbYZJcu3B7FUYiVfdSrcuwKu7Z20D+Jak1y1EirjPfVfDlOz06j/2trwtJhReXg1TJJDX2Ga3tLrmWW3fNu2ZLxseMxAfAGC/X0TJL7tM4DWxvg3v938wqsHPwvTTXP5WevgrEz6h1PzMS5GL1m+4hn+28+Pphvskj/g/Yb7dfOU0GSAAAAABJRU5ErkJggg==';
 const SUPPORTERS={
  strength:{k:'strength',topic:'Strength',icon:'💪',name:'Venicro',id:803,col:'#c07cff',t:['Poison'],
-  short:'Sniper-Unterstützung mit lila Schüssen. Stirbt nach einem Gegnertreffer.',
+  short:'Fernkampf-Unterstützung mit lila Geschossen. Verschwindet nach einem Gegnertreffer.',
   desc:'Taucht <b>5 Sekunden</b> nach Kampfbeginn aus dem hohen Gras auf und greift mit <b>lila Sniper-Attacks</b> an: <b>100 ATK</b>, <b>1,0 Attack Speed</b>. Es verschwindet bereits nach <b>einem Gegner-Angriff</b>, hat dafür aber eine <b>reduzierte Gegner-Fokus-Priorität</b>.'},
  tenacity:{k:'tenacity',topic:'Tenacity',icon:'🛡️',name:'Meltan',id:808,col:'#9fc4e8',t:['Steel'],
-  short:'Lädt sich 3 Sekunden lang auf (nicht angreifbar). Danach verschwindet es mit einer Schockwelle: Alle Gegner verlieren für den Rest des Kampfes 10 % ihres ATK-Werts und werden zu Meltans Feld gezogen.',
+  short:'Lädt sich 3 Sekunden lang auf. Danach verschwindet es mit einer Schockwelle: Alle Gegner verlieren für den Rest des Kampfes 10 % ihres ATK-Werts und werden zu Meltans Feld gezogen.',
   desc:'Taucht nach <b>5 Sekunden</b> auf und <b>lädt sich 3 Sekunden lang auf</b>. Danach verschwindet es mit einer <b>Schockwelle</b>: Alle gegnerischen Einheiten verlieren für den Rest des Kampfes <b>10 % ihres ATK-Werts</b> und werden <b>sofort zu Meltans Feld gezogen</b>.'},
  utility:{k:'utility',topic:'Utility',icon:'🌿',name:'Bisasam',id:1,col:'#6fe08a',t:['Grass','Poison'],
-  short:'Buff-Aura (Radius 2) für 5 s: +25 % Attack Speed & +50 % Mana pro ATK. Zum Schluss Ranken-Stun (2 s) auf die 2 Gegner mit den meisten HP.',
+  short:'Buff-Aura (Radius 2 Felder) für 5 s: +25 % Attack Speed & +50 % Mana pro ATK. Zum Schluss Ranken-Stun (2 s) auf die 2 Gegner mit den meisten HP.',
   desc:'Erscheint nach <b>5 Sekunden</b> und bleibt <b>5 Sekunden</b>. Alle deine Einheiten im <b>Radius von 2 Feldern</b> erhalten <b>+25 % Attack Speed</b> und <b>+50 % Mana pro ATK</b>. Zum <b>Ende seiner Anwesenheit</b> stunned es bis zu zwei Gegner mit den meisten HP für <b>2 Sekunden</b>.'}
 };
 const SUP_KEYS=Object.keys(SUPPORTERS);
@@ -2456,7 +2456,7 @@ function moveItemPrio(i,d){if(itemBusy)return;const j=i+d;if(j<0||j>=itemOrder.l
 })();
 function showItemOffer(){
  itemBusy=false;itemOrder=ITEM_KEYS.slice();
- $('itemSub').innerHTML='Ordne die 5 Items per <b>Drag &amp; Drop</b> (oder mit ◀ ▶) von <b>links nach rechts</b> nach Priorität. Prio 1 = 20×, Prio 2 = 8×, Prio 3 = 4×, Prio 4 = 2×, Prio 5 = 1× in der Slot-Maschine.';
+ $('itemSub').innerHTML='Ordne die 5 Items per <b>Drag &amp; Drop</b> (oder mit ◀ ▶) von <b>links nach rechts</b> nach Priorität.;
  $('itemSlot').style.display='none';$('itemFoot').style.display='flex';
  $('itemConfirm').style.display='';$('itemTake').style.display='none';
  renderItemOffer();$('itemModal').classList.add('open');
@@ -2492,7 +2492,7 @@ function spinSlot(cells,w){
  setTimeout(()=>{
   const it=ITEMS[strip[T]];
   $('itemSub').innerHTML='Die Slot-Maschine hat entschieden!';
-  $('slotRes').innerHTML=`🎉 Du erhältst: <b style="color:${it.col};font-size:17px">${it.icon} ${it.name}</b><br>${it.desc}<br><small style="color:#9aa4c8">Ziehe das Item in der Vorbereitungsphase auf ein passendes 3★-Pokémon. Fahre mit der Maus über den Item-Button, um zu sehen, welche deiner Pokémon auf dem Feld es tragen können.</small>`;
+  $('slotRes').innerHTML=`Du erhältst: <b style="color:${it.col};font-size:17px">${it.icon} ${it.name}</b>`;
   $('itemFoot').style.display='flex';$('itemTake').style.display='';
  },dur*1000+250);
 }
@@ -2799,10 +2799,10 @@ function startSupPick(){
 }
 function updateSupBar(){
  const d=SUPPORTERS[S.supPending];if(!d)return;
- $('supBarT').innerHTML=`🌿 Wähle das Versteck für <b style="color:${d.col}">${d.name}</b> (${d.topic})`;
+ $('supBarT').innerHTML=`🌿 Wähle das Versteck für <b style="color:${d.col}">${d.name}</b>`;
  let t;
- if(!SUP_SEL)t='Klicke auf ein Feld deiner Seite (untere 4 Reihen). Das <b>Feldeffekt-Feld</b> ist tabu. Das gewählte Feld wird <b>dauerhaft zu hohem Gras</b> und kann nie wieder von Einheiten belegt werden.';
- else{const o=occAt(SUP_SEL);t=`Feld ausgewählt${o?` – <b>${SP[o.sp].n[o.star-1]}</b> steht dort und wird auf das nächste freie Feld verschoben`:''}. Klicke ein anderes Feld, um zu wechseln, oder bestätige.`}
+ if(!SUP_SEL)t='Klicke auf ein Feld deiner Seite. Das gewählte Feld wird <b>dauerhaft zu hohem Gras</b> und kann nie wieder von Einheiten belegt werden.';
+ else{const o=occAt(SUP_SEL);t=`Feld ausgewählt${o?` – <b>${SP[o.sp].n[o.star-1]}</b> steht dort und wird auf das nächste freie Feld verschoben`:''}. Klicke auf ein anderes Feld um zu wechseln oder bestätige die Auswahl.`}
  $('supBarS').innerHTML=t;$('supOk').disabled=!SUP_SEL;
 }
 function supBoardClick(e){
@@ -2846,7 +2846,7 @@ function overGrass(e){
 function tipGrass(e){
  const d=supDef();if(!d)return;
  const el=$('tip');
- el.innerHTML=`<div><b>🌿 Hohes Gras</b> – Versteck von <b style="color:${d.col}">${d.name}</b> (${d.icon} ${d.topic})</div><div style="color:#cde;margin-top:3px">${d.short}</div><div style="color:#9ab;margin-top:3px">Dieses Feld kann nicht mehr von Einheiten betreten werden.</div>`;
+ el.innerHTML=`<div><b>🌿 Hohes Gras</b> – Versteck von <b style="color:${d.col}">${d.name}</b></div><div style="color:#cde;margin-top:3px">${d.short}</div><div style="color:#9ab;margin-top:3px">Dieses Feld kann nicht mehr von Einheiten betreten werden.</div>`;
  el.style.display='block';tipMove(e)}
 function tipSup(u,e){
  const d=SUPPORTERS[u.sup],el=$('tip');if(!d)return;

@@ -2590,11 +2590,11 @@ function closeStarter(){stRun++;stBusy=false;$('starterModal').classList.remove(
 /* ================= TEAM ROCKET PECH-RAD (nach Runde 35) ================= */
 const ROCKET_ROUND=35,RK_GOLD=20,RK_REROLLS=3,RK_FULL=5000,RK_SLOW=3000,RK_SPEED=.72 /* Grad pro ms */;
 const RK_FIELDS=[
- {ic:'😮‍💨',col:'#3d3a42',t:'Es passiert nichts.'},
- {ic:'🎒',col:'#b3122a',t:'Zwei zufällige Pokémon von deiner Bank werden geklaut (sie kehren in den Shop-Pool zurück).'},
- {ic:'💔',col:'#17141a',t:'Bei der nächsten Niederlage verlierst du 2 Leben statt 1.'},
- {ic:'💰',col:'#e3182d',t:`${RK_GOLD} Gold werden sofort geklaut, dazu ${RK_REROLLS} Rerolls bei der nächsten Reroll-Möglichkeit.`},
- {ic:'😼',col:'#6d0f1d',t:'Ab sofort hat jedes Gegnerteam ein Gigadynamax-Mauzi (fällt nach 3 Treffern).'}
+ {ic:'😮‍💨',col:'#3d3a42',t:'Du entkommst!'},
+ {ic:'🎒',col:'#b3122a',t:'Zwei zufällige Pokémon von deiner Bank werden geklaut.'},
+ {ic:'💔',col:'#17141a',t:'Bei der nächsten Niederlage verlierst du 2 Leben.'},
+ {ic:'💰',col:'#e3182d',t:`${RK_GOLD} Gold und ${RK_REROLLS} Rerolls werden geklaut.`},
+ {ic:'😼',col:'#6d0f1d',t:'Gigadynamax-Mauzi schließt sich den Gegner an.'}
 ];
 let rk={run:false,done:false,raf:0};
 function rkSetAngle(a){$('rkWheel').style.transform=`rotate(${a}deg)`}
@@ -2609,7 +2609,7 @@ function showRocketOffer(){
  cancelAnimationFrame(rk.raf);rk={run:false,done:false,raf:0};
  rkBuild();rkSetAngle(0);
  $('rkMon').src=url(52,false);$('rkInfo').textContent='';
- $('rkBtn').textContent='Rad drehen';$('rkBtn').disabled=false;
+ $('rkBtn').textContent='Ich drehe am Rad';$('rkBtn').disabled=false;
  $('rocketModal').classList.add('open');
 }
 function rocketBtn(){
@@ -2654,7 +2654,7 @@ function rocketApply(res){
   const g=Math.min(RK_GOLD,S.gold);S.gold-=g;S.rocketRerolls=RK_REROLLS;
   return`💰 <b>${g} Gold geklaut!</b> Bei der nächsten Reroll-Möglichkeit fehlen dir ${RK_REROLLS} Rerolls.`;
  }
- S.rocketMeowth=true;return'😼 <b>Gigadynamax-Mauzi</b> schließt sich ab jetzt jedem Gegnerteam an!';
+ S.rocketMeowth=true;return'😼 <b>Gigadynamax-Mauzi</b> schließt sich jedem Gegnerteam an!';
 }
 function rocketHud(){
  const a=[];

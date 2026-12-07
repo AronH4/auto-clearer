@@ -663,7 +663,7 @@ const itemIcon=(k,st='')=>`<img class="it-ic" src="${ITEM_IMGS[k]}" alt="" ${st?
 const ITEMS={
  mega:{icon:itemIcon('mega'),name:'Mega-Stein',col:'#7fe9ff',
   short:'Werte wie 3★-Einheiten, aber 5× ATK einer 1★-Einheit, +20 % Crit Chance und +20 % Crit Damage.',
-  desc:'Besitzt die Werte einer <b>3★-Einheit</b> mit <b>dem 5-fachen ATK einer 1★-Einheit</b>, <b>+20 % Crit Chance</b> und <b>+20 % Crit Damage</b>.',
+  desc:'Steigert den <b>ATK auf das Fünfache einer 1★-Einheit</b>, und gibt <b>+20 % Crit Chance</b> und <b>+20 % Crit Damage</b>.',
   carriers:['Rexblisar','Gengar','Stolloss','Brigaron','Impi']},
  zcrystal:{icon:itemIcon('zcrystal'),name:'Z-Kristall',col:'#ffb347',
   short:'Verdoppelt Schaden von Close Combat, Snipe Shot, Bulldoze & Weather Ball. Reflect auf 80 %, +30 % Mana/ATK.',
@@ -679,7 +679,7 @@ const ITEMS={
   carriers:[]}, /* alle außer Mega-/Z-/Dyna-Träger – wird nach SP berechnet */
  candy:{icon:itemIcon('candy'),name:'Sonderbonbon',col:'#ff8ad8',
   short:'Solange ein Pokémon es trägt: +1 Platz auf dem Spielfeld (bis max. 9).',
-  desc:'Solange ein Pokémon das Sonderbonbon trägt, wird <b>1 zusätzlicher Platz auf dem Spielfeld</b> freigeschaltet (insgesamt bis zu <b>9 Plätze</b>). Verkaufst du den Träger, geht der Platz verloren.',
+  desc:'Schaltet <b>1 zusätzlichen Platz auf dem Spielfeld</b> frei (insgesamt bis zu <b>9 Plätze</b>).',
   carriers:[]}
 };
 /* Neues Aussehen je Träger (Schlüssel = Name der 3★-Form). id = PokeAPI-Sprite-ID oder komplette Bild-URL */
@@ -729,13 +729,13 @@ const GRASS_IMG='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/
 const SUPPORTERS={
  strength:{k:'strength',topic:'Strength',icon:'💪',name:'Venicro',id:803,col:'#c07cff',t:['Poison'],
   short:'Sniper-Unterstützung mit lila Schüssen. Stirbt nach einem Gegnertreffer.',
-  desc:'Taucht <b>5 Sekunden</b> nach Kampfbeginn aus dem hohen Gras auf und greift mit <b>lila Sniper-Attacks</b> an: <b>100 ATK</b>, <b>1,0 Attack Speed</b>, <b>0 % Crit Chance</b>. Es stirbt bereits nach <b>einem Gegner-Angriff</b>, hat dafür aber eine <b>reduzierte Gegner-Aggro-Priorität</b>.'},
+  desc:'Taucht <b>5 Sekunden</b> nach Kampfbeginn aus dem hohen Gras auf und greift mit <b>lila Sniper-Attacks</b> an: <b>100 ATK</b>, <b>1,0 Attack Speed</b>. Es verschwindet bereits nach <b>einem Gegner-Angriff</b>, hat dafür aber eine <b>reduzierte Gegner-Fokus-Priorität</b>.'},
  tenacity:{k:'tenacity',topic:'Tenacity',icon:'🛡️',name:'Meltan',id:808,col:'#9fc4e8',t:['Steel'],
   short:'Lädt sich 3 Sekunden lang auf (nicht angreifbar). Danach verschwindet es mit einer Schockwelle: Alle Gegner verlieren für den Rest des Kampfes 10 % ihres ATK-Werts und werden zu Meltans Feld gezogen.',
-  desc:'Taucht nach <b>5 Sekunden</b> auf und <b>lädt sich 3 Sekunden lang auf</b>. Dabei kann es nicht angegriffen werden. Danach verschwindet es mit einer <b>Schockwelle</b>: Alle gegnerischen Einheiten verlieren für den Rest des Kampfes <b>10 % ihres ATK-Werts</b> und werden <b>sofort zu Meltans Feld gezogen</b>, von wo aus sie normal weiterangreifen.'},
+  desc:'Taucht nach <b>5 Sekunden</b> auf und <b>lädt sich 3 Sekunden lang auf</b>. Danach verschwindet es mit einer <b>Schockwelle</b>: Alle gegnerischen Einheiten verlieren für den Rest des Kampfes <b>10 % ihres ATK-Werts</b> und werden <b>sofort zu Meltans Feld gezogen</b>.'},
  utility:{k:'utility',topic:'Utility',icon:'🌿',name:'Bisasam',id:1,col:'#6fe08a',t:['Grass','Poison'],
   short:'Buff-Aura (Radius 2) für 5 s: +25 % Attack Speed & +50 % Mana pro ATK. Zum Schluss Ranken-Stun (2 s) auf die 2 Gegner mit den meisten HP.',
-  desc:'Erscheint nach <b>5 Sekunden</b> und bleibt <b>5 Sekunden</b>. Alle deine Einheiten im <b>Radius von 2 Feldern</b> erhalten <b>+25 % Attack Speed</b> und <b>+50 % Mana pro ATK</b>. Zum <b>Ende seiner Anwesenheit</b> (nach 5 Sekunden) kettet es <b>zwei Ranken</b> auf die Gegner mit den meisten HP (oder eine, wenn nur ein Gegner da ist) und <b>betäubt</b> sie für <b>2 Sekunden</b>. Die <b>Ranken</b> bleiben während des gesamten Stuns sichtbar und halten die Gegner in einem <b>Dornenkäfig</b> fest. Bisasam selbst verschwindet nach dem Zugriff, der Buff endet.'}
+  desc:'Erscheint nach <b>5 Sekunden</b> und bleibt <b>5 Sekunden</b>. Alle deine Einheiten im <b>Radius von 2 Feldern</b> erhalten <b>+25 % Attack Speed</b> und <b>+50 % Mana pro ATK</b>. Zum <b>Ende seiner Anwesenheit</b> stunned es bis zu zwei Gegner mit den meisten HP für <b>2 Sekunden</b>.'}
 };
 const SUP_KEYS=Object.keys(SUPPORTERS);
 const grassAt=c=>(S&&S.grass&&c&&S.grass.r==c.r&&S.grass.c==c.c)?S.grass:null;
@@ -765,19 +765,19 @@ const itemChips=k=>ITEMS[k].carriers.map(n=>{const s=SP.find(x=>x.n[2]===n);
 /* ================= TUTORIAL DATEN ================= */
 const TUT_PAGES=[
  {
-  tab:'1. Spielprinzip & Anzeige',
+  tab:'1. Spielprinzip',
   title:'🎮 Wie funktioniert Auto-Clearer?',
   html:`<p><b>Auto-Clearer</b> ist ein taktisches Pokémon-Autobattler-Spiel über <b>50 Runden</b>. Jede Runde besteht aus zwei Phasen:</p>
   <div class="tut-grid">
-   <div class="tut-card"><b class="t-ttl">1. Vorbereitungsphase</b>Kaufe Pokémon im Shop, entwickle sie durch das Kombinieren mehrerer gleicher Einheiten, platziere dein Team auf den unteren vier Reihen des Hex-Feldes und optimiere deine Typ-Synergien.</div>
-   <div class="tut-card"><b class="t-ttl">2. Kampfphase (⚔️ Kampf!)</b>Sobald du auf <b>⚔️ Kampf!</b> klickst, kämpfen deine Pokémon vollautomatisch gegen die Gegnerwelle der aktuellen Runde. Dauert ein Kampf länger als 20 Sekunden, wird er automatisch auf <b>⏩ x3</b> beschleunigt.</div>
+   <div class="tut-card"><b class="t-ttl">1. Vorbereitungsphase</b>Kaufe Pokémon im Shop, entwickle sie durch das Kombinieren mehrerer gleicher Einheiten, platziere dein Team auf den unteren vier Reihen des Spielfeldes und optimiere deine Typ-Synergien.</div>
+   <div class="tut-card"><b class="t-ttl">2. Kampfphase</b>Sobald du auf <b>⚔️ Kampf!</b> klickst, kämpfen deine Pokémon vollautomatisch gegen die Gegnerwelle der aktuellen Runde. Dauert ein Kampf länger als 20 Sekunden, wird er automatisch auf <b>⏩ x3</b> beschleunigt.</div>
   </div>
   <h4 style="margin-top:14px;font-size:15px">🧭 Was zeigt die obere Leiste an?</h4>
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl">Runde 1/50</b>Zeigt deinen aktuellen Fortschritt bis zum Endboss in Runde 50.</div>
-   <div class="tut-card"><b class="t-ttl">❤️ 10 (Lebensanzeige)</b>Du startest mit <b>10 Leben</b>. Verlierst du einen Kampf, büßt du 1 Leben ein (Ausnahme: Strafe aus dem <b>Team Rocket Pech-Rad</b>, Runde 35). Bei 0 Leben ist das Match vorbei.</div>
+   <div class="tut-card"><b class="t-ttl">❤️ 10 (Lebensanzeige)</b>Du startest mit <b>10 Leben</b>. Verlierst du einen Kampf, büßt du 1 Leben ein. Bei 0 Leben ist das Match vorbei.</div>
    <div class="tut-card"><b class="t-ttl">Nächster Gegner</b>Zeigt dir vorab wie die Gegner in der kommenden Runde heißen.</div>
-   <div class="tut-card"><b class="t-ttl">👁️ Toggle</b>Blendet die beiden Seitenleisten (<b>Typ-Boni</b> links und <b>DMG/DPS-Chart</b> rechts) gemeinsam ein oder aus.</div>
+   <div class="tut-card"><b class="t-ttl">👁️ Toggle</b>Blendet die beiden Seitenleisten (<b>Typ-Boni</b> links und <b>DPS-Chart</b> rechts) gemeinsam ein oder aus.</div>
   </div>`
  },
  {
@@ -793,21 +793,21 @@ const TUT_PAGES=[
    <span style="border-color:#f93;color:#fc8">5 💰 Legendär</span>
   </div>
   <div class="tut-grid">
-   <div class="tut-card"><b class="t-ttl">Stärkere Basiswerte</b>Höhere Cost-Einheiten besitzen bessere Multiplikatoren auf HP, ATK & Ability-Schaden (von <b>1,0x</b> bei 1-Cost über <b>1,15x / 1,35x / 1,55x</b> bis <b>1,75x</b> bei 5-Cost), erscheinen aber erst in späteren Runden häufiger im Shop.</div>
-   <div class="tut-card"><b class="t-ttl">Geteilter Karten-Pool</b>Jedes Pokémon existiert nur begrenzt oft im Pool. Verkaufst du eine Einheit, kehren ihre Kopien in den Pool zurück.</div>
+   <div class="tut-card"><b class="t-ttl">Stärkere Basiswerte</b>Höhere Cost-Einheiten besitzen bessere Multiplikatoren auf HP, ATK & Ability-Schaden, erscheinen aber erst in späteren Runden häufiger im Shop.</div>
+   <div class="tut-card"><b class="t-ttl">Karten-Pool</b>Jedes Pokémon existiert nur begrenzt oft im Pool. Verkaufst du eine Einheit, kehren ihre Kopien in den Pool zurück.</div>
   </div>
-  <div class="tut-note">💡 <b>Tipp:</b> Fahre mit der Maus über eine beliebige Einheit im Shop, auf der Bank oder auf dem Feld, um alle Live-Werte, Typen und Fähigkeiten einzusehen. Auf dem <b>Feld</b> siehst du zusätzlich einen Block <b>📊 Live-Werte</b> mit allen Boni bereits eingerechnet – inklusive Hinweis, woher die Boni stammen (Typ-Boni, Feldeffekt, Items usw.).</div>`
+  <div class="tut-note">💡 <b>Tipp:</b> Fahre mit der Maus über eine beliebige Einheit im Shop, auf der Bank oder auf dem Feld, um alle Live-Werte, Typen und Fähigkeiten einzusehen. Auf dem <b>Feld</b> siehst du zusätzlich einen Block <b>📊 Live-Werte</b> mit allen Boni bereits eingerechnet – inklusive Hinweis, woher die Boni stammen.</div>`
  },
  {
   tab:'3. Entwickeln',
   title:'⭐ Wie funktioniert das Entwickeln von Einheiten?',
   html:`<p>Sammelst du <b>3 gleiche Pokémon</b> derselben Sternestufe, verschmelzen sie <b>vollautomatisch</b> zu einer stärkeren Entwicklung!</p>
   <div class="tut-grid">
-   <div class="tut-card"><b class="t-ttl" style="color:#cd7f32">★ 1-Stern (Basis)</b>1 Kopie<br>Basiswerte: <b>100%</b> HP & DMG</div>
-   <div class="tut-card"><b class="t-ttl" style="color:#c0c0c0">★★ 2-Sterne (1. Entwicklung)</b>3 × 1-Stern<br>Werte: <b>175% (1,75x)</b> HP & DMG</div>
-   <div class="tut-card"><b class="t-ttl" style="color:#ffd700">★★★ 3-Sterne (Finale Form)</b>3 × 2-Sterne (= 9 Basiskarten)<br>Werte: <b>300% (3,0x)</b> HP & DMG</div>
+   <div class="tut-card"><b class="t-ttl" style="color:#cd7f32">★ 1-Stern (Basis)</b>jede Einheit, die du aus dem Shop kaufst<br>Basiswerte: Standard</div>
+   <div class="tut-card"><b class="t-ttl" style="color:#c0c0c0">★★ 2-Sterne</b>3 × 1-Stern<br>Werte: <b>75%</b> mehr HP & DMG</div>
+   <div class="tut-card"><b class="t-ttl" style="color:#ffd700">★★★ 3-Sterne</b>3 × 2-Sterne (= 9 Basiskarten)<br>Werte: <b>200%</b> mehr HP & DMG</div>
   </div>
-  <div class="tut-note">✨ <b>Wichtig:</b> Während eines laufenden Kampfes verschmelzen nur Einheiten auf der <b>Bank</b>. Befindet sich eine Kopie auf dem Feld, findet der Merge direkt nach Kampfende statt. Hast du eine 3-Sterne-Einheit, taucht dieses Pokémon danach nicht mehr im Shop auf.<br></div>`
+  <div class="tut-note">💡 <b>Wichtig:</b> Während eines laufenden Kampfes verschmelzen nur Einheiten auf der <b>Bank</b>. Befindet sich eine Kopie auf dem Feld, findet der Merge direkt nach Kampfende statt. Hast du eine 3-Sterne-Einheit, taucht dieses Pokémon danach nicht mehr im Shop auf.<br></div>`
  },
  {
   tab:'4. Typen & Typ-Boni',
@@ -815,28 +815,28 @@ const TUT_PAGES=[
   html:`<p>Jedes Pokémon hat 1 oder 2 Element-Typen (z. B. Feuer, Wasser, Stahl, Geist). Stellst du mehrere <b>verschiedene Pokémon-Arten</b> desselben Typs gleichzeitig aufs Feld, schaltest du mächtige <b>Typ-Boni</b> frei (sichtbar in der linken Leiste).</p>
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl">Nur unterschiedliche Arten zählen!</b>Zwei gleiche Pokémon (z. B. 2× Nebulak) zählen für den Typ-Bonus nur als <b>1 Geist-Pokémon</b>. Kombiniere verschiedene Spezies!</div>
-   <div class="tut-card"><b class="t-ttl">Spezial-Items durch Typen</b>
+   <div class="tut-card"><b class="t-ttl">Beispiele für Spezial-Items durch Typen</b>
     • <b>Käfer (ab 1):</b> Oben erscheint die <b>👑 Käfer-Krone</b>. Ziehe sie auf ein aufgestelltes Pokémon für <b>+25% ATK, ASPD & Mana/ATK</b>.<br>
     • <b>Geist (ab 2):</b> Ein <b>Delegator</b> erscheint auf dem Feld, den du frei als Blocker platzieren kannst.
    </div>
   </div>
-  <div class="tut-note">📋 Fahre mit der Maus über einen Typ in der linken Leiste, um alle Stufen (z. B. 2 / 3 / 5 Pokémon) sowie alle verfügbaren Pokémon dieses Typs zu sehen.</div>`
+  <div class="tut-note">💡 Fahre mit der Maus über einen Typ in der linken Leiste, um alle Stufen (z. B. 2 / 3 / 5 Pokémon) sowie alle verfügbaren Pokémon dieses Typs zu sehen.</div>`
  },
  {
-  tab:'5. Geld, Reroll & Verkaufen',
-  title:'💰 Wie funktionieren Geld, Reroll & Verkaufen?',
+  tab:'5. Gold, Reroll & Verkaufen',
+  title:'💰 Wie funktionieren Gold, Reroll & Verkaufen?',
   html:`<p>Kluges Gold-Management entscheidet darüber, wie schnell du dein Team auf 2★ und 3★ ausbaust:</p>
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl">💰 Einkommen</b>Du startest mit <b>10 Gold</b> und erhältst nach jeder Runde (egal ob Sieg oder Niederlage) pauschal <b>+4 Gold</b> Einkommen.</div>
-   <div class="tut-card"><b class="t-ttl">🎲 Reroll (2 Gold) – nur nach einer Niederlage</b>Mit <b>🎲</b> würfelst du für <b>2 Gold</b> 5 neue Pokémon aus – aber <b>nur, wenn du die letzte Runde verloren hast</b>. Dann kannst du <b>maximal 10-mal</b> rerollen (die Zahl neben dem 🎲 zeigt die übrigen Rerolls). Sobald du auf <b>⚔️ Kampf!</b> drückst, ist der Reroll gesperrt – erst nach der nächsten Niederlage stehen wieder 10 Rerolls bereit (bei der ersten Niederlage nach dem Gold-Rush-Event einmalig 15).</div>
-   <div class="tut-card"><b class="t-ttl">🗑️ Verkaufen (100% Rückerstattung!)</b>Ziehe ein Pokémon auf den <b>🗑️ Mülleimer</b> (oder klicke es an und klicke auf den Mülleimer). Du erhältst den <b>vollen Goldwert</b> aller investierten Kopien zurück (z. B. 2★ 3-Cost = 9 Gold)!</div>
+   <div class="tut-card"><b class="t-ttl">🎲 Reroll (2 Gold) </b>Mit <b>🎲</b> würfelst du für <b>2 Gold</b> 5 neue Pokémon aus – aber <b>nur, wenn du die letzte Runde verloren hast</b>. Dann kannst du <b>maximal 10-mal</b> rerollen. Sobald du auf <b>⚔️ Kampf!</b> drückst, ist der Reroll bis zur nächsten Niederlage gesperrt.</div>
+   <div class="tut-card"><b class="t-ttl">🗑️ Verkaufen</b>Ziehe ein Pokémon auf den <b>🗑️ Mülleimer</b>. Du erhältst den <b>vollen Goldwert</b> aller investierten Kopien zurück!</div>
   </div>
   <div class="tut-note">💡 Da es beim Verkaufen keinen Goldverlust gibt, kannst du im frühen Spiel problemlos Übergangs-Einheiten kaufen und später verlustfrei wieder verkaufen.</div>`
  },
  {
   tab:'6. Klassen & Abilities',
   title:'🔮 Was sind Klassen & Abilities?',
-  html:`<p>Jedes Pokémon gehört einer von <b>4 Kampfklassen</b> an und besitzt eine aktive <b>Ability (Fähigkeit)</b>, die ausgelöst wird, sobald der blaue Mana-Balken (100 Mana) voll ist:</p>
+  html:`<p>Jedes Pokémon gehört einer von <b>4 Kampfklassen</b> an und besitzt eine aktive <b>Ability (Fähigkeit)</b>, die ausgelöst wird, sobald der blaue Mana-Balken voll ist (100 Mana). Mana erhält man durch normale Angriffe.</p>
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl">🛡️ Tank (Reichweite 1)</b>Sehr hohe HP & DEF. Hält die Frontlinie und fängt gegnerischen Schaden ab.</div>
    <div class="tut-card"><b class="t-ttl">⚔️ Fighter (Reichweite 2)</b>Ausgewogene Mischung aus Schaden, Krit-Chance und Robustheit.</div>
@@ -855,118 +855,115 @@ const TUT_PAGES=[
  {
   tab:'7. Positionierung',
   title:'📐 Wie positioniere ich richtig?',
-  html:`<p>Dein Team steht auf den <b>unteren 4 Reihen</b> (grünlich), die Gegner starten oben (violett). Du kannst Einheiten per <b>Drag & Drop</b> oder <b>Klick-auf-Einheit → Klick-auf-Feld</b> verschieben.</p>
+  html:`<p>Dein Team steht auf den <b>unteren 4 Reihen</b>, die Gegner starten oben. Du kannst Einheiten per <b>Drag & Drop</b> oder <b>Klick-auf-Einheit → Klick-auf-Feld</b> verschieben.</p>
   <div class="tut-grid">
-   <div class="tut-card"><b class="t-ttl">🛡️ Frontlinie (Reihe 4–5)</b>Stelle <b>Tanks</b> und robuste <b>Fighter</b> nach vorne, damit sie zuerst angegriffen werden und deine Fernkämpfer schützen.</div>
-   <div class="tut-card"><b class="t-ttl">🎯 Backline (Reihe 6–7)</b>Stelle <b>Sniper</b> und <b>Caster</b> ganz nach hinten. Dank ihrer hohen Reichweite (3–5 Felder) greifen sie sicher aus der Distanz an.</div>
-   <div class="tut-card"><b class="t-ttl">📈 Team-Plätze (bis zu 9)</b>Du startest mit <b>1 Platz</b>. Nach den Runden <b>2, 4, 8, 14, 22, 30 und 40</b> wird jeweils ein weiterer Platz freigeschaltet (max. 8 Einheiten gleichzeitig). Trägt eines deiner Pokémon das <b>🍬 Sonderbonbon</b> (Item ab Runde 31), kommt ein <b>zusätzlicher Platz</b> dazu – bis zu <b>9 Einheiten</b> gleichzeitig.</div>
-   <div class="tut-card"><b class="t-ttl">📊 DPS-Chart nutzen</b>Prüfe rechts im <b>DMG / DPS-Chart</b>, welche Einheiten am meisten Schaden machen, und schütze deinen Haupt-Carry besonders gut!</div>
+   <div class="tut-card"><b class="t-ttl">🛡️ Frontlinie</b>Stelle <b>Tanks</b> und robuste <b>Fighter</b> nach vorne, damit sie zuerst angegriffen werden und deine Fernkämpfer schützen.</div>
+   <div class="tut-card"><b class="t-ttl">🎯 Backline</b>Stelle <b>Sniper</b> und <b>Caster</b> eher nach hinten. Dank ihrer hohen Reichweite (3–5 Felder) greifen sie sicher aus der Distanz an.</div>
+   <div class="tut-card"><b class="t-ttl">📈 Team-Plätze (bis zu 9)</b>Du startest mit <b>1 Platz</b>. Nach den Runden <b>2, 4, 8, 14, 22, 30 und 40</b> wird jeweils ein weiterer Platz freigeschaltet bis das Maximum von 8 Plätzen erreicht wurde. Trägt eines deiner Pokémon das <b>Sonderbonbon</b> (Item ab Runde 31), wird ein zusätzlicher Platz verfügbar.</div>
+   <div class="tut-card"><b class="t-ttl">📊 DPS-Chart nutzen</b>Prüfe rechts im <b>DPS-Chart</b>, welche Einheiten am meisten Schaden machen, und richte deine Aufstellung dementsprechend aus!</div>
   </div>`
  },
  {
-  tab:'8. Starter-Fang (vor Runde 1)',
-  title:'🎯 Starter-Fang vor Runde 1',
+  tab:'8. Fangversuch',
+  title:'🎯 Fangversuch vor Runde 1',
   html:`<p>Nach einem Klick auf <b>▶ Start</b> werden dir zu Beginn jedes Matches <b>5 Pokémon</b> angezeigt – je eines pro Kosten-Stufe. Du wählst <b>eines</b> davon aus und wirfst einen Pokéball. Du hast nur <b>einen Versuch</b>.</p>
   <div class="tut-grid" style="grid-template-columns:1fr 1fr">
    <div class="tut-card"><b class="t-ttl">1-Cost</b>90 % Fangchance</div><div class="tut-card"><b class="t-ttl">2-Cost</b>75 % Fangchance</div>
    <div class="tut-card"><b class="t-ttl">3-Cost</b>50 % Fangchance</div><div class="tut-card"><b class="t-ttl">4-Cost</b>25 % Fangchance</div>
    <div class="tut-card"><b class="t-ttl">5-Cost</b>10 % Fangchance</div></div>
-  <div class="tut-note">✨ Klappt der Fang, startest du Runde 1 mit dem Pokémon auf der <b>Bank</b> (kostenlos). Bricht es aus, startest du ohne Pokémon.</div>`
+  <div class="tut-note">💡 Klappt der Fang, startest du Runde 1 mit dem Pokémon auf der <b>Bank</b>.</div>`
  },
  {
   tab:'9. Schiller-Pin (Runde 5)',
   title:()=>`✨ Schiller-Pin ab Runde 5`,
-  html:()=>`<p>Wenn du <b>Runde 5 erfolgreich meisterst</b>, erscheint der <b>Schiller-Pin</b> (einmalig pro Spiel).</p>
+  html:()=>`<p>Nach Abschluss von <b>Runde 5</b>, erscheint der <b>Schiller-Pin</b>.</p>
   <div style="text-align:center;margin:6px 0 10px">${pinImg('width:56px;height:56px;image-rendering:pixelated;filter:drop-shadow(0 0 8px #ffd84a)')}</div>
   <div class="tut-grid" style="grid-template-columns:1fr">
-   <div class="tut-card"><b class="t-ttl">1. Einsammeln</b>Nach dem Event erscheint der Pin als <b>Icon</b> neben dem Kampf-Button – nur in der Vorbereitungsphase.</div>
+   <div class="tut-card"><b class="t-ttl">1. Einsammeln</b>Nach dem Event erscheint der Pin als <b>Icon</b> neben dem Kampf-Button (nur in der Vorbereitungsphase).</div>
    <div class="tut-card"><b class="t-ttl">2. Vergeben</b>Ziehe den Pin per <b>Drag &amp; Drop</b> auf ein <b>Pokémon deiner Wahl</b> – auf dem Feld oder auf der Bank. Die Übergabe ist <b>einmalig und endgültig</b>.</div>
-   <div class="tut-card"><b class="t-ttl">3. Shiny-Form</b>Das Pokémon und <b>alle daraus entstehenden Einheiten</b> (Entwicklungen) sind ab sofort dauerhaft in ihrer <b>Shiny-Form</b>. Die <b>Meikro-Linie</b> ist bereits Shiny und wird dadurch zur <b>normalen Form</b>.</div>
-   <div class="tut-card"><b class="t-ttl">4. 100 Mana</b>Das Pokémon startet <b>jede Runde mit 100 Mana</b> und kann seine <b>Fähigkeit direkt zu Rundenbeginn</b> einsetzen.</div>
+   <div class="tut-card"><b class="t-ttl">3. Shiny-Form</b>Das Pokémon und <b>alle daraus entstehenden Einheiten</b> (Entwicklungen) sind ab sofort dauerhaft in ihrer <b>Shiny-Form</b>.</div>
+   <div class="tut-card"><b class="t-ttl">4. 100 Mana</b>Das Shiny-Pokémon startet <b>jede Runde mit 100 Mana</b> und kann seine <b>Fähigkeit direkt zu Rundenbeginn</b> einsetzen.</div>
   </div>
-  <div class="tut-note">💡 <b>Tipp:</b> Der Pin lohnt sich bei Pokémon, deren Ability im Kampf viel ausmacht. Verkaufst du den Träger, geht die Wirkung verloren.</div>`
+  <div class="tut-note">💡 <b>Tipp:</b> Der Pin lohnt sich bei Pokémon, deren Ability im Kampf viel ausmacht.</div>`
  },
  {
   tab:'10. Generational Run (Runde 10)',
   title:()=>'🎓 Generational Run ab Runde 10',
-  html:()=>`<p>Wenn du <b>Runde 10 erfolgreich meisterst</b>, öffnet sich ein Auswahlfenster: Du entscheidest dich für einen <b>Pokémon-Professor</b> (einmalig pro Spiel). Alle Pokémon seiner Generation erhalten dauerhaft <b>+5 % auf alle Stats</b> – das nennt sich <b>Generational Run</b>.</p>
+  html:()=>`<p>Nach Abschluss von <b>Runde 10</b>, öffnet sich ein Auswahlfenster: Du entscheidest dich für einen <b>Pokémon-Professor</b>. Alle Pokémon seiner Generation erhalten dauerhaft <b>+5 % auf alle Stats</b>.</p>
   <div class="tut-grid" style="grid-template-columns:1fr 1fr">${PROFS.map(pr=>`<div class="tut-card"><b class="t-ttl">${pr.name} · Gen ${pr.gen}</b>${pr.mons.join(', ')}</div>`).join('')}</div>
   <div class="tut-note">💡 Pokémon, die vom Bonus profitieren, zeigen das im Tooltip an (🎓). Der Bonus gilt für alle Entwicklungsstufen des jeweiligen Pokémon.</div>`
  },
  {
   tab:'11. Feldeffekt (Runde 15)',
   title:()=>'🌐 Feldeffekt ab Runde 15',
-  html:()=>`<p>Wenn du <b>Runde 15 erfolgreich meisterst</b>, wird ein <b>zufälliger Feldeffekt</b> ausgelost. Ein zufälliges Feld auf deiner Seite wird dadurch <b>bis zum Spielende</b> eingefärbt. Auf diesem Feld dürfen nur noch Pokémon einer bestimmten Klasse stehen – sie erhalten dort einen Bonus, wenn sie zu Rundenbeginn darauf stehen (auch wenn sie das Feld im Kampf verlassen). Steht beim Auslosen ein falsches Pokémon auf dem Feld, wird es aufs nächste freie Feld geschoben.</p>
+  html:()=>`<p>Nach Abschluss von <b>Runde 15</b>, wird ein <b>zufälliger Feldeffekt</b> ausgelost. Ein zufälliges Feld auf deiner Seite wird dadurch <b>bis zum Spielende</b> eingefärbt. Auf diesem Feld dürfen nur noch Pokémon einer bestimmten Klasse stehen – sie erhalten dort einen Bonus, wenn sie zu Rundenbeginn darauf stehen (auch wenn sie das Feld im Kampf verlassen).</p>
   <div class="tut-grid" style="grid-template-columns:1fr 1fr">
    <div class="tut-card"><b class="t-ttl">⚡ Elektro-Feld (gelb)</b>Nur <b>Sniper</b>: +15 % HP, +15 % Crit Chance</div><div class="tut-card"><b class="t-ttl">🌿 Gras-Feld (grün)</b>Nur <b>Tank</b>: +15 % Attack Speed, +1 Reichweite</div>
    <div class="tut-card"><b class="t-ttl">🔮 Psycho-Feld (dunkelrosa)</b>Nur <b>Caster</b>: +15 % DEF, +15 % ATK</div><div class="tut-card"><b class="t-ttl">🌫️ Nebel-Feld (hellrosa)</b>Nur <b>Fighter</b>: +15 % Mana/ATK, +15 % Ability DMG</div></div>`
  },
  {
-  tab:'12. Terastallize (Runde 20)',
-  title:`${teraImg()} Was ist Terastallize ab Runde 20?`,
-  html:`<p>Wenn du <b>Runde 20 erfolgreich meisterst</b>, erhältst du als besondere Belohnung einen <b>${teraImg()} Terastallize</b>-Token (erscheint oben neben dem Kampf-Button) sowie ein Info-Fenster.</p>
+  tab:'12. Terakristallisierung (Runde 20)',
+  title:`${teraImg()} Terakirstallisierung ab Runde 20`,
+  html:`<p>Nach Abschluss von <b>Runde 20</b>, erhältst du als besondere Belohnung einen <b>${teraImg()} Terakristall</b> neben dem Kampf-Button (nur in der Vorbereitungsphase).</p>
   <div class="tut-grid">
-   <div class="tut-card"><b class="t-ttl">Wie benutze ich ihn?</b>Ziehe den <b>${teraImg()} Terastallize</b>-Token in der Vorbereitungsphase per Drag & Drop auf eines deiner Pokémon (auf dem Feld oder auf der Bank).</div>
-   <div class="tut-card"><b class="t-ttl">Was bewirkt er?</b>Es öffnet sich ein Auswahlrad mit allen 18 Typen. Du kannst deinem Pokémon <b>dauerhaft einen zweiten Tera-Typ</b> verleihen!</div>
+   <div class="tut-card"><b class="t-ttl">Wie benutze ich ihn?</b>Ziehe den <b>${teraImg()} Terakristall</b> per Drag & Drop auf eines deiner Pokémon <b>OHNE Zweittypen</b>.</div>
+   <div class="tut-card"><b class="t-ttl">Was bewirkt er?</b>Es öffnet sich ein Auswahlrad mit allen Typen, ausgenommen dem Typen des Pokémon. Du kannst deinem Pokémon <b>dauerhaft einen zweiten Tera-Typ</b> verleihen!</div>
   </div>
-  <div class="tut-warn">⚠️ <b>Regeln für Terastallize:</b><br>
-  • Funktioniert <b>nur bei Pokémon, die bisher genau 1 Typ besitzen</b> (z. B. Pikachu, Relaxo, Nachtara, Monozyto).<br>
-  • Die Wahl ist <b>endgültig</b> – der Tera-Typ bleibt auch beim Entwickeln erhalten und zählt voll für alle Typ-Boni mit!<br>
-  • Tera-Typ und Item-Form lassen sich <b>kombinieren</b>: <b>Impi</b> (Mega-Stein) und <b>Pikachu</b> (Dyna-Pilz) können zusätzlich zum Tera-Typ eine neue Form erhalten.</div>`
+  <div class="tut-warn">⚠️ <b>Regeln für die Terakristallisierung:</b><br>
+  • Funktioniert <b>nur bei Pokémon, die bisher genau 1 Typ besitzen</b> (z. B. Pichu).<br>
+  • Die Wahl ist <b>endgültig</b> – der Tera-Typ bleibt auch beim Entwickeln erhalten und zählt voll für alle Typ-Boni mit!<br></div>`
  },
  {
-  tab:'13. Supporter-Event (Runde 25)',
-  title:()=>'🌿 Supporter-Event ab Runde 25',
-  html:()=>`<p>Wenn du <b>Runde 25 erfolgreich meisterst</b>, startet das <b>Supporter-Event</b> (einmalig pro Spiel). Ein Supporter versteckt sich ab sofort in <b>hohem Gras</b> auf deinem Spielfeld und hilft dir in <b>jeder weiteren Runde</b>: <b>5 Sekunden</b> nach Kampfbeginn taucht er aus dem Gras auf.</p>
+  tab:'13. Freundliche Helfer (Runde 25)',
+  title:()=>'🌿 Freundliche Helfer ab Runde 25',
+  html:()=>`<p>Nach Abschluss von <b>Runde 25</b>, erscheinen die <b>freundlichen Helfer</b>. Ein Helfer versteckt sich ab sofort in <b>hohem Gras</b> auf deinem Spielfeld und hilft dir in <b>jeder weiteren Runde</b>.</p>
   <div class="tut-grid">
-   <div class="tut-card"><b class="t-ttl">1. Supporter wählen</b>Entscheide dich für eines von drei Topics: <b>💪 Strength</b> (Venicro), <b>🛡️ Tenacity</b> (Meltan) oder <b>🌿 Utility</b> (Bisasam).</div>
-   <div class="tut-card"><b class="t-ttl">2. Feld wählen</b>Klicke auf ein beliebiges Feld deiner Seite. Nur das <b>Feldeffekt-Feld</b> ist tabu. Vor der Bestätigung kannst du noch den Supporter wechseln. Steht ein Pokémon auf dem Feld, wird es aufs nächste freie Feld verschoben.</div>
-   <div class="tut-card"><b class="t-ttl">3. Hohes Gras</b>Das Feld wird zu <b>hohem Gras</b> und kann <b>nie wieder</b> von einer Einheit belegt werden. Im Kampf zählt ein grüner Ring am Gras die 5 Sekunden herunter, bevor der Supporter auftaucht.</div>
+   <div class="tut-card"><b class="t-ttl">1. Helfer wählen</b>Entscheide dich für eines von drei Topics: <b>Strength</b>, <b>Tenacity</b> oder <b>Utility</b>.</div>
+   <div class="tut-card"><b class="t-ttl">2. Feld wählen</b>Klicke auf ein beliebiges Feld deiner Seite. Nur das <b>Feldeffekt-Feld</b> ist tabu. Vor der Bestätigung kannst du noch den Supporter wechseln.</div>
+   <div class="tut-card"><b class="t-ttl">3. Hohes Gras</b>Das Feld wird zu <b>hohem Gras</b> und kann <b>nie wieder</b> von einer Einheit belegt werden. Im Kampf zählt ein grüner Ring am Gras die 5 Sekunden herunter, bevor der Helfer auftaucht.</div>
   </div>
-  <h4 style="margin-top:14px;font-size:15px">🧰 Die 3 Supporter</h4>
+  <h4 style="margin-top:14px;font-size:15px">Die 3 Helfer</h4>
   <div class="tut-grid" style="grid-template-columns:1fr">
   ${SUP_KEYS.map(k=>{const d=SUPPORTERS[k];return`<div class="tut-card" style="border-color:${d.col}"><b class="t-ttl" style="color:${d.col};font-size:14px"><img src="${url(d.id,false)}" alt="" style="height:38px;vertical-align:middle;image-rendering:pixelated" onerror="this.style.display='none'"> ${d.icon} ${d.topic} – ${d.name}</b>${d.desc}</div>`}).join('')}
   </div>
-  <div class="tut-note">💡 <b>Tipp:</b> Die Utility-Aura wirkt nur im <b>Radius von 2 Feldern</b> um das Gras. Wähle das Versteck daher in der Nähe deiner wichtigsten Einheiten. Der Supporter zählt <b>nicht</b> zu deinem Platz-Limit und taucht auch in Runden auf, die du wiederholen musst.</div>`
+  <div class="tut-note">💡 <b>Tipp:</b> Wähle das Versteck abhängig vom Helfer immmer zu deinem maximalen Vorteil.</div>`
  },
  {
   tab:'14. Items (Runde 30)',
   title:()=>`🎁 Items ab Runde 30`,
-  html:()=>`<p>Wenn du <b>Runde 30 erfolgreich meisterst</b>, wartet eine besondere Belohnung: <b>1 Item</b> (einmalig pro Spiel).</p>
+  html:()=>`<p>Nach Abschluss von <b>Runde 30</b>, wartet eine besondere Belohnung: Du erhältst einmalig <b>1 Item</b>.</p>
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl">1. Priorisieren</b>Es öffnet sich ein Fenster mit <b>5 Items</b>, ihren Effekten und den möglichen Trägern. Ordne die Item-Boxen per <b>Drag &amp; Drop</b> (oder mit ◀ ▶) von <b>links nach rechts</b> nach deiner Priorität.</div>
-   <div class="tut-card"><b class="t-ttl">2. Slot-Maschine</b>Die Priorität bestimmt, wie oft ein Item in der Slot-Maschine vorkommt: <b>Prio 1 = 20×, Prio 2 = 8×, Prio 3 = 4×, Prio 4 = 2×, Prio 5 = 1×</b> (35 Felder). Die Maschine entscheidet dann per Zufall, welches Item du erhältst.</div>
-   <div class="tut-card"><b class="t-ttl">3. Item vergeben</b>Das Item erscheint oben neben dem Kampf-Button – nur als <b>Icon</b>. Fährst du mit der Maus darüber, siehst du, <b>welche deiner Pokémon auf dem Feld</b> das Item tragen können. Ziehe es in der Vorbereitungsphase per Drag &amp; Drop auf eine passende Einheit – auf dem Feld oder auf der Bank.</div>
+   <div class="tut-card"><b class="t-ttl">2. Slot-Maschine</b>Die Priorität bestimmt, wie oft ein Item in der Slot-Maschine vorkommt. Die Maschine entscheidet dann per Zufall, welches Item du erhältst.</div>
+   <div class="tut-card"><b class="t-ttl">3. Item vergeben</b>Das Item erscheint neben dem Kampf-Button als <b>Icon</b>. Fährst du mit der Maus darüber, siehst du, <b>welche deiner Pokémon auf dem Feld</b> das Item tragen können. Ziehe es in der Vorbereitungsphase per Drag &amp; Drop auf eine passende Einheit.</div>
   </div>
   <div class="tut-warn">⚠️ <b>Regeln für Items:</b><br>
-  • Nur <b>3★-Einheiten</b> können Items tragen (1★ und 2★ nicht).<br>
+  • Nur <b>3★-Einheiten</b> können Items tragen.<br>
   • <b>Mega-Stein, Z-Kristall und Dyna-Pilz</b> passen nur zu den jeweils genannten Pokémon. Der <b>Wahlschal</b> kann von allen übrigen Pokémon getragen werden, das <b>Sonderbonbon</b> sogar von <b>allen Pokémon</b>.<br>
   • Die Übergabe ist <b>einmalig und endgültig</b>. Verkaufst du den Träger, geht das Item verloren.<br>
-  • Eine Einheit kann nur <b>ein</b> Item tragen.<br>
-  • 🍬 <b>Sonderbonbon:</b> Solange ein Pokémon es trägt (auf dem Feld oder der Bank), wird <b>1 zusätzlicher Platz</b> auf dem Spielfeld freigeschaltet (bis zu 9). Verkaufst du den Träger, fällt der Platz weg.<br>
   • Item-Form und <b>Tera-Typ</b> lassen sich kombinieren (z. B. Impi mit Mega-Stein oder Relaxo mit Dyna-Pilz als Gigadynamax-Relaxo).</div>
-  <h4 style="margin-top:14px;font-size:15px">🧰 Die 5 Items &amp; ihre Träger</h4>
+  <h4 style="margin-top:14px;font-size:15px">Die 5 Items &amp; ihre Träger</h4>
   <div class="tut-grid" style="grid-template-columns:1fr">
   ${ITEM_KEYS.map(k=>`<div class="tut-card" style="border-color:${ITEMS[k].col}"><b class="t-ttl" style="color:${ITEMS[k].col};font-size:14px">${ITEMS[k].icon} ${ITEMS[k].name}</b>${ITEMS[k].desc}<div class="it-car" style="justify-content:flex-start;margin-top:6px">${itemChips(k)}</div></div>`).join('')}
   </div>
-  <div class="tut-note">💡 <b>Tipp:</b> Setze das Item, das du am dringendsten brauchst, auf Prio 1 – so ist die Chance am größten, dass die Slot-Maschine es dir gibt.</div>`
+  <div class="tut-note">💡 <b>Tipp:</b> Setze das Item, das du am dringendsten brauchst, auf Prio 1 – so ist die Chance am größten, dass die Slot-Maschine deinem Bedürfnis nachkommt.</div>`
  },
  {
   tab:'15. Team Rocket (Runde 35)',
-  title:()=>'🚀 Team Rocket Pech-Rad ab Runde 35',
-  html:()=>`<p>Wenn du <b>Runde 35 erfolgreich meisterst</b>, lauert dir <b>Team Rocket</b> auf (einmalig pro Spiel). Du drehst das <b>Pech-Rad</b>: Es läuft 5 Sekunden und rollt dann langsam aus. Alle <b>5 Felder</b> sind gleich wahrscheinlich.</p>
+  title:()=>'🚀 Team Rocket ab Runde 35',
+  html:()=>`<p>Nach Abschluss von <b>Runde 35</b>, lauert dir <b>Team Rocket</b> auf. Du musst ihr <b>Pech-Rad</b>: drehen und eines von <b>5 Bestrafungen</b> hinnehmen.</p>
   <div class="tut-grid" style="grid-template-columns:1fr">
    <div class="tut-card"><b class="t-ttl">1. 😮‍💨 Glück gehabt</b>Es passiert nichts.</div>
-   <div class="tut-card"><b class="t-ttl">2. 🎒 Diebstahl</b><b>Zwei zufällige Pokémon auf der Bank</b> werden geklaut und kehren in den <b>Shop-Pool</b> zurück. Getragene Items gehen verloren. Bei nur einem Pokémon auf der Bank wird nur dieses geklaut, bei leerer Bank nichts.</div>
+   <div class="tut-card"><b class="t-ttl">2. 🎒 Diebstahl</b><b>Zwei zufällige Pokémon auf der Bank</b> werden geklaut und kehren in den <b>Shop-Pool</b> zurück.</div>
    <div class="tut-card"><b class="t-ttl">3. 💔 Doppelte Niederlage</b>Deine <b>nächste Niederlage</b> kostet <b>2 Leben</b> statt 1.</div>
-   <div class="tut-card"><b class="t-ttl">4. 💰 Raubzug</b>Sofort werden <b>${RK_GOLD} Gold</b> geklaut (dein Gold wird nie negativ). Bei der nächsten Reroll-Möglichkeit fehlen dir außerdem <b>${RK_REROLLS} Rerolls</b>.</div>
-   <div class="tut-card"><b class="t-ttl">5. 😼 Gigadynamax-Mauzi</b>Ab sofort hat <b>jedes Gegnerteam</b> zusätzlich ein Gigadynamax-Mauzi mit Werten passend zur Runde. Es fällt nach <b>3 Treffern</b> (Gift-Schaden zählt nicht).</div></div>
+   <div class="tut-card"><b class="t-ttl">4. 💰 Raubzug</b>Sofort werden <b>${RK_GOLD} Gold</b> geklaut. Bei der nächsten Reroll-Möglichkeit fehlen dir außerdem <b>${RK_REROLLS} Rerolls</b>.</div>
+   <div class="tut-card"><b class="t-ttl">5. 😼 Gigadynamax-Mauzi</b>Ab sofort hat <b>jedes Gegnerteam</b> zusätzlich ein Gigadynamax-Mauzi. Es fällt nach <b>3 Treffern</b>.</div></div>
   <div class="tut-note">💡 Noch aktive Strafen werden oben neben deinen <b>Leben</b> angezeigt.</div>`
  },
  {
   tab:'16. Gold Rush (Runde 40)',
   title:()=>'💰 Gold Rush ab Runde 40',
-  html:()=>`<p>Wenn du <b>Runde 40 erfolgreich meisterst</b>, startet das <b>Gold-Rush-Event</b>: Du hast <b>5 Sekunden</b> Zeit, so schnell wie möglich auf einen Kreis zu tippen. Danach werden deine Klicks gezählt.</p>
+  html:()=>`<p>Nach Abschluss von <b>Runde 40</b>, startet das <b>Gold-Rush-Event</b>: Du hast <b>5 Sekunden</b> Zeit, so schnell wie möglich auf einen Kreis zu tippen. Danach werden deine Klicks gezählt.</p>
   <div class="tut-grid" style="grid-template-columns:1fr 1fr">
    <div class="tut-card"><b class="t-ttl">40 Klicks</b>💰 50 Gold</div><div class="tut-card"><b class="t-ttl">37–39 Klicks</b>💰 40 Gold</div>
    <div class="tut-card"><b class="t-ttl">35–36 Klicks</b>💰 30 Gold</div><div class="tut-card"><b class="t-ttl">unter 35 Klicks</b>💰 10 Gold</div></div>`
@@ -974,12 +971,12 @@ const TUT_PAGES=[
  {
   tab:'17. Turbo Sale (Runde 45)',
   title:()=>'🛒 Turbo Sale ab Runde 45',
-  html:()=>`<p>Wenn du <b>Runde 45 erfolgreich meisterst</b>, findet der <b>Turbo Sale</b> statt (einmalig pro Spiel).</p>
+  html:()=>`<p>Nach Abschluss von <b>Runde 45</b>, findet der <b>Turbo Sale</b> statt.</p>
   <div class="tut-grid" style="grid-template-columns:1fr 1fr">
    <div class="tut-card"><b class="t-ttl">🛒 15 statt 5 Karten</b>Der Shop ist <b>einmalig</b> von 5 auf <b>15 Karten</b> ausgeweitet.</div>
    <div class="tut-card"><b class="t-ttl">🎁 2 Käufe gratis</b>Die <b>ersten beiden Einheiten, die du kaufst</b>, kosten <b>0 Gold</b> – du wählst frei aus allen 15 Karten.</div>
    <div class="tut-card" style="grid-column:1/-1"><b class="t-ttl">💰 Alle weiteren Karten</b>Jede weitere Einheit kostet ihren <b>normalen Gold-Betrag</b>.</div></div>
-  <div class="tut-note">💡 <b>Hinweis:</b> Der Turbo Sale gilt nur für den Shop direkt nach Runde 45. Nach dem nächsten Kampf ist der Shop wieder normal (5 Karten).</div>`
+  <div class="tut-note">💡 <b>Hinweis:</b> Der Turbo Sale gilt nur für den Shop direkt nach Runde 45. Nach dem nächsten Kampf ist der Shop wieder normal.</div>`
  }
 ];
 

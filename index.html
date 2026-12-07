@@ -373,7 +373,7 @@ h4{margin:8px 0 2px;color:#9ab}
    <div id="btns"><button id="bBattle" onclick="startBattle()">⚔️ Kampf!</button>
    <button id="bRoll" onclick="reroll()" title="Reroll nur nach einer verlorenen Runde möglich" disabled>🎲<span class="rcnt" id="rollCnt">0</span></button>
    <span id="crownBox" class="hidden" title="Käfer-Krone: Auf ein aufgestelltes Pokémon ziehen (+25% ATK, ASPD & Mana/ATK)">👑</span>
-   <span id="tokenBox" class="hidden" title="Terastallize: Auf ein Pokémon mit nur einem Typ ziehen, um einen Tera-Typ zu wählen (einmalig, dauerhaft)"><img id="teraBoxImg" alt="Tera" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/e8ddc4da-23dd-4502-b65b-378c9cfe5efa/dffvs1r-f0988057-cf62-4bd7-b837-6bd4444ba4e8.png/v1/fill/w_1280,h_1280/terastal_phenomenon_icon_by_jormxdos_dffvs1r-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi9lOGRkYzRkYS0yM2RkLTQ1MDItYjY1Yi0zNzhjOWNmZTVlZmEvZGZmdnMxci1mMDk4ODA1Ny1jZjYyLTRiZDctYjgzNy02YmQ0NDQ0YmE0ZTgucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.DW8w4JOMFTYz3rC0LFgf0yzgactmgBPENIWprFgK198" onerror="this.replaceWith(document.createTextNode('💎'))"><b id="tokenN"></b></span>
+   <span id="tokenBox" class="hidden" title="Terakristall: Auf ein Pokémon mit nur einem Typ ziehen, um einen Tera-Typ zu wählen (einmalig, dauerhaft)"><img id="teraBoxImg" alt="Tera" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/e8ddc4da-23dd-4502-b65b-378c9cfe5efa/dffvs1r-f0988057-cf62-4bd7-b837-6bd4444ba4e8.png/v1/fill/w_1280,h_1280/terastal_phenomenon_icon_by_jormxdos_dffvs1r-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi9lOGRkYzRkYS0yM2RkLTQ1MDItYjY1Yi0zNzhjOWNmZTVlZmEvZGZmdnMxci1mMDk4ODA1Ny1jZjYyLTRiZDctYjgzNy02YmQ0NDQ0YmE0ZTgucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.DW8w4JOMFTYz3rC0LFgf0yzgactmgBPENIWprFgK198" onerror="this.replaceWith(document.createTextNode('💎'))"><b id="tokenN"></b></span>
    <span id="itemBox" class="hidden"></span>
    <span id="pinBox" class="hidden" title="Schiller-Pin: Per Drag &amp; Drop auf ein Pokémon ziehen. Es wird Shiny und startet jede Runde mit 100 Mana."></span></div>
    <div id="stat"><span id="gold"></span><span id="plc"></span></div>
@@ -409,15 +409,15 @@ h4{margin:8px 0 2px;color:#9ab}
 <!-- TERA INFO MODAL (Runde 20) -->
 <div id="teraModal">
  <div class="tr-box">
-  <div class="tr-head"><h2>💎 Terastallize freigeschaltet!</h2></div>
+  <div class="tr-head"><h2>💎 Terakristall freigeschaltet!</h2></div>
   <div class="tr-body">
-   <p>Du hast <b>Runde 20</b> gemeistert und einen <b>Terastallize-Token</b> erhalten!</p>
+   <p>Du hast <b>Runde 20</b> gemeistert und einen <b>Terakristall</b> erhalten!</p>
    <div class="tut-grid" style="grid-template-columns:1fr">
-    <div class="tut-card"><b class="t-ttl">Anwendung</b>Ziehe den <b>Terastallize-Token</b> in der Vorbereitungsphase per Drag &amp; Drop auf ein Pokémon (auf dem Feld oder auf der Bank), das <b>genau 1 Typ</b> besitzt, und wähle im Kreis-Menü dauerhaft einen zweiten <b>Tera-Typ</b>.</div>
-    <div class="tut-card"><b class="t-ttl">Wirkung</b>Der gewählte Tera-Typ bleibt dauerhaft erhalten (auch nach Entwicklungen) und zählt voll für alle Typ-Boni.</div>
+    <div class="tut-card"><b class="t-ttl">Anwendung</b>Ziehe den <b>Terakristall</b> in der Vorbereitungsphase per Drag &amp; Drop auf ein Pokémon, das <b>genau 1 Typ</b> besitzt, und wähle im Kreis-Menü dauerhaft einen zweiten <b>Tera-Typ</b>.</div>
+    <div class="tut-card"><b class="t-ttl">Wirkung</b>Der gewählte Tera-Typ bleibt dauerhaft erhalten und zählt voll für alle Typ-Boni.</div>
    </div>
   </div>
-  <div class="it-foot"><button onclick="closeTeraInfo()">Verstanden ✓</button></div>
+  <div class="it-foot"><button onclick="closeTeraInfo()">Kristall einsammeln ▶</button></div>
  </div>
 </div>
 
@@ -433,7 +433,7 @@ h4{margin:8px 0 2px;color:#9ab}
     <div class="tut-card"><b class="t-ttl">Wirkung</b>Das Pokémon und <b>alle daraus entstehenden Einheiten</b> sind dauerhaft in ihrer <b>Shiny-Form</b>. Außerdem startet es <b>jede Runde mit 100 Mana</b> und kann seine Fähigkeit direkt zu Rundenbeginn einsetzen.</div>
    </div>
   </div>
-  <div class="it-foot"><button onclick="closePinOffer()">Pin einsammeln ✓</button></div>
+  <div class="it-foot"><button onclick="closePinOffer()">Pin einsammeln ▶</button></div>
  </div>
 </div>
 <!-- TURBO SALE MODAL (nach Runde 45) -->
@@ -3142,7 +3142,7 @@ function liveBlock(c,o){
  const cnt=typeCounts(),ef=[];
  if(v.genB)ef.push(`🎓 Generational Run: +${Math.round(GEN_BONUS*100)} % auf alle Stats`);
  if(v.fieldB&&S.field&&FIELD_TYPES[S.field.type]){const ft=FIELD_TYPES[S.field.type];ef.push(`${fieldIc(ft,16)} ${ft.name}: ${ft.bonus}`)}
- if(v.pin)ef.push('✨ Schiller-Pin: Shiny-Form, startet jede Runde mit vollem Mana (100)');
+ if(v.pin)ef.push('Schiller-Pin: startet jede Runde mit vollem Mana');
  if(v.crowned)ef.push(`👑 Käfer-Krone: +${Math.round(CROWN_BUFF*100)} % ATK, Attack Speed & Mana`);
  if(v.item&&ITEMS[v.item])ef.push(`${ITEMS[v.item].icon} ${ITEMS[v.item].name}: ${ITEMS[v.item].short}`);
  for(const t of (v.t||[])){const k=tierIdx(t,cnt[t]||0);if(k>=0)ef.push(`${typeBadge(t)} ${TB[t].d(TB[t].v[k],k)}`)}

@@ -136,7 +136,7 @@ h4{margin:8px 0 2px;color:#9ab}
 #turboModal .tr-box,#pinModal .tr-box{border-color:#ffd84a;box-shadow:0 0 40px rgba(255,216,74,.25),0 16px 48px rgba(0,0,0,.7)}
 #turboModal .tr-head,#pinModal .tr-head{background:linear-gradient(180deg,#3a2f14,#151924);border-bottom-color:#7a6226}
 #turboModal .tr-head h2,#pinModal .tr-head h2{color:#ffe28a}
-#shop.turbo{max-width:860px}
+#shop.turbo{max-width:540px}
 .card.free{box-shadow:0 0 12px #ffd84a;outline:2px solid #ffd84a;outline-offset:-2px}
 .card .co.fr{color:#ffd84a;font-weight:bold;letter-spacing:.05em}
 .ibadge{position:absolute;top:1px;right:2px;font-size:13px;line-height:1;filter:drop-shadow(0 0 2px #000);pointer-events:none}
@@ -536,7 +536,7 @@ h4{margin:8px 0 2px;color:#9ab}
 <script>
 /* ================= KONFIGURATION ================= */
 const ENEMY_BUFF=1.05; /* alle Gegner: +5 % HP und ATK */
-const ENEMY_EASE=1.154; /* Gegner-Gesamtstaerke: nochmal +5 % (1,099 x 1,05) */
+const ENEMY_EASE=1.2117; /* Gegner-Gesamtstaerke: nochmal +5 % (1,154 x 1,05) */
 /* Zusaetzlicher Early-Buff Runde 1-30: starker Aufschlag in Runde 1, linear auslaufend auf 0 in Runde 31 (kein Sprung, Kurve bleibt steigend) */
 const earlyBoost=r=>r>30?1:1+0.14*(31-r)/30;
 const MEGA_ATK=5,MEGA_CRIT=0.20,MEGA_CDMG=0.20;
@@ -703,10 +703,10 @@ const ITEM_FORMS={
 const PROF_ROUND=10,RUSH_ROUND=40,FIELD_ROUND=15,GEN_BONUS=0.05,REROLL_MAX=10,REROLL_BONUS_MAX=15;
 const FIELD_IMG='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/';
 const FIELD_TYPES={
- electric:{img:'electric-seed',name:'Elektro-Feld',icon:'⚡',cls:'Sniper',col:'#ffe028',fill:'rgba(255,225,40,.42)',bonus:'+15 % max. HP und +15 % Crit Chance'},
- grass:{img:'grassy-seed',name:'Gras-Feld',icon:'🌿',cls:'Tank',col:'#4fd05a',fill:'rgba(70,200,80,.42)',bonus:'+15 % Attack Speed und +1 Feld Reichweite'},
- psychic:{img:'psychic-seed',name:'Psycho-Feld',icon:'🔮',cls:'Caster',col:'#d6246e',fill:'rgba(200,30,110,.45)',bonus:'+15 % DEF und +15 % ATK'},
- fog:{img:'misty-seed',name:'Nebel-Feld',icon:'🌫️',cls:'Fighter',col:'#ffb6d0',fill:'rgba(255,182,208,.45)',bonus:'+15 % Mana/ATK und +15 % Ability DMG'}
+ electric:{img:'electric-seed',name:'Elektro-Feld',icon:'⚡',cls:'Sniper',col:'#ffe028',fill:'rgba(255,225,40,.42)',bonus:'+0,25 Attack Speed und +200 HP'},
+ grass:{img:'grassy-seed',name:'Gras-Feld',icon:'🌿',cls:'Tank',col:'#4fd05a',fill:'rgba(70,200,80,.42)',bonus:'+5 DEF und +2 Felder Reichweite'},
+ psychic:{img:'psychic-seed',name:'Psycho-Feld',icon:'🔮',cls:'Caster',col:'#d6246e',fill:'rgba(200,30,110,.45)',bonus:'+15 % Mana/ATK und +30 ATK'},
+ fog:{img:'misty-seed',name:'Nebel-Feld',icon:'🌫️',cls:'Fighter',col:'#ffb6d0',fill:'rgba(255,182,208,.45)',bonus:'+5 % Crit Chance und +50 Ability DMG'}
 };
 const FIELD_KEYS=Object.keys(FIELD_TYPES),FIELD_BONUS=0.15;
 const fieldIc=(ft,px)=>`<img class="fld-ic" src="${FIELD_IMG+ft.img}.png" alt="" style="width:${px}px;height:${px}px" onerror="this.replaceWith(document.createTextNode('${ft.icon}'))">`;
@@ -717,10 +717,10 @@ function applyField(u,o){
  const f=S.field;if(!f||!o.pos||o.pos.r!=f.r||o.pos.c!=f.c)return;
  const ft=FIELD_TYPES[f.type];if(SP[o.sp].cls!==ft.cls)return;const m=1+FIELD_BONUS;
  switch(f.type){
-  case'electric':u.max*=m;u.hp=u.max;u.crit=Math.min(1,u.crit+FIELD_BONUS);break;
-  case'grass':u.aspd*=m;u.range+=1;break;
-  case'psychic':u.def*=m;u.atk*=m;break;
-  case'fog':u.mg*=m;u.abDmg*=m;break;
+  case'electric':u.aspd+=0.25;u.max+=200;u.hp=u.max;break;
+  case'grass':u.def+=5;u.range+=2;break;
+  case'psychic':u.mg*=m;u.atk+=30;break;
+  case'fog':u.crit=Math.min(1,u.crit+0.05);u.abDmg+=50;break;
  }
  u.fieldB=1}
 /* ================= SUPPORTER-EVENT (Runde 25) ================= */
@@ -898,8 +898,8 @@ const TUT_PAGES=[
   title:()=>'🌐 Feldeffekt ab Runde 15',
   html:()=>`<p>Nach Abschluss von <b>Runde 15</b>, wird ein <b>zufälliger Feldeffekt</b> ausgelost. Ein zufälliges Feld auf deiner Seite wird dadurch <b>bis zum Spielende</b> eingefärbt. Auf diesem Feld dürfen nur noch Pokémon einer bestimmten Klasse stehen – sie erhalten dort einen Bonus, wenn sie zu Rundenbeginn darauf stehen (auch wenn sie das Feld im Kampf verlassen).</p>
   <div class="tut-grid" style="grid-template-columns:1fr 1fr">
-   <div class="tut-card"><b class="t-ttl">⚡ Elektro-Feld (gelb)</b>Nur <b>Sniper</b>: +15 % HP, +15 % Crit Chance</div><div class="tut-card"><b class="t-ttl">🌿 Gras-Feld (grün)</b>Nur <b>Tank</b>: +15 % Attack Speed, +1 Reichweite</div>
-   <div class="tut-card"><b class="t-ttl">🔮 Psycho-Feld (dunkelrosa)</b>Nur <b>Caster</b>: +15 % DEF, +15 % ATK</div><div class="tut-card"><b class="t-ttl">🌫️ Nebel-Feld (hellrosa)</b>Nur <b>Fighter</b>: +15 % Mana/ATK, +15 % Ability DMG</div></div>`
+   <div class="tut-card"><b class="t-ttl">⚡ Elektro-Feld (gelb)</b>Nur <b>Sniper</b>: +0,25 Attack Speed, +200 HP</div><div class="tut-card"><b class="t-ttl">🌿 Gras-Feld (grün)</b>Nur <b>Tank</b>: +5 DEF, +2 Reichweite</div>
+   <div class="tut-card"><b class="t-ttl">🔮 Psycho-Feld (dunkelrosa)</b>Nur <b>Caster</b>: +15 % Mana/ATK, +30 ATK</div><div class="tut-card"><b class="t-ttl">🌫️ Nebel-Feld (hellrosa)</b>Nur <b>Fighter</b>: +5 % Crit Chance, +50 Ability DMG</div></div>`
  },
  {
   tab:'12. Terakristallisierung (Runde 20)',
@@ -2426,7 +2426,6 @@ function useItem(o){
  if(o.star<3){toast('Items können nur von 3★-Einheiten getragen werden.');return}
  if(o.item){toast('Diese Einheit trägt bereits ein Item.');return}
  if(!it.carriers.includes(nm)){toast(`${it.name} kann nur von diesen Pokémon getragen werden: ${it.carriers.join(', ')}.`);return}
- if(!confirm(`${it.name} dauerhaft an ${nm} übergeben? Das ist endgültig.`))return;
  if(S.phase!='prep'||!S.item||o.item)return;
  o.item=S.item;S.item=null;save();render();
 }
@@ -2456,7 +2455,7 @@ function moveItemPrio(i,d){if(itemBusy)return;const j=i+d;if(j<0||j>=itemOrder.l
 })();
 function showItemOffer(){
  itemBusy=false;itemOrder=ITEM_KEYS.slice();
- $('itemSub').innerHTML='Ordne die 5 Items per <b>Drag &amp; Drop</b> (oder mit ◀ ▶) von <b>links nach rechts</b> nach Priorität.;
+ $('itemSub').innerHTML='Ordne die 5 Items per <b>Drag &amp; Drop</b> (oder mit ◀ ▶) von <b>links nach rechts</b> nach Priorität.';
  $('itemSlot').style.display='none';$('itemFoot').style.display='flex';
  $('itemConfirm').style.display='';$('itemTake').style.display='none';
  renderItemOffer();$('itemModal').classList.add('open');
@@ -2704,7 +2703,6 @@ function closeTurboOffer(){
 function usePin(o){
  if(!o||S.phase!='prep'||!S.pinOwned||S.pinDone)return;
  const nm=SP[o.sp].n[o.star-1];
- if(!confirm(`Schiller-Pin dauerhaft an ${nm} übergeben? Das ist endgültig.`))return;
  if(S.phase!='prep'||!S.pinOwned||S.pinDone)return;
  o.shiny=true;S.pinOwned=false;S.pinDone=true;save();render();
  toast('✨ '+nm+' erstrahlt jetzt in Shiny-Form und startet jede Runde mit 100 Mana!');
@@ -2770,7 +2768,6 @@ function closeField(){
  }
  S.field={type:key,r:h.r,c:h.c};S.fieldOffer=false;S.fieldDone=true;S.fieldType=null;save();
  fRun++;$('fieldModal').classList.remove('open');
- toast(ft.icon+' '+ft.name+': Das Feld ist nun für '+ft.cls+' reserviert ('+ft.bonus+')');
  render();showPendingEvents();
 }
 /* ===== Supporter-Event (Runde 25) ===== */
@@ -2834,7 +2831,6 @@ function supConfirm(){
  S.grass=h;S.supporter=S.supPending;S.supPending=null;S.supOffer=false;S.supDone=true;save();
  SUP_SEL=null;SUP_HOV=null;GRASS_POP=performance.now();
  $('supBar').classList.remove('on');
- toast(`🌿 ${d.name} (${d.topic}) versteckt sich im hohen Gras – ab der nächsten Runde taucht er ${SUP_SPAWN} Sekunden nach Kampfbeginn auf!`);
  render();showPendingEvents();
 }
 $('cv').addEventListener('mousemove',e=>{if(supPicking())SUP_HOV=cellAtRaw(e.clientX,e.clientY,false)});
@@ -3011,7 +3007,6 @@ function useToken(o,x,y){
  m.addEventListener('pointerdown',e=>{if(e.target===m)closeTypeMenu()});
  m.addEventListener('mouseover',e=>{const b=e.target.closest('.tm-o');$('tmName').textContent=b?TYPES[b.dataset.t][1]:s.n[o.star-1]});
  m.addEventListener('click',e=>{const b=e.target.closest('.tm-o');if(!b)return;const t=b.dataset.t;
-  if(!confirm(`${TYPES[t][1]} dauerhaft als Tera-Typ für ${s.n[o.star-1]} festlegen (Terastallize)? Das ist endgültig.`))return;
   if(S.phase!='prep'||!(S.tokens>0)||o.xt)return;
   o.xt=t;S.tokens--;closeTypeMenu();save();render()});
  document.body.appendChild(m);

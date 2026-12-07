@@ -441,13 +441,13 @@ h4{margin:8px 0 2px;color:#9ab}
  <div class="tr-box">
   <div class="tr-head"><h2>🛒 Turbo Sale!</h2></div>
   <div class="tr-body">
-   <p>Du hast <b>Runde 45</b> gemeistert – der <b>Turbo Sale</b> startet!</p>
+   <p>Du hast <b>Runde 45</b> gemeistert – jetzt wird eingekauft!</p>
    <div class="tut-grid" style="grid-template-columns:1fr">
     <div class="tut-card"><b class="t-ttl">15 statt 5 Karten</b>Der Shop ist <b>einmalig</b> auf <b>15 Karten</b> erweitert. Nach dem nächsten Kampf gilt wieder der normale Shop.</div>
     <div class="tut-card"><b class="t-ttl">Die ersten 2 Käufe gratis</b>Die <b>ersten beiden Einheiten, die du kaufst</b>, sind <b>kostenlos</b> – egal, welche Karten du wählst. Jede weitere Einheit kostet ihren normalen Gold-Betrag.</div>
    </div>
   </div>
-  <div class="it-foot"><button onclick="closeTurboOffer()">Zum Shop ▶</button></div>
+  <div class="it-foot"><button onclick="closeTurboOffer()">Zum Shop▶</button></div>
  </div>
 </div>
 <!-- ITEM MODAL (Runde 30) -->
@@ -3237,7 +3237,7 @@ function render(){if(!S)return;tipHide();ensureSpecials();const pl=placed().leng
    <div class="tys">${s.t.map(typeIcon).join('')}</div>
    ${freeLeft()?'<span class="co fr">GRATIS</span>':`<span class="co">${s.c} 💰</span>`}</div>`}).join('');
  $('shop').classList.toggle('turbo',!!S.turbo);
- $('shopTitle').innerHTML=S.turbo?`🛒 Turbo Sale – ${S.turboFree>0?`noch <b style="color:#ffd84a">${S.turboFree}</b> Gratis-${S.turboFree>1?'Käufe':'Kauf'}`:'alle Gratis-Käufe genutzt'}`:'Shop';
+ $('shopTitle').innerHTML=S.turbo?`Turbo Sale – ${S.turboFree>0?`noch <b style="color:#ffd84a">${S.turboFree}</b> Gratis-${S.turboFree>1?'Käufe':'Kauf'}`:'alle Gratis-Käufe genutzt'}`:'Shop';
 
  {const OC=['#ddd','#4c4','#48f','#a5f','#f93'],od=CFG.odds,ci=od.findIndex(o=>S.round<=o[0]);
   $('oddsBox').innerHTML=od.slice(ci,ci+3).map((o,j)=>{const a=ci+j,from=a?od[a-1][0]+1:1,lb=o[0]>=999?`ab ${from}`:`${from}–${o[0]}`;

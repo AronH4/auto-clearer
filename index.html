@@ -607,13 +607,14 @@ const BASE='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pok
 const TERA_URL='https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/e8ddc4da-23dd-4502-b65b-378c9cfe5efa/dffvs1r-f0988057-cf62-4bd7-b837-6bd4444ba4e8.png/v1/fill/w_1280,h_1280/terastal_phenomenon_icon_by_jormxdos_dffvs1r-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi9lOGRkYzRkYS0yM2RkLTQ1MDItYjY1Yi0zNzhjOWNmZTVlZmEvZGZmdnMxci1mMDk4ODA1Ny1jZjYyLTRiZDctYjgzNy02YmQ0NDQ0YmE0ZTgucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.DW8w4JOMFTYz3rC0LFgf0yzgactmgBPENIWprFgK198';
 const teraImg=(c='teraI')=>`<img class="${c}" src="${TERA_URL}" alt="Tera" onerror="this.replaceWith(document.createTextNode('💎'))">`;
 const TYPE_URL={"Normal": "https://www.pokewiki.de/images/thumb/8/85/Typ-Icon_Normal_%28Symbol%29_PLA.png/32px-Typ-Icon_Normal_%28Symbol%29_PLA.png", "Fighting": "https://www.pokewiki.de/images/thumb/3/3c/Typ-Icon_Kampf_%28Symbol%29_PLA.png/32px-Typ-Icon_Kampf_%28Symbol%29_PLA.png", "Flying": "https://www.pokewiki.de/images/thumb/0/00/Typ-Icon_Flug_%28Symbol%29_PLA.png/32px-Typ-Icon_Flug_%28Symbol%29_PLA.png", "Poison": "https://www.pokewiki.de/images/thumb/b/b5/Typ-Icon_Gift_%28Symbol%29_PLA.png/32px-Typ-Icon_Gift_%28Symbol%29_PLA.png", "Ground": "https://www.pokewiki.de/images/thumb/c/cc/Typ-Icon_Boden_%28Symbol%29_PLA.png/32px-Typ-Icon_Boden_%28Symbol%29_PLA.png", "Rock": "https://www.pokewiki.de/images/thumb/0/0a/Typ-Icon_Gestein_%28Symbol%29_PLA.png/32px-Typ-Icon_Gestein_%28Symbol%29_PLA.png", "Bug": "https://www.pokewiki.de/images/thumb/f/fd/Typ-Icon_K%C3%A4fer_%28Symbol%29_PLA.png/32px-Typ-Icon_K%C3%A4fer_%28Symbol%29_PLA.png", "Ghost": "https://www.pokewiki.de/images/thumb/c/c0/Typ-Icon_Geist_%28Symbol%29_PLA.png/32px-Typ-Icon_Geist_%28Symbol%29_PLA.png", "Steel": "https://www.pokewiki.de/images/thumb/2/2b/Typ-Icon_Stahl_%28Symbol%29_PLA.png/32px-Typ-Icon_Stahl_%28Symbol%29_PLA.png", "Fire": "https://www.pokewiki.de/images/thumb/f/f0/Typ-Icon_Feuer_%28Symbol%29_PLA.png/32px-Typ-Icon_Feuer_%28Symbol%29_PLA.png", "Water": "https://www.pokewiki.de/images/thumb/b/b6/Typ-Icon_Wasser_%28Symbol%29_PLA.png/32px-Typ-Icon_Wasser_%28Symbol%29_PLA.png", "Grass": "https://www.pokewiki.de/images/thumb/8/82/Typ-Icon_Pflanze_%28Symbol%29_PLA.png/32px-Typ-Icon_Pflanze_%28Symbol%29_PLA.png", "Electric": "https://www.pokewiki.de/images/thumb/a/a9/Typ-Icon_Elektro_%28Symbol%29_PLA.png/32px-Typ-Icon_Elektro_%28Symbol%29_PLA.png", "Psychic": "https://www.pokewiki.de/images/thumb/1/12/Typ-Icon_Psycho_%28Symbol%29_PLA.png/32px-Typ-Icon_Psycho_%28Symbol%29_PLA.png", "Ice": "https://www.pokewiki.de/images/thumb/d/d8/Typ-Icon_Eis_%28Symbol%29_PLA.png/32px-Typ-Icon_Eis_%28Symbol%29_PLA.png", "Dragon": "https://www.pokewiki.de/images/thumb/6/6f/Typ-Icon_Drache_%28Symbol%29_PLA.png/32px-Typ-Icon_Drache_%28Symbol%29_PLA.png", "Dark": "https://www.pokewiki.de/images/thumb/5/58/Typ-Icon_Unlicht_%28Symbol%29_PLA.png/32px-Typ-Icon_Unlicht_%28Symbol%29_PLA.png", "Fairy": "https://www.pokewiki.de/images/thumb/6/6c/Typ-Icon_Fee_%28Symbol%29_PLA.png/32px-Typ-Icon_Fee_%28Symbol%29_PLA.png"};
+TYPE_URL.Stellar='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M16 3l3.6 8.4L28.5 12l-6.8 5.8 2.1 8.7L16 21.6 8.2 26.5l2.1-8.7L3.5 12l8.9-.6z" fill="#fff"/></svg>');
 const SPRITE_OVERRIDE={};
 const STAR_COL=['#cd7f32','#c0c0c0','#ffd700','#8fe9ff'];
 
 const TYPES={Normal:[1,'Normal','#a8a77a'],Fighting:[2,'Kampf','#c22e28'],Flying:[3,'Flug','#a98ff3'],Poison:[4,'Gift','#a33ea1'],
  Ground:[5,'Boden','#c9a24a'],Rock:[6,'Gestein','#a08f2e'],Bug:[7,'Käfer','#a6b91a'],Ghost:[8,'Geist','#735797'],Steel:[9,'Stahl','#8d8da8'],
  Fire:[10,'Feuer','#ee8130'],Water:[11,'Wasser','#6390f0'],Grass:[12,'Pflanze','#7ac74c'],Electric:[13,'Elektro','#d9b300'],
- Psychic:[14,'Psycho','#f95587'],Ice:[15,'Eis','#6fc3c0'],Dragon:[16,'Drache','#6f35fc'],Dark:[17,'Unlicht','#705746'],Fairy:[18,'Fee','#d685ad']};
+ Psychic:[14,'Psycho','#f95587'],Ice:[15,'Eis','#6fc3c0'],Dragon:[16,'Drache','#6f35fc'],Dark:[17,'Unlicht','#705746'],Fairy:[18,'Fee','#d685ad'],Stellar:[19,'Stellar','#4fd1e8']};
 const p=v=>String(Math.round(v*1000)/10).replace('.',',')+'%';
 
 /* ================= TYP-BONI ================= */
@@ -639,6 +640,7 @@ const TB={
  Dark:    {th:[2,4],  v:[.40,.60],    d:(v,k)=>k===1?`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +75 % verstärkten Crit-Schaden`:`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +50 % verstärkten Crit-Schaden`},
  Ice:     {th:[2,3],  v:[.20,.35],    d:v=>`Alle Eis-Pokémon verringern mit ihren Angriffen den Attack Speed des Ziels um ${p(v)}`},
  Dragon:  {th:[1],    v:[1.00],       d:v=>`Alle Drachen-Pokémon werden nach ihrem ersten Tod mit ${p(v)} HP wiederbelebt und sind anschließend für 2 Sekunden unverwundbar`},
+ Stellar: {th:[1],    v:[1],          d:v=>`Sobald ein Stellar-Pokémon auf dem Feld steht, erhältst du am Ende der Runde +${v} Gold mehr (${CFG.income+v} statt ${CFG.income})`},
  Fairy:   {th:[2],    v:[.40],        d:v=>`Alle Feen-Pokémon heilen beim Casten ihrer Ability alle umliegenden Verbündeten um ${p(v)} von deren max. HP – Überheilung wird zur Hälfte (50 %) in ein Schild umgewandelt (aber max. 30 % der max. HP)`}
 };
 const tierIdx=(t,c)=>{let k=-1;TB[t].th.forEach((x,j)=>{if(c>=x)k=j});return k};
@@ -745,7 +747,7 @@ function supHud(){const d=supDef();return d?` <span title="Supporter: ${d.name} 
 const TR='https://play.pokemonshowdown.com/sprites/trainers/';
 const PROFS=[
  {k:'eich',name:'Prof. Eich',gen:1,img:TR+'oak.png',em:'🧪',mons:['Pichu','Nebulak','Fukano','Mampfaxo']},
- {k:'lind',name:'Prof. Lind',gen:2,img:TR+'elm.png',em:'🔬',mons:['Karnimani','Evoli']},
+ {k:'lind',name:'Prof. Lind',gen:2,img:TR+'elm.png',em:'🔬',mons:['Karnimani','Evoli','Zubat']},
  {k:'birk',name:'Prof. Birk',gen:3,img:TR+'birch.png',em:'🌿',mons:['Samurzel','Stollunior','Wingull']},
  {k:'eibe',name:'Prof. Eibe',gen:4,img:TR+'rowan.png',em:'📚',mons:['Panflam','Rotom','Shnebedeck','Arceus']},
  {k:'esche',name:'Prof. Esche',gen:5,img:TR+'juniper.png',em:'🧬',mons:['Ganovil','Monozyto','Fermicula']},
@@ -827,7 +829,7 @@ const TUT_PAGES=[
   title:'💰 Wie funktionieren Gold, Reroll & Verkaufen?',
   html:`<p>Kluges Gold-Management entscheidet darüber, wie schnell du dein Team auf 2★ und 3★ ausbaust:</p>
   <div class="tut-grid">
-   <div class="tut-card"><b class="t-ttl">💰 Einkommen</b>Du startest mit <b>10 Gold</b> und erhältst nach jeder Runde (egal ob Sieg oder Niederlage) pauschal <b>+4 Gold</b> Einkommen.</div>
+   <div class="tut-card"><b class="t-ttl">💰 Einkommen</b>Du startest mit <b>10 Gold</b> und erhältst nach jeder Runde (egal ob Sieg oder Niederlage) pauschal <b>+4 Gold</b> Einkommen (<b>+5 Gold</b>, sobald ein Stellar-Pokémon auf dem Feld steht).</div>
    <div class="tut-card"><b class="t-ttl">🎲 Reroll (2 Gold) </b>Mit <b>🎲</b> würfelst du für <b>2 Gold</b> 5 neue Pokémon aus – aber <b>nur, wenn du die letzte Runde verloren hast</b>. Dann kannst du <b>maximal 10-mal</b> rerollen. Sobald du auf <b>⚔️ Kampf!</b> drückst, ist der Reroll bis zur nächsten Niederlage gesperrt.</div>
    <div class="tut-card"><b class="t-ttl">🗑️ Verkaufen</b>Ziehe ein Pokémon auf den <b>🗑️ Mülleimer</b>. Du erhältst den <b>vollen Goldwert</b> aller investierten Kopien zurück!</div>
   </div>
@@ -1061,6 +1063,7 @@ const RAW=[
 [2,'Gramokles,Duokles,Durengard','679,680,681','Steel,Ghost','Tank','Reflect'],
 [2,'Porenta,Porenta,Lauchzelot','10166,10166,865','Fighting','Fighter','Bulldoze'],
 [2,'Bähmon,Pelzebub,Olangaar','859,860,861','Dark,Fairy','Fighter','Reflect'],
+[2,'Zubat,Golbat,Iksbat','41,42,169','Poison,Flying','Sniper','Close Combat'],
 [3,'Panflam,Panpyro,Panferno','390,391,392','Fire,Fighting','Fighter','Close Combat'],
 [3,'Karnimani,Tyracroc,Impi','158,159,160','Water','Fighter','Weather Ball'],
 [3,'Evoli,Evoli,Nachtara','133,133,197','Dark','Caster','Reflect'],
@@ -1071,7 +1074,7 @@ const RAW=[
 [4,'Fermicula,Fermicula,Fermicula','632,632,632','Bug,Steel','Fighter','Close Combat'],
 [4,'Curelei,Curelei,Curelei','764,764,764','Fairy','Caster','Weather Ball'],
 [4,'Grolldra,Phandra,Katapuldra','885,886,887','Dragon,Ghost','Sniper','Snipe Shot'],
-[5,'Arceus,Arceus,Arceus','493,493,493','Normal,Flying','Caster','Bulldoze'],
+[5,'Arceus,Arceus,Arceus','493,493,493','Normal,Stellar','Caster','Bulldoze'],
 [5,'Eisenbündel,Eisenbündel,Eisenbündel','991,991,991','Ice,Water','Caster','Snipe Shot']
 ];
 
@@ -1420,7 +1423,7 @@ const limit=()=>Math.min(9,limitFor(S.round)+(candyOn()?1:0));
 function enforceLimit(){let ex=placed().length-limit();if(ex<=0)return;
  for(const o of placed().slice().reverse()){if(ex<=0)break;dropCrown(o.id);o.pos=null;o.slot=freeSlot();ex--}
  toast('Das Sonderbonbon fehlt – überzählige Pokémon wurden auf die Bank gestellt.')}
-const income=()=>CFG.income;
+const income=()=>CFG.income+((typeof S!=='undefined'&&S&&S.units&&(typeCounts().Stellar||0)>=1)?bonusVal('Stellar',1):0);
 const TOKEN_ROUND=20;const ITEM_ROUND=30;
 const PIN_ROUND=5,TURBO_ROUND=45,TURBO_SIZE=15,TURBO_FREE=2;
 const PIN_IMG='https://www.pokewiki.de/images/9/94/Itemsprite_Schillerpin_S2W2.png';

@@ -636,7 +636,7 @@ const TB={
  Steel:   {th:[2,3,5],v:[.20,.35,.50],d:v=>`Alle Stahl-Pokémon starten mit einem Schild von ${p(v)} der maximalen HP`},
  Psychic: {th:[1],    v:[1.5],        d:v=>`Alle Psycho-Pokémon stunnen beim Casten ihrer Ability automatisch das nächstgelegene Ziel für ${String(v).replace('.',',')} Sekunden`},
  Ghost:   {th:[2,3,5],v:DECOY_HITS,   d:(v,k)=>`1 frei platzierbarer Delegator erscheint vor Rundenstart, blockt ${v} ATKs und verursacht dann dem Killer Schaden in Höhe von ${p(DECOY_PCT[k])} seiner max. HP`},
- Poison:  {th:[1],    v:[.20],        d:v=>`Alle Gift-Pokémon vergiften nach jedem Cast ihrer Ability die 2 Gegner mit den meisten HP für 4 Sekunden und verursachen insgesamt ${p(v)} ihrer max. HP als Schaden.`},
+ Poison:  {th:[2],    v:[.20],        d:v=>`Alle Gift-Pokémon vergiften nach jedem Cast ihrer Ability die 2 Gegner mit den meisten HP für 4 Sekunden und verursachen insgesamt ${p(v)} ihrer max. HP als Schaden.`},
  Dark:    {th:[2,4],  v:[.40,.60],    d:(v,k)=>k===1?`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +75 % verstärkten Crit-Schaden`:`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +50 % verstärkten Crit-Schaden`},
  Ice:     {th:[2,3],  v:[.20,.35],    d:v=>`Alle Eis-Pokémon verringern mit ihren Angriffen den Attack Speed des Ziels um ${p(v)}`},
  Dragon:  {th:[1],    v:[1.00],       d:v=>`Alle Drachen-Pokémon werden nach ihrem ersten Tod mit ${p(v)} HP wiederbelebt und sind anschließend für 2 Sekunden unverwundbar`},

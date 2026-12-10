@@ -374,6 +374,21 @@ h4{margin:8px 0 2px;color:#9ab}
 #supBar button{padding:6px 12px}
 #supBar #supOk{background:#1f7a4f}
 #supBar #supOk:disabled{opacity:.45;cursor:not-allowed}
+
+.tr-box,.pf-box,.rs-box{position:relative}
+.fxl{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.fxl i{position:absolute;display:block}
+.fxl.shiny i{width:var(--s);height:var(--s);left:var(--x);top:var(--y);background:radial-gradient(circle,#fff 0 18%,var(--c) 45%,transparent 70%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;animation:fxTw 2.6s ease-in-out var(--d) infinite}
+.fxl.shiny::after{content:"";position:absolute;top:-20%;bottom:-20%;width:38%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-18deg);animation:fxSheen 4.2s ease-in-out 1s infinite}
+@keyframes fxTw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:.95;transform:scale(1) rotate(45deg)}}
+@keyframes fxSheen{0%{left:-50%}55%,100%{left:130%}}
+.fxl.fog i{width:var(--s);height:calc(var(--s)*.42);left:var(--x);top:var(--y);border-radius:50%;background:radial-gradient(ellipse,rgba(214,230,240,.22),rgba(214,230,240,.08) 55%,transparent 72%);filter:blur(6px);animation:fxFog var(--t) ease-in-out var(--d) infinite alternate}
+@keyframes fxFog{0%{transform:translateX(-14%);opacity:.35}50%{opacity:.9}100%{transform:translateX(14%);opacity:.5}}
+.fxl.myst{background:radial-gradient(ellipse at 50% 0,rgba(176,124,255,.14),transparent 60%),radial-gradient(ellipse at 50% 100%,rgba(92,214,160,.10),transparent 60%);animation:fxPulse 5s ease-in-out infinite}
+.fxl.myst i{width:var(--s);height:var(--s);left:var(--x);bottom:-10px;border-radius:50%;background:radial-gradient(circle,#fff 0 20%,var(--c) 50%,transparent 72%);box-shadow:0 0 10px var(--c);opacity:0;animation:fxRise var(--t) ease-in var(--d) infinite}
+@keyframes fxRise{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:.85}100%{opacity:0;transform:translate(var(--dx),-520px) scale(1.1)}}
+@keyframes fxPulse{0%,100%{opacity:.7}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.fxl,.fxl *{animation:none!important}}
 </style></head><body>
 <div id="top">
  <b class="ttl">Auto-Clearer</b>
@@ -419,7 +434,7 @@ h4{margin:8px 0 2px;color:#9ab}
 </div></div>
 <!-- STARTER MODAL (vor Runde 1) -->
 <div id="starterModal"><div class="st-box">
- <div class="st-head"><h2>🎯 Fang dein erstes Pokémon!</h2><small id="stSub"></small></div>
+ <div class="st-head"><h2>Fang dein erstes Pokémon!</h2><small id="stSub"></small></div>
  <div class="st-grid" id="stGrid"></div>
  <div id="stCatch" style="display:none">
   <div id="stScene"><div class="st-shadow"></div><img id="stMon" alt=""><div id="stFlash"></div><div id="stBall"></div></div>
@@ -430,7 +445,7 @@ h4{margin:8px 0 2px;color:#9ab}
 <!-- TERA INFO MODAL (Runde 20) -->
 <div id="teraModal">
  <div class="tr-box">
-  <div class="tr-head"><h2>💎 Terakristall freigeschaltet!</h2></div>
+  <div class="tr-head"><h2>Terakristall freigeschaltet!</h2></div>
   <div class="tr-body">
    <p>Du hast <b>Runde 20</b> gemeistert und einen <b>Terakristall</b> erhalten!</p>
    <div class="tut-grid" style="grid-template-columns:1fr">
@@ -445,7 +460,7 @@ h4{margin:8px 0 2px;color:#9ab}
 <!-- SCHILLER-PIN MODAL (nach Runde 5) -->
 <div id="pinModal">
  <div class="tr-box">
-  <div class="tr-head"><h2>✨ Der Schiller-Pin erscheint!</h2></div>
+  <div class="tr-head"><h2>Der Schiller-Pin erscheint!</h2></div>
   <div class="tr-body">
    <div class="pin-big" id="pinBig"></div>
    <p>Du hast <b>Runde 5</b> gemeistert und den <b>Schiller-Pin</b> erhalten!</p>
@@ -468,13 +483,13 @@ h4{margin:8px 0 2px;color:#9ab}
     <div class="tut-card"><b class="t-ttl">Die ersten 2 Käufe gratis</b>Die <b>ersten beiden Einheiten, die du kaufst</b>, sind <b>kostenlos</b> – egal, welche Karten du wählst. Jede weitere Einheit kostet ihren normalen Gold-Betrag.</div>
    </div>
   </div>
-  <div class="it-foot"><button onclick="closeTurboOffer()">Zum Shop▶</button></div>
+  <div class="it-foot"><button onclick="closeTurboOffer()">Zum Shop ▶</button></div>
  </div>
 </div>
 <!-- ITEM MODAL (Runde 30) -->
 <div id="itemModal">
  <div class="it-box">
-  <div class="it-head"><h2>🎁 Item-Runde</h2><small id="itemSub"></small></div>
+  <div class="it-head"><h2>Item-Runde</h2><small id="itemSub"></small></div>
   <div class="it-scroll">
    <div class="it-grid" id="itemGrid"></div>
    <div class="slot-wrap" id="itemSlot" style="display:none">
@@ -755,7 +770,7 @@ const GRASS_IMG='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/
 const SUPPORTERS={
  strength:{k:'strength',topic:'Strength',icon:'💪',name:'Venicro',id:803,col:'#c07cff',t:['Poison'],
   short:'Fernkampf-Unterstützung mit lila Geschossen. Verschwindet nach einem Gegnertreffer.',
-  desc:'Taucht <b>5 Sekunden</b> nach Kampfbeginn aus dem hohen Gras auf und greift mit <b>lila Sniper-Attacks</b> an: <b>100 ATK + 2 ATK pro Runde</b>, <b>1,0 Attack Speed</b>. Es verschwindet bereits nach <b>einem Gegner-Angriff</b>, hat dafür aber eine <b>reduzierte Gegner-Fokus-Priorität</b>.'},
+  desc:'Taucht <b>5 Sekunden</b> nach Kampfbeginn aus dem hohen Gras auf und greift mit <b>lila Sniper-Attacks</b> an: <b>100 ATK + 0,5 ATK pro Runde</b>, <b>1,0 Attack Speed</b>. Es verschwindet bereits nach <b>einem Gegner-Angriff</b>, hat dafür aber eine <b>reduzierte Gegner-Fokus-Priorität</b>.'},
  tenacity:{k:'tenacity',topic:'Tenacity',icon:'🛡️',name:'Meltan',id:808,col:'#9fc4e8',t:['Steel'],
   short:'Lädt sich 3 Sekunden lang auf. Danach verschwindet es mit einer Schockwelle: Alle Gegner verlieren für den Rest des Kampfes 10 % ihres ATK-Werts und werden zu Meltans Feld gezogen.',
   desc:'Taucht nach <b>5 Sekunden</b> auf und <b>lädt sich 3 Sekunden lang auf</b>. Danach verschwindet es mit einer <b>Schockwelle</b>: Alle gegnerischen Einheiten verlieren für den Rest des Kampfes <b>10 % ihres ATK-Werts</b> und werden <b>sofort zu Meltans Feld gezogen</b>.'},
@@ -2000,7 +2015,7 @@ function castPlayerSkill(u,t,A){
     const effDef=f.def*wMul(f);
     const d=splitDmg*100/(100+effDef);
     B.waves.push({x:f.x,y:f.y,r:6,maxR:W*0.9,col:'#ff3b3b',t:.35,maxT:.35,fill:true});
-    dealDmg(f,d,'#ff4d4d','🥊',u);
+    dealDmg(f,d,'#ff4d4d','',u);
    }
    break;
   }
@@ -2012,7 +2027,7 @@ function castPlayerSkill(u,t,A){
     if(segDist(f.x,f.y,u.x,u.y,ex,ey)<=W*0.58){
      const effDef=f.def*wMul(f);
      const d=(rawAb*2*(u.zc?2:1))*100/(100+effDef);
-     dealDmg(f,d,'#ffe63b','⚡',u);
+     dealDmg(f,d,'#ffe63b','',u);
     }
    }
    break;
@@ -2033,7 +2048,7 @@ function castPlayerSkill(u,t,A){
     const[bx,by]=px(u.r,c);
     B.waves.push({x:bx,y:by,r:6,maxR:38,col:'#ff66cc',t:.4,maxT:.4,fill:true});
    }
-   say(u,'🛡️ Reflect','#ff66cc');
+   say(u,'Reflect','#ff66cc');
    break;
   }
   case 'Bulldoze':{
@@ -2053,7 +2068,7 @@ function castPlayerSkill(u,t,A){
    B.waves.push({x:boss.x,y:boss.y,r:8,maxR:W*1.1,col:'#c87d32',t:.4,maxT:.4,fill:true});
    const effDef=boss.def*wMul(boss);
    const d=(rawAb*2.25*(u.zc?2:1))*100/(100+effDef);
-   dealDmg(boss,d,'#e09a48','🪨',u);
+   dealDmg(boss,d,'#e09a48','',u);
    if((u.cls==='Caster'||u.cls==='Sniper')&&A.some(o=>o!==u&&o.team===u.team&&!o.decoy&&!o.sup&&o.hp>0)){
     /* nur solange noch andere Pokémon des Teams im Kampf sind: 1 s lang nicht anvisierbar */
     u.hideT=1;
@@ -2092,7 +2107,7 @@ function castPlayerSkill(u,t,A){
     onHit:(bx,by)=>{
      B.waves.push({x:bx,y:by,r:6,maxR:44,col:'#b86bff',t:.35,maxT:.35,fill:true});
      const d=rawAb*100/(100+t.def);
-     const dealt=dealDmg(t,d,'#d896ff','🔮',u);
+     const dealt=dealDmg(t,d,'#d896ff','',u);
      heal(u,dealt*0.8);
     }
    });
@@ -2883,7 +2898,7 @@ function tipSup(u,e){
  let ex='';
  if(u.sup==='tenacity')ex=`<div style="color:#d9c2ff;margin-top:3px">Schockwelle in <b>${Math.max(0,3*(1-(u.lifeFrac||0))).toFixed(1).replace('.',',')} s</b></div>`;
  else if(u.sup==='utility')ex=`<div style="color:#cde;margin-top:3px">Verschwindet in <b>${Math.max(0,5-(B.sup&&B.sup.age||0)).toFixed(1).replace('.',',')} s</b></div>`;
- else ex=`<div style="color:#cde;margin-top:3px">ATK: <b>${100+2*S.round}</b> · ASPD: <b>1,0</b> · Crit: <b>0 %</b> · Range: <b>unbegrenzt</b></div>`;
+ else ex=`<div style="color:#cde;margin-top:3px">ATK: <b>${100+Math.floor(0.5*S.round)}</b> · ASPD: <b>1,0</b> · Crit: <b>0 %</b> · Range: <b>unbegrenzt</b></div>`;
  el.innerHTML=`<div><b style="color:${d.col}">${d.name}</b> – Supporter (${d.topic})</div><div style="margin:3px 0">${d.t.map(typeBadge).join(' ')}</div><div style="color:#cde">${d.short}</div>${ex}`;
  el.style.display='block';tipMove(e)}
 
@@ -2897,7 +2912,7 @@ function supSpawn(bs){
  const k=S.supporter,d=SUPPORTERS[k],g=S.grass,[gx,gy]=px(g.r,g.c),pos=supCellFree(g);
  let u;
  if(k==='strength'){
-  u=mk('p',pos.r,pos.c,d.name,d.id,false,{hp:1,atk:100+2*S.round,aspd:1.0,def:0,crit:0,range:999,mg:0,mmax:1e9,cls:'Sniper',skill:1});
+  u=mk('p',pos.r,pos.c,d.name,d.id,false,{hp:1,atk:100+Math.floor(0.5*S.round),aspd:1.0,def:0,crit:0,range:999,mg:0,mmax:1e9,cls:'Sniper',skill:1});
   u.aggroPen=5;u.supCol=d.col;u.cd=.2;
  }else if(k==='tenacity'){
   u=mk('p',pos.r,pos.c,d.name,d.id,false,{hp:9999,atk:0,aspd:1,def:0,crit:0,range:0,mg:0,skill:1});
@@ -4139,4 +4154,23 @@ function frame(t){const dt=Math.min((t-last)/1000,.05);last=t;
 
 if(!load())newGame();else{render();showPendingEvents()}
 requestAnimationFrame(frame);
+
+(function(){
+ const R=(a,b)=>a+Math.random()*(b-a);
+ function fx(id,box,kind,n,mk){
+  const b=document.querySelector('#'+id+' '+box);if(!b||b.querySelector('.fxl'))return;
+  const l=document.createElement('div');l.className='fxl '+kind;
+  for(let k=0;k<n;k++){const i=document.createElement('i');i.style.cssText=mk(k);l.appendChild(i)}
+  b.appendChild(l);
+ }
+ function init(){
+  const gold=['#ffe28a','#fff','#ffd84a'],tera=['#dfb8ff','#9be7ff','#ffb3e6','#fff'];
+  const sp=cols=>k=>`--x:${R(4,94).toFixed(1)}%;--y:${R(3,92).toFixed(1)}%;--s:${R(10,20).toFixed(0)}px;--d:${R(0,2.6).toFixed(2)}s;--c:${cols[k%cols.length]}`;
+  fx('pinModal','.tr-box','shiny',14,sp(gold));
+  fx('teraModal','.tr-box','shiny',14,sp(tera));
+  fx('fieldModal','.rs-box','fog',7,k=>`--x:${R(-10,70).toFixed(0)}%;--y:${(10+k*13).toFixed(0)}%;--s:${R(200,320).toFixed(0)}px;--t:${R(6,11).toFixed(1)}s;--d:-${R(0,6).toFixed(1)}s`);
+  fx('supModal','.pf-box','myst',16,k=>`--x:${R(2,96).toFixed(0)}%;--s:${R(5,10).toFixed(0)}px;--dx:${R(-40,40).toFixed(0)}px;--t:${R(5,9).toFixed(1)}s;--d:-${R(0,8).toFixed(1)}s;--c:${['#b07cff','#7ef0b8','#d9b8ff'][k%3]}`);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
 </script></body></html>

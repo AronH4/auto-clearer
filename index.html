@@ -240,6 +240,16 @@ h4{margin:8px 0 2px;color:#9ab}
 .vic-box.over .vic-card{border-color:#3a3350}
 .vic-box.over .vic-card>img{filter:grayscale(.75) brightness(.85) drop-shadow(0 4px 6px rgba(0,0,0,.6))}
 .vic-foot{background:#0e1119;padding:11px 18px;border-top:1px solid #2c3556;display:flex;justify-content:center;gap:10px}
+.tut-big{text-align:center;margin:6px 0 8px}.tut-big .teraI{height:48px;width:48px}
+#tutModal .tut-box{height:min(94vh,780px);max-width:860px}
+#tutModal .tut-body{padding:12px 18px;line-height:1.42;font-size:13px}
+#tutModal .tut-body p{margin:6px 0}
+#tutModal .tut-body h4{margin:0 0 6px;font-size:16px}
+#tutModal .tut-grid{gap:8px;margin:8px 0}
+#tutModal .tut-card{padding:8px 11px}
+#tutModal .tut-note,#tutModal .tut-warn{margin-top:8px;padding:7px 11px}
+#tutModal .tut-tabs{padding:7px 12px;gap:3px}
+#tutModal .tut-tab{padding:3px 9px;font-size:11.5px}
 .tut-box{background:#151924;border:2px solid #4c5b96;border-radius:14px;max-width:820px;width:100%;max-height:90vh;display:flex;flex-direction:column;box-shadow:0 16px 48px rgba(0,0,0,.75);overflow:hidden}
 .tut-head{background:#0e1119;padding:14px 18px;border-bottom:1px solid #2c3556;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .tut-head h3{margin:0;font-size:18px;color:#fc6;display:flex;align-items:center;gap:8px}
@@ -745,7 +755,7 @@ const GRASS_IMG='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/
 const SUPPORTERS={
  strength:{k:'strength',topic:'Strength',icon:'💪',name:'Venicro',id:803,col:'#c07cff',t:['Poison'],
   short:'Fernkampf-Unterstützung mit lila Geschossen. Verschwindet nach einem Gegnertreffer.',
-  desc:'Taucht <b>5 Sekunden</b> nach Kampfbeginn aus dem hohen Gras auf und greift mit <b>lila Sniper-Attacks</b> an: <b>100 ATK + 2 ATK pro Runde</b> (z. B. Runde 40: 180 ATK), <b>1,0 Attack Speed</b>. Es verschwindet bereits nach <b>einem Gegner-Angriff</b>, hat dafür aber eine <b>reduzierte Gegner-Fokus-Priorität</b>.'},
+  desc:'Taucht <b>5 Sekunden</b> nach Kampfbeginn aus dem hohen Gras auf und greift mit <b>lila Sniper-Attacks</b> an: <b>100 ATK + 2 ATK pro Runde</b>, <b>1,0 Attack Speed</b>. Es verschwindet bereits nach <b>einem Gegner-Angriff</b>, hat dafür aber eine <b>reduzierte Gegner-Fokus-Priorität</b>.'},
  tenacity:{k:'tenacity',topic:'Tenacity',icon:'🛡️',name:'Meltan',id:808,col:'#9fc4e8',t:['Steel'],
   short:'Lädt sich 3 Sekunden lang auf. Danach verschwindet es mit einer Schockwelle: Alle Gegner verlieren für den Rest des Kampfes 10 % ihres ATK-Werts und werden zu Meltans Feld gezogen.',
   desc:'Taucht nach <b>5 Sekunden</b> auf und <b>lädt sich 3 Sekunden lang auf</b>. Danach verschwindet es mit einer <b>Schockwelle</b>: Alle gegnerischen Einheiten verlieren für den Rest des Kampfes <b>10 % ihres ATK-Werts</b> und werden <b>sofort zu Meltans Feld gezogen</b>.'},
@@ -911,7 +921,7 @@ const TUT_PAGES=[
  },
  {
   tab:'11. Feldeffekt (Runde 15)',
-  title:()=>`${spIc(COAT_IMG,30,'','image-rendering:pixelated')} Feldeffekt ab Runde 15`,
+  title:()=>'Feldeffekt ab Runde 15',
   html:()=>`<p>Nach Abschluss von <b>Runde 15</b>, wird ein <b>zufälliger Feldeffekt</b> ausgelost. Ein zufälliges Feld auf deiner Seite wird dadurch <b>bis zum Spielende</b> eingefärbt. Auf diesem Feld dürfen nur noch Pokémon einer bestimmten Klasse stehen – sie erhalten dort einen Bonus, wenn sie zu Rundenbeginn darauf stehen (auch wenn sie das Feld im Kampf verlassen).</p>
   <div class="tut-grid" style="grid-template-columns:1fr 1fr">
    <div class="tut-card"><b class="t-ttl">${fieldIc(FIELD_TYPES.electric,24)} Elektro-Feld (gelb)</b>Nur <b>Sniper</b>: +0,25 Attack Speed, +200 HP</div><div class="tut-card"><b class="t-ttl">${fieldIc(FIELD_TYPES.grass,24)} Gras-Feld (grün)</b>Nur <b>Tank</b>: +5 DEF, +2 Reichweite</div>
@@ -919,8 +929,9 @@ const TUT_PAGES=[
  },
  {
   tab:'12. Terakristallisierung (Runde 20)',
-  title:`${teraImg()} Terakristallisierung ab Runde 20`,
+  title:'Terakristallisierung ab Runde 20',
   html:`<p>Nach Abschluss von <b>Runde 20</b>, erhältst du als besondere Belohnung einen <b>${teraImg()} Terakristall</b> neben dem Kampf-Button (nur in der Vorbereitungsphase).</p>
+  <div class="tut-big">${teraImg()}</div>
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl">Wie benutze ich ihn?</b>Ziehe den <b>${teraImg()} Terakristall</b> per Drag & Drop auf eines deiner Pokémon <b>OHNE Zweittypen</b>.</div>
    <div class="tut-card"><b class="t-ttl">Was bewirkt er?</b>Es öffnet sich ein Auswahlrad mit allen Typen, ausgenommen dem Typen des Pokémon. Du kannst deinem Pokémon <b>dauerhaft einen zweiten Tera-Typ</b> verleihen!</div>
@@ -938,8 +949,8 @@ const TUT_PAGES=[
    <div class="tut-card"><b class="t-ttl">2. Feld wählen</b>Klicke auf ein beliebiges Feld deiner Seite. Nur das <b>Feldeffekt-Feld</b> ist tabu. Vor der Bestätigung kannst du noch den Supporter wechseln.</div>
    <div class="tut-card"><b class="t-ttl">3. Hohes Gras</b>Das Feld wird zu <b>hohem Gras</b> und kann <b>nie wieder</b> von einer Einheit belegt werden. Im Kampf zählt ein grüner Ring am Gras die 5 Sekunden herunter, bevor der Helfer auftaucht.</div>
   </div>
-  <h4 style="margin-top:14px;font-size:15px">Die 3 Helfer</h4>
-  <div class="tut-grid" style="grid-template-columns:1fr">
+  <h4 style="margin-top:8px;font-size:15px">Die 3 Helfer</h4>
+  <div class="tut-grid" style="grid-template-columns:1fr 1fr">
   ${SUP_KEYS.map(k=>{const d=SUPPORTERS[k];return`<div class="tut-card" style="border-color:${d.col}"><b class="t-ttl" style="color:${d.col};font-size:14px"><img src="${url(d.id,false)}" alt="" style="height:38px;vertical-align:middle;image-rendering:pixelated" onerror="this.style.display='none'"> ${d.topic} – ${d.name}</b>${d.desc}</div>`}).join('')}
   </div>
   <div class="tut-note">💡 <b>Tipp:</b> Wähle das Versteck abhängig vom Helfer immmer zu deinem maximalen Vorteil.</div>`
@@ -958,8 +969,8 @@ const TUT_PAGES=[
   • <b>Mega-Stein, Z-Kristall und Dyna-Pilz</b> passen nur zu den jeweils genannten Pokémon. Der <b>Wahlschal</b> kann von allen übrigen Pokémon getragen werden, das <b>Sonderbonbon</b> sogar von <b>allen Pokémon</b>.<br>
   • Die Übergabe ist <b>einmalig und endgültig</b>. Verkaufst du den Träger, geht das Item verloren.<br>
   • Item-Form und <b>Tera-Typ</b> lassen sich kombinieren (z. B. Impi mit Mega-Stein oder Relaxo mit Dyna-Pilz als Gigadynamax-Relaxo).</div>
-  <h4 style="margin-top:14px;font-size:15px">Die 5 Items &amp; ihre Träger</h4>
-  <div class="tut-grid" style="grid-template-columns:1fr">
+  <h4 style="margin-top:8px;font-size:15px">Die 5 Items &amp; ihre Träger</h4>
+  <div class="tut-grid" style="grid-template-columns:1fr 1fr">
   ${ITEM_KEYS.map(k=>`<div class="tut-card" style="border-color:${ITEMS[k].col}"><b class="t-ttl" style="color:${ITEMS[k].col};font-size:14px">${ITEMS[k].icon} ${ITEMS[k].name}</b>${ITEMS[k].desc}<div class="it-car" style="justify-content:flex-start;margin-top:6px">${itemChips(k)}</div></div>`).join('')}
   </div>
   <div class="tut-note">💡 <b>Tipp:</b> Setze das Item, das du am dringendsten brauchst, auf Prio 1 – so ist die Chance am größten, dass die Slot-Maschine deinem Bedürfnis nachkommt.</div>`
@@ -986,12 +997,12 @@ const TUT_PAGES=[
  },
  {
   tab:'17. Turbo Sale (Runde 45)',
-  title:()=>`${spIc(COIN_IMG,30,'','image-rendering:pixelated')} Turbo Sale ab Runde 45`,
+  title:()=>'Turbo Sale ab Runde 45',
   html:()=>`<p>Nach Abschluss von <b>Runde 45</b>, findet der <b>Turbo Sale</b> statt.</p>
   <div class="tut-grid" style="grid-template-columns:1fr 1fr">
    <div class="tut-card"><b class="t-ttl">${spIc(COIN_IMG,22,'','image-rendering:pixelated')} 15 statt 5 Karten</b>Der Shop ist <b>einmalig</b> von 5 auf <b>15 Karten</b> ausgeweitet.</div>
-   <div class="tut-card"><b class="t-ttl">🎁 2 Käufe gratis</b>Die <b>ersten beiden Einheiten, die du kaufst</b>, kosten <b>0 Gold</b> – du wählst frei aus allen 15 Karten.</div>
-   <div class="tut-card" style="grid-column:1/-1"><b class="t-ttl">💰 Alle weiteren Karten</b>Jede weitere Einheit kostet ihren <b>normalen Gold-Betrag</b>.</div></div>
+   <div class="tut-card"><b class="t-ttl">${spIc(COIN_IMG,22,'','image-rendering:pixelated')} 2 Käufe gratis</b>Die <b>ersten beiden Einheiten, die du kaufst</b>, kosten <b>0 Gold</b> – du wählst frei aus allen 15 Karten.</div>
+   <div class="tut-card" style="grid-column:1/-1"><b class="t-ttl">${spIc(COIN_IMG,22,'','image-rendering:pixelated')} Alle weiteren Karten</b>Jede weitere Einheit kostet ihren <b>normalen Gold-Betrag</b>.</div></div>
   <div class="tut-note">💡 <b>Hinweis:</b> Der Turbo Sale gilt nur für den Shop direkt nach Runde 45. Nach dem nächsten Kampf ist der Shop wieder normal.</div>`
  }
 ];

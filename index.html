@@ -231,6 +231,14 @@ h4{margin:8px 0 2px;color:#9ab}
 .vic-st{width:100%;margin-top:4px;display:grid;gap:3px;font-size:12px;text-align:left}
 .vic-st div{display:flex;justify-content:space-between;background:#131620;border-radius:5px;padding:3px 6px}
 .vic-st b{color:#fff}.vic-st span{color:#9aa4c8}
+.vic-note{padding:6px 14px 10px;text-align:center;font-size:11px;color:#6f7a9c;letter-spacing:.2px}
+.vic-note b{color:#8b95b8;font-weight:600}.vic-note .fld-ic{width:14px;height:14px;image-rendering:pixelated}
+.vic-box.over{border-color:#8a2f3c;box-shadow:0 0 40px rgba(160,30,50,.25),0 16px 48px rgba(0,0,0,.8)}
+.vic-box.over .vic-head{background:linear-gradient(180deg,#2b1218,#151924);border-bottom-color:#5a2029}
+.vic-box.over .vic-head h2{color:#d9707e;letter-spacing:6px;font-weight:600}
+.vic-box.over .vic-head small{color:#a8838a}
+.vic-box.over .vic-card{border-color:#3a3350}
+.vic-box.over .vic-card>img{filter:grayscale(.75) brightness(.85) drop-shadow(0 4px 6px rgba(0,0,0,.6))}
 .vic-foot{background:#0e1119;padding:11px 18px;border-top:1px solid #2c3556;display:flex;justify-content:center;gap:10px}
 .tut-box{background:#151924;border:2px solid #4c5b96;border-radius:14px;max-width:820px;width:100%;max-height:90vh;display:flex;flex-direction:column;box-shadow:0 16px 48px rgba(0,0,0,.75);overflow:hidden}
 .tut-head{background:#0e1119;padding:14px 18px;border-bottom:1px solid #2c3556;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -294,6 +302,9 @@ h4{margin:8px 0 2px;color:#9ab}
 .rk-wheelwrap{position:relative;width:min(270px,70vw,36vh);aspect-ratio:1;margin:18px auto 8px;flex:none}
 #rkWheel{position:absolute;inset:0;border-radius:50%;border:7px solid #f2f2f2;box-shadow:0 0 0 4px #000,0 0 30px rgba(227,24,45,.7)}
 .rk-lbl{position:absolute;left:50%;top:50%;width:64px;margin:-24px 0 0 -32px;font-size:25px;line-height:1.1;color:#fff;font-weight:900;text-shadow:0 1px 3px #000}
+.ev-ic{height:30px;width:auto;vertical-align:middle;image-rendering:pixelated}
+.fld-ic{vertical-align:middle}
+.rk-lbl img{display:block;margin:0 auto 2px}
 .rk-lbl span{display:block;font-size:13px}
 .rk-hub{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:#0b090c;border:4px solid #f2f2f2;display:flex;align-items:center;justify-content:center;font-size:22px}
 .rk-pointer{position:absolute;left:50%;top:-12px;margin-left:-15px;border:15px solid transparent;border-top:30px solid #ffd23f;border-bottom:0;filter:drop-shadow(0 2px 2px #000);z-index:2}
@@ -439,7 +450,7 @@ h4{margin:8px 0 2px;color:#9ab}
 <!-- TURBO SALE MODAL (nach Runde 45) -->
 <div id="turboModal">
  <div class="tr-box">
-  <div class="tr-head"><h2>🛒 Turbo Sale!</h2></div>
+  <div class="tr-head"><h2><img class="ev-ic" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/amulet-coin.png" alt="" onerror="this.style.display='none'"> Turbo Sale!</h2></div>
   <div class="tr-body">
    <p>Du hast <b>Runde 45</b> gemeistert – jetzt wird eingekauft!</p>
    <div class="tut-grid" style="grid-template-columns:1fr">
@@ -472,7 +483,7 @@ h4{margin:8px 0 2px;color:#9ab}
 </div></div>
 <!-- FELDEFFEKT MODAL (Runde 15) -->
 <div id="fieldModal"><div class="rs-box">
- <div class="rs-head"><h2>🌐 Feldeffekt!</h2><small id="fieldSub">Ein zufälliger Feldeffekt wird ausgelost …</small></div>
+ <div class="rs-head"><h2><img class="ev-ic" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/terrain-extender.png" alt="" onerror="this.style.display='none'"> Feldeffekt!</h2><small id="fieldSub">Ein zufälliger Feldeffekt wird ausgelost …</small></div>
  <div class="rs-area"><div id="fieldRoll">?</div></div>
  <div id="fieldInfo" class="rs-info"></div>
  <div class="it-foot" id="fieldFoot" style="display:none"><button onclick="closeField()">Feldbeschichtung sprühen ▶</button></div>
@@ -502,10 +513,11 @@ h4{margin:8px 0 2px;color:#9ab}
 </div></div>
 <!-- TUTORIAL MODAL -->
 <div id="vicModal" onclick="if(event.target===this)closeVictory()">
- <div class="vic-box">
-  <div class="vic-head"><h2>🏆 VICTORY! 🏆</h2><small id="vicSub"></small></div>
+ <div class="vic-box" id="vicBox">
+  <div class="vic-head"><h2 id="vicTitle">🏆 VICTORY! 🏆</h2><small id="vicSub"></small></div>
   <div class="vic-grid" id="vicGrid"></div>
-  <div class="vic-foot"><button onclick="closeVictory()">Schließen</button><button class="red" onclick="closeVictory();newGame()">🔄 Neues Spiel</button></div>
+  <div class="vic-note" id="vicNote"></div>
+  <div class="vic-foot"><button onclick="closeVictory()">Schließen</button><button class="red" id="vicNew" onclick="closeVictory();newGame()">🔄 Neues Spiel</button></div>
  </div>
 </div>
 <div id="gloModal" onclick="if(event.target===this)closeGlossary()">
@@ -710,6 +722,8 @@ const FIELD_TYPES={
  psychic:{img:'psychic-seed',name:'Psycho-Feld',icon:'🔮',cls:'Caster',col:'#d6246e',fill:'rgba(200,30,110,.45)',bonus:'+15 % Mana/ATK und +30 ATK'},
  fog:{img:'misty-seed',name:'Nebel-Feld',icon:'🌫️',cls:'Fighter',col:'#ffb6d0',fill:'rgba(255,182,208,.45)',bonus:'+5 % Crit Chance und +50 Ability DMG'}
 };
+const COIN_IMG=FIELD_IMG+'amulet-coin.png',MB_IMG=FIELD_IMG+'master-ball.png',COAT_IMG=FIELD_IMG+'terrain-extender.png',JJ_IMG='https://play.pokemonshowdown.com/sprites/trainers/jessiejames.png';
+const spIc=(src,px,fb,st='')=>`<img src="${src}" alt="" style="height:${px}px;width:auto;max-width:${Math.round(px*1.6)}px;object-fit:contain;vertical-align:middle;${st}" onerror="this.replaceWith(document.createTextNode('${fb}'))">`;
 const FIELD_KEYS=Object.keys(FIELD_TYPES),FIELD_BONUS=0.15;
 const fieldIc=(ft,px)=>`<img class="fld-ic" src="${FIELD_IMG+ft.img}.png" alt="" style="width:${px}px;height:${px}px" onerror="this.replaceWith(document.createTextNode('${ft.icon}'))">`;
 const fieldAt=c=>(S&&S.field&&c&&S.field.r==c.r&&S.field.c==c.c)?S.field:null;
@@ -731,7 +745,7 @@ const GRASS_IMG='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/
 const SUPPORTERS={
  strength:{k:'strength',topic:'Strength',icon:'💪',name:'Venicro',id:803,col:'#c07cff',t:['Poison'],
   short:'Fernkampf-Unterstützung mit lila Geschossen. Verschwindet nach einem Gegnertreffer.',
-  desc:'Taucht <b>5 Sekunden</b> nach Kampfbeginn aus dem hohen Gras auf und greift mit <b>lila Sniper-Attacks</b> an: <b>100 ATK</b>, <b>1,0 Attack Speed</b>. Es verschwindet bereits nach <b>einem Gegner-Angriff</b>, hat dafür aber eine <b>reduzierte Gegner-Fokus-Priorität</b>.'},
+  desc:'Taucht <b>5 Sekunden</b> nach Kampfbeginn aus dem hohen Gras auf und greift mit <b>lila Sniper-Attacks</b> an: <b>100 ATK + 2 ATK pro Runde</b> (z. B. Runde 40: 180 ATK), <b>1,0 Attack Speed</b>. Es verschwindet bereits nach <b>einem Gegner-Angriff</b>, hat dafür aber eine <b>reduzierte Gegner-Fokus-Priorität</b>.'},
  tenacity:{k:'tenacity',topic:'Tenacity',icon:'🛡️',name:'Meltan',id:808,col:'#9fc4e8',t:['Steel'],
   short:'Lädt sich 3 Sekunden lang auf. Danach verschwindet es mit einer Schockwelle: Alle Gegner verlieren für den Rest des Kampfes 10 % ihres ATK-Werts und werden zu Meltans Feld gezogen.',
   desc:'Taucht nach <b>5 Sekunden</b> auf und <b>lädt sich 3 Sekunden lang auf</b>. Danach verschwindet es mit einer <b>Schockwelle</b>: Alle gegnerischen Einheiten verlieren für den Rest des Kampfes <b>10 % ihres ATK-Werts</b> und werden <b>sofort zu Meltans Feld gezogen</b>.'},
@@ -743,7 +757,7 @@ const SUP_KEYS=Object.keys(SUPPORTERS);
 const grassAt=c=>(S&&S.grass&&c&&S.grass.r==c.r&&S.grass.c==c.c)?S.grass:null;
 const supDef=()=>(S&&S.supporter&&SUPPORTERS[S.supporter])||null;
 const hexA=(h,a)=>{const n=parseInt(h.slice(1),16);return`rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`};
-function supHud(){const d=supDef();return d?` <span title="Supporter: ${d.name} (${d.topic}) – ${d.short.replace(/"/g,'')}" style="cursor:help;margin-left:10px;color:${d.col}">${d.icon} ${d.name} (${d.topic})</span>`:''}
+function supHud(){const d=supDef();return d?` <span title="Supporter: ${d.name} (${d.topic}) – ${d.short.replace(/"/g,'')}" style="cursor:help;margin-left:10px;color:${d.col}">${d.name} (${d.topic})</span>`:''}
 const TR='https://play.pokemonshowdown.com/sprites/trainers/';
 const PROFS=[
  {k:'eich',name:'Prof. Eich',gen:1,img:TR+'oak.png',em:'🧪',mons:['Pichu','Nebulak','Fukano','Mampfaxo']},
@@ -768,13 +782,13 @@ const itemChips=k=>ITEMS[k].carriers.map(n=>{const s=SP.find(x=>x.n[2]===n);
 const TUT_PAGES=[
  {
   tab:'1. Spielprinzip',
-  title:'🎮 Wie funktioniert Auto-Clearer?',
+  title:'Wie funktioniert Auto-Clearer?',
   html:`<p><b>Auto-Clearer</b> ist ein taktisches Pokémon-Autobattler-Spiel über <b>50 Runden</b>. Jede Runde besteht aus zwei Phasen:</p>
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl">1. Vorbereitungsphase</b>Kaufe Pokémon im Shop, entwickle sie durch das Kombinieren mehrerer gleicher Einheiten, platziere dein Team auf den unteren vier Reihen des Spielfeldes und optimiere deine Typ-Synergien.</div>
    <div class="tut-card"><b class="t-ttl">2. Kampfphase</b>Sobald du auf <b>⚔️ Kampf!</b> klickst, kämpfen deine Pokémon vollautomatisch gegen die Gegnerwelle der aktuellen Runde. Dauert ein Kampf länger als 20 Sekunden, wird er automatisch auf <b>⏩ x3</b> beschleunigt.</div>
   </div>
-  <h4 style="margin-top:14px;font-size:15px">🧭 Was zeigt die obere Leiste an?</h4>
+  <h4 style="margin-top:14px;font-size:15px">Was zeigt die obere Leiste an?</h4>
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl">Runde 1/50</b>Zeigt deinen aktuellen Fortschritt bis zum Endboss in Runde 50.</div>
    <div class="tut-card"><b class="t-ttl">❤️ 10 (Lebensanzeige)</b>Du startest mit <b>10 Leben</b>. Verlierst du einen Kampf, büßt du 1 Leben ein. Bei 0 Leben ist das Match vorbei.</div>
@@ -784,7 +798,7 @@ const TUT_PAGES=[
  },
  {
   tab:'2. Einheiten',
-  title:'🐾 Was sind Einheiten?',
+  title:'Was sind Einheiten?',
   html:`<p>Einheiten sind deine Pokémon-Kämpfer. Du kannst sie im <b>Shop</b> kaufen, auf deiner <b>Bank</b> (12 Plätze) lagern oder auf deinem <b>Spielfeld</b> aufstellen.</p>
   <p>Jedes Pokémon gehört einer von <b>5 Kosten-Stufen</b> an – erkennbar an der Rahmenfarbe der Karte:</p>
   <div class="tut-rarity">
@@ -802,7 +816,7 @@ const TUT_PAGES=[
  },
  {
   tab:'3. Entwickeln',
-  title:'⭐ Wie funktioniert das Entwickeln von Einheiten?',
+  title:'Wie funktioniert das Entwickeln von Einheiten?',
   html:`<p>Sammelst du <b>3 gleiche Pokémon</b> derselben Sternestufe, verschmelzen sie <b>vollautomatisch</b> zu einer stärkeren Entwicklung!</p>
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl" style="color:#cd7f32">★ 1-Stern (Basis)</b>jede Einheit, die du aus dem Shop kaufst<br>Basiswerte: Standard</div>
@@ -813,7 +827,7 @@ const TUT_PAGES=[
  },
  {
   tab:'4. Typen & Typ-Boni',
-  title:'🔥 Was sind Typen & Typ-Boni?',
+  title:'Was sind Typen & Typ-Boni?',
   html:`<p>Jedes Pokémon hat 1 oder 2 Element-Typen (z. B. Feuer, Wasser, Stahl, Geist). Stellst du mehrere <b>verschiedene Pokémon-Arten</b> desselben Typs gleichzeitig aufs Feld, schaltest du mächtige <b>Typ-Boni</b> frei (sichtbar in der linken Leiste).</p>
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl">Nur unterschiedliche Arten zählen!</b>Zwei gleiche Pokémon (z. B. 2× Nebulak) zählen für den Typ-Bonus nur als <b>1 Geist-Pokémon</b>. Kombiniere verschiedene Spezies!</div>
@@ -826,7 +840,7 @@ const TUT_PAGES=[
  },
  {
   tab:'5. Gold, Reroll & Verkaufen',
-  title:'💰 Wie funktionieren Gold, Reroll & Verkaufen?',
+  title:'Wie funktionieren Gold, Reroll & Verkaufen?',
   html:`<p>Kluges Gold-Management entscheidet darüber, wie schnell du dein Team auf 2★ und 3★ ausbaust:</p>
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl">💰 Einkommen</b>Du startest mit <b>10 Gold</b> und erhältst nach jeder Runde (egal ob Sieg oder Niederlage) pauschal <b>+4 Gold</b> Einkommen (<b>+5 Gold</b>, sobald ein Stellar-Pokémon auf dem Feld steht).</div>
@@ -837,7 +851,7 @@ const TUT_PAGES=[
  },
  {
   tab:'6. Klassen & Abilities',
-  title:'🔮 Was sind Klassen & Abilities?',
+  title:'Was sind Klassen & Abilities?',
   html:`<p>Jedes Pokémon gehört einer von <b>4 Kampfklassen</b> an und besitzt eine aktive <b>Ability (Fähigkeit)</b>, die ausgelöst wird, sobald der blaue Mana-Balken voll ist (100 Mana). Mana erhält man durch normale Angriffe.</p>
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl">🛡️ Tank (Reichweite 1)</b>Sehr hohe HP & DEF. Hält die Frontlinie und fängt gegnerischen Schaden ab.</div>
@@ -845,7 +859,7 @@ const TUT_PAGES=[
    <div class="tut-card"><b class="t-ttl">🔮 Caster (Reichweite 3)</b>Hoher Ability-Schaden & schneller Mana-Aufbau pro Angriff.</div>
    <div class="tut-card"><b class="t-ttl">🎯 Sniper (Reichweite 5)</b>Sehr hohe Angriffsgeschwindigkeit & maximale Reichweite aus der hinteren Reihe.</div>
   </div>
-  <h4 style="margin-top:12px;font-size:14px">✨ Die 5 Spezial-Abilities:</h4>
+  <h4 style="margin-top:12px;font-size:14px">Die 5 Spezial-Abilities:</h4>
   <div style="font-size:13px;display:grid;gap:5px">
    <div><span class="tut-pill" style="color:#ff6b6b">🥊 Close Combat</span> Rote Explosion: 1,75× Ability-DMG aufgeteilt auf alle Gegner.</div>
    <div><span class="tut-pill" style="color:#ffe63b">⚡ Snipe Shot</span> Gelber Laser: Durchschlägt alle Gegner in einer Linie für 2× Ability-DMG.</div>
@@ -856,7 +870,7 @@ const TUT_PAGES=[
  },
  {
   tab:'7. Positionierung',
-  title:'📐 Wie positioniere ich richtig?',
+  title:'Wie positioniere ich richtig?',
   html:`<p>Dein Team steht auf den <b>unteren 4 Reihen</b>, die Gegner starten oben. Du kannst Einheiten per <b>Drag & Drop</b> oder <b>Klick-auf-Einheit → Klick-auf-Feld</b> verschieben.</p>
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl">🛡️ Frontlinie</b>Stelle <b>Tanks</b> und robuste <b>Fighter</b> nach vorne, damit sie zuerst angegriffen werden und deine Fernkämpfer schützen.</div>
@@ -867,7 +881,7 @@ const TUT_PAGES=[
  },
  {
   tab:'8. Fangversuch',
-  title:'🎯 Fangversuch vor Runde 1',
+  title:'Fangversuch vor Runde 1',
   html:`<p>Nach einem Klick auf <b>▶ Start</b> werden dir zu Beginn jedes Matches <b>5 Pokémon</b> angezeigt – je eines pro Kosten-Stufe. Du wählst <b>eines</b> davon aus und wirfst einen Pokéball. Du hast nur <b>einen Versuch</b>.</p>
   <div class="tut-grid" style="grid-template-columns:1fr 1fr">
    <div class="tut-card"><b class="t-ttl">1-Cost</b>90 % Fangchance</div><div class="tut-card"><b class="t-ttl">2-Cost</b>75 % Fangchance</div>
@@ -877,7 +891,7 @@ const TUT_PAGES=[
  },
  {
   tab:'9. Schiller-Pin (Runde 5)',
-  title:()=>`✨ Schiller-Pin ab Runde 5`,
+  title:()=>`Schiller-Pin ab Runde 5`,
   html:()=>`<p>Nach Abschluss von <b>Runde 5</b>, erscheint der <b>Schiller-Pin</b>.</p>
   <div style="text-align:center;margin:6px 0 10px">${pinImg('width:56px;height:56px;image-rendering:pixelated;filter:drop-shadow(0 0 8px #ffd84a)')}</div>
   <div class="tut-grid" style="grid-template-columns:1fr">
@@ -890,22 +904,22 @@ const TUT_PAGES=[
  },
  {
   tab:'10. Generational Run (Runde 10)',
-  title:()=>'🎓 Generational Run ab Runde 10',
+  title:()=>'Generational Run ab Runde 10',
   html:()=>`<p>Nach Abschluss von <b>Runde 10</b>, öffnet sich ein Auswahlfenster: Du entscheidest dich für einen <b>Pokémon-Professor</b>. Alle Pokémon seiner Generation erhalten dauerhaft <b>+5 % auf alle Stats</b>.</p>
   <div class="tut-grid" style="grid-template-columns:1fr 1fr">${PROFS.map(pr=>`<div class="tut-card"><b class="t-ttl">${pr.name} · Gen ${pr.gen}</b>${pr.mons.join(', ')}</div>`).join('')}</div>
   <div class="tut-note">💡 Pokémon, die vom Bonus profitieren, zeigen das im Tooltip an (🎓). Der Bonus gilt für alle Entwicklungsstufen des jeweiligen Pokémon.</div>`
  },
  {
   tab:'11. Feldeffekt (Runde 15)',
-  title:()=>'🌐 Feldeffekt ab Runde 15',
+  title:()=>`${spIc(COAT_IMG,30,'','image-rendering:pixelated')} Feldeffekt ab Runde 15`,
   html:()=>`<p>Nach Abschluss von <b>Runde 15</b>, wird ein <b>zufälliger Feldeffekt</b> ausgelost. Ein zufälliges Feld auf deiner Seite wird dadurch <b>bis zum Spielende</b> eingefärbt. Auf diesem Feld dürfen nur noch Pokémon einer bestimmten Klasse stehen – sie erhalten dort einen Bonus, wenn sie zu Rundenbeginn darauf stehen (auch wenn sie das Feld im Kampf verlassen).</p>
   <div class="tut-grid" style="grid-template-columns:1fr 1fr">
-   <div class="tut-card"><b class="t-ttl">⚡ Elektro-Feld (gelb)</b>Nur <b>Sniper</b>: +0,25 Attack Speed, +200 HP</div><div class="tut-card"><b class="t-ttl">🌿 Gras-Feld (grün)</b>Nur <b>Tank</b>: +5 DEF, +2 Reichweite</div>
-   <div class="tut-card"><b class="t-ttl">🔮 Psycho-Feld (dunkelrosa)</b>Nur <b>Caster</b>: +15 % Mana/ATK, +30 ATK</div><div class="tut-card"><b class="t-ttl">🌫️ Nebel-Feld (hellrosa)</b>Nur <b>Fighter</b>: +5 % Crit Chance, +50 Ability DMG</div></div>`
+   <div class="tut-card"><b class="t-ttl">${fieldIc(FIELD_TYPES.electric,24)} Elektro-Feld (gelb)</b>Nur <b>Sniper</b>: +0,25 Attack Speed, +200 HP</div><div class="tut-card"><b class="t-ttl">${fieldIc(FIELD_TYPES.grass,24)} Gras-Feld (grün)</b>Nur <b>Tank</b>: +5 DEF, +2 Reichweite</div>
+   <div class="tut-card"><b class="t-ttl">${fieldIc(FIELD_TYPES.psychic,24)} Psycho-Feld (dunkelrosa)</b>Nur <b>Caster</b>: +15 % Mana/ATK, +30 ATK</div><div class="tut-card"><b class="t-ttl">${fieldIc(FIELD_TYPES.fog,24)} Nebel-Feld (hellrosa)</b>Nur <b>Fighter</b>: +5 % Crit Chance, +50 Ability DMG</div></div>`
  },
  {
   tab:'12. Terakristallisierung (Runde 20)',
-  title:`${teraImg()} Terakirstallisierung ab Runde 20`,
+  title:`${teraImg()} Terakristallisierung ab Runde 20`,
   html:`<p>Nach Abschluss von <b>Runde 20</b>, erhältst du als besondere Belohnung einen <b>${teraImg()} Terakristall</b> neben dem Kampf-Button (nur in der Vorbereitungsphase).</p>
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl">Wie benutze ich ihn?</b>Ziehe den <b>${teraImg()} Terakristall</b> per Drag & Drop auf eines deiner Pokémon <b>OHNE Zweittypen</b>.</div>
@@ -917,7 +931,7 @@ const TUT_PAGES=[
  },
  {
   tab:'13. Freundliche Helfer (Runde 25)',
-  title:()=>'🌿 Freundliche Helfer ab Runde 25',
+  title:()=>'Freundliche Helfer ab Runde 25',
   html:()=>`<p>Nach Abschluss von <b>Runde 25</b>, erscheinen die <b>freundlichen Helfer</b>. Ein Helfer versteckt sich ab sofort in <b>hohem Gras</b> auf deinem Spielfeld und hilft dir in <b>jeder weiteren Runde</b>.</p>
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl">1. Helfer wählen</b>Entscheide dich für eines von drei Topics: <b>Strength</b>, <b>Tenacity</b> oder <b>Utility</b>.</div>
@@ -926,13 +940,13 @@ const TUT_PAGES=[
   </div>
   <h4 style="margin-top:14px;font-size:15px">Die 3 Helfer</h4>
   <div class="tut-grid" style="grid-template-columns:1fr">
-  ${SUP_KEYS.map(k=>{const d=SUPPORTERS[k];return`<div class="tut-card" style="border-color:${d.col}"><b class="t-ttl" style="color:${d.col};font-size:14px"><img src="${url(d.id,false)}" alt="" style="height:38px;vertical-align:middle;image-rendering:pixelated" onerror="this.style.display='none'"> ${d.icon} ${d.topic} – ${d.name}</b>${d.desc}</div>`}).join('')}
+  ${SUP_KEYS.map(k=>{const d=SUPPORTERS[k];return`<div class="tut-card" style="border-color:${d.col}"><b class="t-ttl" style="color:${d.col};font-size:14px"><img src="${url(d.id,false)}" alt="" style="height:38px;vertical-align:middle;image-rendering:pixelated" onerror="this.style.display='none'"> ${d.topic} – ${d.name}</b>${d.desc}</div>`}).join('')}
   </div>
   <div class="tut-note">💡 <b>Tipp:</b> Wähle das Versteck abhängig vom Helfer immmer zu deinem maximalen Vorteil.</div>`
  },
  {
   tab:'14. Items (Runde 30)',
-  title:()=>`🎁 Items ab Runde 30`,
+  title:()=>`Items ab Runde 30`,
   html:()=>`<p>Nach Abschluss von <b>Runde 30</b>, wartet eine besondere Belohnung: Du erhältst einmalig <b>1 Item</b>.</p>
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl">1. Priorisieren</b>Es öffnet sich ein Fenster mit <b>5 Items</b>, ihren Effekten und den möglichen Trägern. Ordne die Item-Boxen per <b>Drag &amp; Drop</b> (oder mit ◀ ▶) von <b>links nach rechts</b> nach deiner Priorität.</div>
@@ -952,19 +966,19 @@ const TUT_PAGES=[
  },
  {
   tab:'15. Team Rocket (Runde 35)',
-  title:()=>'🚀 Team Rocket ab Runde 35',
+  title:()=>'Team Rocket ab Runde 35',
   html:()=>`<p>Nach Abschluss von <b>Runde 35</b>, lauert dir <b>Team Rocket</b> auf. Du musst ihr <b>Pech-Rad</b>: drehen und eines von <b>5 Bestrafungen</b> hinnehmen.</p>
   <div class="tut-grid" style="grid-template-columns:1fr">
-   <div class="tut-card"><b class="t-ttl">1. 😮‍💨 Glück gehabt</b>Es passiert nichts.</div>
-   <div class="tut-card"><b class="t-ttl">2. 🎒 Diebstahl</b><b>Zwei zufällige Pokémon auf der Bank</b> werden geklaut und kehren in den <b>Shop-Pool</b> zurück.</div>
+   <div class="tut-card"><b class="t-ttl">1. ${spIc(MB_IMG,24,'','image-rendering:pixelated')} Glück gehabt</b>Es passiert nichts.</div>
+   <div class="tut-card"><b class="t-ttl">2. ${spIc(JJ_IMG,30,'')} Diebstahl</b><b>Zwei zufällige Pokémon auf der Bank</b> werden geklaut und kehren in den <b>Shop-Pool</b> zurück.</div>
    <div class="tut-card"><b class="t-ttl">3. 💔 Doppelte Niederlage</b>Deine <b>nächste Niederlage</b> kostet <b>2 Leben</b> statt 1.</div>
    <div class="tut-card"><b class="t-ttl">4. 💰 Raubzug</b>Sofort werden <b>${RK_GOLD} Gold</b> geklaut. Bei der nächsten Reroll-Möglichkeit fehlen dir außerdem <b>${RK_REROLLS} Rerolls</b>.</div>
-   <div class="tut-card"><b class="t-ttl">5. 😼 Gigadynamax-Mauzi</b>Ab sofort hat <b>jedes Gegnerteam</b> zusätzlich ein Gigadynamax-Mauzi. Es fällt nach <b>3 Treffern</b>.</div></div>
+   <div class="tut-card"><b class="t-ttl">5. ${spIc(url(52,false),30,'')} Gigadynamax-Mauzi</b>Ab sofort hat <b>jedes Gegnerteam</b> zusätzlich ein Gigadynamax-Mauzi. Es fällt nach <b>3 Treffern</b>.</div></div>
   <div class="tut-note">💡 Noch aktive Strafen werden oben neben deinen <b>Leben</b> angezeigt.</div>`
  },
  {
   tab:'16. Gold Rush (Runde 40)',
-  title:()=>'💰 Gold Rush ab Runde 40',
+  title:()=>'Gold Rush ab Runde 40',
   html:()=>`<p>Nach Abschluss von <b>Runde 40</b>, startet das <b>Gold-Rush-Event</b>: Du hast <b>5 Sekunden</b> Zeit, so schnell wie möglich auf einen Kreis zu tippen. Danach werden deine Klicks gezählt.</p>
   <div class="tut-grid" style="grid-template-columns:1fr 1fr">
    <div class="tut-card"><b class="t-ttl">40 Klicks</b>💰 50 Gold</div><div class="tut-card"><b class="t-ttl">37–39 Klicks</b>💰 40 Gold</div>
@@ -972,10 +986,10 @@ const TUT_PAGES=[
  },
  {
   tab:'17. Turbo Sale (Runde 45)',
-  title:()=>'🛒 Turbo Sale ab Runde 45',
+  title:()=>`${spIc(COIN_IMG,30,'','image-rendering:pixelated')} Turbo Sale ab Runde 45`,
   html:()=>`<p>Nach Abschluss von <b>Runde 45</b>, findet der <b>Turbo Sale</b> statt.</p>
   <div class="tut-grid" style="grid-template-columns:1fr 1fr">
-   <div class="tut-card"><b class="t-ttl">🛒 15 statt 5 Karten</b>Der Shop ist <b>einmalig</b> von 5 auf <b>15 Karten</b> ausgeweitet.</div>
+   <div class="tut-card"><b class="t-ttl">${spIc(COIN_IMG,22,'','image-rendering:pixelated')} 15 statt 5 Karten</b>Der Shop ist <b>einmalig</b> von 5 auf <b>15 Karten</b> ausgeweitet.</div>
    <div class="tut-card"><b class="t-ttl">🎁 2 Käufe gratis</b>Die <b>ersten beiden Einheiten, die du kaufst</b>, kosten <b>0 Gold</b> – du wählst frei aus allen 15 Karten.</div>
    <div class="tut-card" style="grid-column:1/-1"><b class="t-ttl">💰 Alle weiteren Karten</b>Jede weitere Einheit kostet ihren <b>normalen Gold-Betrag</b>.</div></div>
   <div class="tut-note">💡 <b>Hinweis:</b> Der Turbo Sale gilt nur für den Shop direkt nach Runde 45. Nach dem nächsten Kampf ist der Shop wieder normal.</div>`
@@ -2284,19 +2298,26 @@ function step(dt){
 }
 
 let VIC=null;
-function showVictory(){
+function showVictory(win=true){
  const fmt=n=>Math.round(n||0).toLocaleString('de-DE');
- const rows=B.dps.map(e=>{const u=B.units.find(x=>x.team=='p'&&x.uid===e.uid);
+ const rows=(B.dps||[]).map(e=>{const u=B.units.find(x=>x.team=='p'&&x.uid===e.uid);
   const o=unitById(e.uid),tot=(S.stats&&S.stats[e.uid])||{dmg:e.dmg,heal:e.heal,blk:e.blk,casts:e.casts};
   return{...e,dmg:tot.dmg,heal:tot.heal,blk:tot.blk,casts:tot.casts,name:u?u.name:e.name,spriteId:u?u.id:e.spriteId,fb:u?u.fb:null,sh:u?u.sh:e.sh,star:u?u.star:e.star,bt:o?SP[o.sp].t:(e.t||[]),xt:o?o.xt:null}});
- VIC={rows,round:S.round,lives:S.lives};
+ const pr=S.gen?profOf(S.gen):null,sd=S.supporter?SUPPORTERS[S.supporter]:null,fk=S.fieldType||(S.field&&S.field.type)||null;
+ VIC={rows,round:S.round,lives:S.lives,win,gen:pr?`Gen ${pr.gen} (${pr.name})`:null,sup:sd?`${sd.name} (${sd.topic})`:null,field:fk&&FIELD_TYPES[fk]?fk:null};
  renderVictory();$('vicModal').classList.add('open');
 }
 function renderVictory(){
  if(!VIC)return;
  const fmt=n=>Math.round(n||0).toLocaleString('de-DE');
  const rows=[...VIC.rows].sort((a,b)=>b.dmg-a.dmg);
- $('vicSub').textContent=`Alle ${VIC.round} Runden geschafft · ❤️ ${VIC.lives} Leben übrig`;
+ const W=VIC.win!==false;
+ $('vicBox').classList.toggle('over',!W);
+ $('vicTitle').textContent=W?'🏆 VICTORY! 🏆':'GAME OVER';
+ $('vicNew').textContent=W?'🔄 Neues Spiel':'Neues Spiel';
+ $('vicSub').textContent=W?`Alle ${VIC.round} Runden geschafft · ❤️ ${VIC.lives} Leben übrig`:`Dein Team ist in Runde ${VIC.round} von ${EN.length} gescheitert. Keine Leben mehr übrig.`;
+ const fl=VIC.field?FIELD_TYPES[VIC.field]:null;
+ $('vicNote').innerHTML=`Generation: <b>${VIC.gen||'keine'}</b> · Helfer: <b>${VIC.sup||'keiner'}</b> · Feldbeschichtung: <b>${fl?fieldIc(fl,14)+' '+fl.name:'keine'}</b>`;
  $('vicGrid').innerHTML=rows.map(e=>{
   const fb=e.fb!=null?url(e.fb,e.sh):'';
   return`<div class="vic-card">
@@ -2305,10 +2326,10 @@ function renderVictory(){
    <div class="vic-lv">${starsHtml(e.star||1)}</div>
    <div class="tys">${(e.bt||[]).map(typeIcon).join('')}${e.xt?typeIcon(e.xt).replace('class="ti"','class="ti xt"'):''}</div>
    <div class="vic-st">
-    <div><span>⚔️ Schaden</span><b>${fmt(e.dmg)}</b></div>
-    <div><span>💚 Geheilt</span><b>${fmt(e.heal)}</b></div>
-    <div><span>🛡 Geblockt</span><b>${fmt(e.blk)}</b></div>
-    <div><span>✨ Abilities</span><b>${fmt(e.casts)}</b></div>
+    <div><span>${W?'⚔️ ':''}Schaden</span><b>${fmt(e.dmg)}</b></div>
+    <div><span>${W?'💚 ':''}Geheilt</span><b>${fmt(e.heal)}</b></div>
+    <div><span>${W?'🛡 ':''}Geblockt</span><b>${fmt(e.blk)}</b></div>
+    <div><span>${W?'✨ ':''}Abilities</span><b>${fmt(e.casts)}</b></div>
    </div></div>`}).join('');
 }
 function closeVictory(){$('vicModal').classList.remove('open')}
@@ -2330,7 +2351,7 @@ S.phase='prep';B.sup=null;B.barriers=[];B.fields=[];B.proj=[];B.waves=[];B.fx=[]
  S.turbo=false;S.turboFree=0; /* Turbo Sale gilt nur für den einen Shop nach Runde 45 */
  if(win&&S.round===TURBO_ROUND&&!S.turboDone){S.turboOffer=true;S.turboDone=true;S.turbo=true;S.turboFree=TURBO_FREE}
  if(win)S.round++;
- else{S.lives=Math.max(0,S.lives-(S.rocketDouble?2:1));S.rocketDouble=false;if(S.lives<=0){S.phase='done';clearSave();render();return}}
+ else{S.lives=Math.max(0,S.lives-(S.rocketDouble?2:1));S.rocketDouble=false;if(S.lives<=0){S.phase='done';clearSave();showVictory(false);render();return}}
  S.canReroll=!win;S.rerolls=win?0:REROLL_MAX;
  if(!win&&S.rushDone&&S.round>RUSH_ROUND&&!S.rrBonus){S.rrBonus=true;S.rerolls=REROLL_BONUS_MAX} /* erste Niederlage nach dem Gold-Rush-Event: einmalig 15 statt 10 Rerolls */
  if(!win&&S.rocketRerolls){S.rerolls=Math.max(0,S.rerolls-S.rocketRerolls);S.rocketRerolls=0;S.canReroll=S.rerolls>0} /* Team Rocket */
@@ -2591,11 +2612,11 @@ function closeStarter(){stRun++;stBusy=false;$('starterModal').classList.remove(
 /* ================= TEAM ROCKET PECH-RAD (nach Runde 35) ================= */
 const ROCKET_ROUND=35,RK_GOLD=20,RK_REROLLS=3,RK_FULL=5000,RK_SLOW=3000,RK_SPEED=.72 /* Grad pro ms */;
 const RK_FIELDS=[
- {ic:'😮‍💨',col:'#3d3a42',t:'Du entkommst!'},
- {ic:'🎒',col:'#b3122a',t:'Zwei zufällige Pokémon von deiner Bank werden geklaut.'},
+ {ic:spIc(MB_IMG,36,'😮‍💨','image-rendering:pixelated'),col:'#3d3a42',t:'Du entkommst!'},
+ {ic:spIc(JJ_IMG,44,'🎒'),col:'#b3122a',t:'Zwei zufällige Pokémon von deiner Bank werden geklaut.'},
  {ic:'💔',col:'#17141a',t:'Bei der nächsten Niederlage verlierst du 2 Leben.'},
  {ic:'💰',col:'#e3182d',t:`${RK_GOLD} Gold und ${RK_REROLLS} Rerolls werden geklaut.`},
- {ic:'😼',col:'#6d0f1d',t:'Gigadynamax-Mauzi schließt sich den Gegner an.'}
+ {ic:spIc(url(52,false),40,'😼'),col:'#6d0f1d',t:'Gigadynamax-Mauzi schließt sich den Gegner an.'}
 ];
 let rk={run:false,done:false,raf:0};
 function rkSetAngle(a){$('rkWheel').style.transform=`rotate(${a}deg)`}
@@ -2640,22 +2661,22 @@ function rocketResolve(){
  render();
 }
 function rocketApply(res){
- if(res===0)return'😮‍💨 <b>Glück gehabt!</b> Es passiert nichts.';
+ if(res===0)return spIc(MB_IMG,26,'','image-rendering:pixelated')+' <b>Glück gehabt!</b> Es passiert nichts.';
  if(res===1){
   const bench=S.units.filter(u=>!u.pos),taken=[];
   while(taken.length<2&&bench.length)taken.push(bench.splice(Math.floor(Math.random()*bench.length),1)[0]);
-  if(!taken.length)return'🎒 Deine Bank ist leer – Team Rocket geht leer aus!';
+  if(!taken.length)return spIc(JJ_IMG,30,'🎒')+' Deine Bank ist leer – Team Rocket geht leer aus!';
   const names=taken.map(u=>formOf(u).name+(u.item?` (mit ${ITEMS[u.item].name})`:''));
   for(const u of taken){dropCrown(u.id);S.pool[u.sp]+=cardsEq(u);if(S.stats)delete S.stats[u.id]}
   S.units=S.units.filter(u=>!taken.includes(u));S.sel=null;enforceLimit();
-  return`🎒 <b>Geklaut:</b> ${names.join(' und ')}`;
+  return`${spIc(JJ_IMG,30,'🎒')} <b>Geklaut:</b> ${names.join(' und ')}`;
  }
  if(res===2){S.rocketDouble=true;return'💔 <b>Die nächste Niederlage kostet 2 Leben.</b>'}
  if(res===3){
   const g=Math.min(RK_GOLD,S.gold);S.gold-=g;S.rocketRerolls=RK_REROLLS;
   return`💰 <b>${g} Gold geklaut!</b> Bei der nächsten Reroll-Möglichkeit fehlen dir ${RK_REROLLS} Rerolls.`;
  }
- S.rocketMeowth=true;return'😼 <b>Gigadynamax-Mauzi</b> schließt sich jedem Gegnerteam an!';
+ S.rocketMeowth=true;return spIc(url(52,false),30,'😼')+' <b>Gigadynamax-Mauzi</b> schließt sich jedem Gegnerteam an!';
 }
 function rocketHud(){
  const a=[];
@@ -2779,7 +2800,7 @@ function showSupOffer(){
  if(supPicking()){startSupPick();return}
  $('supGrid').innerHTML=SUP_KEYS.map(k=>{const d=SUPPORTERS[k];
   return`<div class="sup-card" style="--c:${d.col}" onclick="pickSupporter('${k}')">
-   <span class="sup-top">${d.icon} ${d.topic}</span>
+   <span class="sup-top">${d.topic}</span>
    <div class="sup-img"><img src="${url(d.id,false)}" alt="" onerror="this.style.opacity=.2"></div>
    <b class="sup-n">${d.name}</b>
    </div>`}).join('');
@@ -2851,8 +2872,8 @@ function tipSup(u,e){
  let ex='';
  if(u.sup==='tenacity')ex=`<div style="color:#d9c2ff;margin-top:3px">Schockwelle in <b>${Math.max(0,3*(1-(u.lifeFrac||0))).toFixed(1).replace('.',',')} s</b></div>`;
  else if(u.sup==='utility')ex=`<div style="color:#cde;margin-top:3px">Verschwindet in <b>${Math.max(0,5-(B.sup&&B.sup.age||0)).toFixed(1).replace('.',',')} s</b></div>`;
- else ex=`<div style="color:#cde;margin-top:3px">ATK: <b>100</b> · ASPD: <b>1,0</b> · Crit: <b>0 %</b> · Range: <b>unbegrenzt</b></div>`;
- el.innerHTML=`<div><b style="color:${d.col}">${d.icon} ${d.name}</b> – Supporter (${d.topic})</div><div style="margin:3px 0">${d.t.map(typeBadge).join(' ')}</div><div style="color:#cde">${d.short}</div>${ex}`;
+ else ex=`<div style="color:#cde;margin-top:3px">ATK: <b>${100+2*S.round}</b> · ASPD: <b>1,0</b> · Crit: <b>0 %</b> · Range: <b>unbegrenzt</b></div>`;
+ el.innerHTML=`<div><b style="color:${d.col}">${d.name}</b> – Supporter (${d.topic})</div><div style="margin:3px 0">${d.t.map(typeBadge).join(' ')}</div><div style="color:#cde">${d.short}</div>${ex}`;
  el.style.display='block';tipMove(e)}
 
 /* ----- Kampf: Supporter taucht auf ----- */
@@ -2865,7 +2886,7 @@ function supSpawn(bs){
  const k=S.supporter,d=SUPPORTERS[k],g=S.grass,[gx,gy]=px(g.r,g.c),pos=supCellFree(g);
  let u;
  if(k==='strength'){
-  u=mk('p',pos.r,pos.c,d.name,d.id,false,{hp:1,atk:100,aspd:1.0,def:0,crit:0,range:999,mg:0,mmax:1e9,cls:'Sniper',skill:1});
+  u=mk('p',pos.r,pos.c,d.name,d.id,false,{hp:1,atk:100+2*S.round,aspd:1.0,def:0,crit:0,range:999,mg:0,mmax:1e9,cls:'Sniper',skill:1});
   u.aggroPen=5;u.supCol=d.col;u.cd=.2;
  }else if(k==='tenacity'){
   u=mk('p',pos.r,pos.c,d.name,d.id,false,{hp:9999,atk:0,aspd:1,def:0,crit:0,range:0,mg:0,skill:1});
@@ -3213,7 +3234,7 @@ function render(){if(!S)return;tipHide();ensureSpecials();const pl=placed().leng
  try{PREP_FIGHT=S.phase==='prep'?buildPlayer(true).filter(u=>u.fight>0&&!u.decoy).map(u=>({r:u.r,c:u.c})):[]}catch(e){PREP_FIGHT=[]}
  $('tr').innerHTML=`Runde <b>${S.round}/${EN.length}</b>`;
  {const g=genActive();$('tl').innerHTML=`❤️ <b>${S.lives}</b>`+(g?` <span title="Generational Run: Alle Pokémon der Generation ${g.gen} (${g.mons.join(', ')}) erhalten +5 % auf alle Stats" style="cursor:help;margin-left:10px;color:#7ef0b8">🎓 Gen ${g.gen}</span>`:'')+rocketHud()}
- $('tn').innerHTML=S.phase=='done'?(S.lives<=0?'💀 <b>Game Over</b>':'🏆 <b>Gewonnen!</b> <button onclick="renderVictory();$(\'vicModal\').classList.add(\'open\')" style="padding:2px 8px;font-size:12px">Ergebnis</button>'):`Nächster Gegner: <b>${ROUND_LABEL[S.round]||EN[Math.min(S.round,EN.length)-1].map(e=>e.name).join(', ')}${S.rocketMeowth?' + 😼 Gigadynamax-Mauzi':''}</b>`;
+ $('tn').innerHTML=S.phase=='done'?(S.lives<=0?'<b>Game Over</b> <button onclick="renderVictory();$(\'vicModal\').classList.add(\'open\')" style="padding:2px 8px;font-size:12px">Ergebnis</button>':'🏆 <b>Gewonnen!</b> <button onclick="renderVictory();$(\'vicModal\').classList.add(\'open\')" style="padding:2px 8px;font-size:12px">Ergebnis</button>'):`Nächster Gegner: <b>${ROUND_LABEL[S.round]||EN[Math.min(S.round,EN.length)-1].map(e=>e.name).join(', ')}${S.rocketMeowth?' + 😼 Gigadynamax-Mauzi':''}</b>`;
  $('gold').innerHTML=`💰 <b>${S.gold}</b> (+${income()} nächste Runde)`;
  $('plc').innerHTML=`Verfügbar: <b>${pl}/${limit()}</b>`;$('plc').title=slotInfo();$('plc').style.color=(S.phase=='prep'&&pl<limit())?'#ff5555':'';
  $('bBattle').disabled=S.phase=='battle';$('bBattle').textContent=S.phase=='done'?'🔄 Neues Spiel':'⚔️ Kampf!';$('rollCnt').textContent=S.canReroll?(S.rerolls||0):0;$('bRoll').disabled=!act()||!S.canReroll||S.gold<CFG.reroll;$('bRoll').title=S.canReroll?'Neu würfeln ('+CFG.reroll+' Gold) – noch '+(S.rerolls||0)+' Rerolls bis zum nächsten Kampf':'Reroll nur nach einer verlorenen Runde möglich';

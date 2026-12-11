@@ -606,7 +606,7 @@ h4{margin:8px 0 2px;color:#9ab}
  <div class="tut-box">
   <div class="tut-head">
    <h3>🧩 Team-Planer</h3>
-   <div><label class="pl-fix" title="Geplante Einheiten im Shop pulsieren lassen"><input type="checkbox" id="plFix" onchange="plSetFix(this.checked)"> 📌 Fixieren</label><button class="red" onclick="plClear()" title="Alle 8 Plätze leeren">Leeren</button><button class="tut-close" onclick="closePlanner()">✕</button></div>
+   <div><label class="pl-fix" title="Geplante Einheiten im Shop pulsieren lassen"><input type="checkbox" id="plFix" onchange="plSetFix(this.checked)"> 📌 Fixieren</label><button onclick="plRandom()" title="Alle 8 Plätze mit zufälligen, verschiedenen Pokémon belegen">🎲 Zufall</button><button class="red" onclick="plClear()" title="Alle 8 Plätze leeren">Leeren</button><button class="tut-close" onclick="closePlanner()">✕</button></div>
   </div>
   <div class="tut-body">
    <div class="pl-wrap">
@@ -1162,6 +1162,10 @@ function plRenderFilter(){
 function plCost(c){const a=PL.cost,i=a.indexOf(c);if(i<0)a.push(c);else a.splice(i,1);plRenderFilter();plRenderList()}
 function plRefresh(){plRenderGrid();plRenderBuffs();plRenderList();if(PL.fix&&S)render()}
 function plRemove(k){PL.slots[k]=null;plRefresh()}
+function plRandom(){
+ const idx=SP.map((_,i)=>i);
+ for(let i=idx.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
+ PL.slots=Array.from({length:8},(_,k)=>idx[k]??null);PL.sel=null;plRefresh()}
 function plClear(){PL.slots.fill(null);PL.sel=null;plRefresh()}
 
 /* Ziehen (Maus & Touch) + Antippen */

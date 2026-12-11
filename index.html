@@ -451,8 +451,8 @@ h4{margin:8px 0 2px;color:#9ab}
  <div class="tr-box">
   <div class="tr-head"><h2>Terakristall freigeschaltet!</h2></div>
   <div class="tr-body">
-   <div class="pin-big" id="teraBig"></div>
    <p>Du hast <b>Runde 20</b> gemeistert und einen <b>Terakristall</b> erhalten!</p>
+   <div class="pin-big" id="teraBig"></div>
    <div class="tut-grid" style="grid-template-columns:1fr">
     <div class="tut-card"><b class="t-ttl">Anwendung</b>Ziehe den <b>Terakristall</b> in der Vorbereitungsphase per Drag &amp; Drop auf ein Pokémon, das <b>genau 1 Typ</b> besitzt, und wähle im Kreis-Menü dauerhaft einen zweiten <b>Tera-Typ</b>.</div>
     <div class="tut-card"><b class="t-ttl">Wirkung</b>Der gewählte Tera-Typ bleibt dauerhaft erhalten und zählt voll für alle Typ-Boni.</div>
@@ -525,7 +525,7 @@ h4{margin:8px 0 2px;color:#9ab}
 </div></div>
 <!-- GOLD RUSH MODAL (Runde 40) -->
 <div id="rushModal"><div class="rs-box">
- <div class="rs-head"><h2>💰 Gold Rush!</h2><small id="rushSub"></small></div>
+ <div class="rs-head"><h2>Gold Rush!</h2><small id="rushSub"></small></div>
  <div class="rs-stats"><span>⏱️ <b id="rushTime">5,0 s</b></span><span>👆 Klicks: <b id="rushCnt">0</b></span></div>
  <div class="rs-area"><div id="rushCircle" tabindex="0" role="button" aria-label="Klick-Kreis"><span>START</span></div></div>
  <div id="rushInfo" class="rs-info"></div>
@@ -752,7 +752,7 @@ const FIELD_TYPES={
  psychic:{img:'psychic-seed',name:'Psycho-Feld',icon:'🔮',cls:'Caster',col:'#d6246e',fill:'rgba(200,30,110,.45)',bonus:'+15 % Mana/ATK und +30 ATK'},
  fog:{img:'misty-seed',name:'Nebel-Feld',icon:'🌫️',cls:'Fighter',col:'#ffb6d0',fill:'rgba(255,182,208,.45)',bonus:'+5 % Crit Chance und +50 Ability DMG'}
 };
-const COIN_IMG=FIELD_IMG+'amulet-coin.png',MB_IMG=FIELD_IMG+'master-ball.png',COAT_IMG=FIELD_IMG+'terrain-extender.png',JJ_IMG='https://play.pokemonshowdown.com/sprites/trainers/jessiejames.png';
+const COIN_IMG=FIELD_IMG+'amulet-coin.png',MB_IMG=FIELD_IMG+'master-ball.png',COAT_IMG=FIELD_IMG+'terrain-extender.png',JJ_IMG='https://play.pokemonshowdown.com/sprites/trainers/jessiejames-gen1.png';
 const spIc=(src,px,fb,st='')=>`<img src="${src}" alt="" style="height:${px}px;width:auto;max-width:${Math.round(px*1.6)}px;object-fit:contain;vertical-align:middle;${st}" onerror="this.replaceWith(document.createTextNode('${fb}'))">`;
 const FIELD_KEYS=Object.keys(FIELD_TYPES),FIELD_BONUS=0.15;
 const fieldIc=(ft,px)=>`<img class="fld-ic" src="${FIELD_IMG+ft.img}.png" alt="" style="width:${px}px;height:${px}px" onerror="this.replaceWith(document.createTextNode('${ft.icon}'))">`;
@@ -1000,11 +1000,11 @@ const TUT_PAGES=[
   title:()=>'Team Rocket ab Runde 35',
   html:()=>`<p>Nach Abschluss von <b>Runde 35</b>, lauert dir <b>Team Rocket</b> auf. Du musst ihr <b>Pech-Rad</b>: drehen und eines von <b>5 Bestrafungen</b> hinnehmen.</p>
   <div class="tut-grid" style="grid-template-columns:1fr">
-   <div class="tut-card"><b class="t-ttl">1. ${spIc(MB_IMG,24,'','image-rendering:pixelated')} Glück gehabt</b>Es passiert nichts.</div>
-   <div class="tut-card"><b class="t-ttl">2. ${spIc(JJ_IMG,30,'')} Diebstahl</b><b>Zwei zufällige Pokémon auf der Bank</b> werden geklaut und kehren in den <b>Shop-Pool</b> zurück.</div>
-   <div class="tut-card"><b class="t-ttl">3. 💔 Doppelte Niederlage</b>Deine <b>nächste Niederlage</b> kostet <b>2 Leben</b> statt 1.</div>
-   <div class="tut-card"><b class="t-ttl">4. 💰 Raubzug</b>Sofort werden <b>${RK_GOLD} Gold</b> geklaut. Bei der nächsten Reroll-Möglichkeit fehlen dir außerdem <b>${RK_REROLLS} Rerolls</b>.</div>
-   <div class="tut-card"><b class="t-ttl">5. ${spIc(url(52,false),30,'')} Gigadynamax-Mauzi</b>Ab sofort hat <b>jedes Gegnerteam</b> zusätzlich ein Gigadynamax-Mauzi. Es fällt nach <b>3 Treffern</b>.</div></div>
+   <div class="tut-card"><b class="t-ttl">1. ${spIc(MB_IMG,24,'','image-rendering:pixelated')} Freiheit</b>Es passiert nichts.</div>
+   <div class="tut-card"><b class="t-ttl">2. ${spIc(JJ_IMG,30,'','image-rendering:pixelated')} Entführung</b><b>Zwei zufällige Pokémon auf der Bank</b> werden geklaut und kehren in den <b>Shop-Pool</b> zurück.</div>
+   <div class="tut-card"><b class="t-ttl">3. 💔 Körperverletzung</b>Deine <b>nächste Niederlage</b> kostet <b>2 Leben</b> statt 1.</div>
+   <div class="tut-card"><b class="t-ttl">4. 💰 Diebstahl</b>Sofort werden <b>${RK_GOLD} Gold</b> geklaut. Bei der nächsten Reroll-Möglichkeit fehlen dir außerdem <b>${RK_REROLLS} Rerolls</b>.</div>
+   <div class="tut-card"><b class="t-ttl">5. ${spIc(url(52,false),30,'')} Miauzbrauch</b>Ab sofort hat <b>jedes Gegnerteam</b> zusätzlich ein Gigadynamax-Mauzi. Es fällt nach <b>3 Treffern</b>.</div></div>
   <div class="tut-note">💡 Noch aktive Strafen werden oben neben deinen <b>Leben</b> angezeigt.</div>`
  },
  {
@@ -1056,7 +1056,7 @@ function renderGlossary(){
  const any=Object.values(gloF).some(a=>a.length);
  $('gloBody').innerHTML=`<div class="glo-filter">
   ${row('Cost',[1,2,3,4,5].map(c=>ch('c',c,c+'-Cost')).join(''))}
-  ${row('Typ',Object.keys(TYPES).map(t=>ch('t',t,typeBadge(t))).join(''))}
+  ${row('Typ',Object.keys(TYPES).filter(t=>t!=='Stellar').map(t=>ch('t',t,typeBadge(t))).join(''))}
   ${row('Klasse',Object.keys(CLASSES).map(k=>ch('cl',k,CLASSES[k].icon+' '+k)).join(''))}
   ${row('Ability',Object.keys(SKILLS).map(k=>ch('ab',k,k)).join(''))}
   ${row('Gen',PROFS.map(pr=>ch('g',pr.gen,'Gen '+pr.gen)).join(''))}
@@ -2145,7 +2145,7 @@ function hit(u,t,A){
 
  const cast=(u.mana>=u.mmax);
  if(cast){
-  u.mana=0;stat(u,'casts',1);
+  u.mana=Math.min(Math.max(0,u.mana-u.mmax),u.mmax);stat(u,'casts',1); /* Überschuss-Mana bleibt erhalten */
   if(u.psy){
    const foes=A.filter(f=>f.team!=u.team&&f.hp>0);
    if(foes.length){
@@ -2334,7 +2334,7 @@ function showVictory(win=true){
   const o=unitById(e.uid),tot=(S.stats&&S.stats[e.uid])||{dmg:e.dmg,heal:e.heal,blk:e.blk,casts:e.casts};
   return{...e,dmg:tot.dmg,heal:tot.heal,blk:tot.blk,casts:tot.casts,name:u?u.name:e.name,spriteId:u?u.id:e.spriteId,fb:u?u.fb:null,sh:u?u.sh:e.sh,star:u?u.star:e.star,bt:o?SP[o.sp].t:(e.t||[]),xt:o?o.xt:null}});
  const pr=S.gen?profOf(S.gen):null,sd=S.supporter?SUPPORTERS[S.supporter]:null,fk=S.fieldType||(S.field&&S.field.type)||null;
- VIC={rows,round:S.round,lives:S.lives,win,gen:pr?pr.gen:null,sup:sd?sd.name:null,field:fk&&FIELD_TYPES[fk]?fk:null};
+ VIC={rows,round:S.round,lives:S.lives,win,gen:pr?pr.gen:null,sup:sd?sd.name:null,field:fk&&FIELD_TYPES[fk]?fk:null,rk:(typeof S.rocketPick==='number'&&RK_FIELDS[S.rocketPick])?RK_FIELDS[S.rocketPick].n:null};
  renderVictory();$('vicModal').classList.add('open');
 }
 function renderVictory(){
@@ -2347,7 +2347,7 @@ function renderVictory(){
  $('vicNew').textContent=W?'🔄 Neues Spiel':'Neues Spiel';
  $('vicSub').textContent=W?`Alle ${VIC.round} Runden geschafft · ❤️ ${VIC.lives} Leben übrig`:`Dein Team ist in Runde ${VIC.round} von ${EN.length} gescheitert. Keine Leben mehr übrig.`;
  const fl=VIC.field?FIELD_TYPES[VIC.field]:null;
- $('vicNote').innerHTML=`Generation: <b>${VIC.gen||'keine'}</b> - Feld: <b>${fl?fl.name.replace(/-Feld$/,''):'keins'}</b> - Helfer: <b>${VIC.sup||'keiner'}</b> - Pech-Rad: <b>[1]</b> Frei/<b>[2]</b> Entführung/<b>[3]</b> Verletzung/<b>[4]</b> Diebstahl/<b>[5]</b> Mauzi`;
+ $('vicNote').innerHTML=`Generation: <b>${VIC.gen||'keine'}</b> - Feld: <b>${fl?fl.name.replace(/-Feld$/,''):'keins'}</b> - Helfer: <b>${VIC.sup||'keiner'}</b> - Pech-Rad: <b>${VIC.rk||'nicht gedreht'}</b>`;
  $('vicGrid').innerHTML=rows.map(e=>{
   const fb=e.fb!=null?url(e.fb,e.sh):'';
   return`<div class="vic-card">
@@ -2642,11 +2642,11 @@ function closeStarter(){stRun++;stBusy=false;$('starterModal').classList.remove(
 /* ================= TEAM ROCKET PECH-RAD (nach Runde 35) ================= */
 const ROCKET_ROUND=35,RK_GOLD=20,RK_REROLLS=3,RK_FULL=5000,RK_SLOW=3000,RK_SPEED=.72 /* Grad pro ms */;
 const RK_FIELDS=[
- {ic:spIc(MB_IMG,36,'😮‍💨','image-rendering:pixelated'),col:'#3d3a42',t:'Du entkommst!'},
- {ic:spIc(JJ_IMG,44,'🎒'),col:'#b3122a',t:'Zwei zufällige Pokémon von deiner Bank werden geklaut.'},
- {ic:'💔',col:'#17141a',t:'Bei der nächsten Niederlage verlierst du 2 Leben.'},
- {ic:'💰',col:'#e3182d',t:`${RK_GOLD} Gold und ${RK_REROLLS} Rerolls werden geklaut.`},
- {ic:spIc(url(52,false),40,'😼'),col:'#6d0f1d',t:'Gigadynamax-Mauzi schließt sich den Gegner an.'}
+ {n:'Freiheit',ic:spIc(MB_IMG,36,'😮‍💨','image-rendering:pixelated'),col:'#3d3a42',t:'Du entkommst!'},
+ {n:'Entführung',ic:spIc(JJ_IMG,44,'🎒','image-rendering:pixelated'),col:'#b3122a',t:'Zwei zufällige Pokémon von deiner Bank werden geklaut.'},
+ {n:'Körperverletzung',ic:'💔',col:'#17141a',t:'Bei der nächsten Niederlage verlierst du 2 Leben.'},
+ {n:'Diebstahl',ic:'💰',col:'#e3182d',t:`${RK_GOLD} Gold und ${RK_REROLLS} Rerolls werden geklaut.`},
+ {n:'Miauzbrauch',ic:spIc(url(52,false),40,'😼'),col:'#6d0f1d',t:'Gigadynamax-Mauzi schließt sich den Gegner an.'}
 ];
 let rk={run:false,done:false,raf:0};
 function rkSetAngle(a){$('rkWheel').style.transform=`rotate(${a}deg)`}
@@ -2654,7 +2654,7 @@ function rkBuild(){
  const n=RK_FIELDS.length,w=360/n,wh=$('rkWheel');
  wh.style.background=`conic-gradient(${RK_FIELDS.map((f,i)=>`#fff ${i*w}deg ${i*w+1.2}deg,${f.col} ${i*w+1.2}deg ${(i+1)*w}deg`).join(',')})`;
  wh.innerHTML=RK_FIELDS.map((f,i)=>`<div class="rk-lbl" style="transform:rotate(${i*w+w/2}deg) translateY(calc(min(270px,70vw,36vh) * -.31))">${f.ic}<span>${i+1}</span></div>`).join('');
- $('rkList').innerHTML=RK_FIELDS.map((f,i)=>`<li id="rkLi${i}"><b style="background:${f.col}">${i+1}</b><span>${f.t}</span></li>`).join('');
+ $('rkList').innerHTML=RK_FIELDS.map((f,i)=>`<li id="rkLi${i}"><b style="background:${f.col}">${i+1}</b><span><strong style="color:#fff">${f.n}:</strong> ${f.t}</span></li>`).join('');
 }
 function showRocketOffer(){
  if($('rocketModal').classList.contains('open'))return;
@@ -2684,7 +2684,7 @@ function rocketBtn(){
 function rocketResolve(){
  if(!S||!S.rocketOffer)return;
  const res=S.rocketRes,msg=rocketApply(res);
- S.rocketOffer=false;S.rocketDone=true;S.rocketRes=null;save();
+ S.rocketOffer=false;S.rocketDone=true;S.rocketPick=res;S.rocketRes=null;save();
  rk.run=false;rk.done=true;
  $('rkInfo').innerHTML=msg;$('rkLi'+res).classList.add('hit');
  $('rkBtn').textContent='Weiter ▶';$('rkBtn').disabled=false;
@@ -2695,11 +2695,11 @@ function rocketApply(res){
  if(res===1){
   const bench=S.units.filter(u=>!u.pos),taken=[];
   while(taken.length<2&&bench.length)taken.push(bench.splice(Math.floor(Math.random()*bench.length),1)[0]);
-  if(!taken.length)return spIc(JJ_IMG,30,'🎒')+' Deine Bank ist leer – Team Rocket geht leer aus!';
+  if(!taken.length)return spIc(JJ_IMG,30,'🎒','image-rendering:pixelated')+' Deine Bank ist leer – Team Rocket geht leer aus!';
   const names=taken.map(u=>formOf(u).name+(u.item?` (mit ${ITEMS[u.item].name})`:''));
   for(const u of taken){dropCrown(u.id);S.pool[u.sp]+=cardsEq(u);if(S.stats)delete S.stats[u.id]}
   S.units=S.units.filter(u=>!taken.includes(u));S.sel=null;enforceLimit();
-  return`${spIc(JJ_IMG,30,'🎒')} <b>Geklaut:</b> ${names.join(' und ')}`;
+  return`${spIc(JJ_IMG,30,'🎒','image-rendering:pixelated')} <b>Geklaut:</b> ${names.join(' und ')}`;
  }
  if(res===2){S.rocketDouble=true;return'💔 <b>Die nächste Niederlage kostet 2 Leben.</b>'}
  if(res===3){

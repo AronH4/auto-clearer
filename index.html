@@ -248,6 +248,12 @@ h4{margin:8px 0 2px;color:#9ab}
 .pl-it img{width:48px;height:48px;object-fit:contain;image-rendering:pixelated;display:block;margin:0 auto;pointer-events:none}
 .pl-it b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pl-it.sel{outline:3px solid #ff0}
+.pl-fix{display:inline-flex;align-items:center;gap:5px;margin:2px 6px;padding:3px 10px;border-radius:16px;background:#1e2436;border:1px solid #2f3959;color:#aab;font-size:13px;cursor:pointer;user-select:none}
+.pl-fix:has(input:checked){background:#3b4a8a;border-color:#9bb0ff;color:#fff;font-weight:bold}
+.pl-fix input{margin:0;cursor:pointer}
+.card.plan{animation:plPulse 1.8s ease-in-out infinite}
+@keyframes plPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,213,107,0);transform:scale(1)}50%{box-shadow:0 0 10px 2px rgba(255,213,107,.6);transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.card.plan{animation:none;box-shadow:0 0 8px 2px rgba(255,213,107,.6)}}
 #plGhost{position:fixed;width:64px;height:64px;pointer-events:none;z-index:200;image-rendering:pixelated;opacity:.85;object-fit:contain;transform:translate(-50%,-50%)}
 
 /* ================= TUTORIAL MODAL ================= */
@@ -600,7 +606,7 @@ h4{margin:8px 0 2px;color:#9ab}
  <div class="tut-box">
   <div class="tut-head">
    <h3>🧩 Team-Planer</h3>
-   <div><button class="red" onclick="plClear()" title="Alle 8 Plätze leeren">Leeren</button><button class="tut-close" onclick="closePlanner()">✕</button></div>
+   <div><label class="pl-fix" title="Geplante Einheiten im Shop pulsieren lassen"><input type="checkbox" id="plFix" onchange="plSetFix(this.checked)"> 📌 Fixieren</label><button class="red" onclick="plClear()" title="Alle 8 Plätze leeren">Leeren</button><button class="tut-close" onclick="closePlanner()">✕</button></div>
   </div>
   <div class="tut-body">
    <div class="pl-wrap">
@@ -1127,7 +1133,9 @@ function openGlossary(){renderGlossary();$('gloModal').classList.add('open')}
 function closeGlossary(){$('gloModal').classList.remove('open')}
 
 /* ================= TEAM-PLANER ================= */
-const PL={slots:Array(8).fill(null),sel:null,q:'',cost:[],drag:null};
+const PL={slots:Array(8).fill(null),sel:null,q:'',cost:[],drag:null,fix:false};
+function plMarked(i){try{return PL.fix&&PL.slots.includes(i)}catch(e){return false}}
+function plSetFix(v){PL.fix=!!v;if(S)render()}
 const plSprite=s=>`<img class="sp" src="${url(s.id[2],s.sh)}" alt="" draggable="false" onerror="this.style.opacity=.2">`;
 function plCounts(){const c={},seen=new Set();
  PL.slots.forEach(i=>{if(i==null||seen.has(i))return;seen.add(i);SP[i].t.forEach(t=>c[t]=(c[t]||0)+1)});return c}
@@ -1152,7 +1160,7 @@ function plRenderFilter(){
  $('plFilter').innerHTML=`<input id="plQ" type="search" placeholder="Suchen…" value="${PL.q.replace(/"/g,'&quot;')}" oninput="PL.q=this.value;plRenderList()">`+
   [1,2,3,4,5].map(c=>`<button class="${PL.cost.includes(c)?'active':''}" onclick="plCost(${c})">${c}</button>`).join('')}
 function plCost(c){const a=PL.cost,i=a.indexOf(c);if(i<0)a.push(c);else a.splice(i,1);plRenderFilter();plRenderList()}
-function plRefresh(){plRenderGrid();plRenderBuffs();plRenderList()}
+function plRefresh(){plRenderGrid();plRenderBuffs();plRenderList();if(PL.fix&&S)render()}
 function plRemove(k){PL.slots[k]=null;plRefresh()}
 function plClear(){PL.slots.fill(null);PL.sel=null;plRefresh()}
 
@@ -1192,7 +1200,7 @@ function plUp(e){
  }
  plEnd();plRefresh()}
 
-function openPlanner(){plRenderFilter();plRefresh();$('planModal').classList.add('open')}
+function openPlanner(){$('plFix').checked=PL.fix;plRenderFilter();plRefresh();$('planModal').classList.add('open')}
 function closePlanner(){plEnd();$('planModal').classList.remove('open')}
 
 let tutIdx=0;
@@ -3406,7 +3414,7 @@ function render(){if(!S)return;tipHide();ensureSpecials();const pl=placed().leng
  {const pb=$('pinBox'),show=!!(S.pinOwned&&!S.pinDone&&S.phase=='prep');if(show&&!pb.firstChild)pb.innerHTML=pinImg();pb.classList.toggle('hidden',!show)}
 
  $('shop').innerHTML=S.shop.map((i,k)=>{if(i==null)return`<div class="card sold">–</div>`;const s=SP[i],cl=CLASSES[s.cls];
-  return`<div class="card c${s.c}${freeLeft()?' free':''}" onclick="buy(${k})" onmouseenter="tipPoke(${i},1,event)" onmousemove="tipMove(event)" onmouseleave="tipHide()">
+  return`<div class="card c${s.c}${freeLeft()?' free':''}${plMarked(i)?' plan':''}" onclick="buy(${k})" onmouseenter="tipPoke(${i},1,event)" onmousemove="tipMove(event)" onmouseleave="tipHide()">
    <img class="sp" src="${url(s.id[0],s.sh)}" onerror="this.style.opacity=.2">
    <b>${s.n[0]}</b>
    <span class="cl">${cl.icon} ${s.cls}</span>

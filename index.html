@@ -133,6 +133,7 @@ h4{margin:8px 0 2px;color:#9ab}
 #pinBox img{width:21px;height:21px;object-fit:contain;image-rendering:pixelated}
 #pinBox.hidden{display:none}
 #pinModal .pin-big{display:block;margin:4px auto 10px;width:64px;height:64px;image-rendering:pixelated;filter:drop-shadow(0 0 10px #ffd84a);font-size:52px;text-align:center}
+#teraModal .pin-big{display:block;margin:4px auto 10px;width:64px;height:64px;filter:drop-shadow(0 0 10px #c79bff);font-size:52px;text-align:center}#teraModal .pin-big .teraI{width:64px;height:64px}
 #turboModal .tr-box,#pinModal .tr-box{border-color:#ffd84a;box-shadow:0 0 40px rgba(255,216,74,.25),0 16px 48px rgba(0,0,0,.7)}
 #turboModal .tr-head,#pinModal .tr-head{background:linear-gradient(180deg,#3a2f14,#151924);border-bottom-color:#7a6226}
 #turboModal .tr-head h2,#pinModal .tr-head h2{color:#ffe28a}
@@ -386,6 +387,9 @@ h4{margin:8px 0 2px;color:#9ab}
 @keyframes fxFog{0%{transform:translateX(-14%);opacity:.35}50%{opacity:.9}100%{transform:translateX(14%);opacity:.5}}
 .fxl.myst{background:radial-gradient(ellipse at 50% 0,rgba(176,124,255,.14),transparent 60%),radial-gradient(ellipse at 50% 100%,rgba(92,214,160,.10),transparent 60%);animation:fxPulse 5s ease-in-out infinite}
 .fxl.myst i{width:var(--s);height:var(--s);left:var(--x);bottom:-10px;border-radius:50%;background:radial-gradient(circle,#fff 0 20%,var(--c) 50%,transparent 72%);box-shadow:0 0 10px var(--c);opacity:0;animation:fxRise var(--t) ease-in var(--d) infinite}
+.fxl.goldrain i{width:var(--s);height:var(--s);left:var(--x);top:-8%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c4 0 18%,#ffd84a 45%,#c9961a 80%);box-shadow:0 0 6px rgba(255,216,74,.7);opacity:0;animation:fxGold var(--t) linear var(--d) infinite,fxCoin .8s ease-in-out var(--d) infinite alternate}
+@keyframes fxGold{0%{top:-8%;opacity:0}10%{opacity:.85}88%{opacity:.85}100%{top:104%;opacity:0}}
+@keyframes fxCoin{0%{transform:scaleX(1)}100%{transform:scaleX(.25)}}
 @keyframes fxRise{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:.85}100%{opacity:0;transform:translate(var(--dx),-520px) scale(1.1)}}
 @keyframes fxPulse{0%,100%{opacity:.7}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.fxl,.fxl *{animation:none!important}}
@@ -447,6 +451,7 @@ h4{margin:8px 0 2px;color:#9ab}
  <div class="tr-box">
   <div class="tr-head"><h2>Terakristall freigeschaltet!</h2></div>
   <div class="tr-body">
+   <div class="pin-big" id="teraBig"></div>
    <p>Du hast <b>Runde 20</b> gemeistert und einen <b>Terakristall</b> erhalten!</p>
    <div class="tut-grid" style="grid-template-columns:1fr">
     <div class="tut-card"><b class="t-ttl">Anwendung</b>Ziehe den <b>Terakristall</b> in der Vorbereitungsphase per Drag &amp; Drop auf ein Pokémon, das <b>genau 1 Typ</b> besitzt, und wähle im Kreis-Menü dauerhaft einen zweiten <b>Tera-Typ</b>.</div>
@@ -498,7 +503,7 @@ h4{margin:8px 0 2px;color:#9ab}
     <div id="slotRes"></div>
    </div>
   </div>
-  <div class="it-foot" id="itemFoot" style="display:none"><button id="itemConfirm" onclick="confirmPrio()">🎰 Priorisierung bestätigen &amp; Slot-Maschine starten▶</button><button id="itemTake" onclick="closeItemOffer()" style="display:none">Vielen Dank!▶</button></div>
+  <div class="it-foot" id="itemFoot" style="display:none"><button id="itemConfirm" onclick="confirmPrio()">Priorisierung bestätigen &amp; Slot-Maschine starten ▶</button><button id="itemTake" onclick="closeItemOffer()" style="display:none">Vielen Dank! ▶</button></div>
  </div>
 </div>
 <!-- PROFESSOR MODAL (Runde 10) -->
@@ -673,7 +678,7 @@ const TB={
  Steel:   {th:[2,3,5],v:[.20,.35,.50],d:v=>`Alle Stahl-Pokémon starten mit einem Schild von ${p(v)} der maximalen HP`},
  Psychic: {th:[1],    v:[1.5],        d:v=>`Alle Psycho-Pokémon stunnen beim Casten ihrer Ability automatisch das nächstgelegene Ziel für ${String(v).replace('.',',')} Sekunden`},
  Ghost:   {th:[2,3,5],v:DECOY_HITS,   d:(v,k)=>`1 frei platzierbarer Delegator erscheint vor Rundenstart, blockt ${v} ATKs und verursacht dann dem Killer Schaden in Höhe von ${p(DECOY_PCT[k])} seiner max. HP`},
- Poison:  {th:[2],    v:[.20],        d:v=>`Alle Gift-Pokémon vergiften nach jedem Cast ihrer Ability die 2 Gegner mit den meisten HP für 4 Sekunden und verursachen insgesamt ${p(v)} ihrer max. HP als Schaden.`},
+ Poison:  {th:[1],    v:[.20],        d:v=>`Alle Gift-Pokémon vergiften nach jedem Cast ihrer Ability die 2 Gegner mit den meisten HP für 4 Sekunden und verursachen insgesamt ${p(v)} ihrer max. HP als Schaden.`},
  Dark:    {th:[2,4],  v:[.40,.60],    d:(v,k)=>k===1?`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +75 % verstärkten Crit-Schaden`:`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +50 % verstärkten Crit-Schaden`},
  Ice:     {th:[2,3],  v:[.20,.35],    d:v=>`Alle Eis-Pokémon verringern mit ihren Angriffen den Attack Speed des Ziels um ${p(v)}`},
  Dragon:  {th:[1],    v:[1.00],       d:v=>`Alle Drachen-Pokémon werden nach ihrem ersten Tod mit ${p(v)} HP wiederbelebt und sind anschließend für 2 Sekunden unverwundbar`},
@@ -786,7 +791,7 @@ function supHud(){const d=supDef();return d?` <span title="Supporter: ${d.name} 
 const TR='https://play.pokemonshowdown.com/sprites/trainers/';
 const PROFS=[
  {k:'eich',name:'Prof. Eich',gen:1,img:TR+'oak.png',em:'🧪',mons:['Pichu','Nebulak','Fukano','Mampfaxo']},
- {k:'lind',name:'Prof. Lind',gen:2,img:TR+'elm.png',em:'🔬',mons:['Karnimani','Evoli','Zubat']},
+ {k:'lind',name:'Prof. Lind',gen:2,img:TR+'elm.png',em:'🔬',mons:['Karnimani','Evoli']},
  {k:'birk',name:'Prof. Birk',gen:3,img:TR+'birch.png',em:'🌿',mons:['Samurzel','Stollunior','Wingull']},
  {k:'eibe',name:'Prof. Eibe',gen:4,img:TR+'rowan.png',em:'📚',mons:['Panflam','Rotom','Shnebedeck','Arceus']},
  {k:'esche',name:'Prof. Esche',gen:5,img:TR+'juniper.png',em:'🧬',mons:['Ganovil','Monozyto','Fermicula']},
@@ -1103,7 +1108,6 @@ const RAW=[
 [2,'Gramokles,Duokles,Durengard','679,680,681','Steel,Ghost','Tank','Reflect'],
 [2,'Porenta,Porenta,Lauchzelot','10166,10166,865','Fighting','Fighter','Bulldoze'],
 [2,'Bähmon,Pelzebub,Olangaar','859,860,861','Dark,Fairy','Fighter','Reflect'],
-[2,'Zubat,Golbat,Iksbat','41,42,169','Poison,Flying','Sniper','Close Combat'],
 [3,'Panflam,Panpyro,Panferno','390,391,392','Fire,Fighting','Fighter','Close Combat'],
 [3,'Karnimani,Tyracroc,Impi','158,159,160','Water','Fighter','Weather Ball'],
 [3,'Evoli,Evoli,Nachtara','133,133,197','Dark','Caster','Reflect'],
@@ -1114,7 +1118,7 @@ const RAW=[
 [4,'Fermicula,Fermicula,Fermicula','632,632,632','Bug,Steel','Fighter','Close Combat'],
 [4,'Curelei,Curelei,Curelei','764,764,764','Fairy','Caster','Weather Ball'],
 [4,'Grolldra,Phandra,Katapuldra','885,886,887','Dragon,Ghost','Sniper','Snipe Shot'],
-[5,'Arceus,Arceus,Arceus','493,493,493','Normal,Stellar','Caster','Bulldoze'],
+[5,'Arceus,Arceus,Arceus','493,493,493','Normal,Flying','Caster','Bulldoze'],
 [5,'Eisenbündel,Eisenbündel,Eisenbündel','991,991,991','Ice,Water','Caster','Snipe Shot']
 ];
 
@@ -2330,7 +2334,7 @@ function showVictory(win=true){
   const o=unitById(e.uid),tot=(S.stats&&S.stats[e.uid])||{dmg:e.dmg,heal:e.heal,blk:e.blk,casts:e.casts};
   return{...e,dmg:tot.dmg,heal:tot.heal,blk:tot.blk,casts:tot.casts,name:u?u.name:e.name,spriteId:u?u.id:e.spriteId,fb:u?u.fb:null,sh:u?u.sh:e.sh,star:u?u.star:e.star,bt:o?SP[o.sp].t:(e.t||[]),xt:o?o.xt:null}});
  const pr=S.gen?profOf(S.gen):null,sd=S.supporter?SUPPORTERS[S.supporter]:null,fk=S.fieldType||(S.field&&S.field.type)||null;
- VIC={rows,round:S.round,lives:S.lives,win,gen:pr?`Gen ${pr.gen} (${pr.name})`:null,sup:sd?`${sd.name} (${sd.topic})`:null,field:fk&&FIELD_TYPES[fk]?fk:null};
+ VIC={rows,round:S.round,lives:S.lives,win,gen:pr?pr.gen:null,sup:sd?sd.name:null,field:fk&&FIELD_TYPES[fk]?fk:null};
  renderVictory();$('vicModal').classList.add('open');
 }
 function renderVictory(){
@@ -2343,7 +2347,7 @@ function renderVictory(){
  $('vicNew').textContent=W?'🔄 Neues Spiel':'Neues Spiel';
  $('vicSub').textContent=W?`Alle ${VIC.round} Runden geschafft · ❤️ ${VIC.lives} Leben übrig`:`Dein Team ist in Runde ${VIC.round} von ${EN.length} gescheitert. Keine Leben mehr übrig.`;
  const fl=VIC.field?FIELD_TYPES[VIC.field]:null;
- $('vicNote').innerHTML=`Generation: <b>${VIC.gen||'keine'}</b> · Helfer: <b>${VIC.sup||'keiner'}</b> · Feldbeschichtung: <b>${fl?fieldIc(fl,14)+' '+fl.name:'keine'}</b>`;
+ $('vicNote').innerHTML=`Generation: <b>${VIC.gen||'keine'}</b> - Feld: <b>${fl?fl.name.replace(/-Feld$/,''):'keins'}</b> - Helfer: <b>${VIC.sup||'keiner'}</b> - Pech-Rad: <b>[1]</b> Frei/<b>[2]</b> Entführung/<b>[3]</b> Verletzung/<b>[4]</b> Diebstahl/<b>[5]</b> Mauzi`;
  $('vicGrid').innerHTML=rows.map(e=>{
   const fb=e.fb!=null?url(e.fb,e.sh):'';
   return`<div class="vic-card">
@@ -2756,7 +2760,7 @@ function usePin(o){
  o.shiny=true;S.pinOwned=false;S.pinDone=true;save();render();
  toast('✨ '+nm+' erstrahlt jetzt in Shiny-Form und startet jede Runde mit 100 Mana!');
 }
-function showTeraInfo(){$('teraModal').classList.add('open')}
+function showTeraInfo(){$('teraBig').innerHTML=teraImg('teraI');$('teraModal').classList.add('open')}
 function closeTeraInfo(){
  if(S){S.teraInfoOffer=false;S.teraInfoDone=true;save()}
  $('teraModal').classList.remove('open');
@@ -4074,7 +4078,7 @@ function draw(t){ctx.clearRect(0,0,720,514);
   ctx.fillStyle=u.sup==='tenacity'?'#7fd4ff':u.team=='p'?'#4d4':'#d44';ctx.fillRect(u.x-bw/2,by,bw*((u.sup==='utility'||u.sup==='tenacity')?Math.max(0,u.lifeFrac??1):Math.max(0,u.hp/u.max)),6);
   if(u.shield>0){ctx.fillStyle='#9df';ctx.fillRect(u.x-bw/2,by-3,bw*Math.min(1,u.shield/u.max),3)}
   if(!u.decoy&&!u.sup){ctx.fillStyle='#38f';ctx.fillRect(u.x-bw/2,by+7,bw*Math.min(1,u.mana/u.mmax),3)}
-  if(u.cls&&CLASSES[u.cls]){
+  if(u.cls&&CLASSES[u.cls]&&!u.sup){
    ctx.save();
    ctx.fillStyle='rgba(14,16,22,0.85)';
    ctx.beginPath();ctx.arc(u.x-bw/2-9,by+5,7,0,Math.PI*2);ctx.fill();
@@ -4168,6 +4172,7 @@ requestAnimationFrame(frame);
   const sp=cols=>k=>`--x:${R(4,94).toFixed(1)}%;--y:${R(3,92).toFixed(1)}%;--s:${R(10,20).toFixed(0)}px;--d:${R(0,2.6).toFixed(2)}s;--c:${cols[k%cols.length]}`;
   fx('pinModal','.tr-box','shiny',14,sp(gold));
   fx('teraModal','.tr-box','shiny',14,sp(tera));
+  fx('turboModal','.tr-box','goldrain',16,k=>`--x:${R(3,95).toFixed(1)}%;--s:${R(7,12).toFixed(0)}px;--t:${R(3.5,6).toFixed(1)}s;--d:-${R(0,6).toFixed(1)}s`);
   fx('fieldModal','.rs-box','fog',7,k=>`--x:${R(-10,70).toFixed(0)}%;--y:${(10+k*13).toFixed(0)}%;--s:${R(200,320).toFixed(0)}px;--t:${R(6,11).toFixed(1)}s;--d:-${R(0,6).toFixed(1)}s`);
   fx('supModal','.pf-box','myst',16,k=>`--x:${R(2,96).toFixed(0)}%;--s:${R(5,10).toFixed(0)}px;--dx:${R(-40,40).toFixed(0)}px;--t:${R(5,9).toFixed(1)}s;--d:-${R(0,8).toFixed(1)}s;--c:${['#b07cff','#7ef0b8','#d9b8ff'][k%3]}`);
  }

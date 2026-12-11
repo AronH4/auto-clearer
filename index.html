@@ -14,7 +14,7 @@ button:disabled{opacity:.4}button.red{background:#a33}
 #bRestart{font-size:11px;padding:1px 6px;margin:0;line-height:1.4}
 #bTut{font-size:12px;padding:3px 9px;margin:0;background:#2f5d50;border:1px solid #4e9a85}
 #bTut:hover{background:#3b7565}
-#bGlo{font-size:12px;padding:3px 9px;margin:0}
+#bGlo,#bPlan{font-size:12px;padding:3px 9px;margin:0}
 #bToggle{font-size:12px;padding:3px 10px;margin:0 0 0 auto}
 #main.noside{grid-template-columns:1fr}
 #main.noside #left,#main.noside #right{display:none}
@@ -214,6 +214,36 @@ h4{margin:8px 0 2px;color:#9ab}
 .glo-tbl td,.glo-tbl th{border:1px solid #2e3856;padding:3px 9px;text-align:center}
 .glo-tbl th{background:#1e2436;color:#8bb4ff}
 
+/* ================= TEAM-PLANER ================= */
+#planModal{position:fixed;inset:0;z-index:100;background:rgba(6,8,14,.82);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:12px}
+#planModal.open{display:flex}
+#planModal .tut-box{max-width:1000px}
+.pl-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media(max-width:760px){.pl-wrap{grid-template-columns:1fr}}
+.pl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pl-slot{aspect-ratio:1/1.08;min-width:0;box-sizing:border-box;border:2px dashed #3a4258;border-radius:8px;background:#11141e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;text-align:center;font-size:11px;line-height:1.15;touch-action:none;user-select:none;color:#667}
+.pl-slot.full{border-style:solid;border-color:var(--c,#888);background:#222736;color:#dce2f2;cursor:grab}
+.pl-slot.over{outline:3px solid #ff0}
+.pl-slot img.sp{width:54px;height:54px;object-fit:contain;image-rendering:pixelated;pointer-events:none}
+.pl-slot .tys{pointer-events:none}
+.pl-slot b{font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
+.pl-x{position:absolute;top:1px;right:1px;margin:0;padding:0 5px;font-size:11px;line-height:16px;background:#2a3147;color:#ccc;border-radius:50%}
+.pl-x:hover{background:#a33;color:#fff}
+.pl-h{margin:12px 0 6px;font-size:14px;color:#ffd56b}
+.pl-note{font-size:11px;color:#889;margin-top:6px}
+.pl-buffs .bf{opacity:.45}.pl-buffs .bf.on{opacity:1}
+.pl-right{display:flex;flex-direction:column;gap:6px;min-width:0}
+.pl-filter{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.pl-filter input{flex:1;min-width:110px;background:#0e1119;border:1px solid #2f3959;border-radius:6px;color:#eee;padding:5px 8px;font-size:13px}
+.pl-filter button{margin:0;padding:2px 9px;font-size:12px;border-radius:16px;background:#1e2436;border:1px solid #2f3959;color:#aab}
+.pl-filter button.active{background:#3b4a8a;color:#fff;border-color:#9bb0ff;font-weight:bold}
+.pl-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:5px;max-height:56vh;overflow:auto;padding:2px}
+.pl-it{box-sizing:border-box;border:2px solid var(--c,#888);border-radius:8px;background:#222736;padding:3px 2px;text-align:center;font-size:10px;line-height:1.1;cursor:grab;user-select:none;touch-action:pan-y;min-width:0}
+.pl-it img{width:48px;height:48px;object-fit:contain;image-rendering:pixelated;display:block;margin:0 auto;pointer-events:none}
+.pl-it b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl-it.sel{outline:3px solid #ff0}
+#plGhost{position:fixed;width:64px;height:64px;pointer-events:none;z-index:200;image-rendering:pixelated;opacity:.85;object-fit:contain;transform:translate(-50%,-50%)}
+
 /* ================= TUTORIAL MODAL ================= */
 #tutModal{position:fixed;inset:0;z-index:100;background:rgba(6,8,14,.82);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:12px}
 #tutModal.open{display:flex}
@@ -398,6 +428,7 @@ h4{margin:8px 0 2px;color:#9ab}
  <b class="ttl">Auto-Clearer</b>
  <button id="bTut" onclick="openTutorial(0)" title="Spielanleitung öffnen">📖 Tutorial</button>
  <button id="bGlo" onclick="openGlossary()" title="Glossar">📚</button>
+ <button id="bPlan" onclick="openPlanner()" title="Team-Planer">🧩</button>
  <button class="red" id="bRestart" onclick="restart()" title="Match neu starten">🔄</button>
  <span id="tr"></span>
  <span id="tl"></span>
@@ -557,6 +588,28 @@ h4{margin:8px 0 2px;color:#9ab}
    <button class="tut-close" onclick="closeGlossary()">✕</button>
   </div>
   <div class="tut-body" id="gloBody"></div>
+ </div>
+</div>
+<div id="planModal" onclick="if(event.target===this)closePlanner()">
+ <div class="tut-box">
+  <div class="tut-head">
+   <h3>🧩 Team-Planer</h3>
+   <div><button class="red" onclick="plClear()" title="Alle 8 Plätze leeren">Leeren</button><button class="tut-close" onclick="closePlanner()">✕</button></div>
+  </div>
+  <div class="tut-body">
+   <div class="pl-wrap">
+    <div>
+     <div class="pl-grid" id="plGrid"></div>
+     <div class="pl-note">Ziehe Pokémon aus der Liste auf einen Platz (oder antippen &amp; Platz antippen). Plätze untereinander tauschen per Ziehen. Gleiche Pokémon zählen für Boni nur einmal.</div>
+     <h4 class="pl-h">Typ-Boni</h4>
+     <div class="pl-buffs" id="plBuffs"></div>
+    </div>
+    <div class="pl-right">
+     <div class="pl-filter" id="plFilter"></div>
+     <div class="pl-list" id="plList"></div>
+    </div>
+   </div>
+  </div>
  </div>
 </div>
 <div id="tutModal" onclick="if(event.target===this)closeTutorial()">
@@ -1066,6 +1119,75 @@ function renderGlossary(){
  <div class="glo-grid">${list.length?list.map(o=>gloMon(o.x,o.i)).join(''):'<p style="grid-column:1/-1;text-align:center;color:#889">Kein Pokémon passt zu dieser Filter-Kombination.</p>'}</div>`}
 function openGlossary(){renderGlossary();$('gloModal').classList.add('open')}
 function closeGlossary(){$('gloModal').classList.remove('open')}
+
+/* ================= TEAM-PLANER ================= */
+const PL={slots:Array(8).fill(null),sel:null,q:'',cost:[],drag:null};
+const plSprite=s=>`<img class="sp" src="${url(s.id[2],s.sh)}" alt="" draggable="false" onerror="this.style.opacity=.2">`;
+function plCounts(){const c={},seen=new Set();
+ PL.slots.forEach(i=>{if(i==null||seen.has(i))return;seen.add(i);SP[i].t.forEach(t=>c[t]=(c[t]||0)+1)});return c}
+function plRenderGrid(){
+ $('plGrid').innerHTML=PL.slots.map((i,k)=>{
+  if(i==null)return`<div class="pl-slot" data-slot="${k}" onpointerdown="plDown(event,'slot',${k})">${k+1}</div>`;
+  const s=SP[i];
+  return`<div class="pl-slot full" data-slot="${k}" style="--c:${COST_COL[s.c]}" onpointerdown="plDown(event,'slot',${k})" title="${s.n[2]}">
+   <button class="pl-x" onpointerdown="event.stopPropagation()" onclick="plRemove(${k})" title="Entfernen">✕</button>
+   ${plSprite(s)}<b>${s.n[2]}</b><div class="tys">${s.t.map(typeIcon).join('')}</div></div>`}).join('')}
+function plRenderBuffs(){
+ const cnt=plCounts(),keys=Object.keys(cnt).sort((a,b)=>(tierIdx(b,cnt[b])>=0)-(tierIdx(a,cnt[a])>=0)||cnt[b]-cnt[a]);
+ $('plBuffs').innerHTML=keys.map(t=>{const tb=TB[t],c=cnt[t],k=tierIdx(t,c);
+  return`<div class="bf ${k>=0?'on':''}">${typeBadge(t)} <b>${c}</b><span class="th" style="float:right">${tb.th.map((x,j)=>`<i class="${c>=x?'r':''} ${j==k?'a':''}">${x}</i>`).join('')}</span><div class="bd">${k>=0?tb.d(tb.v[k],k):'Noch nicht aktiv'}</div></div>`}).join('')
+  ||'<small style="color:#889">Platziere Pokémon, um Boni zu sehen.</small>'}
+function plRenderList(){
+ const q=PL.q.trim().toLowerCase();
+ const list=SP.map((s,i)=>({s,i})).filter(o=>(!PL.cost.length||PL.cost.includes(o.s.c))&&(!q||o.s.n.some(n=>n.toLowerCase().includes(q))));
+ $('plList').innerHTML=list.map(o=>`<div class="pl-it ${PL.sel===o.i?'sel':''}" style="--c:${COST_COL[o.s.c]}" onpointerdown="plDown(event,'list',${o.i})" title="${o.s.n[2]}">${plSprite(o.s)}<b>${o.s.n[2]}</b></div>`).join('')
+  ||'<small style="grid-column:1/-1;color:#889;text-align:center">Nichts gefunden.</small>'}
+function plRenderFilter(){
+ $('plFilter').innerHTML=`<input id="plQ" type="search" placeholder="Suchen…" value="${PL.q.replace(/"/g,'&quot;')}" oninput="PL.q=this.value;plRenderList()">`+
+  [1,2,3,4,5].map(c=>`<button class="${PL.cost.includes(c)?'active':''}" onclick="plCost(${c})">${c}</button>`).join('')}
+function plCost(c){const a=PL.cost,i=a.indexOf(c);if(i<0)a.push(c);else a.splice(i,1);plRenderFilter();plRenderList()}
+function plRefresh(){plRenderGrid();plRenderBuffs();plRenderList()}
+function plRemove(k){PL.slots[k]=null;plRefresh()}
+function plClear(){PL.slots.fill(null);PL.sel=null;plRefresh()}
+
+/* Ziehen (Maus & Touch) + Antippen */
+function plDown(e,kind,v){
+ if(e.button>0)return;
+ if(kind==='slot'&&PL.slots[v]==null&&PL.sel==null)return;
+ PL.drag={kind,v,x:e.clientX,y:e.clientY,moved:false,g:null};
+ window.addEventListener('pointermove',plMove);window.addEventListener('pointerup',plUp);window.addEventListener('pointercancel',plCancel)}
+function plMove(e){
+ const d=PL.drag;if(!d)return;
+ if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<6)return;
+ const idx=d.kind==='list'?d.v:PL.slots[d.v];
+ if(idx==null){return}
+ if(!d.moved){d.moved=true;const g=document.createElement('img');g.id='plGhost';g.src=url(SP[idx].id[2],SP[idx].sh);document.body.appendChild(g);d.g=g}
+ d.g.style.left=e.clientX+'px';d.g.style.top=e.clientY+'px';
+ const el=document.elementFromPoint(e.clientX,e.clientY),sl=el&&el.closest('.pl-slot');
+ document.querySelectorAll('.pl-slot.over').forEach(x=>x.classList.remove('over'));
+ if(sl)sl.classList.add('over');
+ e.preventDefault()}
+function plEnd(){
+ const d=PL.drag;if(d&&d.g)d.g.remove();PL.drag=null;
+ document.querySelectorAll('.pl-slot.over').forEach(x=>x.classList.remove('over'));
+ window.removeEventListener('pointermove',plMove);window.removeEventListener('pointerup',plUp);window.removeEventListener('pointercancel',plCancel)}
+function plCancel(){plEnd()}
+function plUp(e){
+ const d=PL.drag;if(!d){plEnd();return}
+ if(d.moved){
+  const el=document.elementFromPoint(e.clientX,e.clientY),sl=el&&el.closest('.pl-slot');
+  if(sl){const k=+sl.dataset.slot;
+   if(d.kind==='list')PL.slots[k]=d.v;
+   else if(k!==d.v){const t=PL.slots[k];PL.slots[k]=PL.slots[d.v];PL.slots[d.v]=t}}
+  else if(d.kind==='slot'&&el&&el.closest('.pl-right'))PL.slots[d.v]=null;
+ }else{
+  if(d.kind==='list')PL.sel=PL.sel===d.v?null:d.v;
+  else if(PL.sel!=null){PL.slots[d.v]=PL.sel;PL.sel=null}
+ }
+ plEnd();plRefresh()}
+
+function openPlanner(){plRenderFilter();plRefresh();$('planModal').classList.add('open')}
+function closePlanner(){plEnd();$('planModal').classList.remove('open')}
 
 let tutIdx=0;
 function renderTutorial(){
@@ -3065,7 +3187,7 @@ function useToken(o,x,y){
  document.body.appendChild(m);
 }
 window.addEventListener('keydown',e=>{
- if(e.key==='Escape'){closeTypeMenu();closeTutorial();closeVictory();}
+ if(e.key==='Escape'){closeTypeMenu();closeTutorial();closeVictory();closePlanner();}
 });
 
 $('cv').addEventListener('pointerdown',e=>{

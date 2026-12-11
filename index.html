@@ -707,9 +707,7 @@ const SKILLS={
  'Snipe Shot':  {col:'#ffe63b',desc:'Gelber Laserstrahl: Trifft den Gegner mit den wenigsten HP für 2,5x Ability DMG.'},
  'Reflect':     {col:'#ff66cc',desc:'Pinke Barriere: Baut links, mittig und rechts für 2s eine Barriere auf (-50% eingehender Schaden & +50% Attack Speed für Verbündete auf diesen Feldern).'},
  'Bulldoze':    {col:'#c87d32',desc:'Brauner Ansturm: Dasht durch den Gegner mit den wenigsten HP hindurch und verursacht 2x Ability DMG. Caster und Sniper sind nach dem Cast 1 s lang für Gegner nicht anvisierbar, solange noch andere Pokémon von dir auf dem Feld stehen. Tanks und Fighter erhalten 2 s lang +200% DEF.'},
- 'Weather Ball':{col:'#ffffff',desc:'Weiße Energiekugel: Greift den Gegner mit den wenigsten HP an und erzeugt für 2s ein weißes Feld auf der Wabe des Ziels und allen umliegenden Waben. Gegner dort verursachen 50% weniger Schaden und erleiden 1x Ability Damage.'},
- 'Helping Hand':{col:'#4cd964',desc:'Grüner Marker: Markiert den Gegner mit den wenigsten HP für 4s. Das Ziel erleidet in dieser Zeit 25% mehr Schaden.'},
- 'Future Sight':{col:'#b24bff',desc:'Lila Voraussicht: Verursacht sofort 1,5x Ability DMG beim Gegner mit den meisten HP und nach 4s erneut 1,5x Ability DMG am selben Ziel.'}
+ 'Weather Ball':{col:'#ffffff',desc:'Weiße Energiekugel: Greift den Gegner mit den wenigsten HP an und erzeugt für 2s ein weißes Feld auf der Wabe des Ziels und allen umliegenden Waben. Gegner dort verursachen 50% weniger Schaden und erleiden 1x Ability Damage.'}
 };
 
 const BASE='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/';
@@ -777,8 +775,8 @@ const ITEMS={
   desc:'Steigert den <b>ATK auf das Fünfache einer 1★-Einheit</b>, und gibt <b>+20 % Crit Chance</b> und <b>+20 % Crit Damage</b>.',
   carriers:['Rexblisar','Gengar','Stolloss','Brigaron','Impi']},
  zcrystal:{icon:itemIcon('zcrystal'),name:'Z-Kristall',col:'#ffb347',
-  short:'Verdoppelt Schaden aller Damage-Abilites und gibt +30 % Man/ATK. Reflect-Werte werden auf 80 %, Helping Hand auf 50 % erhöht.',
-  desc:'Verdoppelt den Schaden von <b>Close Combat, Snipe Shot, Bulldoze, Weather Ball und Future Sight</b>. Die Werte von <b>Reflect</b> werden von 50 % auf <b>80 %</b> und <b>Helping Hand</b> von 25 % auf <b>50 %</b> erhöht und der Träger generiert <b>+30 % mehr Mana pro ATK</b>.',
+  short:'Verdoppelt Schaden aller Damage-Abilites und gibt +30 % Man/ATK. Reflect-Werte werden auf 80 % erhöht.',
+  desc:'Verdoppelt den Schaden von <b>Close Combat, Snipe Shot, Bulldoze und Weather Ball</b>. Die Werte von <b>Reflect</b> werden von 50 % auf <b>80 %</b> erhöht und der Träger generiert <b>+30 % mehr Mana pro ATK</b>.',
   carriers:['Pelipper','Fermicula','Durengard','Silvarro','Sandamer']},
  dyna:{icon:itemIcon('dyna'),name:'Dyna-Pilz',col:'#ff6b81',
   short:'Verdoppelt die HP des Trägers und erhöht DEF um 30 %.',
@@ -956,15 +954,13 @@ const TUT_PAGES=[
    <div class="tut-card"><b class="t-ttl">🔮 Caster (Reichweite 3)</b>Hoher Ability-Schaden & schneller Mana-Aufbau pro Angriff.</div>
    <div class="tut-card"><b class="t-ttl">🎯 Sniper (Reichweite 5)</b>Sehr hohe Angriffsgeschwindigkeit & maximale Reichweite aus der hinteren Reihe.</div>
   </div>
-  <h4 style="margin-top:12px;font-size:14px">Die 7 Spezial-Abilities:</h4>
+  <h4 style="margin-top:12px;font-size:14px">Die 5 Spezial-Abilities:</h4>
   <div style="font-size:13px;display:grid;gap:5px">
    <div><span class="tut-pill" style="color:#ff6b6b">🥊 Close Combat</span> Rote Explosion: 1× Ability-DMG bei jedem Gegner.</div>
    <div><span class="tut-pill" style="color:#ffe63b">⚡ Snipe Shot</span> Gelber Laser: Trifft den Gegner mit den wenigsten HP für 2,5× Ability-DMG.</div>
    <div><span class="tut-pill" style="color:#ff85d8">🛡️ Reflect</span> Pinke Barriere (2s) für 3 Felder: -50% erlittener Schaden & +50% Attack Speed.</div>
    <div><span class="tut-pill" style="color:#e09a48">🪨 Bulldoze</span> Brauner Ansturm: Dasht durch den Gegner mit den wenigsten HP (2× Ability-DMG). Caster &amp; Sniper sind danach 1 s lang nicht anvisierbar, Tanks &amp; Fighter erhalten 2 s lang +200% DEF.</div>
    <div><span class="tut-pill" style="color:#ffffff">❄️ Weather Ball</span> Weiße Fläche: Greift Gegner mit wenigsten HP an & erzeugt ein weißes Feld auf dem Ziel und allen umliegenden Waben (Gegner dort machen -50% Schaden & 1× Ability DMG).</div>
-   <div><span class="tut-pill" style="color:#4cd964">🤝 Helping Hand</span> Grüner Marker: Der Gegner mit den wenigsten HP erleidet 4 s lang +25% Schaden.</div>
-   <div><span class="tut-pill" style="color:#b24bff">🔮 Future Sight</span> Lila Voraussicht: 1,5× Ability-DMG sofort am Gegner mit den meisten HP und nach 4 s nochmal.</div>
   </div>`
  },
  {
@@ -1230,33 +1226,33 @@ function stepTutorial(dir){
 
 /* ================= POKÉMON-POOL ================= */
 const RAW=[
-[1,'Nebulak,Alpollo,Gengar','92,93,94','Ghost,Poison','Caster','Future Sight'],
-[1,'Samurzel,Blanas,Tengulist','273,274,275','Grass,Dark','Fighter','Future Sight'],
+[1,'Nebulak,Alpollo,Gengar','92,93,94','Ghost,Poison','Caster','Close Combat'],
+[1,'Samurzel,Blanas,Tengulist','273,274,275','Grass,Dark','Fighter','Snipe Shot'],
 [1,'Wingull,Wingull,Pelipper','278,278,279','Water,Flying','Sniper','Weather Ball'],
 [1,'Ganovil,Rokkaiman,Rabigator','551,552,553','Ground,Dark','Fighter','Close Combat'],
 [1,'Dartiri,Dartignis,Fiaro','661,662,663','Fire,Flying','Sniper','Snipe Shot'],
 [1,'Eguana,Eguana,Elezard','694,694,695','Electric,Normal','Sniper','Close Combat'],
 [1,'Sandan,Sandan,Sandamer','10101,10101,10102','Ice,Steel','Caster','Bulldoze'],
-[1,'Meikro,Kranoviz,Krarmor','821,822,823','Flying,Steel','Tank','Helping Hand',1],
+[1,'Meikro,Kranoviz,Krarmor','821,822,823','Flying,Steel','Tank','Snipe Shot',1],
 [1,'Pamo,Pamamo,Pamomamo','921,922,923','Electric,Fighting','Fighter','Reflect'],
 [1,'Geosali,Sedisal,Saltigant','932,933,934','Rock','Tank','Weather Ball'],
 [2,'Shnebedeck,Shnebedeck,Rexblisar','459,459,460','Grass,Ice','Tank','Weather Ball'],
-[2,'Fukano,Fukano,Arkani','58,58,59','Fire','Caster','Future Sight'],
+[2,'Fukano,Fukano,Arkani','58,58,59','Fire','Caster','Weather Ball'],
 [2,'Mampfaxo,Mampfaxo,Relaxo','446,446,143','Normal','Tank','Bulldoze'],
 [2,'Stollunior,Stollrak,Stolloss','304,305,306','Steel,Rock','Tank','Bulldoze'],
-[2,'Monozyto,Mitodos,Zytomega','577,578,579','Psychic','Caster','Future Sight'],
+[2,'Monozyto,Mitodos,Zytomega','577,578,579','Psychic','Caster','Reflect'],
 [2,'Gramokles,Duokles,Durengard','679,680,681','Steel,Ghost','Tank','Reflect'],
 [2,'Porenta,Porenta,Lauchzelot','10166,10166,865','Fighting','Fighter','Bulldoze'],
 [2,'Bähmon,Pelzebub,Olangaar','859,860,861','Dark,Fairy','Fighter','Reflect'],
 [3,'Panflam,Panpyro,Panferno','390,391,392','Fire,Fighting','Fighter','Close Combat'],
 [3,'Karnimani,Tyracroc,Impi','158,159,160','Water','Fighter','Weather Ball'],
-[3,'Evoli,Evoli,Nachtara','133,133,197','Dark','Caster','Helping Hand'],
-[3,'Pichu,Pichu,Pikachu','172,172,25','Electric','Sniper','Helping Hand'],
+[3,'Evoli,Evoli,Nachtara','133,133,197','Dark','Caster','Reflect'],
+[3,'Pichu,Pichu,Pikachu','172,172,25','Electric','Sniper','Bulldoze'],
 [3,'Igamaro,Igastarnish,Brigaron','650,651,652','Grass,Fighting','Tank','Close Combat'],
 [3,'Bauz,Arboretoss,Silvarro','722,723,724','Grass,Ghost','Sniper','Snipe Shot'],
 [4,'Rotom,Rotom,Rotom','479,479,479','Electric,Ghost','Sniper','Reflect'],
 [4,'Fermicula,Fermicula,Fermicula','632,632,632','Bug,Steel','Fighter','Close Combat'],
-[4,'Curelei,Curelei,Curelei','764,764,764','Fairy','Caster','Helping Hand'],
+[4,'Curelei,Curelei,Curelei','764,764,764','Fairy','Caster','Weather Ball'],
 [4,'Grolldra,Phandra,Katapuldra','885,886,887','Dragon,Ghost','Sniper','Snipe Shot'],
 [5,'Arceus,Arceus,Arceus','493,493,493','Normal,Flying','Caster','Bulldoze'],
 [5,'Eisenbündel,Eisenbündel,Eisenbündel','991,991,991','Ice,Water','Caster','Snipe Shot']
@@ -1597,7 +1593,7 @@ const SUB_URL='https://play.pokemonshowdown.com/sprites/substitutes/gen4-back/su
 const url=(id,sh)=>(typeof id=='string'&&/[\/.]/.test(id))?id:(SPRITE_OVERRIDE[id+(sh?'s':'')]||BASE+(sh?'shiny/':'')+id+'.png');
 
 /* ================= SPIELZUSTAND ================= */
-let S,B={units:[],fx:[],proj:[],waves:[],barriers:[],txt:[],fields:[],timers:[],flag:{},dps:[],time:0};
+let S,B={units:[],fx:[],proj:[],waves:[],barriers:[],txt:[],fields:[],flag:{},dps:[],time:0};
 const cardsEq=u=>Math.pow(CFG.mergeNeeded,u.star-1);
 const placed=()=>S.units.filter(u=>u.pos);
 const benchCount=()=>S.units.filter(u=>!u.pos).length;
@@ -1959,7 +1955,7 @@ function startBattle(){
  S.sel=null;S.speed=1;S.phase='battle';S.canReroll=false;S.rerolls=0;
  const playerUnits=buildPlayer(true);
  B.units=playerUnits.concat(buildEnemy());
- B.fx=[];B.proj=[];B.waves=[];B.barriers=[];B.txt=[];B.fields=[];B.timers=[];B.flag={};B.sup=null;B.fireDead=0;B.end=0;B.time=0;
+ B.fx=[];B.proj=[];B.waves=[];B.barriers=[];B.txt=[];B.fields=[];B.flag={};B.sup=null;B.fireDead=0;B.end=0;B.time=0;
  B.dps=playerUnits.map(u=>({uid:u.uid,name:u.name,spriteId:u.id,sh:u.sh,star:u.star,t:u.t||[],dmg:0,heal:0,blk:0,casts:0}));
  B.dpsTimer=0;
  B.cnt=typeCounts();
@@ -2073,7 +2069,6 @@ function dealDmg(t, d, col, pre, attacker){
   return done;
  }
  if(t.invuln>0){stat(t,'blk',d);B.txt.push({x:t.x,y:t.y-30,s:'🛡 0',t:.5,col:'#c9a24a'});return 0}
- if(t.markT>0&&t.markPw>0)d*=1+t.markPw; /* Helping Hand */
   if(t.team=='p'){
   const rp=reflectPw(t.team,t.r,t.c);
   if(rp>0){stat(t,'blk',d*rp);d=d*(1-rp)}
@@ -2263,31 +2258,6 @@ function castPlayerSkill(u,t,A){
    });
    break;
   }
-  case 'Helping Hand':{
-   const tg=pickFoe(foes,false);if(!tg)break;
-   const pw=u.zc?0.5:0.25;
-   tg.markPw=(tg.markT>0)?Math.max(tg.markPw||0,pw):pw;
-   tg.markT=4;tg.markMax=4;
-   B.fx.push({kind:'beam',x1:u.x,y1:u.y,x2:tg.x,y2:tg.y,t:.3,maxT:.3,col:'#4cd964',glow:'#1f9d3a',w:4});
-   B.fx.push({kind:'burst',x:tg.x,y:tg.y,col:'#7dff98',t:.4,maxT:.4,parts:Array.from({length:6},(_,i)=>({a:i*Math.PI/3+Math.random()*.5,d:16+Math.random()*10}))});
-   B.waves.push({x:tg.x,y:tg.y,r:6,maxR:44,col:'#4cd964',t:.4,maxT:.4,fill:true});
-   break;
-  }
-  case 'Future Sight':{
-   const tg=pickFoe(foes,true);if(!tg)break;
-   const raw=rawAb*1.5*(u.zc?2:1);
-   const strike=()=>{
-    if(!tg||tg.hp<=0)return;
-    B.fx.push({kind:'pillar',x:tg.x,y:tg.y,t:.5,maxT:.5});
-    B.waves.push({x:tg.x,y:tg.y,r:6,maxR:W*1.1,col:'#b24bff',t:.42,maxT:.42,fill:true});
-    B.waves.push({x:tg.x,y:tg.y,r:6,maxR:W*.7,col:'#e2b8ff',t:.3,maxT:.3});
-    B.fx.push({kind:'burst',x:tg.x,y:tg.y,col:'#c77dff',t:.4,maxT:.4,parts:Array.from({length:8},(_,i)=>({a:i*Math.PI/4+Math.random()*.4,d:18+Math.random()*14}))});
-    dealDmg(tg,raw*100/(100+tg.def),'#d896ff','',u);
-   };
-   strike();
-   (B.timers=B.timers||[]).push({kind:'fs',ref:tg,t:4,maxT:4,fn:strike});
-   break;
-  }
   default:{
    B.proj.push({
     x:u.x,y:u.y,sx:u.x,sy:u.y,tx:t.x,ty:t.y,target:t,
@@ -2453,7 +2423,6 @@ function step(dt){
   if(u.slowT>0)u.slowT-=dt;
   if(u.hideT>0)u.hideT-=dt;
   if(u.defBuffT>0)u.defBuffT-=dt;
-  if(u.markT>0)u.markT-=dt;
   if(u.atkDownT>0)u.atkDownT-=dt;
   if(u.poisT>0){
    const ps=Math.min(dt,u.poisT);u.poisT-=dt;u.pAcc+=ps;
@@ -2469,7 +2438,6 @@ function step(dt){
 
  B.fields.forEach(f=>f.t-=dt);
  B.fields=B.fields.filter(f=>f.t>0);
- if(B.timers&&B.timers.length){for(const k of B.timers){k.t-=dt;if(k.t<=0&&!k.done){k.done=1;k.fn()}}B.timers=B.timers.filter(k=>!k.done)}
 
  for(const u of A){
   if(u.hp<=0||u.decoy)continue;
@@ -2555,7 +2523,7 @@ function finish(win){if(S.phase!='battle')return;renderDpsChart();
  S.stats=S.stats||{};
  for(const e of B.dps||[]){if(!unitById(e.uid))continue;const o=S.stats[e.uid]||(S.stats[e.uid]={dmg:0,heal:0,blk:0,casts:0});
   o.dmg+=e.dmg||0;o.heal+=e.heal||0;o.blk+=e.blk||0;o.casts+=e.casts||0}
-S.phase='prep';B.sup=null;B.barriers=[];B.fields=[];B.timers=[];B.proj=[];B.waves=[];B.fx=[];B.txt=[];const last=S.round>=EN.length;
+S.phase='prep';B.sup=null;B.barriers=[];B.fields=[];B.proj=[];B.waves=[];B.fx=[];B.txt=[];const last=S.round>=EN.length;
  if(win&&last){S.phase='done';clearSave();showVictory();B.units=[];render();return}
  S.gold+=income();tryMerge();
  if(win&&S.round===TOKEN_ROUND){S.tokens=(S.tokens||0)+1;if(!S.teraInfoDone)S.teraInfoOffer=true}
@@ -3374,10 +3342,6 @@ function liveBlock(c,o){
   h+=`<div style="color:#fd6">${v.abName}: ca. <b>${Math.round(ab*m*z)}</b> Schaden${v.abName==='Close Combat'?' (pro Gegner)':''} <small style="color:#9ab">vor DEF${z>1?' · 💠 ×2':''}</small></div>`;
  }else if(v.abName==='Reflect'){
   h+=`<div style="color:#fd6">Reflect: −${v.zc?80:50} % Schaden & +${v.zc?80:50} % ASPD für Verbündete</div>`;
- }else if(v.abName==='Helping Hand'){
-  h+=`<div style="color:#fd6">Helping Hand: Ziel erleidet 4 s lang +${v.zc?50:25} % Schaden</div>`;
- }else if(v.abName==='Future Sight'){
-  h+=`<div style="color:#fd6">Future Sight: ca. <b>${Math.round(ab*1.5*(v.zc?2:1))}</b> Schaden sofort &amp; nach 4 s erneut <small style="color:#9ab">vor DEF${v.zc?' · 💠 ×2':''}</small></div>`;
  }
  const cnt=typeCounts(),ef=[];
  if(v.genB)ef.push(`🎓 Generational Run: +${Math.round(GEN_BONUS*100)} % auf alle Stats`);
@@ -4173,12 +4137,6 @@ function drawFxKind(f){
  }else if(f.kind==='after'){
   let im=imgOf(f.id,f.sh);
   if(im.complete&&im.naturalWidth&&!im.bad){ctx.shadowBlur=0;ctx.globalAlpha=.3*(1-p);ctx.drawImage(im,f.x-f.sz/2,f.y-f.sz/2,f.sz,f.sz)}
- }else if(f.kind==='pillar'){
-  const a=Math.max(0,1-p),h=110,w=14*(1-p*.6),g=ctx.createLinearGradient(0,f.y-h,0,f.y);
-  g.addColorStop(0,'rgba(178,75,255,0)');g.addColorStop(1,'rgba(226,184,255,'+(.7*a)+')');
-  ctx.shadowColor='#b24bff';ctx.shadowBlur=14;ctx.fillStyle=g;ctx.globalAlpha=1;
-  ctx.fillRect(f.x-w/2,f.y-h,w,h);
-  ctx.shadowBlur=0;ctx.globalAlpha=a*.8;ctx.strokeStyle='#e2b8ff';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(f.x,f.y+14,10+p*26,4+p*10,0,0,7);ctx.stroke();
  }else if(f.kind==='slash'){
   const dx=Math.cos(f.ang),dy=Math.sin(f.ang),h=f.len/2;
   const head=Math.min(1,p*2.4),tail=Math.max(0,(p-.2)*1.25);
@@ -4267,17 +4225,6 @@ function draw(t){ctx.clearRect(0,0,720,514);
   hexPath(bx,by,(R-4)*(.7+.05*pul));ctx.stroke();
   ctx.restore();
  }
- for(const k of (B.timers||[])){ /* Future Sight: Rune unter dem Ziel mit ablaufendem Bogen */
-  if(k.kind!=='fs'||!k.ref||k.ref.hp<=0)continue;
-  const tr=k.ref,pr=1-Math.max(0,k.t/k.maxT),pul=.5+.5*Math.sin(t/160);
-  ctx.save();ctx.translate(tr.x,tr.y+22);ctx.scale(1,.36);
-  ctx.shadowColor='#b24bff';ctx.shadowBlur=10;
-  ctx.strokeStyle='rgba(178,75,255,'+(.55+.25*pul)+')';ctx.lineWidth=2.5;
-  ctx.beginPath();ctx.arc(0,0,30,-Math.PI/2,-Math.PI/2+Math.PI*2*pr);ctx.stroke();
-  ctx.shadowBlur=0;ctx.strokeStyle='rgba(226,184,255,.5)';ctx.lineWidth=1.2;ctx.rotate(t/900);
-  ctx.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3;ctx[i?'lineTo':'moveTo'](Math.cos(a)*21,Math.sin(a)*21)}ctx.closePath();ctx.stroke();
-  ctx.restore();
- }
 
  if(S.phase==='battle'&&S.supporter==='utility'&&B.sup&&B.sup.unit&&!B.sup.ended&&B.sup.unit.hp>0){
   const au=B.sup.unit,pul=.5+.5*Math.sin(t/300);
@@ -4336,13 +4283,6 @@ function draw(t){ctx.clearRect(0,0,720,514);
   if(u.poisT>0){ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillText('☠',u.x+28,by+6)}
   if(u.defBuffT>0&&!u.decoy){ctx.save();ctx.globalAlpha=Math.min(1,u.defBuffT*2)*.75;ctx.strokeStyle='#9fb4d9';ctx.shadowColor='#9fb4d9';ctx.shadowBlur=8;ctx.lineWidth=2.5;
    ctx.beginPath();ctx.ellipse(u.x,u.y+22*sc,28*sc,10*sc,0,0,7);ctx.stroke();ctx.restore()}
-  if(u.markT>0&&!u.decoy){ /* Helping Hand: grüner Marker */
-   const k=Math.min(1,u.markT*2),bobM=Math.sin(t/170)*2.5,my=by-20+bobM,pul=.5+.5*Math.sin(t/200);
-   ctx.save();ctx.globalAlpha=k;
-   ctx.strokeStyle='rgba(76,217,100,'+(.5+.3*pul)+')';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(u.x,u.y+22*sc,26*sc+pul*2,9*sc+pul*.8,0,0,7);ctx.stroke();
-   ctx.shadowColor='#4cd964';ctx.shadowBlur=10;ctx.fillStyle='#4cd964';ctx.strokeStyle='#0d3a18';ctx.lineWidth=1.5;
-   ctx.beginPath();ctx.moveTo(u.x-8,my-12);ctx.lineTo(u.x+8,my-12);ctx.lineTo(u.x,my);ctx.closePath();ctx.fill();ctx.stroke();
-   ctx.restore()}
  }
 
  for(const w of B.waves){

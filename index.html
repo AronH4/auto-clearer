@@ -650,7 +650,7 @@ const MEGA_ATK=5,MEGA_CRIT=0.20,MEGA_CDMG=0.20;
 const CFG={startGold:10,income:4,reroll:2,lives:10,
  tempo:1.3,moveDelay:.3,
  maxUnits:8,slotAfter:[2,4,8,14,22,30,40],benchMax:12,
- speedUpAfter:20,speedUpTo:3,noSpeedRound:50,
+ speedUpAfter:20,speedUpTo:3,noSpeedRound:55,
  hpMul:[1,1.75,3],atkMul:[1,1.75,3],
  costMul:{1:1,2:1.15,3:1.35,4:1.55,5:1.75},
  base:{hp:300,atk:30,aspd:0.8,def:10,crit:0.1,range:2,mana:100},
@@ -676,8 +676,8 @@ const CFG={startGold:10,income:4,reroll:2,lives:10,
   lateAtk:0.07,  /* maximaler Zuschlag auf ATK */
   T:15,
   fStart:1.00,
-  fEnd:1.3,
-  fRounds:50,
+  fEnd:1.33,
+  fRounds:55,
   early:1.05,
   from6:1.05,
   from15:1.06,
@@ -877,14 +877,14 @@ const TUT_PAGES=[
  {
   tab:'1. Spielprinzip',
   title:'Wie funktioniert Auto-Clearer?',
-  html:`<p><b>Auto-Clearer</b> ist ein taktisches Pokémon-Autobattler-Spiel über <b>50 Runden</b>. Jede Runde besteht aus zwei Phasen:</p>
+  html:`<p><b>Auto-Clearer</b> ist ein taktisches Pokémon-Autobattler-Spiel über <b>55 Runden</b>. Jede Runde besteht aus zwei Phasen:</p>
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl">1. Vorbereitungsphase</b>Kaufe Pokémon im Shop, entwickle sie durch das Kombinieren mehrerer gleicher Einheiten, platziere dein Team auf den unteren vier Reihen des Spielfeldes und optimiere deine Typ-Synergien.</div>
    <div class="tut-card"><b class="t-ttl">2. Kampfphase</b>Sobald du auf <b>⚔️ Kampf!</b> klickst, kämpfen deine Pokémon vollautomatisch gegen die Gegnerwelle der aktuellen Runde. Dauert ein Kampf länger als 20 Sekunden, wird er automatisch auf <b>⏩ x3</b> beschleunigt.</div>
   </div>
   <h4 style="margin-top:14px;font-size:15px">Was zeigt die obere Leiste an?</h4>
   <div class="tut-grid">
-   <div class="tut-card"><b class="t-ttl">Runde 1/50</b>Zeigt deinen aktuellen Fortschritt bis zum Endboss in Runde 50.</div>
+   <div class="tut-card"><b class="t-ttl">Runde 1/55</b>Zeigt deinen aktuellen Fortschritt bis zum Endboss in Runde 55.</div>
    <div class="tut-card"><b class="t-ttl">❤️ 10 (Lebensanzeige)</b>Du startest mit <b>10 Leben</b>. Verlierst du einen Kampf, büßt du 1 Leben ein. Bei 0 Leben ist das Match vorbei.</div>
    <div class="tut-card"><b class="t-ttl">Nächster Gegner</b>Zeigt dir vorab wie die Gegner in der kommenden Runde heißen.</div>
    <div class="tut-card"><b class="t-ttl">👁️ Toggle</b>Blendet die beiden Seitenleisten (<b>Typ-Boni</b> links und <b>DPS-Chart</b> rechts) gemeinsam ein oder aus.</div>
@@ -1488,6 +1488,30 @@ const ENEMIES=[
  [E('Boninu',1014,{pos:[3,3],hpX:0.9,die:SPAWN_OGERPON}),E('Benesaru',1015,{pos:[3,4],hpX:0.9,die:SPAWN_OGERPON}),E('Beatori',1016,{pos:[3,5],hpX:0.9,die:SPAWN_OGERPON}),E('Infamomo',1025,{pos:[1,4],range:4,die:SPAWN_OGERPON})],
  [E('Terapagos (Stellar)',10276,{pos:[1,4],fb:1024,hpX:1.6,atkX:0.85,revive:{hp:.75,sprite:10277,fb:1024,name:'Terakristall-Terapagos',big:true,atkX:0.85}})],
 
+ /* ======================================================================
+    NEUE ZWISCHENRUNDEN 46-50  (zwischen Terapagos und Melmetal)
+    Jede Runde = eine Gruppe in [ ... ]. Pro Gegner: E('Name', Pokédex-ID, {pos:[Reihe 0-3, Spalte 0-9], ...})
+    Optionen: hpX/atkX = HP-/ATK-Anteil, range = Reichweite, big:true = grosses Sprite,
+              fb = Fallback-Sprite-ID, shiny:true.  Die Gesamtstaerke der Runde wird automatisch
+              auf die Gegner verteilt - Anzahl/Zusammensetzung kann frei geaendert werden.
+    Hintergruende: siehe TH-Liste (k:'sturm','dojo','villa','tiefsee','mirror') + Szenen in SC.
+    Rundennamen: siehe ROUND_LABEL.
+    ====================================================================== */
+ /* R46 - Elektro-Sturm: starke (nicht legendaere) Elektro-Pokemon */
+ [E('Elevoltek',466,{pos:[1,4],hpX:1.3,atkX:1.3}),E('Magnezone',462,{pos:[0,5],range:4,hpX:1.1}),E('Luxtra',405,{pos:[2,3]}),
+  E('Voltenso',310,{pos:[2,6]}),E('Rotom',479,{pos:[0,3],range:4}),E('Riffex',849,{pos:[1,6],range:3})],
+ /* R47 - Kampf-Dojo: Urshifu & Kampfsport-Meister */
+ [E('Urshifu',892,{pos:[1,5],hpX:1.4,atkX:1.3}),E('Kubfu',891,{pos:[2,4]}),E('Machomei',68,{pos:[2,6],hpX:1.2}),
+  E('Lucario',448,{pos:[1,3]}),E('Mienshao',620,{pos:[3,5],range:3}),E('Hariyama',297,{pos:[3,3],hpX:1.2})],
+ /* R48 - Spukvilla: Geister-Gesellschaft */
+ [E('Dusknoir',477,{pos:[2,4],hpX:1.3}),E('Gengar',94,{pos:[1,3]}),E('Chandelure',609,{pos:[0,5],range:4}),
+  E('Mimigma',778,{pos:[2,6]}),E('Banette',354,{pos:[1,6]}),E('Kryppuk',442,{pos:[3,5]})],
+ /* R49 - Tiefsee-Ruinen: Wasser-Giganten */
+ [E('Wailord',321,{pos:[1,5],big:true,hpX:1.6,atkX:0.8}),E('Garados',130,{pos:[2,3],hpX:1.3,atkX:1.1}),E('Seedraking',230,{pos:[2,7],range:3}),
+  E('Milotic',350,{pos:[0,4],range:4}),E('Lapras',131,{pos:[3,5],range:3}),E('Sharpedo',319,{pos:[3,3]})],
+ /* R50 - Mirror-Match-Up: Platzhalter. Die echten Gegner entstehen in mirrorGroup() (siehe buildEnemy) aus dem Team der Vorrunde. */
+ [E('Ditto',132,{pos:[1,4]})],
+
  [E('Melmetal',809,{pos:[2,5],big:true,hpX:3,atkX:2}),
   E('Meltan',808,{pos:[2,6]}),E('Meltan',808,{pos:[2,4]}),E('Meltan',808,{pos:[1,5]}),E('Meltan',808,{pos:[1,4]}),
   E('Meltan',808,{pos:[3,5]}),E('Meltan',808,{pos:[3,4]}),E('Meltan',808,{pos:[2,3]}),E('Meltan',808,{pos:[2,7]}),
@@ -1574,11 +1598,17 @@ const ROUND_LABEL = {
  43: 'Paldea-Champion Geeta',
  44: 'Loyal Three, Infamomo & Ogerpon',
  45: 'Terapagos',
- 46: 'Melmetal & Meltan-Schwarm',
- 47: 'FS Special Squad',
- 48: 'World-Champion Ash',
- 49: 'Hisui-Swarm',
- 50: 'Hall Of Origin'
+ /* neue Zwischenrunden (editierbar) */
+ 46: 'Elektro-Sturm: Elevoltek, Magnezone & Co.',
+ 47: 'Kampf-Dojo: Urshifu & Meister',
+ 48: 'Spukvilla: Geister-Gesellschaft',
+ 49: 'Tiefsee-Ruinen: Wailord & Co.',
+ 50: 'Mirror-Match-Up',
+ 51: 'Melmetal & Meltan-Schwarm',
+ 52: 'FS Special Squad',
+ 53: 'World-Champion Ash',
+ 54: 'Hisui-Swarm',
+ 55: 'Hall Of Origin'
 };
  
 const EN=ENEMIES;
@@ -1838,8 +1868,20 @@ function buildPlayer(bat){
  return L;
 }
 
+/* ===== Mirror-Match-Up (Runde 50): Gegner = Team der Vorrunde, aber mit Gegner-Stats der aktuellen Runde ===== */
+const MIRROR_ROUND=50;
+const MIRROR_HP_MUL=1.0,MIRROR_ATK_MUL=1.0; /* Feintuning der Staerke des Spiegel-Teams */
+const MIRROR_W={Tank:[1.4,0.8],Fighter:[1,1],Caster:[0.8,1.25],Sniper:[0.8,1.25]}; /* [HP-Gewicht, ATK-Gewicht] je Klasse */
+function mirrorSnapshot(){return placed().map(o=>({sp:o.sp,star:o.star,shiny:!!o.shiny,r:o.pos.r,c:o.pos.c}))}
+function mirrorGroup(){
+ const src=(S.mirror&&S.mirror.length)?S.mirror:mirrorSnapshot();
+ if(!src.length)return[E('Ditto',132,{pos:[1,4]})];
+ return src.map(x=>{const sp=SP[x.sp],w=MIRROR_W[sp.cls]||[1,1],cl=CLASSES[sp.cls]||CLASSES.Fighter,st=Math.max(1,Math.min(3,x.star||1));
+  return E(sp.n[st-1],sp.id[st-1],{pos:[Math.max(0,Math.min(3,7-x.r)),x.c],shiny:(!!sp.sh)!==!!x.shiny,range:cl.range,hpX:w[0],atkX:w[1]})})
+}
+
 function buildEnemy(){
- const g=ENEMIES[Math.min(S.round,ENEMIES.length)-1],m=g.length,e=CFG.enemy,r=S.round,pr=Math.min(r,e.fRounds)/e.fRounds;
+ const g=S.round===MIRROR_ROUND?mirrorGroup():ENEMIES[Math.min(S.round,ENEMIES.length)-1],m=g.length,e=CFG.enemy,r=S.round,pr=Math.min(r,e.fRounds)/e.fRounds;
  const stageMult=
   (r<=5?e.early:1)*
   (r>=6?e.from6:1)*
@@ -1874,7 +1916,9 @@ function buildEnemy(){
    big:d.big??m<=2
   });
   u.t=Object.keys(d.bonus||{});for(const t of u.t)applyBonus(u,t,d.bonus[t],0);
-  u.onCast=d.cast||null;u.fb=d.fb??null;u.reviveTo=d.revive||null;u.split=d.split||null;u.die=d.die||null;return u});
+  u.onCast=d.cast||null;u.fb=d.fb??null;u.reviveTo=d.revive||null;u.split=d.split||null;u.die=d.die||null;
+  if(r===MIRROR_ROUND){u.max*=MIRROR_HP_MUL;u.hp=u.max;u.atk*=MIRROR_ATK_MUL}
+  return u});
  if(S.rocketMeowth){const share=Math.max(wH,n),shareA=Math.max(wA,n);
   rocketMeowthUnit(list,totalHP/share,totalDPS*dmgF/shareA/(e.aspd*1.15),e.def+r*e.defPerRound)}
  return list;
@@ -1955,6 +1999,7 @@ function startBattle(){
  if(S.rocketOffer){showRocketOffer();return}
  if(!placed().length)return;
  ensureSpecials();
+ if(S.round===MIRROR_ROUND-1){S.mirror=mirrorSnapshot();save()} /* Team der Runde vor dem Mirror-Match-Up merken */
  S.sel=null;S.speed=1;S.phase='battle';S.canReroll=false;S.rerolls=0;
  const playerUnits=buildPlayer(true);
  B.units=playerUnits.concat(buildEnemy());
@@ -3512,7 +3557,7 @@ function makeBoardBg(){
  g.restore();
  return cv;
 }
-/* ---------- Regions-Themes fuer das Spielfeld (Runde 1-45: je 5 Runden pro Region, 46-50 Finale) ---------- */
+/* ---------- Regions-Themes fuer das Spielfeld (Runde 1-45: je 5 Runden pro Region, 46-50 Zwischenrunden mit eigenem Thema, 51-55 Finale) ---------- */
 const boardFor=(function(){
 const hill=(g,y,c,a,f,s)=>{g.fillStyle=c;g.beginPath();g.moveTo(0,514);for(let x=0;x<=720;x+=10)g.lineTo(x,y-a*Math.sin(x*f+s)-a*.5*Math.sin(x*f*2.3+s*2));g.lineTo(720,514);g.fill()};
 const pine=(g,x,y,s,c)=>{g.fillStyle=c;for(let i=0;i<3;i++){g.beginPath();g.moveTo(x-s*(1-i*.2),y-i*s*.8);g.lineTo(x,y-s*1.6-i*s*.8);g.lineTo(x+s*(1-i*.2),y-i*s*.8);g.fill()}};
@@ -3539,6 +3584,74 @@ kalos(g,r){circ(g,160,110,30,'#fff0c8');g.strokeStyle='#4a3a5e';g.lineWidth=4;g.
 alola(g,r){circ(g,360,170,60,'#fff0a0');g.fillStyle='#e8507a';g.fillRect(0,215,720,300);g.fillStyle='rgba(255,230,150,.5)';for(let i=0;i<6;i++)g.fillRect(310+i*5,220+i*14,100-i*10,4);palm(g,60,240,100);palm(g,650,245,90);g.fillStyle='#4a3a30';[[190,235],[530,235]].forEach(([x,y])=>{g.fillRect(x-9,y-48,18,48);g.fillStyle='#ffd04a';g.fillRect(x-9,y-40,18,5);g.fillRect(x-6,y-28,12,4);g.fillStyle='#4a3a30'});g.fillStyle='#ff5aa0';for(let i=0;i<12;i++)circ(g,20+r()*680,228+r()*14,4,'#ff4a8a')},
 galar(g,r){hill(g,215,'#7a8590',6,.03,1);for(let i=0;i<6;i++){bld(g,40+i*60,230,24,50+r()*40,'#6a3f34');g.fillStyle='#4a2a22';g.fillRect(48+i*60,170-i%2*15,8,20);smoke(g,52+i*60,160,'#e0e0e0')}for(let k=0;k<2;k++){const cx=[520,640][k],cr=[34,22][k];g.fillStyle='#4a505a';for(let a=0;a<10;a++){g.save();g.translate(cx,150+k*50);g.rotate(a*Math.PI/5);g.fillRect(-4,-cr-8,8,12);g.restore()}circ(g,cx,150+k*50,cr,'#4a505a');circ(g,cx,150+k*50,cr*.45,'#8a94a0')}g.fillStyle='rgba(235,240,245,.35)';for(let i=0;i<5;i++)g.fillRect(0,180+i*14,720,10)},
 paldea(g,r){circ(g,80,70,34,'#fff6b0');tri(g,430,240,330,150,'#c4895a');g.fillStyle='#e8a06a';g.beginPath();g.ellipse(430,95,70,12,0,0,7);g.fill();g.fillStyle='#8a5ad0';g.beginPath();g.ellipse(430,95,50,6,0,0,7);g.fill();g.fillStyle='#fff';g.fillRect(600,215,50,25);g.fillRect(660,205,40,35);g.fillStyle='#d0643a';g.fillRect(596,210,58,6);[[180,230],[300,235]].forEach(([x,y])=>{g.fillStyle='#f4f0e8';g.fillRect(x-10,y-50,20,50);g.strokeStyle='#8a6a4a';g.lineWidth=3;for(let k=0;k<4;k++){g.beginPath();g.moveTo(x,y-45);g.lineTo(x+Math.cos(k*1.57+.7)*38,y-45+Math.sin(k*1.57+.7)*38);g.stroke()}});for(let i=0;i<5;i++)tree(g,30+i*30,245,12,'#5a4a2a','#7a8a4a')},
+/* ---- Szenen der Zwischenrunden 46-50 (Canvas 720x514; g = Zeichenkontext, r() = Zufall) ---- */
+sturm(g,r){
+ for(let i=0;i<14;i++){g.globalAlpha=.55;g.fillStyle=i%2?'#2a3050':'#3a4268';g.beginPath();g.ellipse(r()*720,20+r()*110,70+r()*70,22+r()*18,0,0,7);g.fill()}
+ g.globalAlpha=1;
+ /* Windhose */
+ for(let i=0;i<9;i++){const w=14+i*9,y=90+i*15;g.globalAlpha=.35;g.fillStyle='#aab8d8';g.beginPath();g.ellipse(360+Math.sin(i*.7)*14,y,w,6,0,0,7);g.fill()}
+ g.globalAlpha=1;
+ /* Blitze */
+ [110,610].forEach(x0=>{let x=x0,y=60;g.strokeStyle='#fff6a8';g.lineWidth=3;g.shadowColor='#ffee66';g.shadowBlur=12;g.beginPath();g.moveTo(x,y);for(let k=0;k<6;k++){x+=(r()-.5)*36;y+=34;g.lineTo(x,y)}g.stroke();g.shadowBlur=0});
+ /* schwebende Felsen */
+ [[60,190,30],[660,175,26],[690,230,18]].forEach(([x,y,s])=>{g.fillStyle='#5a6070';g.beginPath();g.moveTo(x-s,y);g.lineTo(x+s,y);g.lineTo(x+s*.4,y+s*.8);g.lineTo(x-s*.2,y+s*1.1);g.closePath();g.fill();g.fillStyle='#4a8a58';g.fillRect(x-s,y-5,s*2,6)});
+ /* Regen */
+ g.strokeStyle='rgba(190,210,255,.35)';g.lineWidth=1.2;for(let i=0;i<60;i++){const x=r()*720,y=r()*514;g.beginPath();g.moveTo(x,y);g.lineTo(x-6,y+16);g.stroke()}},
+dojo(g,r){
+ /* Holzwand, Balken, Papierschiebetueren */
+ g.fillStyle='rgba(60,30,16,.55)';g.fillRect(0,0,720,215);
+ g.fillStyle='#3a1c10';for(let x=0;x<=720;x+=120)g.fillRect(x-7,0,14,215);g.fillRect(0,28,720,12);g.fillRect(0,196,720,10);
+ g.fillStyle='rgba(255,236,200,.16)';for(let x=0;x<720;x+=120)g.fillRect(x+10,44,100,148);
+ /* Banner & Gong */
+ [180,540].forEach(x=>{g.fillStyle='#b8231c';g.fillRect(x-22,88,44,100);g.fillStyle='#ffe9b0';g.fillRect(x-4,100,8,64);g.fillRect(x-14,118,28,6);g.fillRect(x-14,142,28,6)});
+ g.globalAlpha=.9;circ(g,360,122,34,'#e8c060');circ(g,360,122,22,'#c4301e');g.globalAlpha=1;
+ /* Papierlaternen */
+ for(let i=0;i<6;i++){const x=60+i*120,y=62+(i%2)*14;g.strokeStyle='#2a140c';g.lineWidth=2;g.beginPath();g.moveTo(x,40);g.lineTo(x,y-14);g.stroke();g.globalAlpha=.25;circ(g,x,y,26,'#ff7a30');g.globalAlpha=1;g.fillStyle='#d8342a';g.beginPath();g.ellipse(x,y,13,17,0,0,7);g.fill();g.fillStyle='#ffd070';g.fillRect(x-9,y-2,18,3)}
+ /* Tatami-Fugen & Trainingspuppen */
+ g.strokeStyle='rgba(30,16,8,.35)';g.lineWidth=2;for(let y=225;y<514;y+=48){g.beginPath();g.moveTo(0,y);g.lineTo(720,y);g.stroke()}
+ [40,680].forEach(x=>{g.fillStyle='#8a5a30';g.fillRect(x-5,190,10,46);g.fillRect(x-22,200,44,7);g.fillStyle='#e8d4a0';g.fillRect(x-8,176,16,14)})},
+villa(g,r){
+ stars(g,r,60,130);
+ /* Mond */
+ g.globalAlpha=.15;circ(g,590,80,64,'#dfe8ff');g.globalAlpha=1;circ(g,590,80,36,'#eef2ff');circ(g,602,72,30,'rgba(70,70,110,.18)');
+ /* Villa mit leuchtenden Fenstern */
+ g.fillStyle='#0c0b18';g.fillRect(90,120,200,110);tri(g,190,120,120,56,'#0c0b18');g.fillRect(250,70,36,60);tri(g,268,70,26,30,'#0c0b18');
+ g.fillStyle='#9dff9a';[[110,150],[160,150],[210,150],[110,190],[210,190]].forEach(([x,y])=>{g.globalAlpha=.8;g.fillRect(x,y,16,22)});g.globalAlpha=1;
+ /* tote Baeume */
+ [[40,235,50],[690,235,56],[500,238,40]].forEach(([x,y,s])=>{g.strokeStyle='#07060f';g.lineWidth=5;g.beginPath();g.moveTo(x,y);g.lineTo(x,y-s);g.stroke();g.lineWidth=3;for(let k=0;k<4;k++){g.beginPath();g.moveTo(x,y-s*(.4+k*.15));g.lineTo(x+(k%2?1:-1)*s*.5,y-s*(.7+k*.15));g.stroke()}});
+ /* Grabsteine */
+ for(let i=0;i<6;i++){const x=320+i*38,y=240;g.fillStyle='#3a3c52';g.fillRect(x-8,y-22,16,22);g.beginPath();g.arc(x,y-22,8,Math.PI,0);g.fill()}
+ /* Irrlichter & Nebel */
+ for(let i=0;i<18;i++){const x=r()*720,y=60+r()*190,c=i%2?'#9dffb0':'#c89aff';g.globalAlpha=.22;circ(g,x,y,10,c);g.globalAlpha=.95;circ(g,x,y,2.4,c)}
+ g.globalAlpha=1;g.fillStyle='rgba(170,170,210,.12)';for(let i=0;i<4;i++)g.fillRect(0,200+i*20,720,12)},
+tiefsee(g,r){
+ /* Lichtstrahlen von oben */
+ for(let i=0;i<5;i++){const x=60+i*150;g.fillStyle='rgba(160,255,240,.08)';g.beginPath();g.moveTo(x,0);g.lineTo(x+60,0);g.lineTo(x+20,260);g.lineTo(x-60,260);g.fill()}
+ /* versunkene Saeulen & Bogen */
+ [[70,240,44,110],[170,244,36,70],[560,240,40,120],[650,244,34,80]].forEach(([x,y,w,h])=>{g.fillStyle='#16506a';g.fillRect(x-w/2,y-h,w,h);g.fillStyle='#1d6682';g.fillRect(x-w/2-4,y-h-8,w+8,10);g.fillStyle='rgba(0,0,0,.25)';for(let k=0;k<3;k++)g.fillRect(x-w/2+6+k*9,y-h+10,3,h-12)});
+ g.strokeStyle='#1a5a76';g.lineWidth=14;g.beginPath();g.arc(360,250,90,Math.PI,0);g.stroke();
+ /* Seetang */
+ g.lineWidth=4;for(let i=0;i<12;i++){const x=20+i*62+r()*20;g.strokeStyle=i%2?'#1f9a6a':'#2ab87a';g.beginPath();g.moveTo(x,250);g.quadraticCurveTo(x+14,215,x-4,185-r()*30);g.stroke()}
+ /* Quallen & Blasen */
+ for(let i=0;i<8;i++){const x=r()*720,y=40+r()*180;g.globalAlpha=.25;circ(g,x,y,14,'#ff9ad8');g.globalAlpha=.8;circ(g,x,y,5,'#ffc8ee')}
+ g.strokeStyle='#bfffff';g.lineWidth=1;for(let i=0;i<40;i++){g.globalAlpha=.4;g.beginPath();g.arc(r()*720,r()*514,1.5+r()*3,0,7);g.stroke()}
+ g.globalAlpha=1},
+mirror(g,r){
+ /* Spiegelhalle: bewusst symmetrisch um die Mittellinie x=360 */
+ g.globalAlpha=.18;circ(g,360,70,120,'#aab4ff');g.globalAlpha=1;
+ /* Saeulen */
+ [60,150].forEach(x=>[x,720-x].forEach(xx=>{g.fillStyle='#2a2a4e';g.fillRect(xx-14,40,28,200);g.fillStyle='#4a4a80';g.fillRect(xx-18,34,36,10);g.fillRect(xx-18,236,36,8);g.fillStyle='rgba(200,220,255,.18)';g.fillRect(xx-8,44,4,190)}));
+ /* Spiegelrahmen mit Glanzstreifen */
+ [[250,60,80,130],[470,60,80,130],[360,50,100,150]].forEach(([x,y,w,h])=>{
+  g.fillStyle='rgba(150,190,255,.22)';g.fillRect(x-w/2,y,w,h);
+  g.strokeStyle='#c8d4f0';g.lineWidth=6;g.strokeRect(x-w/2,y,w,h);
+  g.strokeStyle='rgba(255,255,255,.4)';g.lineWidth=5;g.beginPath();g.moveTo(x-w/2+12,y+h-10);g.lineTo(x-w/2+34,y+10);g.moveTo(x-w/2+28,y+h-10);g.lineTo(x-w/2+44,y+22);g.stroke()});
+ /* Kristallboden-Reflexe & Mittellinie */
+ g.fillStyle='rgba(180,200,255,.08)';for(let i=0;i<8;i++)g.fillRect(0,250+i*30,720,10);
+ g.strokeStyle='rgba(120,220,255,.6)';g.lineWidth=2;g.setLineDash([8,6]);g.beginPath();g.moveTo(360,0);g.lineTo(360,514);g.stroke();g.setLineDash([]);
+ /* Splitter */
+ for(let i=0;i<30;i++){const x=r()*720,y=r()*514,s=2+r()*3;g.globalAlpha=.3+r()*.5;g.fillStyle='#fff';g.beginPath();g.moveTo(x,y-s*2);g.lineTo(x+s,y);g.lineTo(x,y+s*2);g.lineTo(x-s,y);g.fill()}
+ g.globalAlpha=1},
 melmetal(g,r){g.strokeStyle='#5a4a46';g.lineWidth=14;for(let i=0;i<4;i++){g.beginPath();g.moveTo(40+i*190,0);g.lineTo(40+i*190,120+i*20);g.lineTo(200+i*190,120+i*20);g.stroke()}g.fillStyle='#ff8a2a';for(let i=0;i<30;i++){g.globalAlpha=.4+r()*.6;circ(g,r()*720,r()*514,1+r()*2,'#ffb04a')}g.globalAlpha=1;g.fillStyle='rgba(255,120,30,.6)';g.fillRect(0,240,720,10)},
 squad(g,r){g.strokeStyle='#ffe14a';g.lineWidth=10;for(let x=-20;x<740;x+=40){g.beginPath();g.moveTo(x,0);g.lineTo(x+20,0);g.stroke()}g.fillStyle='rgba(255,225,70,.5)';for(let x=-20;x<740;x+=40){g.beginPath();g.moveTo(x,0);g.lineTo(x+20,0);g.lineTo(x+40,12);g.lineTo(x+20,12);g.fill()}for(let i=0;i<4;i++){g.fillStyle='rgba(120,230,255,.15)';g.beginPath();g.moveTo(80+i*190,0);g.lineTo(40+i*190,500);g.lineTo(130+i*190,500);g.fill()}g.strokeStyle='#ff4adf';g.lineWidth=2;g.strokeRect(20,20,680,474)},
 ash(g,r){stars(g,r,80,170);
@@ -3583,11 +3696,17 @@ const TH=[
 {k:'alola',n:'Alola',r:'31–35',note:'Sonnenuntergang, schwarzer Vulkansand, Tikis',hz:215,sky:['#ff7a5a','#ffc070'],gnd:'#e8507a',top:['#2f6a46','#245a38'],bot:['#3a3640','#2c2a34'],ln:'rgba(255,170,200,.85)'},
 {k:'galar',n:'Galar',r:'36–40',note:'Backstein, Zahnräder, Dampf, Nebelwald',hz:215,sky:['#9aa4b0','#cdd4da'],gnd:'#5a6a60',top:['#5a7a6a','#486658'],bot:['#8a4a3c','#733a2e'],ln:'rgba(240,240,230,.7)'},
 {k:'paldea',n:'Paldea',r:'41–45',note:'Terrakotta, Windmühlen, weiße Dörfer, Krater',hz:240,sky:['#4aa8e8','#bfe4f8'],gnd:'#c49a5a',top:['#c8935a','#b27e46'],bot:['#dcb27a','#c79c64'],ln:'rgba(255,245,220,.8)'},
-{k:'melmetal',n:'Finale 46',r:'46',note:'Melmetal & Meltan: Schmelzwerk',hz:240,sky:['#2a1a16','#5a2a1a'],gnd:'#3a3230',top:['#5a5658','#484446'],bot:['#706c70','#5c585c'],ln:'rgba(255,140,40,.95)'},
-{k:'squad',n:'Finale 47',r:'47',note:'FS Special Squad: Neon-Trainingsarena',hz:240,sky:['#10122a','#1c1c3a'],gnd:'#14162a',top:['#1e2240','#161a34'],bot:['#262c50','#1c2244'],ln:'rgba(80,230,255,.95)'},
-{k:'ash',n:'Finale 48',r:'48',note:'World-Champion Ash: Feuerwerk, Flutlicht & goldene Trophäe',hz:250,sky:['#070922','#3a1c5c','#b84a78'],gnd:'#1a2a3c',top:['#2c4c6e','#24405e'],bot:['#3c6e90','#305e7c'],ln:'rgba(255,215,70,.95)'},
-{k:'swarm',n:'Finale 49',r:'49',note:'Hisui-Swarm: Alt-Hisui mit Zeit-Rissen',hz:250,sky:['#4a3a6a','#a8a0c8'],gnd:'#3a4a3a',top:['#5a6a5a','#485848'],bot:['#2a2a38','#1e1e2a'],ln:'rgba(200,80,255,.9)'},
-{k:'origin',n:'Finale 50',r:'50',note:'Hall of Origin: Arceus-Platten im Sternenraum',hz:0,sky:['#05030f','#1a1040'],gnd:'transparent',top:['#e8dca8','#d8c888'],bot:['#fff4cc','#eedc9c'],ln:'rgba(255,215,60,.95)',al:.78}
+/* ---- Zwischenrunden 46-50: je eigener Hintergrund (editierbar; Szenen weiter oben in SC) ---- */
+{k:'sturm',n:'Zwischenrunde 46',r:'46',note:'Gewittersturm: Sturmwolken, Windhose, Blitze, schwebende Felsen',hz:230,sky:['#1c1f3a','#3d4a78','#7a88b0'],gnd:'#2d3a4a',top:['#4a5a78','#3c4a66'],bot:['#5e7090','#4e5e7c'],ln:'rgba(255,240,120,.9)'},
+{k:'dojo',n:'Zwischenrunde 47',r:'47',note:'Kampf-Dojo: Holzhalle, Papierlaternen, Banner, Tatami',hz:220,sky:['#3a1410','#8a3a22','#e0864a'],gnd:'#4a2a1a',top:['#7a5230','#664226'],bot:['#a07040','#86592f'],ln:'rgba(255,230,190,.85)'},
+{k:'villa',n:'Zwischenrunde 48',r:'48',note:'Spukvilla: Vollmond, Geisterhaus, Irrlichter, Friedhof',hz:235,sky:['#07061a','#1d1a3a','#3a2a58'],gnd:'#161a22',top:['#2a2a3e','#202033'],bot:['#363650','#2a2a42'],ln:'rgba(150,255,170,.85)'},
+{k:'tiefsee',n:'Zwischenrunde 49',r:'49',note:'Tiefsee-Ruinen: Lichtstrahlen, versunkene Säulen, Quallen',hz:240,sky:['#041a3a','#0a4a78','#1a8ab0'],gnd:'#07304a',top:['#1a6a8a','#145a78'],bot:['#2a8aa8','#207892'],ln:'rgba(120,255,240,.85)'},
+{k:'mirror',n:'Zwischenrunde 50',r:'50',note:'Mirror-Match-Up: Spiegelhalle mit symmetrischen Säulen, Spiegelrahmen & Kristallboden',hz:245,sky:['#10102c','#2a2a5a','#5a5a9a'],gnd:'#1e1e3e',top:['#3a3a66','#2e2e58'],bot:['#52528a','#444478'],ln:'rgba(190,230,255,.9)'},
+{k:'melmetal',n:'Finale 51',r:'51',note:'Melmetal & Meltan: Schmelzwerk',hz:240,sky:['#2a1a16','#5a2a1a'],gnd:'#3a3230',top:['#5a5658','#484446'],bot:['#706c70','#5c585c'],ln:'rgba(255,140,40,.95)'},
+{k:'squad',n:'Finale 52',r:'52',note:'FS Special Squad: Neon-Trainingsarena',hz:240,sky:['#10122a','#1c1c3a'],gnd:'#14162a',top:['#1e2240','#161a34'],bot:['#262c50','#1c2244'],ln:'rgba(80,230,255,.95)'},
+{k:'ash',n:'Finale 53',r:'53',note:'World-Champion Ash: Feuerwerk, Flutlicht & goldene Trophäe',hz:250,sky:['#070922','#3a1c5c','#b84a78'],gnd:'#1a2a3c',top:['#2c4c6e','#24405e'],bot:['#3c6e90','#305e7c'],ln:'rgba(255,215,70,.95)'},
+{k:'swarm',n:'Finale 54',r:'54',note:'Hisui-Swarm: Alt-Hisui mit Zeit-Rissen',hz:250,sky:['#4a3a6a','#a8a0c8'],gnd:'#3a4a3a',top:['#5a6a5a','#485848'],bot:['#2a2a38','#1e1e2a'],ln:'rgba(200,80,255,.9)'},
+{k:'origin',n:'Finale 55',r:'55',note:'Hall of Origin: Arceus-Platten im Sternenraum',hz:0,sky:['#05030f','#1a1040'],gnd:'transparent',top:['#e8dca8','#d8c888'],bot:['#fff4cc','#eedc9c'],ln:'rgba(255,215,60,.95)',al:.78}
 ];
 function make(t,cv){
  const g=cv.getContext('2d');let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
@@ -3607,7 +3726,7 @@ function make(t,cv){
 }
 
 const cache={};
-return function(round){const i=round<=45?Math.floor((Math.max(1,round)-1)/5):Math.min(13,9+round-46);
+return function(round){const i=round<=45?Math.floor((Math.max(1,round)-1)/5):Math.min(18,9+round-46); /* 46-50: eigene Themes 9-13, 51-55: Finale 14-18 */
  if(!cache[i]){const cv=document.createElement('canvas');cv.width=720;cv.height=514;make(TH[i],cv);cache[i]=cv}
  return cache[i]}
 })();

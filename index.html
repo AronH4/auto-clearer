@@ -132,6 +132,27 @@ h4{margin:8px 0 2px;color:#9ab}
 #pinBox{display:inline-flex;align-items:center;justify-content:center;background:#241a33;border:2px solid #ffd84a;border-radius:6px;padding:4px 12px;margin:2px;cursor:grab;user-select:none;touch-action:none;font-size:16px;line-height:1;box-shadow:0 0 8px #ffd84a88;box-sizing:border-box}
 #pinBox img{width:21px;height:21px;object-fit:contain;image-rendering:pixelated}
 #pinBox.hidden{display:none}
+#chestBox{display:inline-flex;align-items:center;justify-content:center;background:#2b2210;border:2px solid #e0b04a;border-radius:6px;padding:2px 10px;margin:2px;cursor:grab;user-select:none;touch-action:none;font-size:20px;line-height:1;box-shadow:0 0 8px #e0b04a88;box-sizing:border-box}
+#chestBox img{width:30px;height:30px;image-rendering:pixelated;pointer-events:none}
+#chestBox.hidden{display:none}
+.tibadge{position:absolute;top:1px;left:1px;width:20px;height:20px;image-rendering:pixelated;filter:drop-shadow(0 0 2px #000);pointer-events:none}
+#chestModal{position:fixed;inset:0;z-index:108;background:rgba(6,8,14,.92);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:12px}
+#chestModal.open{display:flex}
+#chestModal .tr-box{max-width:640px;border-color:#e0b04a;box-shadow:0 0 40px rgba(224,176,74,.25),0 16px 48px rgba(0,0,0,.7)}
+#chestModal .tr-head{background:linear-gradient(180deg,#33260f,#151924);border-bottom-color:#7a6226}
+#chestModal .tr-head h2{color:#ffe28a}
+.ch-types{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 14px}
+.ch-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ch-btn{position:relative;width:96px;height:112px;margin:0;padding:4px;background:#1d2233;border:2px solid #7a6226;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:#dce2f2;transition:transform .12s,box-shadow .12s}
+.ch-btn:hover:not(:disabled),.ch-btn:focus-visible{transform:translateY(-4px);box-shadow:0 0 16px rgba(255,216,74,.55)}
+.ch-btn:disabled{cursor:default;opacity:.4}
+.ch-btn.win{opacity:1;border-color:#ffd84a;box-shadow:0 0 20px rgba(255,216,74,.7)}
+.ch-btn svg{width:74px;height:66px}
+.ch-btn .lid{transition:transform .35s;transform-origin:8px 26px}
+.ch-btn.win .lid{transform:rotate(-24deg) translateY(-7px)}
+.ch-btn .loot{position:absolute;left:50%;top:0;width:48px;height:48px;margin-left:-24px;image-rendering:pixelated;animation:chLoot .6s ease-out}
+@keyframes chLoot{from{transform:translateY(40px) scale(.3);opacity:0}to{transform:none;opacity:1}}
+.ch-res{text-align:center;min-height:44px;margin-top:12px}
 #pinModal .pin-big{display:block;margin:4px auto 10px;width:64px;height:64px;image-rendering:pixelated;filter:drop-shadow(0 0 10px #ffd84a);font-size:52px;text-align:center}
 #teraModal .pin-big{display:block;margin:4px auto 10px;width:64px;height:64px;filter:drop-shadow(0 0 10px #c79bff);font-size:52px;text-align:center}#teraModal .pin-big .teraI{width:64px;height:64px}
 #turboModal .tr-box,#pinModal .tr-box{border-color:#ffd84a;box-shadow:0 0 40px rgba(255,216,74,.25),0 16px 48px rgba(0,0,0,.7)}
@@ -458,6 +479,7 @@ h4{margin:8px 0 2px;color:#9ab}
    <span id="crownBox" class="hidden" title="Käfer-Krone: Auf ein aufgestelltes Pokémon ziehen (+30% ATK, ASPD & Mana/ATK)">👑</span>
    <span id="tokenBox" class="hidden" title="Terakristall: Auf ein Pokémon mit nur einem Typ ziehen, um einen Tera-Typ zu wählen (einmalig, dauerhaft)"><img id="teraBoxImg" alt="Tera" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/e8ddc4da-23dd-4502-b65b-378c9cfe5efa/dffvs1r-f0988057-cf62-4bd7-b837-6bd4444ba4e8.png/v1/fill/w_1280,h_1280/terastal_phenomenon_icon_by_jormxdos_dffvs1r-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi9lOGRkYzRkYS0yM2RkLTQ1MDItYjY1Yi0zNzhjOWNmZTVlZmEvZGZmdnMxci1mMDk4ODA1Ny1jZjYyLTRiZDctYjgzNy02YmQ0NDQ0YmE0ZTgucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.DW8w4JOMFTYz3rC0LFgf0yzgactmgBPENIWprFgK198" onerror="this.replaceWith(document.createTextNode('💎'))"><b id="tokenN"></b></span>
    <span id="itemBox" class="hidden"></span>
+   <span id="chestBox" class="hidden"></span>
    <span id="pinBox" class="hidden" title="Schiller-Pin: Per Drag &amp; Drop auf ein Pokémon ziehen. Es wird Shiny und startet jede Runde mit 100 Mana."></span></div>
    <div id="stat"><span id="gold"></span><span id="plc"></span></div>
   </div>
@@ -532,6 +554,19 @@ h4{margin:8px 0 2px;color:#9ab}
    </div>
   </div>
   <div class="it-foot"><button onclick="closeTurboOffer()">Zum Shop ▶</button></div>
+ </div>
+</div>
+<!-- TRUHEN MODAL (nach Runde 50) -->
+<div id="chestModal">
+ <div class="tr-box">
+  <div class="tr-head"><h2>Truhen-Wahl!</h2></div>
+  <div class="tr-body">
+   <p id="chestSub" style="text-align:center;margin:0"></p>
+   <div class="ch-types" id="chestTypes"></div>
+   <div class="ch-row" id="chestRow"></div>
+   <div class="ch-res" id="chestRes" aria-live="polite"></div>
+  </div>
+  <div class="it-foot" id="chestFoot" style="display:none"><button id="chestDoneBtn" onclick="closeChest()">Weiter ▶</button></div>
  </div>
 </div>
 <!-- ITEM MODAL (Runde 30) -->
@@ -705,7 +740,7 @@ const CLASSES={
 const SKILLS={
  'Vacuum Wave':{col:'#ff3b3b',desc:'Rote Explosion: Verursacht bei allen Gegnern auf dem Feld jeweils 1x Ability DMG.'},
  'Snipe Shot':  {col:'#ffe63b',desc:'Gelber Laserstrahl: Trifft den Gegner mit den wenigsten HP für 2,5x Ability DMG.'},
- 'Reflect':     {col:'#ff66cc',desc:'Pinke Barriere: Baut links, mittig und rechts für 2s eine Barriere auf (-50% eingehender Schaden & +50% Attack Speed für Verbündete auf diesen Feldern).'},
+ 'Reflect':     {col:'#ff66cc',desc:'Pinke Barriere: Baut links, mittig und rechts für 2s eine Barriere auf (Verbündete auf diesen Feldern erhalten Schadensreduktion & Attack Speed in Höhe von 12 % des Ability DMG des Anwenders als Prozentwert, mindestens 10 %, höchstens 60 %).'},
  'Bulldoze':    {col:'#c87d32',desc:'Brauner Ansturm: Dasht durch den Gegner mit den wenigsten HP hindurch und verursacht 2x Ability DMG. Caster und Sniper sind nach dem Cast 1 s lang für Gegner nicht anvisierbar, solange noch andere Pokémon von dir auf dem Feld stehen. Tanks und Fighter erhalten 2 s lang +200% DEF.'},
  'Weather Ball':{col:'#ffffff',desc:'Weiße Energiekugel: Greift den Gegner mit den wenigsten HP an und erzeugt für 2s ein weißes Feld auf der Wabe des Ziels und allen umliegenden Waben. Gegner dort verursachen 50% weniger Schaden und erleiden 1x Ability Damage.'}
 };
@@ -774,8 +809,8 @@ const ITEMS={
   desc:'Steigert den <b>ATK auf das Fünfache einer 1★-Einheit</b>, und gibt <b>+20 % Crit Chance</b> und <b>+20 % Crit Damage</b>.',
   carriers:['Rexblisar','Gengar','Stolloss','Brigaron','Impi']},
  zcrystal:{icon:itemIcon('zcrystal'),name:'Z-Kristall',col:'#ffb347',
-  short:'Verdoppelt Schaden aller Damage-Abilites und gibt +30 % Man/ATK. Reflect-Werte werden auf 80 % erhöht.',
-  desc:'Verdoppelt den Schaden von <b>Vacuum Wave, Snipe Shot, Bulldoze und Weather Ball</b>. Die Werte von <b>Reflect</b> werden von 50 % auf <b>80 %</b> erhöht und der Träger generiert <b>+30 % mehr Mana pro ATK</b>.',
+  short:'+30 % Ability DMG und +30 % Mana/ATK. Reflect kann 60 % übersteigen.',
+  desc:'Gibt <b>+30 % Ability DMG</b> und <b>+30 % mehr Mana pro ATK</b>. <b>Reflect</b> des Trägers darf das Limit von <b>60 %</b> übersteigen.',
   carriers:['Pelipper','Fermicula','Durengard','Silvarro','Sandamer']},
  dyna:{icon:itemIcon('dyna'),name:'Dyna-Pilz',col:'#ff6b81',
   short:'Verdoppelt die HP des Trägers und erhöht DEF um 30 %.',
@@ -806,6 +841,83 @@ const ITEM_FORMS={
   Pikachu:{n:'Pikachu',id:10199}
  }
 };
+
+/* ================= TRUHEN-EVENT (nach Runde 50) ================= */
+const CHEST_ROUND=50,CHEST_COUNT=5,CHEST_BONUS=0.15;
+/* je Typ ein Item: [Name, PokeAPI-Sprite] */
+const TYPE_ITEMS={
+ Normal:['Seidenschal','silk-scarf'],Fighting:['Schwarzgurt','black-belt'],Flying:['Spitzer Schnabel','sharp-beak'],
+ Poison:['Giftstich','poison-barb'],Ground:['Pudersand','soft-sand'],Rock:['Granitstein','hard-stone'],
+ Bug:['Silberstaub','silver-powder'],Ghost:['Bannsticker','spell-tag'],Steel:['Metallmantel','metal-coat'],
+ Fire:['Holzkohle','charcoal'],Water:['Zauberwasser','mystic-water'],Grass:['Wundersaat','miracle-seed'],
+ Electric:['Magnet','magnet'],Psychic:['Krümmlöffel','twisted-spoon'],Ice:['Ewiges Eis','never-melt-ice'],
+ Dragon:['Drachenzahn','dragon-fang'],Dark:['Schattenglas','black-glasses'],Fairy:['Feenfeder','fairy-feather']
+};
+const tiUrl=t=>'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/'+TYPE_ITEMS[t][1]+'.png';
+const tiImg=(t,cls='',st='')=>`<img class="${cls}" src="${tiUrl(t)}" alt="${TYPE_ITEMS[t][0]}" style="image-rendering:pixelated;${st}" draggable="false" onerror="this.replaceWith(document.createTextNode('🎁'))">`;
+const TI_DESC=`Zu Beginn jeder Runde <b>+${Math.round(CHEST_BONUS*100)} %</b> auf einen zufälligen Wert (HP, ATK, Ability DMG, DEF, Attack Speed, Crit Chance, Mana pro ATK oder Range; bei Range immer <b>+1 Feld</b>). Wirkt nur, wenn in der Vorbereitung <b>keine eigene Einheit direkt daneben</b> steht.`;
+/* nur Typen, deren Bonus gerade mindestens Stufe 1 erreicht */
+const chestTypes=()=>{const c=typeCounts();return Object.keys(TYPE_ITEMS).filter(t=>tierIdx(t,c[t]||0)>=0)};
+const hasType=(o,t)=>SP[o.sp].t.includes(t)||o.xt===t;
+function isolated(o){
+ if(!o.pos)return false;
+ if(placed().some(x=>x.id!==o.id&&dist(x.pos,o.pos)===1))return false;
+ return !(S.decoyPos&&(typeCounts().Ghost||0)>=2&&dist(S.decoyPos,o.pos)===1);
+}
+const CHEST_STATS=[
+ ['HP',u=>{u.max*=1+CHEST_BONUS;u.hp=u.max}],
+ ['ATK',u=>{u.atk*=1+CHEST_BONUS}],
+ ['Ability DMG',u=>{u.abDmg*=1+CHEST_BONUS}],
+ ['DEF',u=>{u.def*=1+CHEST_BONUS}],
+ ['Attack Speed',u=>{u.aspd*=1+CHEST_BONUS}],
+ ['Crit Chance',u=>{u.crit=Math.min(1,u.crit*(1+CHEST_BONUS))}],
+ ['Mana pro ATK',u=>{u.mg*=1+CHEST_BONUS}],
+ ['Range',u=>{u.range+=1}]
+];
+/* wird nur beim Kampfstart aufgerufen (u.tiOn = Einheit stand isoliert) */
+function rollChestBuff(u){
+ if(!u.titem||!u.tiOn)return;
+ const[n,f]=CHEST_STATS[Math.floor(Math.random()*CHEST_STATS.length)];
+ f(u);u.tiRoll=n==='Range'?'+1 Range':`+${Math.round(CHEST_BONUS*100)} % ${n}`;
+}
+const CHEST_SVG=`<svg viewBox="0 0 74 66" aria-hidden="true"><g><rect x="8" y="30" width="58" height="32" rx="3" fill="#8a5426" stroke="#3a220f" stroke-width="3"/><rect x="17" y="30" width="7" height="32" fill="#e0b04a"/><rect x="50" y="30" width="7" height="32" fill="#e0b04a"/></g><g class="lid"><path d="M8 32 V22 Q8 8 24 8 H50 Q66 8 66 22 V32 Z" fill="#a86a32" stroke="#3a220f" stroke-width="3"/><rect x="17" y="10" width="7" height="22" fill="#f2c75c"/><rect x="50" y="10" width="7" height="22" fill="#f2c75c"/><rect x="31" y="25" width="12" height="13" rx="2" fill="#ffd84a" stroke="#3a220f" stroke-width="2"/></g></svg>`;
+function showChestOffer(){
+ const types=chestTypes();
+ $('chestRes').innerHTML='';
+ $('chestTypes').innerHTML=types.map(typeBadge).join('');
+ $('chestSub').innerHTML=types.length?`Wähle <b>eine</b> von ${CHEST_COUNT} Truhen. In jeder steckt ein zufälliges Item zu einem deiner aktiven Typ-Boni:`:'Aktuell ist <b>kein Typ-Bonus aktiv</b>. Stelle dein Team um und öffne die Truhen über das 🎁-Symbol.';
+ $('chestRow').innerHTML=types.length?Array.from({length:CHEST_COUNT},(_,i)=>`<button class="ch-btn" onclick="openChest(${i})" aria-label="Truhe ${i+1}">${CHEST_SVG}<span>Truhe ${i+1}</span></button>`).join(''):'';
+ $('chestFoot').style.display=types.length?'none':'flex';
+ $('chestDoneBtn').textContent=types.length?'Item nehmen ▶':'Zum Team ▶';
+ $('chestModal').classList.add('open');
+}
+function openChest(i){
+ if(!S||!S.chestOffer)return;
+ const types=chestTypes();if(!types.length)return;
+ const t=types[Math.floor(Math.random()*types.length)];
+ S.chestItem=t;S.chestOffer=false;S.chestDone=true;save();
+ [...$('chestRow').children].forEach((b,k)=>{b.disabled=true;if(k===i){b.classList.add('win');b.insertAdjacentHTML('beforeend',tiImg(t,'loot'))}});
+ $('chestRes').innerHTML=`Du erhältst: <b style="color:#ffe28a;font-size:17px">${TYPE_ITEMS[t][0]}</b> ${typeBadge(t)}<br><small>${TI_DESC}<br>Ziehe es auf ein Pokémon mit diesem Typ (auch unter 3★).</small>`;
+ $('chestFoot').style.display='flex';
+}
+function closeChest(){$('chestModal').classList.remove('open');render()}
+function useChestItem(o){
+ if(!o||!S||S.phase!='prep'||!S.chestItem)return;
+ const t=S.chestItem;
+ if(!hasType(o,t)){toast(`${TYPE_ITEMS[t][0]} kann nur von ${TYPES[t][1]}-Pokémon getragen werden.`);return}
+ if(o.titem){toast('Diese Einheit trägt bereits ein Typ-Item.');return}
+ o.titem=t;S.chestItem=null;save();render();
+}
+function chestTip(e){
+ if(!S||S.phase!='prep')return;
+ let h;
+ if(S.chestItem){
+  const t=S.chestItem,c=S.units.filter(o=>hasType(o,t));
+  h=`<div class="it-tip-h">${tiImg(t,'','width:24px;height:24px;vertical-align:middle')} ${TYPE_ITEMS[t][0]} ${typeBadge(t)}</div><div style="max-width:300px">${TI_DESC}</div><div class="it-tip-l">Kann getragen werden von:</div>`+
+   (c.length?`<div class="it-car">${c.map(o=>{const sp=SP[o.sp];return`<span class="it-chip"><img src="${url(sp.id[o.star-1],shOf(o))}" onerror="this.style.opacity=.2">${sp.n[o.star-1]} ${starsHtml(o.star)}</span>`}).join('')}</div>`:'<div style="color:#f99">Aktuell keine passende Einheit.</div>');
+ }else h='<div class="it-tip-h">🎁 Truhen-Wahl</div><div>Klicke, um die Truhen zu öffnen.</div>';
+ const el=$('tip');el.innerHTML=h;el.style.display='block';tipMove(e);
+}
 
 /* ================= GENERATIONAL RUN (Professor-Wahl nach Runde 10) ================= */
 const PROF_ROUND=10,RUSH_ROUND=40,FIELD_ROUND=15,GEN_BONUS=0.05,REROLL_MAX=10,REROLL_BONUS_MAX=15;
@@ -957,7 +1069,7 @@ const TUT_PAGES=[
   <div style="font-size:13px;display:grid;gap:5px">
    <div><span class="tut-pill" style="color:#ff6b6b">🥊 Vacuum Wave</span> Rote Explosion: 1× Ability-DMG bei jedem Gegner.</div>
    <div><span class="tut-pill" style="color:#ffe63b">⚡ Snipe Shot</span> Gelber Laser: Trifft den Gegner mit den wenigsten HP für 2,5× Ability-DMG.</div>
-   <div><span class="tut-pill" style="color:#ff85d8">🛡️ Reflect</span> Pinke Barriere (2s) für 3 Felder: -50% erlittener Schaden & +50% Attack Speed.</div>
+   <div><span class="tut-pill" style="color:#ff85d8">🛡️ Reflect</span> Pinke Barriere (2s) für 3 Felder: Schadensreduktion & Attack Speed = 12 % des Ability DMG (10–60 %).</div>
    <div><span class="tut-pill" style="color:#e09a48">🪨 Bulldoze</span> Brauner Ansturm: Dasht durch den Gegner mit den wenigsten HP (2× Ability-DMG). Caster &amp; Sniper sind danach 1 s lang nicht anvisierbar, Tanks &amp; Fighter erhalten 2 s lang +200% DEF.</div>
    <div><span class="tut-pill" style="color:#ffffff">❄️ Weather Ball</span> Weiße Fläche: Greift Gegner mit wenigsten HP an & erzeugt ein weißes Feld auf dem Ziel und allen umliegenden Waben (Gegner dort machen -50% Schaden & 1× Ability DMG).</div>
   </div>`
@@ -1088,6 +1200,14 @@ const TUT_PAGES=[
    <div class="tut-card"><b class="t-ttl">${spIc(COIN_IMG,22,'','image-rendering:pixelated')} 2 Käufe gratis</b>Die <b>ersten beiden Einheiten, die du kaufst</b>, kosten <b>0 Gold</b> – du wählst frei aus allen 15 Karten.</div>
    <div class="tut-card" style="grid-column:1/-1"><b class="t-ttl">${spIc(COIN_IMG,22,'','image-rendering:pixelated')} Alle weiteren Karten</b>Jede weitere Einheit kostet ihren <b>normalen Gold-Betrag</b>.</div></div>
   <div class="tut-note">💡 <b>Hinweis:</b> Der Turbo Sale gilt nur für den Shop direkt nach Runde 45. Nach dem nächsten Kampf ist der Shop wieder normal.</div>`
+ },
+ {
+  tab:'18. Truhen-Wahl (Runde 50)',
+  title:()=>'Truhen-Wahl ab Runde 50',
+  html:()=>`<p>Nach Abschluss von <b>Runde 50</b> wählst du <b>eine von ${CHEST_COUNT} Truhen</b>. Darin steckt ein zufälliges Typ-Item. Möglich sind nur Typen, deren Bonus beim Öffnen mindestens <b>Stufe 1</b> erreicht.</p>
+  <div class="tut-grid" style="grid-template-columns:1fr">
+   <div class="tut-card"><b class="t-ttl">Anwendung</b>Ziehe das Item auf ein Pokémon mit dem passenden Typ. Auch Einheiten unter 3★ können es tragen.</div>
+   <div class="tut-card"><b class="t-ttl">Wirkung</b>${TI_DESC}</div></div>`
  }
 ];
 
@@ -1657,7 +1777,7 @@ function formOf(o){
  return f}
 
 function newGame(){
- S={round:1,gold:CFG.startGold,lives:CFG.lives,units:[],nextId:1,shop:[],phase:'prep',sel:null,speed:1,pool:{},decoyPos:null,crowns:[],tokens:0,teraInfoOffer:false,teraInfoDone:false,item:null,itemOffer:false,itemDone:false,gen:null,profOffer:false,profDone:false,rushOffer:false,rushDone:false,starterOffer:true,starterDone:false,starterOpts:null,stats:{},canReroll:false,rerolls:0,field:null,fieldType:null,fieldOffer:false,fieldDone:false,grass:null,supporter:null,supPending:null,supOffer:false,supDone:false,pinOffer:false,pinOwned:false,pinDone:false,turboOffer:false,turboDone:false,turbo:false,turboFree:0};
+ S={round:1,gold:CFG.startGold,lives:CFG.lives,units:[],nextId:1,shop:[],phase:'prep',sel:null,speed:1,pool:{},decoyPos:null,crowns:[],tokens:0,teraInfoOffer:false,teraInfoDone:false,item:null,itemOffer:false,itemDone:false,chestOffer:false,chestDone:false,chestItem:null,gen:null,profOffer:false,profDone:false,rushOffer:false,rushDone:false,starterOffer:true,starterDone:false,starterOpts:null,stats:{},canReroll:false,rerolls:0,field:null,fieldType:null,fieldOffer:false,fieldDone:false,grass:null,supporter:null,supPending:null,supOffer:false,supDone:false,pinOffer:false,pinOwned:false,pinDone:false,turboOffer:false,turboDone:false,turbo:false,turboFree:0};
  SP.forEach((s,i)=>S.pool[i]=CFG.copies[s.c]);
  stRun++;stBusy=false;$('starterModal').classList.remove('open');
  roll();save();render();showPendingEvents();
@@ -1695,6 +1815,8 @@ function migrateItems(){
  if(S.turboOffer===undefined)S.turboOffer=false;
  if(S.turbo===undefined)S.turbo=false;
  if(S.turboFree===undefined)S.turboFree=S.turbo?TURBO_FREE:0;
+ if(S.chestDone===undefined){S.chestDone=S.round<=CHEST_ROUND;S.chestOffer=false;S.chestItem=null}
+ if(!S.chestDone&&S.round>CHEST_ROUND)S.chestOffer=true;
  if(S.item==='leftovers')S.item='candy';
  S.units.forEach(u=>{if(u.item==='leftovers')u.item='candy'});
  if(S.itemDone===undefined)S.itemDone=!!(S.item||S.round>40||S.units.some(u=>u.item));
@@ -1721,12 +1843,13 @@ function tryMerge(){let again=true;const bat=S.phase=='battle';
     const hadCrown=t.some(x=>S.crowns.includes(x.id));
     const xt=(t.find(x=>x.xt)||{}).xt;
     const shy=t.some(x=>x.shiny);
+    const ti=t.filter(x=>x.titem).map(x=>x.titem)[0];
     const nid=S.nextId++;
     S.stats=S.stats||{};const ns={dmg:0,heal:0,blk:0,casts:0};
     for(const x of t){const o=S.stats[x.id];if(o){for(const k in ns)ns[k]+=o[k]||0;delete S.stats[x.id]}}
     S.stats[nid]=ns;
     S.units=S.units.filter(u=>!t.includes(u));
-    S.units.push({id:nid,sp,star:st+1,pos,slot:pos?null:(keep?keep.slot:freeSlot()),...(xt?{xt}:{}),...(shy?{shiny:true}:{})});
+    S.units.push({id:nid,sp,star:st+1,pos,slot:pos?null:(keep?keep.slot:freeSlot()),...(xt?{xt}:{}),...(shy?{shiny:true}:{}),...(ti?{titem:ti}:{})});
     if(hadCrown){S.crowns=S.crowns.filter(c=>!t.some(x=>x.id===c));S.crowns.push(nid)}
     again=true}}}}
 
@@ -1753,7 +1876,9 @@ function sell(id){const u=unitById(id);if(!u)return;
    if(S.phase=='battle'){toast('Der Träger des Sonderbonbons kann im Kampf nicht verkauft werden, da sonst das Feldplatz-Limit überschritten würde.');return}
    const free=CFG.benchMax-benchCount()+(u.pos?0:1);
    if(free<after-lim){toast('Nicht genug Platz auf der Bank: Ohne das Sonderbonbon müssten überzählige Pokémon dorthin wechseln.');return}}}
- if(u.item&&!confirm(`${SP[u.sp].n[2]} trägt ${ITEMS[u.item].name}. Beim Verkaufen geht das Item verloren. Wirklich verkaufen?`))return;const n=cardsEq(u),g=SP[u.sp].c*n;
+ if(u.item&&!confirm(`${SP[u.sp].n[2]} trägt ${ITEMS[u.item].name}. Beim Verkaufen geht das Item verloren. Wirklich verkaufen?`))return;
+ if(u.titem&&!confirm(`${SP[u.sp].n[u.star-1]} trägt ${TYPE_ITEMS[u.titem][0]}. Beim Verkaufen geht das Item verloren. Wirklich verkaufen?`))return;
+ const n=cardsEq(u),g=SP[u.sp].c*n;
  dropCrown(id);
  S.gold+=g;S.pool[u.sp]+=n;S.units=S.units.filter(x=>x!==u);enforceLimit()}
 function trashClick(){if(!act()||S.sel==null)return;const u=unitById(S.sel);if(S.phase=='battle'&&u&&u.pos)return;sell(S.sel);S.sel=null;render()}
@@ -1836,10 +1961,11 @@ function buildUnit(o,pos){
  if(isMega)u.critMult=(u.critMult||2)+MEGA_CDMG;
  u.t=o.xt?s.t.concat(o.xt):s.t;u.xt=o.xt||null;
  u.item=o.item||null;
+ u.titem=o.titem||null;u.tiOn=!!u.titem&&isolated(o);
  switch(o.item){
   case'dyna':u.max*=2;u.hp=u.max;u.def*=1.30;break;
   case'scarf':u.aspd*=1.5;break;
-  case'zcrystal':u.zc=1;u.mg*=1.30;break;
+  case'zcrystal':u.zc=1;u.mg*=1.30;u.abDmg*=1.30;break;
  }
  return u;
 }
@@ -2002,12 +2128,14 @@ function startBattle(){
  if(S.round===MIRROR_ROUND-1){S.mirror=mirrorSnapshot();save()} /* Team der Runde vor dem Mirror-Match-Up merken */
  S.sel=null;S.speed=1;S.phase='battle';S.canReroll=false;S.rerolls=0;
  const playerUnits=buildPlayer(true);
+ playerUnits.forEach(rollChestBuff);
  B.units=playerUnits.concat(buildEnemy());
  B.fx=[];B.proj=[];B.waves=[];B.barriers=[];B.txt=[];B.fields=[];B.flag={};B.sup=null;B.fireDead=0;B.end=0;B.time=0;
  B.dps=playerUnits.map(u=>({uid:u.uid,name:u.name,spriteId:u.id,sh:u.sh,star:u.star,t:u.t||[],dmg:0,heal:0,blk:0,casts:0}));
  B.dpsTimer=0;
  B.cnt=typeCounts();
  renderDpsChart();
+ for(const u of playerUnits)if(u.tiRoll)B.txt.push({x:u.x,y:u.y-44,s:u.tiRoll,t:2.2,col:'#ffd84a'});
 
  const cnt=typeCounts();
  if((cnt.Ghost||0)>=2&&S.decoyPos){
@@ -2180,8 +2308,11 @@ function segDist(px0,py0,x1,y1,x2,y2){
 
 /* Wetter-Feld: Gegner auf dem Feld verursachen weniger Schaden (50 %, mit Z-Kristall 75 %) */
 function wMul(u){let m=0;for(const f of B.fields)if(f.type==='weather'&&dist(u,f)<=1){const v=f.pw||.5;if(v>m)m=v}return 1-m}
-/* Reflect-Zone: Schadensreduktion & ASPD-Bonus (50 %, mit Z-Kristall 80 %) */
-function reflectPw(team,r,c){let m=0;for(const b of B.barriers)if(b.team==team&&b.type=='reflectZone'&&b.r==r&&b.c==c){const v=b.pw||.5;if(v>m)m=v}return m}
+/* Reflect-Zone: Schadensreduktion & ASPD-Bonus = 12 % des Ability DMG als Prozentwert (z. B. 110 -> 13,2 %),
+   mindestens 10 %, höchstens 60 %; Z-Kristall-Träger dürfen über 60 % (technisch max. 100 %) */
+const REFLECT_SCALE=0.12,REFLECT_MIN=0.10,REFLECT_MAX=0.60;
+const reflectPct=(ab,zc)=>Math.min(zc?1:REFLECT_MAX,Math.max(REFLECT_MIN,ab*REFLECT_SCALE/100));
+function reflectPw(team,r,c){let m=0;for(const b of B.barriers)if(b.team==team&&b.type=='reflectZone'&&b.r==r&&b.c==c){const v=b.pw||REFLECT_MIN;if(v>m)m=v}return m}
 
 /* Ziel mit den wenigsten (hi=false) bzw. meisten (hi=true) HP; Decoys/untargetbare Einheiten werden ignoriert */
 function pickFoe(foes,hi){
@@ -2203,11 +2334,10 @@ function castPlayerSkill(u,t,A){
  switch(u.abName){
   case 'Vacuum Wave':{
    if(!foes.length)break;
-   const z=u.zc?2:1;
    B.waves.push({x:u.x,y:u.y,r:12,maxR:W*3.2,col:'#ff3b3b',t:.45,maxT:.45,fill:true});
    B.waves.push({x:u.x,y:u.y,r:8,maxR:W*2.2,col:'#ffb0a0',t:.32,maxT:.32});
    for(const f of foes){
-    const d=rawAb*z*100/(100+f.def);
+    const d=rawAb*100/(100+f.def);
     B.waves.push({x:f.x,y:f.y,r:6,maxR:W*0.9,col:'#ff3b3b',t:.35,maxT:.35,fill:true});
     B.fx.push({kind:'burst',x:f.x,y:f.y,col:'#ff6a5a',t:.34,maxT:.34,parts:Array.from({length:6},(_,i)=>({a:i*Math.PI/3+Math.random()*.5,d:18+Math.random()*12}))});
     dealDmg(f,d,'#ff4d4d','',u);
@@ -2220,13 +2350,13 @@ function castPlayerSkill(u,t,A){
    B.fx.push({kind:'beam',x1:u.x,y1:u.y,x2:tg.x,y2:tg.y,t:.4,maxT:.4,col:'#ffe63b',glow:'#ffae00',w:7});
    B.fx.push({kind:'spark',x:tg.x,y:tg.y,t:.32,maxT:.32,col:'#ffe63b',big:1});
    B.waves.push({x:tg.x,y:tg.y,r:4,maxR:34,col:'#ffe63b',t:.28,maxT:.28,fill:true});
-   const d=(rawAb*2.5*(u.zc?2:1))*100/(100+tg.def);
+   const d=rawAb*2.5*100/(100+tg.def);
    dealDmg(tg,d,'#ffe63b','',u);
    break;
   }
   case 'Reflect':{
    const targetCols=[u.c-1,u.c,u.c+1].filter(c=>c>=0&&c<COLS);
-   const rpw=u.zc?0.80:0.50;
+   const rpw=reflectPct(rawAb,u.zc);
    for(const c of targetCols){
     B.barriers.push({
      team:u.team,
@@ -2271,7 +2401,7 @@ function castPlayerSkill(u,t,A){
    B.fx.push({kind:'burst',x:ox,y:oy,col:'#b98245',t:.32,maxT:.32,parts:Array.from({length:6},(_,i)=>({a:i*Math.PI/3+Math.random()*.6,d:14+Math.random()*10}))});
    B.fx.push({kind:'burst',x:u.x,y:u.y,col:'#b98245',t:.34,maxT:.34,parts:Array.from({length:7},(_,i)=>({a:i*Math.PI*2/7+Math.random()*.5,d:16+Math.random()*12}))});
    B.waves.push({x:boss.x,y:boss.y,r:8,maxR:W*1.1,col:'#c87d32',t:.4,maxT:.4,fill:true});
-   const d=(rawAb*2*(u.zc?2:1))*100/(100+boss.def);
+   const d=rawAb*2*100/(100+boss.def);
    dealDmg(boss,d,'#e09a48','',u);
    if((u.cls==='Caster'||u.cls==='Sniper')&&A.some(o=>o!==u&&o.team===u.team&&!o.decoy&&!o.sup&&o.hp>0)){
     /* nur solange noch andere Pokémon des Teams im Kampf sind: 1 s lang nicht anvisierbar */
@@ -2296,10 +2426,9 @@ function castPlayerSkill(u,t,A){
      B.fields.push(field);
      B.waves.push({x:bx,y:by,r:10,maxR:W*1.5,col:'#ffffff',t:.42,maxT:.42,fill:true});
      B.waves.push({x:bx,y:by,r:6,maxR:W*1.1,col:'#bfe9ff',t:.3,maxT:.3});
-     const zMult=u.zc?2:1;
      for(const f of foes){
       if(f.hp>0&&dist(f,field)<=1){
-       dealDmg(f,rawAb*zMult*100/(100+f.def),'#ffffff','',u);
+       dealDmg(f,rawAb*100/(100+f.def),'#ffffff','',u);
       }
      }
     }
@@ -2581,6 +2710,7 @@ S.phase='prep';B.sup=null;B.barriers=[];B.fields=[];B.proj=[];B.waves=[];B.fx=[]
  if(win&&S.round===RUSH_ROUND&&!S.rushDone)S.rushOffer=true;
  if(win&&S.round===FIELD_ROUND&&!S.fieldDone)S.fieldOffer=true;
  if(win&&S.round===SUP_ROUND&&!S.supDone)S.supOffer=true;
+ if(win&&S.round===CHEST_ROUND&&!S.chestDone)S.chestOffer=true;
  if(win&&S.round===PIN_ROUND&&!S.pinDone&&!S.pinOwned)S.pinOffer=true;
  S.turbo=false;S.turboFree=0; /* Turbo Sale gilt nur für den einen Shop nach Runde 45 */
  if(win&&S.round===TURBO_ROUND&&!S.turboDone){S.turboOffer=true;S.turboDone=true;S.turbo=true;S.turboFree=TURBO_FREE}
@@ -2674,6 +2804,17 @@ $('pinBox').addEventListener('pointerdown',e=>{
  if(S.phase!='prep'||!S.pinOwned||S.pinDone)return;e.preventDefault();
  D={type:'pin',x:e.clientX,y:e.clientY,moved:false};
  const g=document.createElement('div');g.id='ghost';g.style.fontSize='36px';g.innerHTML=pinImg('width:36px;height:36px;image-rendering:pixelated');document.body.appendChild(g);D.g=g;
+});
+
+$('chestBox').addEventListener('mouseenter',chestTip);
+$('chestBox').addEventListener('mousemove',e=>{if($('tip').style.display==='block')tipMove(e)});
+$('chestBox').addEventListener('mouseleave',()=>tipHide());
+$('chestBox').addEventListener('pointerdown',e=>{
+ tipHide();
+ if(S.phase!='prep')return;e.preventDefault();
+ if(!S.chestItem){if(S.chestOffer)showChestOffer();return}
+ D={type:'titem',x:e.clientX,y:e.clientY,moved:false};
+ const g=document.createElement('div');g.id='ghost';g.innerHTML=tiImg(S.chestItem,'','width:48px;height:48px');document.body.appendChild(g);D.g=g;
 });
 
 /* ===== Items: Ziel prüfen & übergeben ===== */
@@ -2900,7 +3041,7 @@ function rocketApply(res){
   const bench=S.units.filter(u=>!u.pos),taken=[];
   while(taken.length<2&&bench.length)taken.push(bench.splice(Math.floor(Math.random()*bench.length),1)[0]);
   if(!taken.length)return spIc(JJ_IMG,30,'🎒','image-rendering:pixelated')+' Deine Bank ist leer – Team Rocket geht leer aus!';
-  const names=taken.map(u=>formOf(u).name+(u.item?` (mit ${ITEMS[u.item].name})`:''));
+  const names=taken.map(u=>formOf(u).name+(u.item?` (mit ${ITEMS[u.item].name})`:'')+(u.titem?` (mit ${TYPE_ITEMS[u.titem][0]})`:''));
   for(const u of taken){dropCrown(u.id);S.pool[u.sp]+=cardsEq(u);if(S.stats)delete S.stats[u.id]}
   S.units=S.units.filter(u=>!taken.includes(u));S.sel=null;enforceLimit();
   return`${spIc(JJ_IMG,30,'🎒','image-rendering:pixelated')} <b>Geklaut:</b> ${names.join(' und ')}`;
@@ -2943,6 +3084,7 @@ function showPendingEvents(){
  else if(S.rushOffer)showRushOffer();
  else if(S.pinOffer)showPinOffer();
  else if(S.turboOffer)showTurboOffer();
+ else if(S.chestOffer)showChestOffer();
 }
 function showPinOffer(){$('pinBig').innerHTML=pinImg('width:64px;height:64px;image-rendering:pixelated');$('pinModal').classList.add('open')}
 function closePinOffer(){
@@ -3286,7 +3428,7 @@ $('cv').addEventListener('pointerdown',e=>{
 });
 
 window.addEventListener('pointermove',e=>{if(!D)return;
- if(D.type==='crown'||D.type==='decoy'||D.type==='token'||D.type==='item'||D.type==='pin'){
+ if(D.type==='crown'||D.type==='decoy'||D.type==='token'||D.type==='item'||D.type==='pin'||D.type==='titem'){
   D.moved=true;
   if(D.g){D.g.style.left=e.clientX-18+'px';D.g.style.top=e.clientY-18+'px'}
   return;
@@ -3314,6 +3456,13 @@ window.addEventListener('pointerup',e=>{if(!D)return;const d=D;D=null;if(d.g)d.g
   if(el===$('cv')){const c=cellAt(e.clientX,e.clientY);o=c?occAt(c):null}
   else if(el&&el.closest('[data-slot]')){const k=+el.closest('[data-slot]').dataset.slot;o=S.units.find(u=>!u.pos&&u.slot===k)}
   if(o)useItem(o);
+  return;
+ }
+ if(d.type==='titem'){
+  const el=document.elementFromPoint(e.clientX,e.clientY);let o=null;
+  if(el===$('cv')){const c=cellAt(e.clientX,e.clientY);o=c?occAt(c):null}
+  else if(el&&el.closest('[data-slot]')){const k=+el.closest('[data-slot]').dataset.slot;o=S.units.find(u=>!u.pos&&u.slot===k)}
+  if(o)useChestItem(o);
   return;
  }
  if(d.type==='pin'){
@@ -3344,7 +3493,7 @@ function tip(t,e){const cnt=typeCounts()[t]||0,k=tierIdx(t,cnt),tb=TB[t];
   SP.map((s,i)=>s.t.includes(t)?`<div class="pc ${onB.has(i)?'on':own.has(i)?'own':''}"><img src="${url(s.id[0],s.sh)}">${s.n[0]}</div>`:'').join('')+'</div>';
  const el=$('tip');el.innerHTML=h;el.style.display='block';tipMove(e)}
 
-function tipPoke(spIdx,star,e,xt,item,shiny){
+function tipPoke(spIdx,star,e,xt,item,shiny,titem){
  const s=SP[spIdx],cl=CLASSES[s.cls],sk=SKILLS[s.ab];
  const f=formOf({sp:spIdx,star,item:item||null,shiny:!!shiny}),it=item&&ITEMS[item];
  const cMul=CFG.costMul[s.c]||1,isMega=item==='mega';
@@ -3352,7 +3501,7 @@ function tipPoke(spIdx,star,e,xt,item,shiny){
  const sMulAtk=isMega?CFG.atkMul[0]*MEGA_ATK:(CFG.atkMul[star-1]||1);
  const hp=Math.round(cl.hp*cMul*sMulHp*(item==='dyna'?2:1));
  const atk=Math.round(cl.atk*cMul*sMulAtk);
- const ab=Math.round(cl.abDmg*cMul*(isMega?CFG.atkMul[2]:(CFG.atkMul[star-1]||1)));
+ const ab=Math.round(cl.abDmg*cMul*(isMega?CFG.atkMul[2]:(CFG.atkMul[star-1]||1))*(item==='zcrystal'?1.3:1));
  const critVal=Math.min(1,cl.crit+(isMega?MEGA_CRIT:0));
  const h=`<div><b>${f.name}</b> ${starsHtml(f.star)} (${s.c}-Cost · ${cl.icon} ${s.cls})</div>
   <div style="margin:3px 0">${s.t.map(typeBadge).join(' ')}${xt?` + ${typeBadge(xt)} <small style="color:#fd6">(Tera-Typ)</small>`:''}</div>
@@ -3360,7 +3509,7 @@ function tipPoke(spIdx,star,e,xt,item,shiny){
   ${spInGen(spIdx,genActive())?`<div style="color:#8fd">🎓 Generational Run (${genActive().name}): +${Math.round(GEN_BONUS*100)} % alle Stats</div>`:''}
   <div style="color:#cde">DEF: <b>${cl.def}</b> · ASPD: <b>${cl.aspd}</b> · Crit: <b>${p(critVal)}</b> · Range: <b>${cl.range}</b></div>
   <div style="margin-top:5px;color:#fd6"><b>Fähigkeit – ${s.ab}:</b></div>
-  <div style="color:#ddd">${sk?sk.desc:''}</div>${it?`<div style="margin-top:5px;color:#ffb86b"><b>${it.icon} ${it.name}:</b> ${it.desc}</div>`:''}`;
+  <div style="color:#ddd">${sk?sk.desc:''}${s.ab==='Reflect'?` <b style="color:#ff85d8">Aktuell: ${p(reflectPct(ab,item==='zcrystal'))}</b>`:''}</div>${it?`<div style="margin-top:5px;color:#ffb86b"><b>${it.icon} ${it.name}:</b> ${it.desc}</div>`:''}${titem?`<div style="margin-top:5px;color:#ffe28a;max-width:320px"><b>${tiImg(titem,'','width:20px;height:20px;vertical-align:middle')} ${TYPE_ITEMS[titem][0]}:</b> ${TI_DESC}</div>`:''}`;
  const el=$('tip');el.innerHTML=h;el.style.display='block';tipMove(e);
 }
 function tipMove(e){const el=$('tip');el.style.left=Math.max(4,Math.min(e.clientX+16,innerWidth-el.offsetWidth-8))+'px';el.style.top=Math.max(4,Math.min(e.clientY+8,innerHeight-el.offsetHeight-8))+'px'}
@@ -3386,10 +3535,10 @@ function liveBlock(c,o){
  h+=`<div style="color:#cde">DEF: ${cmp(v.def*(1+fb),b?b.def:0)} · ASPD: ${cmp(as,b?b.aspd:0,f2)} · Range: ${cmp(v.range,b?b.range:0)}</div>`;
  h+=`<div style="color:#cde">Crit: ${cmp(v.crit,b?b.crit:0,x=>p(x))} (×${v.critMult}) · Mana/ATK: ${cmp(v.mg*(1+fb),b?b.mg:0,f1)} / ${Math.round(v.mmax)}</div>`;
  const m=SKILL_MULT[v.abName];
- if(m){const z=v.zc?2:1;
-  h+=`<div style="color:#fd6">${v.abName}: ca. <b>${Math.round(ab*m*z)}</b> Schaden${v.abName==='Vacuum Wave'?' (pro Gegner)':''} <small style="color:#9ab">vor DEF${z>1?' · 💠 ×2':''}</small></div>`;
+ if(m){
+  h+=`<div style="color:#fd6">${v.abName}: ca. <b>${Math.round(ab*m)}</b> Schaden${v.abName==='Vacuum Wave'?' (pro Gegner)':''} <small style="color:#9ab">vor DEF</small></div>`;
  }else if(v.abName==='Reflect'){
-  h+=`<div style="color:#fd6">Reflect: −${v.zc?80:50} % Schaden & +${v.zc?80:50} % ASPD für Verbündete</div>`;
+  h+=`<div style="color:#fd6">Reflect: −${p(reflectPct(ab,v.zc))} Schaden & +${p(reflectPct(ab,v.zc))} ASPD für Verbündete</div>`;
  }
  const cnt=typeCounts(),ef=[];
  if(v.genB)ef.push(`🎓 Generational Run: +${Math.round(GEN_BONUS*100)} % auf alle Stats`);
@@ -3397,9 +3546,10 @@ function liveBlock(c,o){
  if(v.pin)ef.push('Schiller-Pin: startet jede Runde mit vollem Mana');
  if(v.crowned)ef.push(`👑 Käfer-Krone: +${Math.round(CROWN_BUFF*100)} % ATK, Attack Speed & Mana`);
  if(v.item&&ITEMS[v.item])ef.push(`${ITEMS[v.item].icon} ${ITEMS[v.item].name}: ${ITEMS[v.item].short}`);
+ if(v.titem)ef.push(`${tiImg(v.titem,'','width:16px;height:16px;vertical-align:middle')} ${TYPE_ITEMS[v.titem][0]}: ${c.battle?(v.tiRoll?v.tiRoll+' (diese Runde)':'inaktiv (nicht isoliert)'):(v.tiOn?'<b style="color:#7f7">aktiv – steht isoliert</b>':'<b style="color:#f99">inaktiv – Einheit daneben bzw. auf der Bank</b>')}`);
  for(const t of (v.t||[])){const k=tierIdx(t,cnt[t]||0);if(k>=0)ef.push(`${typeBadge(t)} ${TB[t].d(TB[t].v[k],k)}`)}
  if(fb>0)ef.push(`🥊 Angrenzende Kampf-Pokémon: +${p(fb)} auf alle Stats`);
- if(rp>0)ef.push(`🛡️ Reflect-Zone: −${Math.round(rp*100)} % Schaden & +${Math.round(rp*100)} % ASPD`);
+ if(rp>0)ef.push(`🛡️ Reflect-Zone: −${p(rp)} Schaden & +${p(rp)} ASPD`);
  if(c.battle){
   if(v.slowT>0)ef.push('❄️ verlangsamt');
   if(v.atkDownT>0)ef.push('🔥 ATK-Malus');
@@ -3414,7 +3564,7 @@ function showUnitTip(u,e){
  if(u.sup){tipSup(u,e);return}
  const o=(u.team=='p'&&u.uid!=null)?unitById(u.uid):null;
  if(o){
-  tipPoke(o.sp,o.star,e,o.xt,o.item,o.shiny);
+  tipPoke(o.sp,o.star,e,o.xt,o.item,o.shiny,o.titem);
   const c=liveCtx(u);
   if(c)$('tip').insertAdjacentHTML('beforeend',liveBlock(c,o));
   tipMove(e);
@@ -3479,6 +3629,7 @@ function render(){if(!S)return;tipHide();ensureSpecials();const pl=placed().leng
  const ib=$('itemBox');
  if(S.item&&S.phase=='prep'){const it=ITEMS[S.item];ib.innerHTML=it.icon;ib.removeAttribute('title');ib.classList.remove('hidden')}
  else ib.classList.add('hidden');
+ {const cb=$('chestBox'),show=!!((S.chestItem||S.chestOffer)&&S.phase=='prep');cb.innerHTML=show?(S.chestItem?tiImg(S.chestItem):'🎁'):'';cb.classList.toggle('hidden',!show)}
  {const pb=$('pinBox'),show=!!(S.pinOwned&&!S.pinDone&&S.phase=='prep');if(show&&!pb.firstChild)pb.innerHTML=pinImg();pb.classList.toggle('hidden',!show)}
 
  $('shop').innerHTML=S.shop.map((i,k)=>{if(i==null)return`<div class="card sold">–</div>`;const s=SP[i],cl=CLASSES[s.cls];
@@ -3498,8 +3649,8 @@ function render(){if(!S)return;tipHide();ensureSpecials();const pl=placed().leng
  for(let k=0;k<CFG.benchMax;k++){const u=bn.find(x=>x.slot===k);
   if(!u){bh+=`<div class="card empty" data-slot="${k}" onclick="slotClick(${k})"></div>`;continue}
   const s=SP[u.sp],fm=formOf(u);
-  bh+=`<div class="card c${s.c} ${S.sel==u.id?'sel':''}" data-slot="${k}" onmouseenter="tipPoke(${u.sp},${u.star},event,'${u.xt||''}','${u.item||''}',${u.shiny?1:0})" onmousemove="tipMove(event)" onmouseleave="tipHide()" onpointerdown="bdown(event,${u.id})">
-   <img class="sp" src="${url(fm.id,fm.sh)}" onerror="${fm.fb!=null?`if(!this.dataset.f){this.dataset.f=1;this.src='${url(fm.fb,fm.sh)}'}else this.style.opacity=.2`:'this.style.opacity=.2'}" draggable="false">${u.item?`<span class="ibadge" title="${ITEMS[u.item].name}">${ITEMS[u.item].icon}</span>`:''}
+  bh+=`<div class="card c${s.c} ${S.sel==u.id?'sel':''}" data-slot="${k}" onmouseenter="tipPoke(${u.sp},${u.star},event,'${u.xt||''}','${u.item||''}',${u.shiny?1:0},'${u.titem||''}')" onmousemove="tipMove(event)" onmouseleave="tipHide()" onpointerdown="bdown(event,${u.id})">
+   <img class="sp" src="${url(fm.id,fm.sh)}" onerror="${fm.fb!=null?`if(!this.dataset.f){this.dataset.f=1;this.src='${url(fm.fb,fm.sh)}'}else this.style.opacity=.2`:'this.style.opacity=.2'}" draggable="false">${u.item?`<span class="ibadge" title="${ITEMS[u.item].name}">${ITEMS[u.item].icon}</span>`:''}${u.titem?tiImg(u.titem,'tibadge'):''}
    <div class="tys">${s.t.map(typeIcon).join('')}${u.xt?typeIcon(u.xt).replace('class="ti"','class="ti xt"'):''}</div>${starsHtml(fm.star)}</div>`}
  $('bench').innerHTML=bh;
 
@@ -4391,6 +4542,13 @@ function draw(t){ctx.clearRect(0,0,720,514);
    const iim=imgOf(ITEM_IMGS[u.item],false);
    if(iim.complete&&iim.naturalWidth&&!iim.bad)ctx.drawImage(iim,u.x-bw/2-16,by+12,14,14);
    else{ctx.font='9px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.fillText(ITEM_FALLBACK[u.item],u.x-bw/2-9,by+19.5)}
+   ctx.restore();
+  }
+  if(u.titem&&!u.sup){
+   ctx.save();ctx.fillStyle='rgba(14,16,22,0.85)';ctx.strokeStyle=u.tiOn?'#5f5':'#f66';ctx.lineWidth=2;
+   ctx.beginPath();ctx.arc(u.x+bw/2+10,by+20,10,0,Math.PI*2);ctx.fill();ctx.stroke();
+   const tim=imgOf(tiUrl(u.titem),false);
+   if(tim.complete&&tim.naturalWidth&&!tim.bad)ctx.drawImage(tim,u.x+bw/2+1,by+11,18,18);
    ctx.restore();
   }
   if(u.xt&&TYPES[u.xt]){ctx.save();ctx.fillStyle=TYPES[u.xt][2];ctx.strokeStyle='#ffd700';ctx.lineWidth=2;ctx.beginPath();ctx.arc(u.x+bw/2+9,by+5,6,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.restore()}

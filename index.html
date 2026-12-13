@@ -1815,7 +1815,7 @@ function migrateItems(){
  if(S.turboOffer===undefined)S.turboOffer=false;
  if(S.turbo===undefined)S.turbo=false;
  if(S.turboFree===undefined)S.turboFree=S.turbo?TURBO_FREE:0;
- if(S.chestDone===undefined){S.chestDone=S.round<=CHEST_ROUND;S.chestOffer=false;S.chestItem=null}
+ if(S.chestDone===undefined){S.chestDone=false;S.chestOffer=false;S.chestItem=null}
  if(!S.chestDone&&S.round>CHEST_ROUND)S.chestOffer=true;
  if(S.item==='leftovers')S.item='candy';
  S.units.forEach(u=>{if(u.item==='leftovers')u.item='candy'});

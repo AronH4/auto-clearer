@@ -95,7 +95,7 @@ h4{margin:8px 0 2px;color:#9ab}
 #tip .pc{display:flex;align-items:center;width:102px;font-size:10px;border:1px solid #333;border-radius:6px;padding:1px;opacity:.3}
 #tip .pc.own{opacity:.7}#tip .pc.on{opacity:1;border-color:#5c5;background:#1c2b1c}
 #tip .pc img{width:28px;height:28px;image-rendering:pixelated}
-#crownBox{display:inline-flex;align-items:center;justify-content:center;background:#2a2414;border:2px solid #ffd700;border-radius:8px;padding:5px 9px;margin:2px;cursor:grab;user-select:none;font-size:16px;line-height:normal}
+#crownBox{display:inline-flex;align-items:center;justify-content:center;background:#2a2414;border:2px solid #ffd700;border-radius:8px;padding:5px 9px;margin:2px;cursor:grab;user-select:none;touch-action:none;-webkit-user-select:none;-webkit-touch-callout:none;font-size:16px;line-height:normal}
 #crownBox.hidden{display:none}
 #tokenBox{display:inline-flex;align-items:center;justify-content:center;gap:4px;background:#1f1a30;border:2px solid #b07cff;border-radius:6px;padding:4px 10px;margin:2px;cursor:grab;user-select:none;font-size:16px;line-height:1;touch-action:none;box-shadow:0 0 8px #b07cff88;box-sizing:border-box}
 #tokenBox img{width:21px;height:21px;object-fit:contain}.teraI{height:1.25em;width:1.25em;vertical-align:-.25em;object-fit:contain}
@@ -455,7 +455,7 @@ h4{margin:8px 0 2px;color:#9ab}
   <div id="ctrl">
    <div id="btns"><button id="bBattle" onclick="startBattle()">⚔️ Kampf!</button>
    <button id="bRoll" onclick="reroll()" title="Reroll nur nach einer verlorenen Runde möglich" disabled>🎲<span class="rcnt" id="rollCnt">0</span></button>
-   <span id="crownBox" class="hidden" title="Käfer-Krone: Auf ein aufgestelltes Pokémon ziehen (+25% ATK, ASPD & Mana/ATK)">👑</span>
+   <span id="crownBox" class="hidden" title="Käfer-Krone: Auf ein aufgestelltes Pokémon ziehen (+30% ATK, ASPD & Mana/ATK)">👑</span>
    <span id="tokenBox" class="hidden" title="Terakristall: Auf ein Pokémon mit nur einem Typ ziehen, um einen Tera-Typ zu wählen (einmalig, dauerhaft)"><img id="teraBoxImg" alt="Tera" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/e8ddc4da-23dd-4502-b65b-378c9cfe5efa/dffvs1r-f0988057-cf62-4bd7-b837-6bd4444ba4e8.png/v1/fill/w_1280,h_1280/terastal_phenomenon_icon_by_jormxdos_dffvs1r-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi9lOGRkYzRkYS0yM2RkLTQ1MDItYjY1Yi0zNzhjOWNmZTVlZmEvZGZmdnMxci1mMDk4ODA1Ny1jZjYyLTRiZDctYjgzNy02YmQ0NDQ0YmE0ZTgucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.DW8w4JOMFTYz3rC0LFgf0yzgactmgBPENIWprFgK198" onerror="this.replaceWith(document.createTextNode('💎'))"><b id="tokenN"></b></span>
    <span id="itemBox" class="hidden"></span>
    <span id="pinBox" class="hidden" title="Schiller-Pin: Per Drag &amp; Drop auf ein Pokémon ziehen. Es wird Shiny und startet jede Runde mit 100 Mana."></span></div>
@@ -703,7 +703,7 @@ const CLASSES={
 
 /* ================= FÄHIGKEITEN-BESCHREIBUNGEN ================= */
 const SKILLS={
- 'Close Combat':{col:'#ff3b3b',desc:'Rote Explosion: Verursacht bei allen Gegnern auf dem Feld jeweils 1x Ability DMG.'},
+ 'Vacuum Wave':{col:'#ff3b3b',desc:'Rote Explosion: Verursacht bei allen Gegnern auf dem Feld jeweils 1x Ability DMG.'},
  'Snipe Shot':  {col:'#ffe63b',desc:'Gelber Laserstrahl: Trifft den Gegner mit den wenigsten HP für 2,5x Ability DMG.'},
  'Reflect':     {col:'#ff66cc',desc:'Pinke Barriere: Baut links, mittig und rechts für 2s eine Barriere auf (-50% eingehender Schaden & +50% Attack Speed für Verbündete auf diesen Feldern).'},
  'Bulldoze':    {col:'#c87d32',desc:'Brauner Ansturm: Dasht durch den Gegner mit den wenigsten HP hindurch und verursacht 2x Ability DMG. Caster und Sniper sind nach dem Cast 1 s lang für Gegner nicht anvisierbar, solange noch andere Pokémon von dir auf dem Feld stehen. Tanks und Fighter erhalten 2 s lang +200% DEF.'},
@@ -727,12 +727,11 @@ const p=v=>String(Math.round(v*1000)/10).replace('.',',')+'%';
 /* ================= TYP-BONI ================= */
 const DECOY_HITS=[3,6,10];
 const DECOY_PCT=[.25,.40,.60];
-const CROWN_BUFF=.25;
-const FIRE_SECOND=.60;
+const CROWN_BUFF=.30;
 const TB={
- Normal:  {th:[2,3],   v:[1.20,1.50], d:v=>`Alle Normal-Pokémon verursachen ${String(v).replace('.',',')}x Schaden mit Angriffen und Abilities`},
- Grass:   {th:[2,4],  v:[.30,.50],    d:v=>`Alle Pflanzen-Pokémon heilen sich um ${p(v)} des verursachten Schadens`},
- Fire:    {th:[2,3],  v:[.30,.30],    d:(v,k)=>k===0?`Scheidet ein Feuer-Pokémon aus, erhält das andere bis zum Ende der Runde einen ATK-Buff von ${p(v)}`:`Scheidet ein Feuer-Pokémon aus, erhalten die übrigen Feuer-Pokémon bis zum Ende der Runde einen ATK-Buff von ${p(v)}. Beim zweiten gibt es einen ATK-Buff von ${p(FIRE_SECOND)}.`},
+ Normal:  {th:[2,3],   v:[1.25,1.50], d:v=>`Alle Normal-Pokémon verursachen ${String(v).replace('.',',')}x Schaden mit Angriffen und Abilities`},
+ Grass:   {th:[2,4],  v:[.30,.45],    d:v=>`Alle Pflanzen-Pokémon heilen sich um ${p(v)} des verursachten Schadens`},
+ Fire:    {th:[2,3],  v:[.30,.50],    d:v=>`Scheidet ein Feuer-Pokémon aus, erhalten die übrigen Feuer-Pokémon bis zum Ende der Runde jedes Mal einen ATK-Buff von ${p(v)} (stapelt sich bei jedem weiteren Ausscheiden)`},
  Water:   {th:[2,3],  v:[.50,1.00],   d:v=>`Alle Wasser-Pokémon erhalten +${p(v)} Mana pro Angriff`},
  Electric:{th:[2,4],  v:[.25,.50],    d:v=>`Alle Elektro-Pokémon erhalten +${p(v)} Attack Speed`},
  Bug:     {th:[1],    v:[1],          d:v=>`${v} Käfer-Krone${v>1?'n':''} verfügbar! Der Träger erhält +${p(CROWN_BUFF)} ATK, Attack Speed und Mana pro ATK`},
@@ -743,12 +742,12 @@ const TB={
  Steel:   {th:[2,3,5],v:[.20,.35,.50],d:v=>`Alle Stahl-Pokémon starten mit einem Schild von ${p(v)} der maximalen HP`},
  Psychic: {th:[1],    v:[1.5],        d:v=>`Alle Psycho-Pokémon stunnen beim Casten ihrer Ability automatisch das nächstgelegene Ziel für ${String(v).replace('.',',')} Sekunden`},
  Ghost:   {th:[2,3,5],v:DECOY_HITS,   d:(v,k)=>`1 frei platzierbarer Delegator erscheint vor Rundenstart, blockt ${v} ATKs und verursacht dann dem Killer Schaden in Höhe von ${p(DECOY_PCT[k])} seiner max. HP`},
- Poison:  {th:[1],    v:[.20],        d:v=>`Alle Gift-Pokémon vergiften nach jedem Cast ihrer Ability die 2 Gegner mit den meisten HP für 4 Sekunden und verursachen insgesamt ${p(v)} ihrer max. HP als Schaden.`},
+ Poison:  {th:[1],    v:[.15],        d:v=>`Alle Gift-Pokémon vergiften nach jedem Cast ihrer Ability die 2 Gegner mit den meisten HP für 4 Sekunden und verursachen insgesamt ${p(v)} ihrer max. HP als Schaden.`},
  Dark:    {th:[2,4],  v:[.40,.60],    d:(v,k)=>k===1?`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +75 % verstärkten Crit-Schaden`:`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +50 % verstärkten Crit-Schaden`},
  Ice:     {th:[2,3],  v:[.20,.35],    d:v=>`Alle Eis-Pokémon verringern mit ihren Angriffen den Attack Speed des Ziels um ${p(v)}`},
  Dragon:  {th:[1],    v:[1.00],       d:v=>`Alle Drachen-Pokémon werden nach ihrem ersten Tod mit ${p(v)} HP wiederbelebt und sind anschließend für 2 Sekunden unverwundbar`},
  Stellar: {th:[1],    v:[1],          d:v=>`Sobald ein Stellar-Pokémon auf dem Feld steht, erhältst du am Ende der Runde +${v} Gold mehr (${CFG.income+v} statt ${CFG.income})`},
- Fairy:   {th:[2],    v:[.40],        d:v=>`Alle Feen-Pokémon heilen beim Casten ihrer Ability alle umliegenden Verbündeten um ${p(v)} von deren max. HP – Überheilung wird zur Hälfte (50 %) in ein Schild umgewandelt (aber max. 30 % der max. HP)`}
+ Fairy:   {th:[2],    v:[.35],        d:v=>`Alle Feen-Pokémon heilen beim Casten ihrer Ability alle umliegenden Verbündeten um ${p(v)} von deren max. HP – Überheilung wird zur Hälfte (50 %) in ein Schild umgewandelt (aber max. 30 % der max. HP)`}
 };
 const tierIdx=(t,c)=>{let k=-1;TB[t].th.forEach((x,j)=>{if(c>=x)k=j});return k};
 const bonusVal=(t,c)=>{const k=tierIdx(t,c);return k<0?0:TB[t].v[k]};
@@ -776,7 +775,7 @@ const ITEMS={
   carriers:['Rexblisar','Gengar','Stolloss','Brigaron','Impi']},
  zcrystal:{icon:itemIcon('zcrystal'),name:'Z-Kristall',col:'#ffb347',
   short:'Verdoppelt Schaden aller Damage-Abilites und gibt +30 % Man/ATK. Reflect-Werte werden auf 80 % erhöht.',
-  desc:'Verdoppelt den Schaden von <b>Close Combat, Snipe Shot, Bulldoze und Weather Ball</b>. Die Werte von <b>Reflect</b> werden von 50 % auf <b>80 %</b> erhöht und der Träger generiert <b>+30 % mehr Mana pro ATK</b>.',
+  desc:'Verdoppelt den Schaden von <b>Vacuum Wave, Snipe Shot, Bulldoze und Weather Ball</b>. Die Werte von <b>Reflect</b> werden von 50 % auf <b>80 %</b> erhöht und der Träger generiert <b>+30 % mehr Mana pro ATK</b>.',
   carriers:['Pelipper','Fermicula','Durengard','Silvarro','Sandamer']},
  dyna:{icon:itemIcon('dyna'),name:'Dyna-Pilz',col:'#ff6b81',
   short:'Verdoppelt die HP des Trägers und erhöht DEF um 30 %.',
@@ -927,7 +926,7 @@ const TUT_PAGES=[
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl">Nur unterschiedliche Arten zählen!</b>Zwei gleiche Pokémon (z. B. 2× Nebulak) zählen für den Typ-Bonus nur als <b>1 Geist-Pokémon</b>. Kombiniere verschiedene Spezies!</div>
    <div class="tut-card"><b class="t-ttl">Beispiele für Spezial-Items durch Typen</b>
-    • <b>Käfer (ab 1):</b> Oben erscheint die <b>👑 Käfer-Krone</b>. Ziehe sie auf ein aufgestelltes Pokémon für <b>+25% ATK, ASPD & Mana/ATK</b>.<br>
+    • <b>Käfer (ab 1):</b> Oben erscheint die <b>👑 Käfer-Krone</b>. Ziehe sie auf ein aufgestelltes Pokémon für <b>+30% ATK, ASPD & Mana/ATK</b>.<br>
     • <b>Geist (ab 2):</b> Ein <b>Delegator</b> erscheint auf dem Feld, den du frei als Blocker platzieren kannst.
    </div>
   </div>
@@ -956,7 +955,7 @@ const TUT_PAGES=[
   </div>
   <h4 style="margin-top:12px;font-size:14px">Die 5 Spezial-Abilities:</h4>
   <div style="font-size:13px;display:grid;gap:5px">
-   <div><span class="tut-pill" style="color:#ff6b6b">🥊 Close Combat</span> Rote Explosion: 1× Ability-DMG bei jedem Gegner.</div>
+   <div><span class="tut-pill" style="color:#ff6b6b">🥊 Vacuum Wave</span> Rote Explosion: 1× Ability-DMG bei jedem Gegner.</div>
    <div><span class="tut-pill" style="color:#ffe63b">⚡ Snipe Shot</span> Gelber Laser: Trifft den Gegner mit den wenigsten HP für 2,5× Ability-DMG.</div>
    <div><span class="tut-pill" style="color:#ff85d8">🛡️ Reflect</span> Pinke Barriere (2s) für 3 Felder: -50% erlittener Schaden & +50% Attack Speed.</div>
    <div><span class="tut-pill" style="color:#e09a48">🪨 Bulldoze</span> Brauner Ansturm: Dasht durch den Gegner mit den wenigsten HP (2× Ability-DMG). Caster &amp; Sniper sind danach 1 s lang nicht anvisierbar, Tanks &amp; Fighter erhalten 2 s lang +200% DEF.</div>
@@ -1230,12 +1229,12 @@ function stepTutorial(dir){
 
 /* ================= POKÉMON-POOL ================= */
 const RAW=[
-[1,'Nebulak,Alpollo,Gengar','92,93,94','Ghost,Poison','Caster','Close Combat'],
+[1,'Nebulak,Alpollo,Gengar','92,93,94','Ghost,Poison','Caster','Vacuum Wave'],
 [1,'Samurzel,Blanas,Tengulist','273,274,275','Grass,Dark','Fighter','Snipe Shot'],
 [1,'Wingull,Wingull,Pelipper','278,278,279','Water,Flying','Sniper','Weather Ball'],
-[1,'Ganovil,Rokkaiman,Rabigator','551,552,553','Ground,Dark','Fighter','Close Combat'],
+[1,'Ganovil,Rokkaiman,Rabigator','551,552,553','Ground,Dark','Fighter','Vacuum Wave'],
 [1,'Dartiri,Dartignis,Fiaro','661,662,663','Fire,Flying','Sniper','Snipe Shot'],
-[1,'Eguana,Eguana,Elezard','694,694,695','Electric,Normal','Sniper','Close Combat'],
+[1,'Eguana,Eguana,Elezard','694,694,695','Electric,Normal','Sniper','Vacuum Wave'],
 [1,'Sandan,Sandan,Sandamer','10101,10101,10102','Ice,Steel','Caster','Bulldoze'],
 [1,'Meikro,Kranoviz,Krarmor','821,822,823','Flying,Steel','Tank','Snipe Shot',1],
 [1,'Pamo,Pamamo,Pamomamo','921,922,923','Electric,Fighting','Fighter','Reflect'],
@@ -1248,14 +1247,14 @@ const RAW=[
 [2,'Gramokles,Duokles,Durengard','679,680,681','Steel,Ghost','Tank','Reflect'],
 [2,'Porenta,Porenta,Lauchzelot','10166,10166,865','Fighting','Fighter','Bulldoze'],
 [2,'Bähmon,Pelzebub,Olangaar','859,860,861','Dark,Fairy','Fighter','Reflect'],
-[3,'Panflam,Panpyro,Panferno','390,391,392','Fire,Fighting','Fighter','Close Combat'],
+[3,'Panflam,Panpyro,Panferno','390,391,392','Fire,Fighting','Fighter','Vacuum Wave'],
 [3,'Karnimani,Tyracroc,Impi','158,159,160','Water','Fighter','Weather Ball'],
 [3,'Evoli,Evoli,Nachtara','133,133,197','Dark','Caster','Reflect'],
 [3,'Pichu,Pichu,Pikachu','172,172,25','Electric','Sniper','Bulldoze'],
-[3,'Igamaro,Igastarnish,Brigaron','650,651,652','Grass,Fighting','Tank','Close Combat'],
+[3,'Igamaro,Igastarnish,Brigaron','650,651,652','Grass,Fighting','Tank','Vacuum Wave'],
 [3,'Bauz,Arboretoss,Silvarro','722,723,724','Grass,Ghost','Sniper','Snipe Shot'],
 [4,'Rotom,Rotom,Rotom','479,479,479','Electric,Ghost','Sniper','Reflect'],
-[4,'Fermicula,Fermicula,Fermicula','632,632,632','Bug,Steel','Fighter','Close Combat'],
+[4,'Fermicula,Fermicula,Fermicula','632,632,632','Bug,Steel','Fighter','Vacuum Wave'],
 [4,'Curelei,Curelei,Curelei','764,764,764','Fairy','Caster','Weather Ball'],
 [4,'Grolldra,Phandra,Katapuldra','885,886,887','Dragon,Ghost','Sniper','Snipe Shot'],
 [5,'Arceus,Arceus,Arceus','493,493,493','Normal,Flying','Caster','Bulldoze'],
@@ -2029,7 +2028,7 @@ const say=(t,s,col)=>B.txt.push({x:t.x,y:t.y-32,s,t:.75,col});
 function fireTransfer(t){
  if(!t||!t.fire||t.team!=='p'||t.decoy)return;
  const n=(B.fireDead=(B.fireDead||0)+1); /* wievieltes Feuer-Pokémon scheidet aus */
- const pct=n===1?t.fire:(t.fireTier>=1&&n===2?FIRE_SECOND:0);
+ const pct=t.fire; /* jedes Ausscheiden: Buff fuer alle uebrigen Feuer-Pokemon (multiplikativ stapelnd) */
  if(!(pct>0))return;
  const rec=B.units.filter(x=>x!==t&&x.hp>0&&!x.dead&&!x.decoy&&x.team===t.team&&x.fire);
  if(!rec.length)return;
@@ -2157,7 +2156,7 @@ function castPlayerSkill(u,t,A){
  }
 
  switch(u.abName){
-  case 'Close Combat':{
+  case 'Vacuum Wave':{
    if(!foes.length)break;
    const z=u.zc?2:1;
    B.waves.push({x:u.x,y:u.y,r:12,maxR:W*3.2,col:'#ff3b3b',t:.45,maxT:.45,fill:true});
@@ -3321,7 +3320,7 @@ function tipPoke(spIdx,star,e,xt,item,shiny){
 }
 function tipMove(e){const el=$('tip');el.style.left=Math.max(4,Math.min(e.clientX+16,innerWidth-el.offsetWidth-8))+'px';el.style.top=Math.max(4,Math.min(e.clientY+8,innerHeight-el.offsetHeight-8))+'px'}
 let tipU=null,lastTipEv=null;
-const SKILL_MULT={'Close Combat':1,'Snipe Shot':2.5,'Bulldoze':2,'Weather Ball':1};
+const SKILL_MULT={'Vacuum Wave':1,'Snipe Shot':2.5,'Bulldoze':2,'Weather Ball':1};
 function liveCtx(u){
  if(S.phase==='battle'&&B.units.includes(u))return{v:u,A:B.units,battle:true};
  if(u.uid==null)return null;
@@ -3343,7 +3342,7 @@ function liveBlock(c,o){
  h+=`<div style="color:#cde">Crit: ${cmp(v.crit,b?b.crit:0,x=>p(x))} (×${v.critMult}) · Mana/ATK: ${cmp(v.mg*(1+fb),b?b.mg:0,f1)} / ${Math.round(v.mmax)}</div>`;
  const m=SKILL_MULT[v.abName];
  if(m){const z=v.zc?2:1;
-  h+=`<div style="color:#fd6">${v.abName}: ca. <b>${Math.round(ab*m*z)}</b> Schaden${v.abName==='Close Combat'?' (pro Gegner)':''} <small style="color:#9ab">vor DEF${z>1?' · 💠 ×2':''}</small></div>`;
+  h+=`<div style="color:#fd6">${v.abName}: ca. <b>${Math.round(ab*m*z)}</b> Schaden${v.abName==='Vacuum Wave'?' (pro Gegner)':''} <small style="color:#9ab">vor DEF${z>1?' · 💠 ×2':''}</small></div>`;
  }else if(v.abName==='Reflect'){
   h+=`<div style="color:#fd6">Reflect: −${v.zc?80:50} % Schaden & +${v.zc?80:50} % ASPD für Verbündete</div>`;
  }

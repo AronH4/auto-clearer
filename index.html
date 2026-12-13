@@ -291,6 +291,7 @@ h4{margin:8px 0 2px;color:#9ab}
 .vic-card img{width:112px;height:112px;object-fit:contain;image-rendering:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
 .vic-card .ti img{width:18px;height:18px;filter:none}
 .vic-nm{font-weight:bold;font-size:13px;line-height:1.1;min-height:28px;display:flex;align-items:center;justify-content:center}
+.vic-ti{display:flex;align-items:center;justify-content:center;gap:4px;font-size:11px;color:#ffe28a;background:#2b2210;border:1px solid #e0b04a;border-radius:10px;padding:1px 8px;margin:2px auto}
 .vic-lv{font-size:12px;font-weight:bold;padding:1px 8px;border-radius:10px;background:#0e1119;border:1px solid #42507a}
 .vic-st{width:100%;margin-top:4px;display:grid;gap:3px;font-size:12px;text-align:left}
 .vic-st div{display:flex;justify-content:space-between;background:#131620;border-radius:5px;padding:3px 6px}
@@ -598,7 +599,7 @@ h4{margin:8px 0 2px;color:#9ab}
 </div></div>
 <!-- SUPPORTER MODAL (Runde 25) -->
 <div id="supModal"><div class="pf-box" style="max-width:1000px">
- <div class="pf-head"><h2>🌿 Freundliche Helfer!</h2><small>Wähle einen Helfer, und wo er sich im <b>hohen Gras</b> verstecken soll. Ab der nächsten Runde taucht er <b>5 Sekunden nach Kampfbeginn</b> auf und hilft dir.</small></div>
+ <div class="pf-head"><h2>Freundliche Helfer!</h2><small>Wähle einen Helfer, und wo er sich im <b>hohen Gras</b> verstecken soll. Ab der nächsten Runde taucht er <b>5 Sekunden nach Kampfbeginn</b> auf und hilft dir.</small></div>
  <div class="sup-grid" id="supGrid"></div>
 </div></div>
 <!-- GOLD RUSH MODAL (Runde 40) -->
@@ -741,7 +742,7 @@ const SKILLS={
  'Vacuum Wave':{col:'#ff3b3b',desc:'Rote Explosion: Verursacht bei allen Gegnern auf dem Feld jeweils 1x Ability DMG.'},
  'Snipe Shot':  {col:'#ffe63b',desc:'Gelber Laserstrahl: Trifft den Gegner mit den wenigsten HP für 2,5x Ability DMG.'},
  'Reflect':     {col:'#ff66cc',desc:'Pinke Barriere: Baut links, mittig und rechts für 2s eine Barriere auf (Verbündete auf diesen Feldern erhalten Schadensreduktion & Attack Speed in Höhe von 12 % des Ability DMG des Anwenders als Prozentwert, mindestens 10 %, höchstens 60 %).'},
- 'Bulldoze':    {col:'#c87d32',desc:'Brauner Ansturm: Dasht durch den Gegner mit den wenigsten HP hindurch und verursacht 2x Ability DMG. Caster und Sniper sind nach dem Cast 1 s lang für Gegner nicht anvisierbar, solange noch andere Pokémon von dir auf dem Feld stehen. Tanks und Fighter erhalten 2 s lang +200% DEF.'},
+ 'Bulldoze':    {col:'#c87d32',desc:'Brauner Ansturm: Dasht durch den Gegner mit den wenigsten HP hindurch und verursacht 2x Ability DMG. Caster und Sniper sind nach dem Cast 1 s lang für Gegner nicht anvisierbar, solange noch andere Pokémon von dir auf dem Feld stehen. Tanks und Fighter erhalten 1,5 s lang +200% DEF.'},
  'Weather Ball':{col:'#ffffff',desc:'Weiße Energiekugel: Greift den Gegner mit den wenigsten HP an und erzeugt für 2s ein weißes Feld auf der Wabe des Ziels und allen umliegenden Waben. Gegner dort verursachen 50% weniger Schaden und erleiden 1x Ability Damage.'}
 };
 
@@ -777,7 +778,7 @@ const TB={
  Steel:   {th:[2,3,5],v:[.20,.35,.50],d:v=>`Alle Stahl-Pokémon starten mit einem Schild von ${p(v)} der maximalen HP`},
  Psychic: {th:[1],    v:[1.5],        d:v=>`Alle Psycho-Pokémon stunnen beim Casten ihrer Ability automatisch das nächstgelegene Ziel für ${String(v).replace('.',',')} Sekunden`},
  Ghost:   {th:[2,3,5],v:DECOY_HITS,   d:(v,k)=>`1 frei platzierbarer Delegator erscheint vor Rundenstart, blockt ${v} ATKs und verursacht dann dem Killer Schaden in Höhe von ${p(DECOY_PCT[k])} seiner max. HP`},
- Poison:  {th:[1],    v:[.15],        d:v=>`Alle Gift-Pokémon vergiften nach jedem Cast ihrer Ability die 2 Gegner mit den meisten HP für 4 Sekunden und verursachen insgesamt ${p(v)} ihrer max. HP als Schaden.`},
+ Poison:  {th:[1],    v:[.15],        d:v=>`Alle Gift-Pokémon vergiften nach jedem Cast ihrer Ability den Gegner mit den meisten HP für 4 Sekunden und verursachen insgesamt ${p(v)} ihrer max. HP als Schaden.`},
  Dark:    {th:[2,4],  v:[.40,.60],    d:(v,k)=>k===1?`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +75 % verstärkten Crit-Schaden`:`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +50 % verstärkten Crit-Schaden`},
  Ice:     {th:[2,3],  v:[.20,.35],    d:v=>`Alle Eis-Pokémon verringern mit ihren Angriffen den Attack Speed des Ziels um ${p(v)}`},
  Dragon:  {th:[1],    v:[1.00],       d:v=>`Alle Drachen-Pokémon werden nach ihrem ersten Tod mit ${p(v)} HP wiederbelebt und sind anschließend für 2 Sekunden unverwundbar`},
@@ -1070,7 +1071,7 @@ const TUT_PAGES=[
    <div><span class="tut-pill" style="color:#ff6b6b">🥊 Vacuum Wave</span> Rote Explosion: 1× Ability-DMG bei jedem Gegner.</div>
    <div><span class="tut-pill" style="color:#ffe63b">⚡ Snipe Shot</span> Gelber Laser: Trifft den Gegner mit den wenigsten HP für 2,5× Ability-DMG.</div>
    <div><span class="tut-pill" style="color:#ff85d8">🛡️ Reflect</span> Pinke Barriere (2s) für 3 Felder: Schadensreduktion & Attack Speed = 12 % des Ability DMG (10–60 %).</div>
-   <div><span class="tut-pill" style="color:#e09a48">🪨 Bulldoze</span> Brauner Ansturm: Dasht durch den Gegner mit den wenigsten HP (2× Ability-DMG). Caster &amp; Sniper sind danach 1 s lang nicht anvisierbar, Tanks &amp; Fighter erhalten 2 s lang +200% DEF.</div>
+   <div><span class="tut-pill" style="color:#e09a48">🪨 Bulldoze</span> Brauner Ansturm: Dasht durch den Gegner mit den wenigsten HP (2× Ability-DMG). Caster &amp; Sniper sind danach 1 s lang nicht anvisierbar, Tanks &amp; Fighter erhalten 1,5 s lang +200% DEF.</div>
    <div><span class="tut-pill" style="color:#ffffff">❄️ Weather Ball</span> Weiße Fläche: Greift Gegner mit wenigsten HP an & erzeugt ein weißes Feld auf dem Ziel und allen umliegenden Waben (Gegner dort machen -50% Schaden & 1× Ability DMG).</div>
   </div>`
  },
@@ -1253,8 +1254,14 @@ function closeGlossary(){$('gloModal').classList.remove('open')}
 
 /* ================= TEAM-PLANER ================= */
 const PL={slots:Array(8).fill(null),sel:null,q:'',cost:[],drag:null,fix:false};
+/* Planung überlebt einen Seiten-Refresh (localStorage); zurückgesetzt wird sie nur in newGame() */
+function plSave(){try{localStorage.setItem('pab7_plan',JSON.stringify({slots:PL.slots,fix:PL.fix}))}catch(e){}}
+function plLoad(){try{const d=JSON.parse(localStorage.getItem('pab7_plan'));if(!d)return;
+ if(Array.isArray(d.slots))PL.slots=Array.from({length:8},(_,k)=>{const i=d.slots[k];return Number.isInteger(i)&&i>=0&&i<SP.length?i:null});
+ PL.fix=!!d.fix}catch(e){}}
+function plReset(){PL.slots=Array(8).fill(null);PL.sel=null;PL.fix=false;plSave()}
 function plMarked(i){try{return PL.fix&&PL.slots.includes(i)}catch(e){return false}}
-function plSetFix(v){PL.fix=!!v;if(S)render()}
+function plSetFix(v){PL.fix=!!v;plSave();if(S)render()}
 const plSprite=s=>`<img class="sp" src="${url(s.id[2],s.sh)}" alt="" draggable="false" onerror="this.style.opacity=.2">`;
 function plCounts(){const c={},seen=new Set();
  PL.slots.forEach(i=>{if(i==null||seen.has(i))return;seen.add(i);SP[i].t.forEach(t=>c[t]=(c[t]||0)+1)});return c}
@@ -1279,7 +1286,7 @@ function plRenderFilter(){
  $('plFilter').innerHTML=`<input id="plQ" type="search" placeholder="Suchen…" value="${PL.q.replace(/"/g,'&quot;')}" oninput="PL.q=this.value;plRenderList()">`+
   [1,2,3,4,5].map(c=>`<button class="${PL.cost.includes(c)?'active':''}" onclick="plCost(${c})">${c}</button>`).join('')}
 function plCost(c){const a=PL.cost,i=a.indexOf(c);if(i<0)a.push(c);else a.splice(i,1);plRenderFilter();plRenderList()}
-function plRefresh(){plRenderGrid();plRenderBuffs();plRenderList();if(PL.fix&&S)render()}
+function plRefresh(){plSave();plRenderGrid();plRenderBuffs();plRenderList();if(PL.fix&&S)render()}
 function plRemove(k){PL.slots[k]=null;plRefresh()}
 function plRandom(){
  const idx=SP.map((_,i)=>i);
@@ -1719,10 +1726,10 @@ const ROUND_LABEL = {
  44: 'Loyal Three, Infamomo & Ogerpon',
  45: 'Terapagos',
  /* neue Zwischenrunden (editierbar) */
- 46: 'Elektro-Sturm: Elevoltek, Magnezone & Co.',
- 47: 'Kampf-Dojo: Urshifu & Meister',
- 48: 'Spukvilla: Geister-Gesellschaft',
- 49: 'Tiefsee-Ruinen: Wailord & Co.',
+ 46: 'Unwetter',
+ 47: 'Kampf-Dojo',
+ 48: 'Spukvilla',
+ 49: 'Tiefsee',
  50: 'Mirror-Match-Up',
  51: 'Melmetal & Meltan-Schwarm',
  52: 'FS Special Squad',
@@ -1780,6 +1787,7 @@ function newGame(){
  S={round:1,gold:CFG.startGold,lives:CFG.lives,units:[],nextId:1,shop:[],phase:'prep',sel:null,speed:1,pool:{},decoyPos:null,crowns:[],tokens:0,teraInfoOffer:false,teraInfoDone:false,item:null,itemOffer:false,itemDone:false,chestOffer:false,chestDone:false,chestItem:null,gen:null,profOffer:false,profDone:false,rushOffer:false,rushDone:false,starterOffer:true,starterDone:false,starterOpts:null,stats:{},canReroll:false,rerolls:0,field:null,fieldType:null,fieldOffer:false,fieldDone:false,grass:null,supporter:null,supPending:null,supOffer:false,supDone:false,pinOffer:false,pinOwned:false,pinDone:false,turboOffer:false,turboDone:false,turbo:false,turboFree:0};
  SP.forEach((s,i)=>S.pool[i]=CFG.copies[s.c]);
  stRun++;stBusy=false;$('starterModal').classList.remove('open');
+ plReset();if($('planModal').classList.contains('open'))plRefresh(); /* Planung nur bei Spielneustart löschen */
  roll();save();render();showPendingEvents();
 }
 function save(){try{localStorage.setItem('pab7',JSON.stringify(S))}catch(e){}}
@@ -2326,9 +2334,9 @@ function castPlayerSkill(u,t,A){
  const mult=u.dm*(1+fightBuff(u,A));
  const rawAb=u.abDmg*mult;
 
- /* Gift-Bonus: die 2 Gegner mit den meisten HP zum Cast-Zeitpunkt werden vergiftet */
+ /* Gift-Bonus: nur der Gegner mit den meisten HP zum Cast-Zeitpunkt wird vergiftet */
  if(u.pois){
-  foes.filter(f=>!f.decoy).sort((a,b)=>b.hp-a.hp).slice(0,2).forEach(f=>poisonHit(u,f));
+  foes.filter(f=>!f.decoy).sort((a,b)=>b.hp-a.hp).slice(0,1).forEach(f=>poisonHit(u,f));
  }
 
  switch(u.abName){
@@ -2408,7 +2416,7 @@ function castPlayerSkill(u,t,A){
     u.hideT=1;
     B.waves.push({x:u.x,y:u.y,r:6,maxR:W*1.1,col:'#b8c4ff',t:.4,maxT:.4,fill:true});
    }else if(u.cls==='Tank'||u.cls==='Fighter'){
-    u.defBuffT=2; /* +200 % DEF für 2 s */
+    u.defBuffT=1.5; /* +200 % DEF für 1,5 s */
     B.waves.push({x:u.x,y:u.y,r:6,maxR:W*.9,col:'#9fb4d9',t:.4,maxT:.4});
    }
    break;
@@ -2665,7 +2673,7 @@ function showVictory(win=true){
  const fmt=n=>Math.round(n||0).toLocaleString('de-DE');
  const rows=(B.dps||[]).map(e=>{const u=B.units.find(x=>x.team=='p'&&x.uid===e.uid);
   const o=unitById(e.uid),tot=(S.stats&&S.stats[e.uid])||{dmg:e.dmg,heal:e.heal,blk:e.blk,casts:e.casts};
-  return{...e,dmg:tot.dmg,heal:tot.heal,blk:tot.blk,casts:tot.casts,name:u?u.name:e.name,spriteId:u?u.id:e.spriteId,fb:u?u.fb:null,sh:u?u.sh:e.sh,star:u?u.star:e.star,bt:o?SP[o.sp].t:(e.t||[]),xt:o?o.xt:null}});
+  return{...e,dmg:tot.dmg,heal:tot.heal,blk:tot.blk,casts:tot.casts,name:u?u.name:e.name,spriteId:u?u.id:e.spriteId,fb:u?u.fb:null,sh:u?u.sh:e.sh,star:u?u.star:e.star,bt:o?SP[o.sp].t:(e.t||[]),xt:o?o.xt:null,ti:(o?o.titem:(u?u.titem:null))||null}});
  const pr=S.gen?profOf(S.gen):null,sd=S.supporter?SUPPORTERS[S.supporter]:null,fk=S.fieldType||(S.field&&S.field.type)||null;
  VIC={rows,round:S.round,lives:S.lives,win,gen:pr?pr.gen:null,sup:sd?sd.name:null,field:fk&&FIELD_TYPES[fk]?fk:null,rk:(typeof S.rocketPick==='number'&&RK_FIELDS[S.rocketPick])?RK_FIELDS[S.rocketPick].n:null};
  renderVictory();$('vicModal').classList.add('open');
@@ -2688,6 +2696,7 @@ function renderVictory(){
    <div class="vic-nm">${e.name}</div>
    <div class="vic-lv">${starsHtml(e.star||1)}</div>
    <div class="tys">${(e.bt||[]).map(typeIcon).join('')}${e.xt?typeIcon(e.xt).replace('class="ti"','class="ti xt"'):''}</div>
+   ${e.ti&&TYPE_ITEMS[e.ti]?`<div class="vic-ti" title="Truhen-Item: ${TYPE_ITEMS[e.ti][0]}">${tiImg(e.ti,'','width:22px;height:22px')}<span>${TYPE_ITEMS[e.ti][0]}</span></div>`:''}
    <div class="vic-st">
     <div><span>${W?'⚔️ ':''}Schaden</span><b>${fmt(e.dmg)}</b></div>
     <div><span>${W?'💚 ':''}Geheilt</span><b>${fmt(e.heal)}</b></div>
@@ -4616,6 +4625,7 @@ function frame(t){const dt=Math.min((t-last)/1000,.05);last=t;
  if(S&&S.phase=='battle')for(let i=0;i<S.speed;i++){if(S.phase!='battle')break;step(dt*CFG.tempo)}
  draw(t);requestAnimationFrame(frame)}
 
+plLoad();
 if(!load())newGame();else{render();showPendingEvents()}
 requestAnimationFrame(frame);
 

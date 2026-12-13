@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Auto-Clearer</title>
@@ -838,24 +839,24 @@ const DECOY_HITS=[3,6,10];
 const DECOY_PCT=[.25,.40,.60];
 const CROWN_BUFF=.30;
 const TB={
- Normal:  {th:[2,3],   v:[1.25,1.50], d:v=>`Alle Normal-Pokémon verursachen ${String(v).replace('.',',')}x Schaden mit Angriffen und Abilities`},
+ Normal:  {th:[2,4],   v:[1.25,1.50], d:v=>`Alle Normal-Pokémon verursachen ${String(v).replace('.',',')}x Schaden mit Angriffen und Abilities`},
  Grass:   {th:[2,4],  v:[.30,.45],    d:v=>`Alle Pflanzen-Pokémon heilen sich um ${p(v)} des verursachten Schadens`},
- Fire:    {th:[2,3],  v:[.30,.50],    d:v=>`Scheidet ein Feuer-Pokémon aus, erhalten die übrigen Feuer-Pokémon bis zum Ende der Runde jedes Mal einen ATK-Buff von ${p(v)} (stapelt sich bei jedem weiteren Ausscheiden)`},
- Water:   {th:[2,3],  v:[.50,1.00],   d:v=>`Alle Wasser-Pokémon erhalten +${p(v)} Mana pro Angriff`},
+ Fire:    {th:[2,4],  v:[.30,.50],    d:v=>`Scheidet ein Feuer-Pokémon aus, erhalten die übrigen Feuer-Pokémon bis zum Ende der Runde jedes Mal einen ATK-Buff von ${p(v)} (stapelt sich bei jedem weiteren Ausscheiden)`},
+ Water:   {th:[2,4],  v:[.50,1.00],   d:v=>`Alle Wasser-Pokémon erhalten +${p(v)} Mana pro Angriff`},
  Electric:{th:[2,4],  v:[.25,.50],    d:v=>`Alle Elektro-Pokémon erhalten +${p(v)} Attack Speed`},
- Bug:     {th:[1],    v:[1],          d:v=>`${v} Käfer-Krone${v>1?'n':''} verfügbar! Der Träger erhält +${p(CROWN_BUFF)} ATK, Attack Speed und Mana pro ATK`},
+ Bug:     {th:[2],    v:[1],          d:v=>`${v} Käfer-Krone${v>1?'n':''} verfügbar! Der Träger erhält +${p(CROWN_BUFF)} ATK, Attack Speed und Mana pro ATK`},
  Flying:  {th:[2,4],  v:[1,2],        d:(v,k)=>`Alle Flug-Pokémon erhalten +${v} Feld${v>1?'er':''} Reichweite und +${v*5} % ATK je Distanz-Feld zum Gegner`},
  Fighting:{th:[2,4],  v:[.075,.15],   d:v=>`Alle Kampf-Pokémon erhöhen alle Stats angrenzender Verbündeter um ${p(v)}.`},
- Rock:    {th:[2],    v:[.9],         d:v=>`Alle Gestein-Pokémon erhalten DEF in Höhe von ${String(v).replace('.',',')} × aktueller Rundenzahl (Runde ${S?S.round:1}: +${(v*(S?S.round:1)).toFixed(1).replace('.',',')} DEF)`},
- Ground:  {th:[1],    v:[20],         d:v=>`Alle Boden-Pokémon schleichen bei Rundenbeginn ans hintere Ende der Gegner (1. Angriff: +${v} × aktueller Rundenzahl Schaden, Runde ${S?S.round:1}: +${v*(S?S.round:1)}) und sind anschließend 2 Sekunden unverwundbar.`},
+ Rock:    {th:[2,3],  v:[.9,1.2],         d:v=>`Alle Gestein-Pokémon erhalten DEF in Höhe von ${String(v).replace('.',',')} × aktueller Rundenzahl (Runde ${S?S.round:1}: +${(v*(S?S.round:1)).toFixed(1).replace('.',',')} DEF)`},
+ Ground:  {th:[2],    v:[20],         d:v=>`Alle Boden-Pokémon schleichen bei Rundenbeginn ans hintere Ende der Gegner (1. Angriff: +${v} × aktueller Rundenzahl Schaden, Runde ${S?S.round:1}: +${v*(S?S.round:1)}) und sind anschließend 2 Sekunden unverwundbar.`},
  Steel:   {th:[2,3,5],v:[.20,.35,.50],d:v=>`Alle Stahl-Pokémon starten mit einem Schild von ${p(v)} der maximalen HP`},
- Psychic: {th:[1],    v:[1.5],        d:v=>`Alle Psycho-Pokémon stunnen beim Casten ihrer Ability automatisch das nächstgelegene Ziel für ${String(v).replace('.',',')} Sekunden`},
+ Psychic: {th:[2],    v:[1.5],        d:v=>`Alle Psycho-Pokémon stunnen beim Casten ihrer Ability automatisch das nächstgelegene Ziel für ${String(v).replace('.',',')} Sekunden`},
  Ghost:   {th:[2,3,5],v:DECOY_HITS,   d:(v,k)=>`1 frei platzierbarer Delegator erscheint vor Rundenstart, blockt ${v} ATKs und verursacht dann dem Killer Schaden in Höhe von ${p(DECOY_PCT[k])} seiner max. HP`},
- Poison:  {th:[1],    v:[.15],        d:v=>`Alle Gift-Pokémon vergiften nach jedem Cast ihrer Ability den Gegner mit den meisten HP für 4 Sekunden und verursachen insgesamt ${p(v)} ihrer max. HP als Schaden.`},
+ Poison:  {th:[2],    v:[.15],        d:v=>`Alle Gift-Pokémon vergiften nach jedem Cast ihrer Ability den Gegner mit den meisten HP für 4 Sekunden und verursachen insgesamt ${p(v)} ihrer max. HP als Schaden.`},
  Dark:    {th:[2,4],  v:[.40,.60],    d:(v,k)=>k===1?`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +75 % verstärkten Crit-Schaden`:`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +50 % verstärkten Crit-Schaden`},
  Ice:     {th:[2,3],  v:[.20,.35],    d:v=>`Alle Eis-Pokémon verringern mit ihren Angriffen den Attack Speed des Ziels um ${p(v)}`},
- Dragon:  {th:[1],    v:[1.00],       d:v=>`Alle Drachen-Pokémon werden nach ihrem ersten Tod mit ${p(v)} HP wiederbelebt und sind anschließend für 2 Sekunden unverwundbar`},
- Fairy:   {th:[2],    v:[.35],        d:v=>`Alle Feen-Pokémon heilen beim Casten ihrer Ability alle umliegenden Verbündeten um ${p(v)} von deren max. HP – Überheilung wird zur Hälfte (50 %) in ein Schild umgewandelt (aber max. 30 % der max. HP)`}
+ Dragon:  {th:[2],    v:[1.00],       d:v=>`Alle Drachen-Pokémon werden nach ihrem ersten Tod mit ${p(v)} HP wiederbelebt und sind anschließend für 2 Sekunden unverwundbar`},
+ Fairy:   {th:[2,3],  v:[.35,.45],        d:v=>`Alle Feen-Pokémon heilen beim Casten ihrer Ability alle umliegenden Verbündeten um ${p(v)} von deren max. HP – Überheilung wird zur Hälfte (50 %) in ein Schild umgewandelt (aber max. 30 % der max. HP)`}
 };
 const tierIdx=(t,c)=>{let k=-1;TB[t].th.forEach((x,j)=>{if(c>=x)k=j});return k};
 const bonusVal=(t,c)=>{const k=tierIdx(t,c);return k<0?0:TB[t].v[k]};
@@ -880,15 +881,15 @@ const ITEMS={
  mega:{icon:itemIcon('mega'),name:'Mega-Stein',col:'#7fe9ff',
   short:'5-facher ATK einer 1★-Einheit, +20 % Crit Chance und +20 % Crit Damage.',
   desc:'Steigert den <b>ATK auf das Fünfache einer 1★-Einheit</b>, und gibt <b>+20 % Crit Chance</b> und <b>+20 % Crit Damage</b>.',
-  carriers:['Rexblisar','Gengar','Stolloss','Brigaron','Impi']},
+  carriers:['Rexblisar','Gengar','Stolloss','Brigaron','Impi','Lumiflora']},
  zcrystal:{icon:itemIcon('zcrystal'),name:'Z-Kristall',col:'#ffb347',
   short:'+30 % Ability DMG und +30 % Mana/ATK. Reflect kann 60 % übersteigen.',
   desc:'Gibt <b>+30 % Ability DMG</b> und <b>+30 % mehr Mana pro ATK</b>. <b>Reflect</b> des Trägers darf das Limit von <b>60 %</b> übersteigen.',
-  carriers:['Pelipper','Fermicula','Durengard','Silvarro','Sandamer']},
+  carriers:['Pelipper','Fermicula','Durengard','Silvarro','Sandamer','Lurontopus']},
  dyna:{icon:itemIcon('dyna'),name:'Dyna-Pilz',col:'#ff6b81',
   short:'Verdoppelt die HP des Trägers und erhöht DEF um 30 %.',
   desc:'Verdoppelt die <b>HP</b> des Trägers und erhöht <b>DEF um 30 %</b>.',
-  carriers:['Krarmor','Olangaar','Relaxo','Pikachu']},
+  carriers:['Krarmor','Olangaar','Relaxo','Pikachu','Maritellit']},
  scarf:{icon:itemIcon('scarf'),name:'Wahlschal',col:'#7aa2ff',
   short:'+50 % Attack Speed.',
   desc:'Steigert den <b>Attack Speed um 50 %</b>.',
@@ -905,13 +906,15 @@ const ITEM_FORMS={
   Gengar:{n:'Gengar',id:10038},
   Stolloss:{n:'Stolloss',id:10053},
   Brigaron:{n:'Brigaron',id:10292},
-  Impi:{n:'Impi',id:10283}
+  Impi:{n:'Impi',id:10283},
+  Lumiflora:{n:'Lumiflora',id:10321}
  },
  dyna:{
   Krarmor:{n:'Krarmor',id:10212},
   Olangaar:{n:'Olangaar',id:10222},
   Relaxo:{n:'Relaxo',id:10206},
-  Pikachu:{n:'Pikachu',id:10199}
+  Pikachu:{n:'Pikachu',id:10199},
+  Maritellit:{n:'Maritellit',id:10213}
  }
 };
 
@@ -1061,14 +1064,14 @@ function supHud(){const d=supDef();return d?` <span title="Supporter: ${d.name} 
 const TR='https://play.pokemonshowdown.com/sprites/trainers/';
 const PROFS=[
  {k:'eich',name:'Prof. Eich',gen:1,img:TR+'oak.png',em:'🧪',mons:['Pichu','Nebulak','Fukano','Mampfaxo']},
- {k:'lind',name:'Prof. Lind',gen:2,img:TR+'elm.png',em:'🔬',mons:['Karnimani','Evoli']},
+ {k:'lind',name:'Prof. Lind',gen:2,img:TR+'elm.png',em:'🔬',mons:['Karnimani','Evoli','Seeper','Teddiursa']},
  {k:'birk',name:'Prof. Birk',gen:3,img:TR+'birch.png',em:'🌿',mons:['Samurzel','Stollunior','Wingull']},
  {k:'eibe',name:'Prof. Eibe',gen:4,img:TR+'rowan.png',em:'📚',mons:['Panflam','Rotom','Shnebedeck','Arceus']},
- {k:'esche',name:'Prof. Esche',gen:5,img:TR+'juniper.png',em:'🧬',mons:['Ganovil','Monozyto','Fermicula']},
+ {k:'esche',name:'Prof. Esche',gen:5,img:TR+'juniper.png',em:'🧬',mons:['Ganovil','Monozyto','Fermicula','Lurontopus']},
  {k:'platan',name:'Prof. Platan',gen:6,img:TR+'sycamore.png',em:'💠',mons:['Igamaro','Dartiri','Eguana','Gramokles']},
  {k:'kukui',name:'Prof. Kukui',gen:7,img:TR+'kukui.png',em:'🥊',mons:['Bauz','Curelei','Sandan']},
- {k:'magnolica',name:'Prof. Magnolica',gen:8,img:TR+'magnolia.png',em:'🌌',mons:['Meikro','Porenta','Bähmon','Grolldra']},
- {k:'futurus',name:'Prof. Futurus',gen:9,img:TR+'turo.png',em:'🤖',mons:['Pamo','Geosali','Eisenbündel']}
+ {k:'magnolica',name:'Prof. Magnolica',gen:8,img:TR+'magnolia.png',em:'🌌',mons:['Meikro','Porenta','Bähmon','Grolldra','Sensect']},
+ {k:'futurus',name:'Prof. Futurus',gen:9,img:TR+'turo.png',em:'🤖',mons:['Pamo','Geosali','Eisenbündel','Lumispross']}
 ];
 const profOf=k=>PROFS.find(x=>x.k===k)||null;
 const spInGen=(sp,pr)=>!!pr&&SP[sp].n.some(n=>pr.mons.includes(n));
@@ -1132,7 +1135,7 @@ const TUT_PAGES=[
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl">Nur unterschiedliche Arten zählen!</b>Zwei gleiche Pokémon (z. B. 2× Nebulak) zählen für den Typ-Bonus nur als <b>1 Geist-Pokémon</b>. Kombiniere verschiedene Spezies!</div>
    <div class="tut-card"><b class="t-ttl">Beispiele für Spezial-Items durch Typen</b>
-    • <b>Käfer (ab 1):</b> Oben erscheint die <b>👑 Käfer-Krone</b>. Ziehe sie auf ein aufgestelltes Pokémon für <b>+30% ATK, ASPD & Mana/ATK</b>.<br>
+    • <b>Käfer (ab 2):</b> Oben erscheint die <b>👑 Käfer-Krone</b>. Ziehe sie auf ein aufgestelltes Pokémon für <b>+30% ATK, ASPD & Mana/ATK</b>.<br>
     • <b>Geist (ab 2):</b> Ein <b>Delegator</b> erscheint auf dem Feld, den du frei als Blocker platzieren kannst.
    </div>
   </div>
@@ -1448,6 +1451,8 @@ function stepTutorial(dir){
 }
 
 /* ================= POKÉMON-POOL ================= */
+/* Fakemon Lurontopus (Feuer/Fee): eigenes Pixel-Sprite */
+const LURON_IMG='data:image/png;base64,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';
 const RAW=[
 [1,'Nebulak,Alpollo,Gengar','92,93,94','Ghost,Poison','Caster','Vacuum Wave'],
 [1,'Samurzel,Blanas,Tengulist','273,274,275','Grass,Dark','Fighter','Snipe Shot'],
@@ -1478,13 +1483,18 @@ const RAW=[
 [4,'Curelei,Curelei,Curelei','764,764,764','Fairy','Caster','Weather Ball'],
 [4,'Grolldra,Phandra,Katapuldra','885,886,887','Dragon,Ghost','Sniper','Snipe Shot'],
 [5,'Arceus,Arceus,Arceus','493,493,493','Normal,Flying','Caster','Bulldoze'],
-[5,'Eisenbündel,Eisenbündel,Eisenbündel','991,991,991','Ice,Water','Caster','Snipe Shot']
+[5,'Eisenbündel,Eisenbündel,Eisenbündel','991,991,991','Ice,Water','Caster','Snipe Shot'],
+[1,'Sensect,Keradar,Maritellit','824,825,826','Bug,Psychic','Caster','Vacuum Wave'],
+[2,'Seeper,Seemon,Seedraking','116,117,230','Water,Dragon','Sniper','Snipe Shot'],
+[3,'Teddiursa,Ursaring,Ursaluna','216,217,901','Ground,Normal','Tank','Bulldoze'],
+[4,'Lumispross,Lumispross,Lumiflora','969,969,970','Rock,Poison','Tank','Reflect'],
+[5,'Lurontopus,Lurontopus,Lurontopus','LURON,LURON,LURON','Fire,Fairy','Fighter','Weather Ball']
 ];
 
 const SP=RAW.map(r=>({
  c:r[0],
  n:r[1].split(','),
- id:r[2].split(',').map(Number),
+ id:r[2].split(',').map(x=>x==='LURON'?LURON_IMG:Number(x)),
  t:r[3].split(','),
  cls:r[4],
  ab:r[5],
@@ -2014,7 +2024,7 @@ function ensureSpecials(){
  }
 }
 
-const crownCount=cnt=>(cnt.Bug||0)>=1?bonusVal('Bug',cnt.Bug):0;
+const crownCount=cnt=>tierIdx('Bug',cnt.Bug||0)>=0?bonusVal('Bug',cnt.Bug):0;
 const dropCrown=id=>{if(S&&S.crowns)S.crowns=S.crowns.filter(c=>c!==id)};
 function applyBonus(u,t,v,tier){
  switch(t){

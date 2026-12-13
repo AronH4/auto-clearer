@@ -272,9 +272,16 @@ h4{margin:8px 0 2px;color:#9ab}
 .pl-fix{display:inline-flex;align-items:center;gap:5px;margin:2px 6px;padding:3px 10px;border-radius:16px;background:#1e2436;border:1px solid #2f3959;color:#aab;font-size:13px;cursor:pointer;user-select:none}
 .pl-fix:has(input:checked){background:#3b4a8a;border-color:#9bb0ff;color:#fff;font-weight:bold}
 .pl-fix input{margin:0;cursor:pointer}
-.card.plan{animation:plPulse 1.8s ease-in-out infinite}
-@keyframes plPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,213,107,0);transform:scale(1)}50%{box-shadow:0 0 10px 2px rgba(255,213,107,.6);transform:scale(1.04)}}
-@media (prefers-reduced-motion:reduce){.card.plan{animation:none;box-shadow:0 0 8px 2px rgba(255,213,107,.6)}}
+@property --plA{syntax:'<angle>';initial-value:0deg;inherits:false}
+.card.plan{border-color:#8a7a45}
+.card.plan::after{content:'';position:absolute;inset:-2px;border-radius:8px;padding:2px;pointer-events:none;
+ background:conic-gradient(from var(--plA),rgba(255,213,107,0) 0deg,rgba(255,213,107,0) 215deg,rgba(255,213,107,.25) 280deg,#ffd56b 335deg,#fffbe0 358deg,rgba(255,213,107,0) 360deg);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+ mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+ filter:drop-shadow(0 0 3px rgba(255,213,107,.95)) drop-shadow(0 0 7px rgba(255,190,70,.55));
+ animation:plSpin 2.6s linear infinite}
+@keyframes plSpin{to{--plA:360deg}}
+@media (prefers-reduced-motion:reduce){.card.plan::after{animation:none;background:rgba(255,213,107,.7)}}
 #plGhost{position:fixed;width:64px;height:64px;pointer-events:none;z-index:200;image-rendering:pixelated;opacity:.85;object-fit:contain;transform:translate(-50%,-50%)}
 
 /* ================= TUTORIAL MODAL ================= */
@@ -291,7 +298,12 @@ h4{margin:8px 0 2px;color:#9ab}
 .vic-card img{width:112px;height:112px;object-fit:contain;image-rendering:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
 .vic-card .ti img{width:18px;height:18px;filter:none}
 .vic-nm{font-weight:bold;font-size:13px;line-height:1.1;min-height:28px;display:flex;align-items:center;justify-content:center}
-.vic-ti{display:flex;align-items:center;justify-content:center;gap:5px;margin:3px auto;min-height:22px}
+.vic-ti{display:flex;align-items:center;justify-content:center;gap:5px;margin:0 auto;height:24px;flex:none}
+.vic-card .tys{height:22px;flex:none;display:flex;align-items:center;justify-content:center}
+.vic-sort{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;padding:6px 14px 0;font-size:10px;color:#6f7a9c}
+.vic-sort button{font-size:10px;line-height:1;padding:3px 7px;border-radius:9px;border:1px solid #33406a;background:#0e1119;color:#9aa4c8;cursor:pointer}
+.vic-sort button:hover{border-color:#6a7ab0;color:#dfe5ff}
+.vic-sort button.on{background:#2a2414;border-color:#ffd700;color:#ffd700}
 .vic-ti span{display:inline-flex;align-items:center;font-size:18px;line-height:1}
 .vic-lv{font-size:12px;font-weight:bold;padding:1px 8px;border-radius:10px;background:#0e1119;border:1px solid #42507a}
 .vic-st{width:100%;margin-top:4px;display:grid;gap:3px;font-size:12px;text-align:left}
@@ -558,10 +570,10 @@ h4{margin:8px 0 2px;color:#9ab}
   <div class="it-foot"><button onclick="closeTurboOffer()">Zum Shop ▶</button></div>
  </div>
 </div>
-<!-- TRUHEN MODAL (nach Runde 50) -->
+<!-- FINALE BELOHNUNG (nach Runde 50) -->
 <div id="chestModal">
  <div class="tr-box">
-  <div class="tr-head"><h2>Truhen-Wahl!</h2></div>
+  <div class="tr-head"><h2>Finale Belohnung!</h2></div>
   <div class="tr-body">
    <p id="chestSub" style="text-align:center;margin:0"></p>
    <div class="ch-types" id="chestTypes"></div>
@@ -625,6 +637,7 @@ h4{margin:8px 0 2px;color:#9ab}
 <div id="vicModal" onclick="if(event.target===this)closeVictory()">
  <div class="vic-box" id="vicBox">
   <div class="vic-head"><h2 id="vicTitle">🏆 VICTORY! 🏆</h2><small id="vicSub"></small></div>
+  <div class="vic-sort" id="vicSort"></div>
   <div class="vic-grid" id="vicGrid"></div>
   <div class="vic-note" id="vicNote"></div>
   <div class="vic-foot"><button onclick="closeVictory()">Schließen</button><button class="red" id="vicNew" onclick="closeVictory();newGame()">🔄 Neues Spiel</button></div>
@@ -740,9 +753,9 @@ const CLASSES={
 
 /* ================= FÄHIGKEITEN-BESCHREIBUNGEN ================= */
 const SKILLS={
- 'Vacuum Wave':{col:'#ff3b3b',desc:'Rote Explosion: Verursacht bei allen Gegnern auf dem Feld jeweils 1x Ability DMG.'},
+ 'Vacuum Wave':{col:'#ff3b3b',desc:'Rote Explosion: Verursacht bei allen Gegnern auf dem Feld insgesamt 0,5x Ability DMG.'},
  'Snipe Shot':  {col:'#ffe63b',desc:'Gelber Laserstrahl: Trifft den Gegner mit den wenigsten HP für 2,5x Ability DMG.'},
- 'Reflect':     {col:'#ff66cc',desc:'Pinke Barriere: Baut links, mittig und rechts für 2s eine Barriere auf (Verbündete auf diesen Feldern erhalten Schadensreduktion & Attack Speed in Höhe von 12 % des Ability DMG des Anwenders als Prozentwert, mindestens 10 %, höchstens 60 %).'},
+ 'Reflect':     {col:'#ff66cc',desc:'Pinke Barriere: Baut links, mittig und rechts für 2s eine Barriere auf (Verbündete auf diesen Feldern erhalten Schadensreduktion in Höhe von 12 % des Ability DMG des Anwenders als Prozentwert, mindestens 10 %, höchstens 60 % – und immer +30 % Attack Speed).'},
  'Bulldoze':    {col:'#c87d32',desc:'Brauner Ansturm: Dasht durch den Gegner mit den wenigsten HP hindurch und verursacht 2x Ability DMG. Caster und Sniper sind nach dem Cast 1 s lang für Gegner nicht anvisierbar, solange noch andere Pokémon von dir auf dem Feld stehen. Tanks und Fighter erhalten 1,5 s lang +200% DEF.'},
  'Weather Ball':{col:'#ffffff',desc:'Weiße Energiekugel: Greift den Gegner mit den wenigsten HP an und erzeugt für 2s ein weißes Feld auf der Wabe des Ziels und allen umliegenden Waben. Gegner dort verursachen 50% weniger Schaden und erleiden 1x Ability Damage.'}
 };
@@ -751,14 +764,13 @@ const BASE='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pok
 const TERA_URL='https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/e8ddc4da-23dd-4502-b65b-378c9cfe5efa/dffvs1r-f0988057-cf62-4bd7-b837-6bd4444ba4e8.png/v1/fill/w_1280,h_1280/terastal_phenomenon_icon_by_jormxdos_dffvs1r-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi9lOGRkYzRkYS0yM2RkLTQ1MDItYjY1Yi0zNzhjOWNmZTVlZmEvZGZmdnMxci1mMDk4ODA1Ny1jZjYyLTRiZDctYjgzNy02YmQ0NDQ0YmE0ZTgucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.DW8w4JOMFTYz3rC0LFgf0yzgactmgBPENIWprFgK198';
 const teraImg=(c='teraI')=>`<img class="${c}" src="${TERA_URL}" alt="Tera" onerror="this.replaceWith(document.createTextNode('💎'))">`;
 const TYPE_URL={"Normal": "https://www.pokewiki.de/images/thumb/8/85/Typ-Icon_Normal_%28Symbol%29_PLA.png/32px-Typ-Icon_Normal_%28Symbol%29_PLA.png", "Fighting": "https://www.pokewiki.de/images/thumb/3/3c/Typ-Icon_Kampf_%28Symbol%29_PLA.png/32px-Typ-Icon_Kampf_%28Symbol%29_PLA.png", "Flying": "https://www.pokewiki.de/images/thumb/0/00/Typ-Icon_Flug_%28Symbol%29_PLA.png/32px-Typ-Icon_Flug_%28Symbol%29_PLA.png", "Poison": "https://www.pokewiki.de/images/thumb/b/b5/Typ-Icon_Gift_%28Symbol%29_PLA.png/32px-Typ-Icon_Gift_%28Symbol%29_PLA.png", "Ground": "https://www.pokewiki.de/images/thumb/c/cc/Typ-Icon_Boden_%28Symbol%29_PLA.png/32px-Typ-Icon_Boden_%28Symbol%29_PLA.png", "Rock": "https://www.pokewiki.de/images/thumb/0/0a/Typ-Icon_Gestein_%28Symbol%29_PLA.png/32px-Typ-Icon_Gestein_%28Symbol%29_PLA.png", "Bug": "https://www.pokewiki.de/images/thumb/f/fd/Typ-Icon_K%C3%A4fer_%28Symbol%29_PLA.png/32px-Typ-Icon_K%C3%A4fer_%28Symbol%29_PLA.png", "Ghost": "https://www.pokewiki.de/images/thumb/c/c0/Typ-Icon_Geist_%28Symbol%29_PLA.png/32px-Typ-Icon_Geist_%28Symbol%29_PLA.png", "Steel": "https://www.pokewiki.de/images/thumb/2/2b/Typ-Icon_Stahl_%28Symbol%29_PLA.png/32px-Typ-Icon_Stahl_%28Symbol%29_PLA.png", "Fire": "https://www.pokewiki.de/images/thumb/f/f0/Typ-Icon_Feuer_%28Symbol%29_PLA.png/32px-Typ-Icon_Feuer_%28Symbol%29_PLA.png", "Water": "https://www.pokewiki.de/images/thumb/b/b6/Typ-Icon_Wasser_%28Symbol%29_PLA.png/32px-Typ-Icon_Wasser_%28Symbol%29_PLA.png", "Grass": "https://www.pokewiki.de/images/thumb/8/82/Typ-Icon_Pflanze_%28Symbol%29_PLA.png/32px-Typ-Icon_Pflanze_%28Symbol%29_PLA.png", "Electric": "https://www.pokewiki.de/images/thumb/a/a9/Typ-Icon_Elektro_%28Symbol%29_PLA.png/32px-Typ-Icon_Elektro_%28Symbol%29_PLA.png", "Psychic": "https://www.pokewiki.de/images/thumb/1/12/Typ-Icon_Psycho_%28Symbol%29_PLA.png/32px-Typ-Icon_Psycho_%28Symbol%29_PLA.png", "Ice": "https://www.pokewiki.de/images/thumb/d/d8/Typ-Icon_Eis_%28Symbol%29_PLA.png/32px-Typ-Icon_Eis_%28Symbol%29_PLA.png", "Dragon": "https://www.pokewiki.de/images/thumb/6/6f/Typ-Icon_Drache_%28Symbol%29_PLA.png/32px-Typ-Icon_Drache_%28Symbol%29_PLA.png", "Dark": "https://www.pokewiki.de/images/thumb/5/58/Typ-Icon_Unlicht_%28Symbol%29_PLA.png/32px-Typ-Icon_Unlicht_%28Symbol%29_PLA.png", "Fairy": "https://www.pokewiki.de/images/thumb/6/6c/Typ-Icon_Fee_%28Symbol%29_PLA.png/32px-Typ-Icon_Fee_%28Symbol%29_PLA.png"};
-TYPE_URL.Stellar='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M16 3l3.6 8.4L28.5 12l-6.8 5.8 2.1 8.7L16 21.6 8.2 26.5l2.1-8.7L3.5 12l8.9-.6z" fill="#fff"/></svg>');
 const SPRITE_OVERRIDE={};
 const STAR_COL=['#cd7f32','#c0c0c0','#ffd700','#8fe9ff'];
 
 const TYPES={Normal:[1,'Normal','#a8a77a'],Fighting:[2,'Kampf','#c22e28'],Flying:[3,'Flug','#a98ff3'],Poison:[4,'Gift','#a33ea1'],
  Ground:[5,'Boden','#c9a24a'],Rock:[6,'Gestein','#a08f2e'],Bug:[7,'Käfer','#a6b91a'],Ghost:[8,'Geist','#735797'],Steel:[9,'Stahl','#8d8da8'],
  Fire:[10,'Feuer','#ee8130'],Water:[11,'Wasser','#6390f0'],Grass:[12,'Pflanze','#7ac74c'],Electric:[13,'Elektro','#d9b300'],
- Psychic:[14,'Psycho','#f95587'],Ice:[15,'Eis','#6fc3c0'],Dragon:[16,'Drache','#6f35fc'],Dark:[17,'Unlicht','#705746'],Fairy:[18,'Fee','#d685ad'],Stellar:[19,'Stellar','#4fd1e8']};
+ Psychic:[14,'Psycho','#f95587'],Ice:[15,'Eis','#6fc3c0'],Dragon:[16,'Drache','#6f35fc'],Dark:[17,'Unlicht','#705746'],Fairy:[18,'Fee','#d685ad']};
 const p=v=>String(Math.round(v*1000)/10).replace('.',',')+'%';
 
 /* ================= TYP-BONI ================= */
@@ -783,7 +795,6 @@ const TB={
  Dark:    {th:[2,4],  v:[.40,.60],    d:(v,k)=>k===1?`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +75 % verstärkten Crit-Schaden`:`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +50 % verstärkten Crit-Schaden`},
  Ice:     {th:[2,3],  v:[.20,.35],    d:v=>`Alle Eis-Pokémon verringern mit ihren Angriffen den Attack Speed des Ziels um ${p(v)}`},
  Dragon:  {th:[1],    v:[1.00],       d:v=>`Alle Drachen-Pokémon werden nach ihrem ersten Tod mit ${p(v)} HP wiederbelebt und sind anschließend für 2 Sekunden unverwundbar`},
- Stellar: {th:[1],    v:[1],          d:v=>`Sobald ein Stellar-Pokémon auf dem Feld steht, erhältst du am Ende der Runde +${v} Gold mehr (${CFG.income+v} statt ${CFG.income})`},
  Fairy:   {th:[2],    v:[.35],        d:v=>`Alle Feen-Pokémon heilen beim Casten ihrer Ability alle umliegenden Verbündeten um ${p(v)} von deren max. HP – Überheilung wird zur Hälfte (50 %) in ein Schild umgewandelt (aber max. 30 % der max. HP)`}
 };
 const tierIdx=(t,c)=>{let k=-1;TB[t].th.forEach((x,j)=>{if(c>=x)k=j});return k};
@@ -844,7 +855,7 @@ const ITEM_FORMS={
  }
 };
 
-/* ================= TRUHEN-EVENT (nach Runde 50) ================= */
+/* ================= FINALE BELOHNUNG (nach Runde 50) ================= */
 const CHEST_ROUND=50,CHEST_COUNT=5,CHEST_BONUS=0.15;
 /* je Typ ein Item: [Name, PokeAPI-Sprite] */
 const TYPE_ITEMS={
@@ -917,7 +928,7 @@ function chestTip(e){
   const t=S.chestItem,c=S.units.filter(o=>hasType(o,t));
   h=`<div class="it-tip-h">${tiImg(t,'','width:24px;height:24px;vertical-align:middle')} ${TYPE_ITEMS[t][0]} ${typeBadge(t)}</div><div style="max-width:300px">${TI_DESC}</div><div class="it-tip-l">Kann getragen werden von:</div>`+
    (c.length?`<div class="it-car">${c.map(o=>{const sp=SP[o.sp];return`<span class="it-chip"><img src="${url(sp.id[o.star-1],shOf(o))}" onerror="this.style.opacity=.2">${sp.n[o.star-1]} ${starsHtml(o.star)}</span>`}).join('')}</div>`:'<div style="color:#f99">Aktuell keine passende Einheit.</div>');
- }else h='<div class="it-tip-h">🎁 Truhen-Wahl</div><div>Klicke, um die Truhen zu öffnen.</div>';
+ }else h='<div class="it-tip-h">🎁 Finale Belohnung</div><div>Klicke, um die Truhen zu öffnen.</div>';
  const el=$('tip');el.innerHTML=h;el.style.display='block';tipMove(e);
 }
 
@@ -1051,7 +1062,7 @@ const TUT_PAGES=[
   title:'Wie funktionieren Gold, Reroll & Verkaufen?',
   html:`<p>Kluges Gold-Management entscheidet darüber, wie schnell du dein Team auf 2★ und 3★ ausbaust:</p>
   <div class="tut-grid">
-   <div class="tut-card"><b class="t-ttl">💰 Einkommen</b>Du startest mit <b>10 Gold</b> und erhältst nach jeder Runde (egal ob Sieg oder Niederlage) pauschal <b>+4 Gold</b> Einkommen (<b>+5 Gold</b>, sobald ein Stellar-Pokémon auf dem Feld steht).</div>
+   <div class="tut-card"><b class="t-ttl">💰 Einkommen</b>Du startest mit <b>10 Gold</b> und erhältst nach jeder Runde (egal ob Sieg oder Niederlage) pauschal <b>+4 Gold</b> Einkommen.</div>
    <div class="tut-card"><b class="t-ttl">🎲 Reroll (2 Gold) </b>Mit <b>🎲</b> würfelst du für <b>2 Gold</b> 5 neue Pokémon aus – aber <b>nur, wenn du die letzte Runde verloren hast</b>. Dann kannst du <b>maximal 10-mal</b> rerollen. Sobald du auf <b>⚔️ Kampf!</b> drückst, ist der Reroll bis zur nächsten Niederlage gesperrt.</div>
    <div class="tut-card"><b class="t-ttl">🗑️ Verkaufen</b>Ziehe ein Pokémon auf den <b>🗑️ Mülleimer</b>. Du erhältst den <b>vollen Goldwert</b> aller investierten Kopien zurück!</div>
   </div>
@@ -1069,9 +1080,9 @@ const TUT_PAGES=[
   </div>
   <h4 style="margin-top:12px;font-size:14px">Die 5 Spezial-Abilities:</h4>
   <div style="font-size:13px;display:grid;gap:5px">
-   <div><span class="tut-pill" style="color:#ff6b6b">🥊 Vacuum Wave</span> Rote Explosion: 1× Ability-DMG bei jedem Gegner.</div>
+   <div><span class="tut-pill" style="color:#ff6b6b">🥊 Vacuum Wave</span> Rote Explosion: 0,5× Ability-DMG bei jedem Gegner.</div>
    <div><span class="tut-pill" style="color:#ffe63b">⚡ Snipe Shot</span> Gelber Laser: Trifft den Gegner mit den wenigsten HP für 2,5× Ability-DMG.</div>
-   <div><span class="tut-pill" style="color:#ff85d8">🛡️ Reflect</span> Pinke Barriere (2s) für 3 Felder: Schadensreduktion & Attack Speed = 12 % des Ability DMG (10–60 %).</div>
+   <div><span class="tut-pill" style="color:#ff85d8">🛡️ Reflect</span> Pinke Barriere (2s) für 3 Felder: Schadensreduktion = 12 % des Ability DMG (10–60 %), Attack Speed immer +30 %.</div>
    <div><span class="tut-pill" style="color:#e09a48">🪨 Bulldoze</span> Brauner Ansturm: Dasht durch den Gegner mit den wenigsten HP (2× Ability-DMG). Caster &amp; Sniper sind danach 1 s lang nicht anvisierbar, Tanks &amp; Fighter erhalten 1,5 s lang +200% DEF.</div>
    <div><span class="tut-pill" style="color:#ffffff">❄️ Weather Ball</span> Weiße Fläche: Greift Gegner mit wenigsten HP an & erzeugt ein weißes Feld auf dem Ziel und allen umliegenden Waben (Gegner dort machen -50% Schaden & 1× Ability DMG).</div>
   </div>`
@@ -1204,8 +1215,8 @@ const TUT_PAGES=[
   <div class="tut-note">💡 <b>Hinweis:</b> Der Turbo Sale gilt nur für den Shop direkt nach Runde 45. Nach dem nächsten Kampf ist der Shop wieder normal.</div>`
  },
  {
-  tab:'18. Truhen-Wahl (Runde 50)',
-  title:()=>'Truhen-Wahl ab Runde 50',
+  tab:'18. Finale Belohnung (Runde 50)',
+  title:()=>'Finale Belohnung ab Runde 50',
   html:()=>`<p>Nach Abschluss von <b>Runde 50</b> wählst du <b>eine von ${CHEST_COUNT} Truhen</b>. Darin steckt ein zufälliges Typ-Item. Möglich sind nur Typen, deren Bonus beim Öffnen mindestens <b>Stufe 1</b> erreicht.</p>
   <div class="tut-grid" style="grid-template-columns:1fr">
    <div class="tut-card"><b class="t-ttl">Anwendung</b>Ziehe das Item auf ein Pokémon mit dem passenden Typ. Auch Einheiten unter 3★ können es tragen.</div>
@@ -1242,7 +1253,7 @@ function renderGlossary(){
  const any=Object.values(gloF).some(a=>a.length);
  $('gloBody').innerHTML=`<div class="glo-filter">
   ${row('Cost',[1,2,3,4,5].map(c=>ch('c',c,c+'-Cost')).join(''))}
-  ${row('Typ',Object.keys(TYPES).filter(t=>t!=='Stellar').map(t=>ch('t',t,typeBadge(t))).join(''))}
+  ${row('Typ',Object.keys(TYPES).map(t=>ch('t',t,typeBadge(t))).join(''))}
   ${row('Klasse',Object.keys(CLASSES).map(k=>ch('cl',k,CLASSES[k].icon+' '+k)).join(''))}
   ${row('Ability',Object.keys(SKILLS).map(k=>ch('ab',k,k)).join(''))}
   ${row('Gen',PROFS.map(pr=>ch('g',pr.gen,'Gen '+pr.gen)).join(''))}
@@ -1614,7 +1625,7 @@ const ENEMIES=[
   E('Miraidon',1008,{pos:[1,6]}),E('Eisenrad',990,{pos:[3,5]}),E('Eisenkrieger',1006,{pos:[2,6]})],
  [E('Lumiflora',970,{pos:[0,2]}),E('Psiopatra',956,{pos:[0,3]}),E('Chevrumm',673,{pos:[0,4]}),E('Agiluza',976,{pos:[0,5]}),E('Arktilas',713,{pos:[0,6]}),E('Gladimperio',983,{pos:[0,7]})],
  [E('Boninu',1014,{pos:[3,3],hpX:0.9,die:SPAWN_OGERPON}),E('Benesaru',1015,{pos:[3,4],hpX:0.9,die:SPAWN_OGERPON}),E('Beatori',1016,{pos:[3,5],hpX:0.9,die:SPAWN_OGERPON}),E('Infamomo',1025,{pos:[1,4],range:4,die:SPAWN_OGERPON})],
- [E('Terapagos (Stellar)',10276,{pos:[1,4],fb:1024,hpX:1.6,atkX:0.85,revive:{hp:.75,sprite:10277,fb:1024,name:'Terakristall-Terapagos',big:true,atkX:0.85}})],
+ [E('Terapagos',10276,{pos:[1,4],fb:1024,hpX:1.6,atkX:0.85,revive:{hp:.75,sprite:10277,fb:1024,name:'Terakristall-Terapagos',big:true,atkX:0.85}})],
 
  /* ======================================================================
     NEUE ZWISCHENRUNDEN 46-50  (zwischen Terapagos und Melmetal)
@@ -1764,7 +1775,7 @@ const limit=()=>Math.min(9,limitFor(S.round)+(candyOn()?1:0));
 function enforceLimit(){let ex=placed().length-limit();if(ex<=0)return;
  for(const o of placed().slice().reverse()){if(ex<=0)break;dropCrown(o.id);o.pos=null;o.slot=freeSlot();ex--}
  toast('Das Sonderbonbon fehlt – überzählige Pokémon wurden auf die Bank gestellt.')}
-const income=()=>CFG.income+((typeof S!=='undefined'&&S&&S.units&&(typeCounts().Stellar||0)>=1)?bonusVal('Stellar',1):0);
+const income=()=>CFG.income;
 const TOKEN_ROUND=20;const ITEM_ROUND=30;
 const PIN_ROUND=5,TURBO_ROUND=45,TURBO_SIZE=15,TURBO_FREE=2;
 const PIN_IMG='https://www.pokewiki.de/images/9/94/Itemsprite_Schillerpin_S2W2.png';
@@ -1796,6 +1807,8 @@ function clearSave(){try{localStorage.removeItem('pab7')}catch(e){}}
 function load(){try{const s=JSON.parse(localStorage.getItem('pab7'));if(s&&s.pool&&s.units&&Object.keys(s.pool).length===SP.length){S=s;S.phase='prep';S.speed=1;S.canReroll=!!S.canReroll;if(S.rerolls===undefined)S.rerolls=S.canReroll?REROLL_MAX:0;if(!Array.isArray(S.crowns))S.crowns=(S.crownOn!=null?[S.crownOn]:[]);delete S.crownOn;migrateItems();fixSlots();return true}}catch(e){}return false}
 
 function migrateItems(){
+ for(const u of S.units)if(u.xt&&!TYPES[u.xt]){u.xt=null;S.tokens=(S.tokens||0)+1} /* entfernter Typ (Stellar): Tera-Token zurück */
+ if(S.chestItem&&!TYPES[S.chestItem])S.chestItem=null;
  if(S.starterDone===undefined){S.starterDone=!(S.round===1&&!S.units.length&&S.lives===CFG.lives);S.starterOffer=!S.starterDone}
  if(S.teraInfoDone===undefined)S.teraInfoDone=!!(S.round>TOKEN_ROUND||(S.tokens||0)>0||S.units.some(u=>u.xt));
  if(!S.teraInfoDone&&!S.teraInfoOffer&&S.round>TOKEN_ROUND){S.teraInfoOffer=true;if(!S.tokens&&!S.units.some(u=>u.xt))S.tokens=1}
@@ -1854,7 +1867,7 @@ function tryMerge(){let again=true;const bat=S.phase=='battle';
     const shy=t.some(x=>x.shiny);
     const ti=t.filter(x=>x.titem).map(x=>x.titem)[0];
     const nid=S.nextId++;
-    S.stats=S.stats||{};const ns={dmg:0,heal:0,blk:0,casts:0};
+    S.stats=S.stats||{};const ns={dmg:0,heal:0,blk:0,casts:0,rounds:0};
     for(const x of t){const o=S.stats[x.id];if(o){for(const k in ns)ns[k]+=o[k]||0;delete S.stats[x.id]}}
     S.stats[nid]=ns;
     S.units=S.units.filter(u=>!t.includes(u));
@@ -2317,10 +2330,12 @@ function segDist(px0,py0,x1,y1,x2,y2){
 
 /* Wetter-Feld: Gegner auf dem Feld verursachen weniger Schaden (50 %, mit Z-Kristall 75 %) */
 function wMul(u){let m=0;for(const f of B.fields)if(f.type==='weather'&&dist(u,f)<=1){const v=f.pw||.5;if(v>m)m=v}return 1-m}
-/* Reflect-Zone: Schadensreduktion & ASPD-Bonus = 12 % des Ability DMG als Prozentwert (z. B. 110 -> 13,2 %),
+/* Reflect-Zone: Schadensreduktion = 12 % des Ability DMG als Prozentwert; ASPD-Bonus fix +30 % (z. B. 110 -> 13,2 %),
    mindestens 10 %, höchstens 60 %; Z-Kristall-Träger dürfen über 60 % (technisch max. 100 %) */
 const REFLECT_SCALE=0.12,REFLECT_MIN=0.10,REFLECT_MAX=0.60;
 const reflectPct=(ab,zc)=>Math.min(zc?1:REFLECT_MAX,Math.max(REFLECT_MIN,ab*REFLECT_SCALE/100));
+const REFLECT_AS=0.30;
+function reflectAs(team,r,c){for(const b of B.barriers)if(b.team==team&&b.type=='reflectZone'&&b.r==r&&b.c==c)return REFLECT_AS;return 0}
 function reflectPw(team,r,c){let m=0;for(const b of B.barriers)if(b.team==team&&b.type=='reflectZone'&&b.r==r&&b.c==c){const v=b.pw||REFLECT_MIN;if(v>m)m=v}return m}
 
 /* Ziel mit den wenigsten (hi=false) bzw. meisten (hi=true) HP; Decoys/untargetbare Einheiten werden ignoriert */
@@ -2346,7 +2361,7 @@ function castPlayerSkill(u,t,A){
    B.waves.push({x:u.x,y:u.y,r:12,maxR:W*3.2,col:'#ff3b3b',t:.45,maxT:.45,fill:true});
    B.waves.push({x:u.x,y:u.y,r:8,maxR:W*2.2,col:'#ffb0a0',t:.32,maxT:.32});
    for(const f of foes){
-    const d=rawAb*100/(100+f.def);
+    const d=rawAb*0.5*100/(100+f.def);
     B.waves.push({x:f.x,y:f.y,r:6,maxR:W*0.9,col:'#ff3b3b',t:.35,maxT:.35,fill:true});
     B.fx.push({kind:'burst',x:f.x,y:f.y,col:'#ff6a5a',t:.34,maxT:.34,parts:Array.from({length:6},(_,i)=>({a:i*Math.PI/3+Math.random()*.5,d:18+Math.random()*12}))});
     dealDmg(f,d,'#ff4d4d','',u);
@@ -2478,8 +2493,8 @@ function poisonHit(u,f){
 }
 
 function hit(u,t,A){
- const reflectAs=reflectPw(u.team,u.r,u.c);
- u.cd=1/(asp(u,A)*(1+reflectAs));
+ const reflectAsB=reflectAs(u.team,u.r,u.c);
+ u.cd=1/(asp(u,A)*(1+reflectAsB));
  u.mana+=u.mg*(u.aura?1.5:1)*(1+fightBuff(u,A));
  u.atkN++;
 
@@ -2669,12 +2684,14 @@ function step(dt){
  if(!pl||!en){B.end+=dt;if(B.end>1.2)finish(pl)}
 }
 
-let VIC=null;
+let VIC=null,VIC_SORT='dmg';
+const VIC_SORTS=[['dmg','Schaden'],['heal','Geheilt'],['blk','Geblockt'],['casts','Abilities'],['rounds','Runden']];
+function setVicSort(k){VIC_SORT=k;renderVictory()}
 function showVictory(win=true){
  const fmt=n=>Math.round(n||0).toLocaleString('de-DE');
  const rows=(B.dps||[]).map(e=>{const u=B.units.find(x=>x.team=='p'&&x.uid===e.uid);
-  const o=unitById(e.uid),tot=(S.stats&&S.stats[e.uid])||{dmg:e.dmg,heal:e.heal,blk:e.blk,casts:e.casts};
-  return{...e,dmg:tot.dmg,heal:tot.heal,blk:tot.blk,casts:tot.casts,name:u?u.name:e.name,spriteId:u?u.id:e.spriteId,fb:u?u.fb:null,sh:u?u.sh:e.sh,star:u?u.star:e.star,bt:o?SP[o.sp].t:(e.t||[]),xt:o?o.xt:null,ti:(o?o.titem:(u?u.titem:null))||null,it:(o?o.item:(u?u.item:null))||null,pin:o?!!o.shiny:!!(u&&u.pin),tera:!!(o?o.xt:(u&&u.xt))}});
+  const o=unitById(e.uid),tot=(S.stats&&S.stats[e.uid])||{dmg:e.dmg,heal:e.heal,blk:e.blk,casts:e.casts,rounds:1};
+  return{...e,dmg:tot.dmg,heal:tot.heal,blk:tot.blk,casts:tot.casts,rounds:tot.rounds||0,name:u?u.name:e.name,spriteId:u?u.id:e.spriteId,fb:u?u.fb:null,sh:u?u.sh:e.sh,star:u?u.star:e.star,bt:o?SP[o.sp].t:(e.t||[]),xt:o?o.xt:null,ti:(o?o.titem:(u?u.titem:null))||null,it:(o?o.item:(u?u.item:null))||null,pin:o?!!o.shiny:!!(u&&u.pin),tera:!!(o?o.xt:(u&&u.xt))}});
  const pr=S.gen?profOf(S.gen):null,sd=S.supporter?SUPPORTERS[S.supporter]:null,fk=S.fieldType||(S.field&&S.field.type)||null;
  VIC={rows,round:S.round,lives:S.lives,win,gen:pr?pr.gen:null,sup:sd?sd.name:null,field:fk&&FIELD_TYPES[fk]?fk:null,rk:(typeof S.rocketPick==='number'&&RK_FIELDS[S.rocketPick])?RK_FIELDS[S.rocketPick].n:null};
  renderVictory();$('vicModal').classList.add('open');
@@ -2682,7 +2699,8 @@ function showVictory(win=true){
 function renderVictory(){
  if(!VIC)return;
  const fmt=n=>Math.round(n||0).toLocaleString('de-DE');
- const rows=[...VIC.rows].sort((a,b)=>b.dmg-a.dmg);
+ const rows=[...VIC.rows].sort((a,b)=>(b[VIC_SORT]||0)-(a[VIC_SORT]||0)||b.dmg-a.dmg);
+ $('vicSort').innerHTML='<span>Sortieren:</span>'+VIC_SORTS.map(([k,n])=>`<button class="${k===VIC_SORT?'on':''}" onclick="setVicSort('${k}')">${n}</button>`).join('');
  const W=VIC.win!==false;
  $('vicBox').classList.toggle('over',!W);
  $('vicTitle').textContent=W?'🏆 VICTORY! 🏆':'GAME OVER';
@@ -2702,19 +2720,20 @@ function renderVictory(){
     if(e.ti&&TYPE_ITEMS[e.ti])ic.push(`<span title="Truhen-Item: ${TYPE_ITEMS[e.ti][0]}">${tiImg(e.ti,'','width:22px;height:22px')}</span>`);
     if(e.pin)ic.push(`<span title="Schiller-Pin">${pinImg('width:22px;height:22px;image-rendering:pixelated')}</span>`);
     if(e.tera)ic.push(`<span title="Terakristall">${teraImg('teraI').replace('class="teraI"','style="width:22px;height:22px"')}</span>`);
-    return ic.length?`<div class="vic-ti">${ic.join('')}</div>`:''})()}
+    return `<div class="vic-ti">${ic.join('')}</div>`})()}
    <div class="vic-st">
     <div><span>${W?'⚔️ ':''}Schaden</span><b>${fmt(e.dmg)}</b></div>
     <div><span>${W?'💚 ':''}Geheilt</span><b>${fmt(e.heal)}</b></div>
     <div><span>${W?'🛡 ':''}Geblockt</span><b>${fmt(e.blk)}</b></div>
     <div><span>${W?'✨ ':''}Abilities</span><b>${fmt(e.casts)}</b></div>
+    <div><span>${W?'🏁 ':''}Runden</span><b>${fmt(e.rounds)}</b></div>
    </div></div>`}).join('');
 }
 function closeVictory(){$('vicModal').classList.remove('open')}
 function finish(win){if(S.phase!='battle')return;renderDpsChart();
  S.stats=S.stats||{};
- for(const e of B.dps||[]){if(!unitById(e.uid))continue;const o=S.stats[e.uid]||(S.stats[e.uid]={dmg:0,heal:0,blk:0,casts:0});
-  o.dmg+=e.dmg||0;o.heal+=e.heal||0;o.blk+=e.blk||0;o.casts+=e.casts||0}
+ for(const e of B.dps||[]){if(!unitById(e.uid))continue;const o=S.stats[e.uid]||(S.stats[e.uid]={dmg:0,heal:0,blk:0,casts:0,rounds:0});
+  o.dmg+=e.dmg||0;o.heal+=e.heal||0;o.blk+=e.blk||0;o.casts+=e.casts||0;o.rounds=(o.rounds||0)+1}
 S.phase='prep';B.sup=null;B.barriers=[];B.fields=[];B.proj=[];B.waves=[];B.fx=[];B.txt=[];const last=S.round>=EN.length;
  if(win&&last){S.phase='done';clearSave();showVictory();B.units=[];render();return}
  S.gold+=income();tryMerge();
@@ -3529,7 +3548,7 @@ function tipPoke(spIdx,star,e,xt,item,shiny,titem){
 }
 function tipMove(e){const el=$('tip');el.style.left=Math.max(4,Math.min(e.clientX+16,innerWidth-el.offsetWidth-8))+'px';el.style.top=Math.max(4,Math.min(e.clientY+8,innerHeight-el.offsetHeight-8))+'px'}
 let tipU=null,lastTipEv=null;
-const SKILL_MULT={'Vacuum Wave':1,'Snipe Shot':2.5,'Bulldoze':2,'Weather Ball':1};
+const SKILL_MULT={'Vacuum Wave':0.5,'Snipe Shot':2.5,'Bulldoze':2,'Weather Ball':1};
 function liveCtx(u){
  if(S.phase==='battle'&&B.units.includes(u))return{v:u,A:B.units,battle:true};
  if(u.uid==null)return null;
@@ -3541,8 +3560,8 @@ function liveBlock(c,o){
  const cmp=(live,base,fmt)=>{const f=fmt||(x=>Math.round(x));
   return(b&&Math.abs(live-base)>Math.max(.005*Math.abs(base),.004))?`<b style="color:#7f7">${f(live)}</b> <small style="color:#9ab">(Basis ${f(base)})</small>`:`<b>${f(live)}</b>`};
  const f2=x=>(+x).toFixed(2),f1=x=>(+x).toFixed(1);
- const rp=c.battle?reflectPw(v.team,v.r,v.c):0;
- const atk=effAtk(v)*v.dm*(1+fb),ab=v.abDmg*v.dm*(1+fb),as=asp(v,A)*(1+rp);
+ const rp=c.battle?reflectPw(v.team,v.r,v.c):0,ras=c.battle?reflectAs(v.team,v.r,v.c):0;
+ const atk=effAtk(v)*v.dm*(1+fb),ab=v.abDmg*v.dm*(1+fb),as=asp(v,A)*(1+ras);
  const hpMax=c.battle?v.max:v.max*(1+fb);
  const hpTxt=c.battle?`<b>${Math.round(v.hp)}</b>/${cmp(hpMax,b?b.max:0)}`:cmp(hpMax,b?b.max:0);
  let h=`<div style="margin-top:7px;padding-top:5px;border-top:1px solid #3a4258"><b style="color:#8fd">📊 Live-Werte ${c.battle?'(im Kampf)':'(inkl. aller Boni)'}</b></div>`;
@@ -3553,7 +3572,7 @@ function liveBlock(c,o){
  if(m){
   h+=`<div style="color:#fd6">${v.abName}: ca. <b>${Math.round(ab*m)}</b> Schaden${v.abName==='Vacuum Wave'?' (pro Gegner)':''} <small style="color:#9ab">vor DEF</small></div>`;
  }else if(v.abName==='Reflect'){
-  h+=`<div style="color:#fd6">Reflect: −${p(reflectPct(ab,v.zc))} Schaden & +${p(reflectPct(ab,v.zc))} ASPD für Verbündete</div>`;
+  h+=`<div style="color:#fd6">Reflect: −${p(reflectPct(ab,v.zc))} Schaden & +${p(REFLECT_AS)} ASPD für Verbündete</div>`;
  }
  const cnt=typeCounts(),ef=[];
  if(v.genB)ef.push(`🎓 Generational Run: +${Math.round(GEN_BONUS*100)} % auf alle Stats`);
@@ -3564,7 +3583,7 @@ function liveBlock(c,o){
  if(v.titem)ef.push(`${tiImg(v.titem,'','width:16px;height:16px;vertical-align:middle')} ${TYPE_ITEMS[v.titem][0]}: ${c.battle?(v.tiRoll?v.tiRoll+' (diese Runde)':'inaktiv (nicht isoliert)'):(v.tiOn?'<b style="color:#7f7">aktiv – steht isoliert</b>':'<b style="color:#f99">inaktiv – Einheit daneben bzw. auf der Bank</b>')}`);
  for(const t of (v.t||[])){const k=tierIdx(t,cnt[t]||0);if(k>=0)ef.push(`${typeBadge(t)} ${TB[t].d(TB[t].v[k],k)}`)}
  if(fb>0)ef.push(`🥊 Angrenzende Kampf-Pokémon: +${p(fb)} auf alle Stats`);
- if(rp>0)ef.push(`🛡️ Reflect-Zone: −${p(rp)} Schaden & +${p(rp)} ASPD`);
+ if(rp>0)ef.push(`🛡️ Reflect-Zone: −${p(rp)} Schaden & +${p(ras)} ASPD`);
  if(c.battle){
   if(v.slowT>0)ef.push('❄️ verlangsamt');
   if(v.atkDownT>0)ef.push('🔥 ATK-Malus');
@@ -3606,7 +3625,7 @@ function tipLive(u,e){
  const h=`<div><b>${u.name}</b>${cl?` (${cl.icon} ${u.cls})`:''}</div>
   ${u.t&&u.t.length?`<div style="margin:3px 0">${u.t.map(typeBadge).join(' ')}</div>`:''}
   <div style="color:#cde">HP: <b>${Math.round(u.hp)}/${Math.round(u.max)}</b> · ATK: <b>${Math.round(u.atk)}</b></div>
-  <div style="color:#cde">DEF: <b>${Math.round(u.def)}</b> · ASPD: <b>${(+u.aspd).toFixed(2)}</b> · Crit: <b>${p(u.crit)}</b> · Range: <b>${u.range}</b></div>${u.aura?`<div style="color:#7fe08a;margin-top:3px">🌿 Bisasam-Buff: <b>+25 % Attack Speed</b>, <b>+50 % Mana pro ATK</b></div>`:''}`;
+  <div style="color:#cde">DEF: <b>${Math.round(u.def)}</b> · ASPD: <b>${(+u.aspd).toFixed(2)}</b> · Crit: <b>${p(u.crit)}</b> · Range: <b>${u.range}</b></div>${u.aura?`<div style="color:#7fe08a;margin-top:3px">Bisasam-Buff: <b>+25 % Attack Speed</b>, <b>+50 % Mana pro ATK</b></div>`:''}`;
  const el=$('tip');el.innerHTML=h;el.style.display='block';tipMove(e);
 }
 
@@ -4571,7 +4590,7 @@ function draw(t){ctx.clearRect(0,0,720,514);
    if(u.star>=4){ctx.shadowColor='#8fe9ff';ctx.shadowBlur=10}
    const s='★'.repeat(u.star);ctx.strokeText(s,u.x,by-6);ctx.fillText(s,u.x,by-6);ctx.restore()}
   if(u.crowned){ctx.font='16px sans-serif';ctx.textAlign='center';ctx.fillText('👑',u.x,by-20)}
-  if(u.aura){ctx.save();ctx.strokeStyle='rgba(120,235,140,.85)';ctx.lineWidth=2;ctx.setLineDash([4,4]);ctx.lineDashOffset=-t/60;ctx.beginPath();ctx.ellipse(u.x,u.y+22*sc,27*sc,10*sc,0,0,7);ctx.stroke();ctx.restore();ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillText('🌿',u.x-28,by+6)}
+  if(u.aura){ctx.save();ctx.strokeStyle='rgba(120,235,140,.85)';ctx.lineWidth=2;ctx.setLineDash([4,4]);ctx.lineDashOffset=-t/60;ctx.beginPath();ctx.ellipse(u.x,u.y+22*sc,27*sc,10*sc,0,0,7);ctx.stroke();ctx.restore()}
   if(u.berserk>0){ctx.font='15px sans-serif';ctx.textAlign='center';ctx.fillText('💢',u.x+24,by-10)}
   else if(u.stun>0){ctx.font='16px sans-serif';ctx.textAlign='center';ctx.fillText('💫',u.x,by-20)}
   if(u.invuln>0)drawInvuln(u,t);

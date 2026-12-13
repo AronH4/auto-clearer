@@ -291,7 +291,8 @@ h4{margin:8px 0 2px;color:#9ab}
 .vic-card img{width:112px;height:112px;object-fit:contain;image-rendering:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
 .vic-card .ti img{width:18px;height:18px;filter:none}
 .vic-nm{font-weight:bold;font-size:13px;line-height:1.1;min-height:28px;display:flex;align-items:center;justify-content:center}
-.vic-ti{display:flex;align-items:center;justify-content:center;gap:4px;font-size:11px;color:#ffe28a;background:#2b2210;border:1px solid #e0b04a;border-radius:10px;padding:1px 8px;margin:2px auto}
+.vic-ti{display:flex;align-items:center;justify-content:center;gap:5px;margin:3px auto;min-height:22px}
+.vic-ti span{display:inline-flex;align-items:center;font-size:18px;line-height:1}
 .vic-lv{font-size:12px;font-weight:bold;padding:1px 8px;border-radius:10px;background:#0e1119;border:1px solid #42507a}
 .vic-st{width:100%;margin-top:4px;display:grid;gap:3px;font-size:12px;text-align:left}
 .vic-st div{display:flex;justify-content:space-between;background:#131620;border-radius:5px;padding:3px 6px}
@@ -1726,10 +1727,10 @@ const ROUND_LABEL = {
  44: 'Loyal Three, Infamomo & Ogerpon',
  45: 'Terapagos',
  /* neue Zwischenrunden (editierbar) */
- 46: 'Unwetter',
+ 46: 'Naturgewalt',
  47: 'Kampf-Dojo',
- 48: 'Spukvilla',
- 49: 'Tiefsee',
+ 48: 'Spukvilla:',
+ 49: 'Tiefsee-Ruinen',
  50: 'Mirror-Match-Up',
  51: 'Melmetal & Meltan-Schwarm',
  52: 'FS Special Squad',
@@ -2673,7 +2674,7 @@ function showVictory(win=true){
  const fmt=n=>Math.round(n||0).toLocaleString('de-DE');
  const rows=(B.dps||[]).map(e=>{const u=B.units.find(x=>x.team=='p'&&x.uid===e.uid);
   const o=unitById(e.uid),tot=(S.stats&&S.stats[e.uid])||{dmg:e.dmg,heal:e.heal,blk:e.blk,casts:e.casts};
-  return{...e,dmg:tot.dmg,heal:tot.heal,blk:tot.blk,casts:tot.casts,name:u?u.name:e.name,spriteId:u?u.id:e.spriteId,fb:u?u.fb:null,sh:u?u.sh:e.sh,star:u?u.star:e.star,bt:o?SP[o.sp].t:(e.t||[]),xt:o?o.xt:null,ti:(o?o.titem:(u?u.titem:null))||null}});
+  return{...e,dmg:tot.dmg,heal:tot.heal,blk:tot.blk,casts:tot.casts,name:u?u.name:e.name,spriteId:u?u.id:e.spriteId,fb:u?u.fb:null,sh:u?u.sh:e.sh,star:u?u.star:e.star,bt:o?SP[o.sp].t:(e.t||[]),xt:o?o.xt:null,ti:(o?o.titem:(u?u.titem:null))||null,it:(o?o.item:(u?u.item:null))||null,pin:o?!!o.shiny:!!(u&&u.pin),tera:!!(o?o.xt:(u&&u.xt))}});
  const pr=S.gen?profOf(S.gen):null,sd=S.supporter?SUPPORTERS[S.supporter]:null,fk=S.fieldType||(S.field&&S.field.type)||null;
  VIC={rows,round:S.round,lives:S.lives,win,gen:pr?pr.gen:null,sup:sd?sd.name:null,field:fk&&FIELD_TYPES[fk]?fk:null,rk:(typeof S.rocketPick==='number'&&RK_FIELDS[S.rocketPick])?RK_FIELDS[S.rocketPick].n:null};
  renderVictory();$('vicModal').classList.add('open');
@@ -2696,7 +2697,12 @@ function renderVictory(){
    <div class="vic-nm">${e.name}</div>
    <div class="vic-lv">${starsHtml(e.star||1)}</div>
    <div class="tys">${(e.bt||[]).map(typeIcon).join('')}${e.xt?typeIcon(e.xt).replace('class="ti"','class="ti xt"'):''}</div>
-   ${e.ti&&TYPE_ITEMS[e.ti]?`<div class="vic-ti" title="Truhen-Item: ${TYPE_ITEMS[e.ti][0]}">${tiImg(e.ti,'','width:22px;height:22px')}<span>${TYPE_ITEMS[e.ti][0]}</span></div>`:''}
+   ${(()=>{const ic=[];
+    if(e.it&&ITEMS[e.it])ic.push(`<span title="${ITEMS[e.it].name}">${itemIcon(e.it,'width:22px;height:22px')}</span>`);
+    if(e.ti&&TYPE_ITEMS[e.ti])ic.push(`<span title="Truhen-Item: ${TYPE_ITEMS[e.ti][0]}">${tiImg(e.ti,'','width:22px;height:22px')}</span>`);
+    if(e.pin)ic.push(`<span title="Schiller-Pin">${pinImg('width:22px;height:22px;image-rendering:pixelated')}</span>`);
+    if(e.tera)ic.push(`<span title="Terakristall">${teraImg('teraI').replace('class="teraI"','style="width:22px;height:22px"')}</span>`);
+    return ic.length?`<div class="vic-ti">${ic.join('')}</div>`:''})()}
    <div class="vic-st">
     <div><span>${W?'⚔️ ':''}Schaden</span><b>${fmt(e.dmg)}</b></div>
     <div><span>${W?'💚 ':''}Geheilt</span><b>${fmt(e.heal)}</b></div>

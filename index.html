@@ -930,7 +930,7 @@ const TYPE_ITEMS={
 };
 const tiUrl=t=>'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/'+TYPE_ITEMS[t][1]+'.png';
 const tiImg=(t,cls='',st='')=>t==='candy'?`<img class="${cls}" src="${ITEM_IMGS.candy}" alt="Sonderbonbon" style="image-rendering:pixelated;${st}" draggable="false" onerror="this.replaceWith(document.createTextNode('🍬'))">`:`<img class="${cls}" src="${tiUrl(t)}" alt="${TYPE_ITEMS[t][0]}" style="image-rendering:pixelated;${st}" draggable="false" onerror="this.replaceWith(document.createTextNode('🎁'))">`;
-const TI_DESC=`Zu Beginn jeder Runde <b>+${Math.round(CHEST_BONUS*100)} %</b> auf einen zufälligen Wert (HP, ATK, Ability DMG, DEF, Attack Speed, Crit Chance, Mana pro ATK oder Range; bei Range immer <b>+1 Feld</b>). Wirkt nur, wenn in der Vorbereitung <b>keine eigene Einheit direkt daneben</b> steht.`;
+const TI_DESC=`Gibt zu Beginn jeder Runde <b>+${Math.round(CHEST_BONUS*100)} %</b> auf einen zufälligen Wert. Wirkt nur, wenn in der Vorbereitung <b>keine eigene Einheit direkt neben dem Träger</b> steht.`;
 /* nur Typen, deren Bonus gerade mindestens Stufe 1 erreicht */
 const chestTypes=()=>{const c=typeCounts();return Object.keys(TYPE_ITEMS).filter(t=>tierIdx(t,c[t]||0)>=0)};
 const hasType=(o,t)=>SP[o.sp].t.includes(t)||o.xt===t;
@@ -1167,11 +1167,11 @@ const TUT_PAGES=[
   </div>
   <h4 style="margin-top:12px;font-size:14px">Die 5 Spezial-Abilities:</h4>
   <div style="font-size:13px;display:grid;gap:5px">
-   <div><span class="tut-pill" style="color:#ff6b6b">🥊 Vacuum Wave</span> Rote Explosion: 0,5× Ability-DMG bei jedem Gegner.</div>
-   <div><span class="tut-pill" style="color:#ffe63b">⚡ Snipe Shot</span> Gelber Laser: Trifft den Gegner mit den wenigsten HP für 2,5× Ability-DMG.</div>
-   <div><span class="tut-pill" style="color:#ff85d8">🛡️ Reflect</span> Pinke Barriere (2s) für 3 Felder: Schadensreduktion = 12 % des Ability DMG (10–60 %), Attack Speed immer +30 %.</div>
-   <div><span class="tut-pill" style="color:#e09a48">🪨 Bulldoze</span> Brauner Ansturm: Dasht durch den Gegner mit den wenigsten HP (2× Ability-DMG). Caster &amp; Sniper sind danach 1 s lang nicht anvisierbar, Tanks &amp; Fighter erhalten 1,5 s lang +200% DEF.</div>
-   <div><span class="tut-pill" style="color:#ffffff">❄️ Weather Ball</span> Weiße Fläche: Greift Gegner mit wenigsten HP an & erzeugt ein weißes Feld auf dem Ziel und allen umliegenden Waben (Gegner dort erleiden 1× Ability DMG & +50% Schaden).</div>
+   <div><span class="tut-pill" style="color:#ff6b6b">Vacuum Wave</span> Rote Explosion: 0,5× Ability-DMG bei jedem Gegner.</div>
+   <div><span class="tut-pill" style="color:#ffe63b">Snipe Shot</span> Gelber Laser: Trifft den Gegner mit den wenigsten HP für 2,5× Ability-DMG.</div>
+   <div><span class="tut-pill" style="color:#ff85d8">Reflect</span> Pinke Barriere (2s) für 3 Felder: Schadensreduktion = 12 % des Ability DMG (10–60 %), Attack Speed immer +30 %.</div>
+   <div><span class="tut-pill" style="color:#e09a48">Bulldoze</span> Brauner Ansturm: Dasht durch den Gegner mit den wenigsten HP (2× Ability-DMG). Caster &amp; Sniper sind danach 1 s lang nicht anvisierbar, Tanks &amp; Fighter erhalten 1,5 s lang +200% DEF.</div>
+   <div><span class="tut-pill" style="color:#ffffff">Weather Ball</span> Weiße Fläche: Greift Gegner mit wenigsten HP an & erzeugt ein weißes Feld auf dem Ziel und allen umliegenden Waben (Gegner dort erleiden 1× Ability DMG & +50% Schaden).</div>
   </div>`
  },
  {
@@ -1181,7 +1181,7 @@ const TUT_PAGES=[
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl">🛡️ Frontlinie</b>Stelle <b>Tanks</b> und robuste <b>Fighter</b> nach vorne, damit sie zuerst angegriffen werden und deine Fernkämpfer schützen.</div>
    <div class="tut-card"><b class="t-ttl">🎯 Backline</b>Stelle <b>Sniper</b> und <b>Caster</b> eher nach hinten. Dank ihrer hohen Reichweite (3–5 Felder) greifen sie sicher aus der Distanz an.</div>
-   <div class="tut-card"><b class="t-ttl">📈 Team-Plätze (bis zu 9)</b>Du startest mit <b>1 Platz</b>. Nach den Runden <b>2, 4, 8, 14, 22, 30 und 40</b> wird jeweils ein weiterer Platz freigeschaltet bis das Maximum von 8 Plätzen erreicht wurde. Trägt eines deiner Pokémon das <b>Sonderbonbon</b> (Item ab Runde 31), wird ein zusätzlicher Platz verfügbar.</div>
+   <div class="tut-card"><b class="t-ttl">📈 Team-Plätze (bis zu 8)</b>Du startest mit <b>1 Platz</b>. Nach den Runden <b>2, 4, 8, 14, 22, 30 und 40</b> wird jeweils ein weiterer Platz freigeschaltet bis das Maximum von 8 Plätzen erreicht wurde.</div>
    <div class="tut-card"><b class="t-ttl">📊 DPS-Chart nutzen</b>Prüfe rechts im <b>DPS-Chart</b>, welche Einheiten am meisten Schaden machen, und richte deine Aufstellung dementsprechend aus!</div>
   </div>`
  },
@@ -1263,7 +1263,6 @@ const TUT_PAGES=[
   <div class="tut-warn">⚠️ <b>Regeln für Items:</b><br>
   • Nur <b>3★-Einheiten</b> können Items tragen.<br>
   • <b>Mega-Stein, Z-Kristall und Dyna-Pilz</b> passen nur zu den jeweils genannten Pokémon. Der <b>Wahlschal</b> kann von allen übrigen Pokémon getragen werden.<br>
-  • Das <b>🍬 Sonderbonbon</b> gibt es nicht im Item-Event, sondern mit <b>2 % Chance pro Truhe</b> statt eines Typ-Items in der <b>Finalen Belohnung</b>. Es kann von <b>jedem Pokémon</b> getragen werden (auch unter 3★) und schaltet <b>+1 Platz</b> frei.<br>
   • Die Übergabe ist <b>einmalig und endgültig</b>. Verkaufst du den Träger, geht das Item verloren.<br>
   • Item-Form und <b>Tera-Typ</b> lassen sich kombinieren (z. B. Impi mit Mega-Stein oder Relaxo mit Dyna-Pilz als Gigadynamax-Relaxo).</div>
   <h4 style="margin-top:8px;font-size:15px">Die 4 Items &amp; ihre Träger</h4>
@@ -1305,9 +1304,9 @@ const TUT_PAGES=[
  {
   tab:'18. Finale Belohnung (Runde 50)',
   title:()=>'Finale Belohnung ab Runde 50',
-  html:()=>`<p>Nach Abschluss von <b>Runde 50</b> wählst du <b>eine von ${CHEST_COUNT} Truhen</b>. Darin steckt ein zufälliges Typ-Item. Möglich sind nur Typen, deren Bonus beim Öffnen mindestens <b>Stufe 1</b> erreicht.</p>
+  html:()=>`<p>Nach Abschluss von <b>Runde 50</b> wählst du <b>eine von ${CHEST_COUNT} Truhen</b>. Darin steckt ein zufälliges Typ-Item. Möglich sind nur Typen, deren Bonus beim Öffnen mindestens <b>Stufe 1</b> erreicht hat.</p>
   <div class="tut-grid" style="grid-template-columns:1fr">
-   <div class="tut-card"><b class="t-ttl">Anwendung</b>Ziehe das Item auf ein Pokémon mit dem passenden Typ. Auch Einheiten unter 3★ können es tragen.</div>
+   <div class="tut-card"><b class="t-ttl">Anwendung</b>Ziehe das Item auf ein beliebiges Pokémon mit dem passenden Typ.</div>
    <div class="tut-card"><b class="t-ttl">Wirkung</b>${TI_DESC}</div></div>`
  }
 ];

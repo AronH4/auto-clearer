@@ -967,7 +967,7 @@ function showChestOffer(){
  const types=chestTypes();
  $('chestRes').innerHTML='';
  $('chestTypes').innerHTML=types.map(typeBadge).join('');
- $('chestSub').innerHTML=types.length?`Wähle <b>eine</b> von ${CHEST_COUNT} Truhen. In jeder steckt ein zufälliges Item zu einem deiner aktiven Typ-Boni (mit ${Math.round(CANDY_CHANCE*100)} % Chance pro Truhe stattdessen ein 🍬 Sonderbonbon):`:'Aktuell ist <b>kein Typ-Bonus aktiv</b>. Stelle dein Team um und öffne die Truhen über das 🎁-Symbol.';
+ $('chestSub').innerHTML=types.length?`Wähle <b>eine</b> von ${CHEST_COUNT} Truhen. In jeder steckt ein zufälliges Item zu einem deiner aktiven Typ-Boni`:'Aktuell ist <b>kein Typ-Bonus aktiv</b>. Stelle dein Team um und öffne die Truhen über das 🎁-Symbol.';
  $('chestRow').className='ch-row';
  $('chestRow').innerHTML=types.length?Array.from({length:CHEST_COUNT},(_,i)=>`<button class="ch-btn" style="--i:${i}" onclick="openChest(${i})" aria-label="Truhe ${i+1}"><span class="ch-ico">${CHEST_SVG}</span><span>Truhe ${i+1}</span></button>`).join(''):'';
  $('chestFoot').style.display=types.length?'none':'flex';
@@ -995,7 +995,7 @@ function openChest(i){
  });
  at(2450,()=>win.insertAdjacentHTML('beforeend',`<span class="ch-lootwrap"><i class="ch-lootrays"></i>${tiImg(t,'')}</span>`));
  at(3500,()=>{
-  $('chestRes').innerHTML=`<div class="ch-got"><div class="ch-banner">✦ ITEM ERHALTEN! ✦</div><br>Du erhältst: ${t==='candy'?`<b style="color:${ITEMS.candy.col};font-size:17px">🍬 Sonderbonbon</b><br><small>${ITEMS.candy.desc}<br>Ziehe es auf ein <b>beliebiges Pokémon</b> (auch unter 3★).</small>`:`<b style="color:#ffe28a;font-size:17px">${TYPE_ITEMS[t][0]}</b> ${typeBadge(t)}<br><small>${TI_DESC}<br>Ziehe es auf ein Pokémon mit diesem Typ (auch unter 3★).</small>`}</div>`;
+  $('chestRes').innerHTML=`<div class="ch-got"><div class="ch-banner">✦ ITEM ERHALTEN! ✦</div><br>Du erhältst: ${t==='candy'?`<b style="color:${ITEMS.candy.col};font-size:17px">🍬 Sonderbonbon</b><br><small>${ITEMS.candy.desc}<br>Ziehe es auf ein <b>beliebiges Pokémon</b>.</small>`:`<b style="color:#ffe28a;font-size:17px">${TYPE_ITEMS[t][0]}</b> ${typeBadge(t)}<br><small>${TI_DESC}<br>Ziehe es auf ein Pokémon mit diesem Typ.</small>`}</div>`;
   $('chestFoot').style.display='flex';
  });
 }

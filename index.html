@@ -883,7 +883,7 @@ const ITEMS={
  mega:{icon:itemIcon('mega'),name:'Mega-Stein',col:'#7fe9ff',
   short:'1,5-facher ATK, +20 % Crit Chance und +20 % Crit Damage.',
   desc:'Steigert den <b>ATK auf das 1,5-Fache</b> und gibt <b>+20 % Crit Chance</b> und <b>+20 % Crit Damage</b>.',
-  carriers:['Rexblisar','Gengar','Stolloss','Brigaron','Impi','Lumiflora']},
+  carriers:['Rexblisar','Gengar','Stolloss','Brigaron','Impi','Lumiflora','Nigiragi']},
  zcrystal:{icon:itemIcon('zcrystal'),name:'Z-Kristall',col:'#ffb347',
   short:'+50 % Ability DMG und +30 % Mana/ATK. Reflect kann bis zu 75 % gehen.',
   desc:'Gibt <b>+50 % Ability DMG</b> und <b>+30 % mehr Mana pro ATK</b>. Die <b>Reflect</b>-Schadensreduktion des Trägers darf das Limit von <b>60 %</b> übersteigen und bis zu <b>75 %</b> betragen.',
@@ -1070,14 +1070,14 @@ function supHud(){const d=supDef();return d?` <span title="Supporter: ${d.name} 
 const TR='https://play.pokemonshowdown.com/sprites/trainers/';
 const PROFS=[
  {k:'eich',name:'Prof. Eich',gen:1,img:TR+'oak.png',em:'🧪',mons:['Pichu','Nebulak','Fukano','Mampfaxo']},
- {k:'lind',name:'Prof. Lind',gen:2,img:TR+'elm.png',em:'🔬',mons:['Karnimani','Evoli','Seeper','Teddiursa']},
+ {k:'lind',name:'Prof. Lind',gen:2,img:TR+'elm.png',em:'🔬',mons:['Karnimani','Evoli','Teddiursa']},
  {k:'birk',name:'Prof. Birk',gen:3,img:TR+'birch.png',em:'🌿',mons:['Samurzel','Stollunior','Wingull']},
  {k:'eibe',name:'Prof. Eibe',gen:4,img:TR+'rowan.png',em:'📚',mons:['Panflam','Rotom','Shnebedeck','Arceus']},
  {k:'esche',name:'Prof. Esche',gen:5,img:TR+'juniper.png',em:'🧬',mons:['Ganovil','Monozyto','Fermicula','Lurontupus']},
  {k:'platan',name:'Prof. Platan',gen:6,img:TR+'sycamore.png',em:'💠',mons:['Igamaro','Dartiri','Eguana','Gramokles']},
  {k:'kukui',name:'Prof. Kukui',gen:7,img:TR+'kukui.png',em:'🥊',mons:['Bauz','Curelei','Sandan']},
  {k:'magnolica',name:'Prof. Magnolica',gen:8,img:TR+'magnolia.png',em:'🌌',mons:['Meikro','Porenta','Bähmon','Grolldra','Sensect']},
- {k:'futurus',name:'Prof. Futurus',gen:9,img:TR+'turo.png',em:'🤖',mons:['Pamo','Geosali','Eisenbündel','Lumispross']}
+ {k:'futurus',name:'Prof. Futurus',gen:9,img:TR+'turo.png',em:'🤖',mons:['Pamo','Geosali','Eisenbündel','Lumispross','Nigiragi']}
 ];
 const profOf=k=>PROFS.find(x=>x.k===k)||null;
 const spInGen=(sp,pr)=>!!pr&&SP[sp].n.some(n=>pr.mons.includes(n));
@@ -1493,7 +1493,7 @@ const RAW=[
 [5,'Arceus,Arceus,Arceus','493,493,493','Normal,Flying','Caster','Bulldoze'],
 [5,'Eisenbündel,Eisenbündel,Eisenbündel','991,991,991','Ice,Water','Caster','Snipe Shot'],
 [1,'Sensect,Keradar,Maritellit','824,825,826','Bug,Psychic','Caster','Vacuum Wave'],
-[2,'Seeper,Seemon,Seedraking','116,117,230','Water,Dragon','Sniper','Snipe Shot'],
+[2,'Nigiragi,Nigiragi,Nigiragi','978,10258,10259','Dragon,Water','Sniper','Snipe Shot'],
 [3,'Teddiursa,Ursaring,Ursaluna','216,217,901','Ground,Normal','Tank','Bulldoze'],
 [4,'Lumispross,Lumispross,Lumiflora','969,969,970','Rock,Poison','Tank','Reflect'],
 [5,'Lurontupus,Lurontupus,Lurontupus','LURON,LURON,LURON','Fire,Fairy','Fighter','Weather Ball']

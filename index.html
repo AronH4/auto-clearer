@@ -842,14 +842,14 @@ const DECOY_PCT=[.25,.40,.60];
 const CROWN_BUFF=.30;
 const TB={
  Normal:  {th:[2,4],   v:[1.25,1.50], d:v=>`Alle Normal-Pokémon verursachen ${String(v).replace('.',',')}x Schaden mit Angriffen und Abilities`},
- Grass:   {th:[2,4],  v:[.30,.45],    d:v=>`Alle Pflanzen-Pokémon heilen sich um ${p(v)} des verursachten Schadens`},
+ Grass:   {th:[2,3,5],v:[.25,.35,.45],    d:v=>`Alle Pflanzen-Pokémon heilen sich um ${p(v)} des verursachten Schadens`},
  Fire:    {th:[2,4],  v:[.30,.40],    d:v=>`Scheidet ein Feuer-Pokémon aus, erhalten die übrigen Feuer-Pokémon bis zum Ende der Runde jedes Mal einen ATK-Buff von ${p(v)} (stapelt sich bei jedem weiteren Ausscheiden)`},
- Water:   {th:[2,4],  v:[.50,1.00],   d:v=>`Alle Wasser-Pokémon erhalten +${p(v)} Mana pro Angriff`},
+ Water:   {th:[2,3],  v:[.50,1.00],   d:v=>`Alle Wasser-Pokémon erhalten +${p(v)} Mana pro Angriff`},
  Electric:{th:[2,4],  v:[.25,.50],    d:v=>`Alle Elektro-Pokémon erhalten +${p(v)} Attack Speed`},
  Bug:     {th:[2],    v:[1],          d:v=>`${v} Käfer-Krone${v>1?'n':''} verfügbar! Der Träger erhält +${p(CROWN_BUFF)} ATK, Attack Speed und Mana pro ATK`},
  Flying:  {th:[2,4],  v:[1,2],        d:(v,k)=>`Alle Flug-Pokémon erhalten +${v} Feld${v>1?'er':''} Reichweite und +${v*5} % ATK je Distanz-Feld zum Gegner`},
  Fighting:{th:[2,4],  v:[.075,.15],   d:v=>`Alle Kampf-Pokémon erhöhen alle Stats angrenzender Verbündeter um ${p(v)}.`},
- Rock:    {th:[2,3],  v:[.9,1.2],         d:v=>`Alle Gestein-Pokémon erhalten DEF in Höhe von ${String(v).replace('.',',')} × aktueller Rundenzahl (Runde ${S?S.round:1}: +${(v*(S?S.round:1)).toFixed(1).replace('.',',')} DEF)`},
+ Rock:    {th:[2],    v:[.9],         d:v=>`Alle Gestein-Pokémon erhalten DEF in Höhe von ${String(v).replace('.',',')} × aktueller Rundenzahl (Runde ${S?S.round:1}: +${(v*(S?S.round:1)).toFixed(1).replace('.',',')} DEF)`},
  Ground:  {th:[2],    v:[20],         d:v=>`Alle Boden-Pokémon schleichen bei Rundenbeginn ans hintere Ende der Gegner (1. Angriff: +${v} × aktueller Rundenzahl Schaden, Runde ${S?S.round:1}: +${v*(S?S.round:1)}) und sind anschließend 2 Sekunden unverwundbar.`},
  Steel:   {th:[2,3,5],v:[.20,.35,.50],d:v=>`Alle Stahl-Pokémon starten mit einem Schild von ${p(v)} der maximalen HP`},
  Psychic: {th:[2],    v:[1.5],        d:v=>`Alle Psycho-Pokémon stunnen beim Casten ihrer Ability automatisch das nächstgelegene Ziel für ${String(v).replace('.',',')} Sekunden`},
@@ -883,7 +883,7 @@ const ITEMS={
  mega:{icon:itemIcon('mega'),name:'Mega-Stein',col:'#7fe9ff',
   short:'1,5-facher ATK, +20 % Crit Chance und +20 % Crit Damage.',
   desc:'Steigert den <b>ATK auf das 1,5-Fache</b> und gibt <b>+20 % Crit Chance</b> und <b>+20 % Crit Damage</b>.',
-  carriers:['Rexblisar','Gengar','Stolloss','Brigaron','Impi','Lumiflora','Nigiragi']},
+  carriers:['Rexblisar','Gengar','Stolloss','Brigaron','Impi']},
  zcrystal:{icon:itemIcon('zcrystal'),name:'Z-Kristall',col:'#ffb347',
   short:'+50 % Ability DMG und +30 % Mana/ATK. Reflect kann bis zu 75 % gehen.',
   desc:'Gibt <b>+50 % Ability DMG</b> und <b>+30 % mehr Mana pro ATK</b>. Die <b>Reflect</b>-Schadensreduktion des Trägers darf das Limit von <b>60 %</b> übersteigen und bis zu <b>75 %</b> betragen.',
@@ -908,8 +908,7 @@ const ITEM_FORMS={
   Gengar:{n:'Gengar',id:10038},
   Stolloss:{n:'Stolloss',id:10053},
   Brigaron:{n:'Brigaron',id:10292},
-  Impi:{n:'Impi',id:10283},
-  Lumiflora:{n:'Lumiflora',id:10321}
+  Impi:{n:'Impi',id:10283}
  },
  dyna:{
   Krarmor:{n:'Krarmor',id:10212},
@@ -1073,11 +1072,11 @@ const PROFS=[
  {k:'lind',name:'Prof. Lind',gen:2,img:TR+'elm.png',em:'🔬',mons:['Karnimani','Evoli','Teddiursa']},
  {k:'birk',name:'Prof. Birk',gen:3,img:TR+'birch.png',em:'🌿',mons:['Samurzel','Stollunior','Wingull']},
  {k:'eibe',name:'Prof. Eibe',gen:4,img:TR+'rowan.png',em:'📚',mons:['Panflam','Rotom','Shnebedeck','Arceus']},
- {k:'esche',name:'Prof. Esche',gen:5,img:TR+'juniper.png',em:'🧬',mons:['Ganovil','Monozyto','Fermicula','Lurontupus']},
- {k:'platan',name:'Prof. Platan',gen:6,img:TR+'sycamore.png',em:'💠',mons:['Igamaro','Dartiri','Eguana','Gramokles']},
+ {k:'esche',name:'Prof. Esche',gen:5,img:TR+'juniper.png',em:'🧬',mons:['Ganovil','Monozyto','Fermicula','Tarnpignon']},
+ {k:'platan',name:'Prof. Platan',gen:6,img:TR+'sycamore.png',em:'💠',mons:['Igamaro','Dartiri','Eguana','Gramokles','Viscora']},
  {k:'kukui',name:'Prof. Kukui',gen:7,img:TR+'kukui.png',em:'🥊',mons:['Bauz','Curelei','Sandan']},
  {k:'magnolica',name:'Prof. Magnolica',gen:8,img:TR+'magnolia.png',em:'🌌',mons:['Meikro','Porenta','Bähmon','Grolldra','Sensect']},
- {k:'futurus',name:'Prof. Futurus',gen:9,img:TR+'turo.png',em:'🤖',mons:['Pamo','Geosali','Eisenbündel','Lumispross','Nigiragi']}
+ {k:'futurus',name:'Prof. Futurus',gen:9,img:TR+'turo.png',em:'🤖',mons:['Pamo','Geosali','Eisenbündel','Lurontupus']}
 ];
 const profOf=k=>PROFS.find(x=>x.k===k)||null;
 const spInGen=(sp,pr)=>!!pr&&SP[sp].n.some(n=>pr.mons.includes(n));
@@ -1493,9 +1492,9 @@ const RAW=[
 [5,'Arceus,Arceus,Arceus','493,493,493','Normal,Flying','Caster','Bulldoze'],
 [5,'Eisenbündel,Eisenbündel,Eisenbündel','991,991,991','Ice,Water','Caster','Snipe Shot'],
 [1,'Sensect,Keradar,Maritellit','824,825,826','Bug,Psychic','Caster','Vacuum Wave'],
-[2,'Nigiragi,Nigiragi,Nigiragi','978,10258,10259','Dragon,Water','Sniper','Snipe Shot'],
+[2,'Tarnpignon,Tarnpignon,Hutsassa','590,590,591','Grass,Poison','Sniper','Snipe Shot'],
 [3,'Teddiursa,Ursaring,Ursaluna','216,217,901','Ground,Normal','Tank','Bulldoze'],
-[4,'Lumispross,Lumispross,Lumiflora','969,969,970','Rock,Poison','Tank','Reflect'],
+[4,'Viscora,Viscargot,Viscogon','704,705,706','Dragon','Tank','Reflect'],
 [5,'Lurontupus,Lurontupus,Lurontupus','LURON,LURON,LURON','Fire,Fairy','Fighter','Weather Ball']
 ];
 

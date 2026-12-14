@@ -756,7 +756,7 @@ const ENEMY_BUFF=1.05; /* alle Gegner: +5 % HP und ATK */
 const ENEMY_EASE=1.2413; /* Gegner-Gesamtstaerke: -2,5 % (1,2723 / 1,025) */
 /* Zusaetzlicher Early-Buff Runde 1-30: starker Aufschlag in Runde 1, linear auslaufend auf 0 in Runde 31 (kein Sprung, Kurve bleibt steigend) */
 const earlyBoost=r=>r>30?1:1+0.14*(31-r)/30;
-const MEGA_ATK=5,MEGA_CRIT=0.20,MEGA_CDMG=0.20;
+const MEGA_ATK=1.5,MEGA_CRIT=0.20,MEGA_CDMG=0.20;
 const CFG={startGold:10,income:4,reroll:2,lives:10,
  tempo:1.3,moveDelay:.3,
  maxUnits:8,slotAfter:[2,4,8,14,22,30,40],benchMax:12,
@@ -878,12 +878,12 @@ const itemIcon=(k,st='')=>`<img class="it-ic" src="${ITEM_IMGS[k]}" alt="" ${st?
 
 const ITEMS={
  mega:{icon:itemIcon('mega'),name:'Mega-Stein',col:'#7fe9ff',
-  short:'5-facher ATK einer 1★-Einheit, +20 % Crit Chance und +20 % Crit Damage.',
-  desc:'Steigert den <b>ATK auf das Fünfache einer 1★-Einheit</b>, und gibt <b>+20 % Crit Chance</b> und <b>+20 % Crit Damage</b>.',
+  short:'1,5-facher ATK, +20 % Crit Chance und +20 % Crit Damage.',
+  desc:'Steigert den <b>ATK auf das 1,5-Fache</b> und gibt <b>+20 % Crit Chance</b> und <b>+20 % Crit Damage</b>.',
   carriers:['Rexblisar','Gengar','Stolloss','Brigaron','Impi','Lumiflora']},
  zcrystal:{icon:itemIcon('zcrystal'),name:'Z-Kristall',col:'#ffb347',
-  short:'+30 % Ability DMG und +30 % Mana/ATK. Reflect kann 60 % übersteigen.',
-  desc:'Gibt <b>+30 % Ability DMG</b> und <b>+30 % mehr Mana pro ATK</b>. <b>Reflect</b> des Trägers darf das Limit von <b>60 %</b> übersteigen.',
+  short:'+50 % Ability DMG und +30 % Mana/ATK. Reflect kann bis zu 75 % gehen.',
+  desc:'Gibt <b>+50 % Ability DMG</b> und <b>+30 % mehr Mana pro ATK</b>. Die <b>Reflect</b>-Schadensreduktion des Trägers darf das Limit von <b>60 %</b> übersteigen und bis zu <b>75 %</b> betragen.',
   carriers:['Pelipper','Fermicula','Durengard','Silvarro','Sandamer','Lurontupus']},
  dyna:{icon:itemIcon('dyna'),name:'Dyna-Pilz',col:'#ff6b81',
   short:'Verdoppelt die HP des Trägers und erhöht DEF um 30 %.',
@@ -2060,7 +2060,7 @@ function buildUnit(o,pos){
  const cMul=CFG.costMul[s.c]||1;
  const isMega=o.item==='mega';
  const sMulHp=isMega?CFG.hpMul[2]:(CFG.hpMul[o.star-1]||1);
- const sMulAtk=isMega?CFG.atkMul[0]*MEGA_ATK:(CFG.atkMul[o.star-1]||1);
+ const sMulAtk=isMega?CFG.atkMul[2]*MEGA_ATK:(CFG.atkMul[o.star-1]||1);
  const hp=(ov.hp||cl.hp)*cMul*sMulHp;
  const atk=(ov.atk||cl.atk)*cMul*sMulAtk;
  const abDmg=(ov.abDmg||cl.abDmg)*cMul*(isMega?CFG.atkMul[2]:sMulAtk);
@@ -2085,7 +2085,7 @@ function buildUnit(o,pos){
  switch(o.item){
   case'dyna':u.max*=2;u.hp=u.max;u.def*=1.30;break;
   case'scarf':u.aspd*=1.5;break;
-  case'zcrystal':u.zc=1;u.mg*=1.30;u.abDmg*=1.30;break;
+  case'zcrystal':u.zc=1;u.mg*=1.30;u.abDmg*=1.50;break;
  }
  return u;
 }
@@ -2430,9 +2430,9 @@ function segDist(px0,py0,x1,y1,x2,y2){
 /* Wetter-Feld: Gegner auf dem Feld erleiden mehr Schaden (+50 %, mit Z-Kristall +75 %) */
 function wTake(t){let m=0;for(const f of B.fields)if(f.type==='weather'&&dist(t,f)<=1){const v=f.pw||.5;if(v>m)m=v}return 1+m}
 /* Reflect-Zone: Schadensreduktion = 12 % des Ability DMG als Prozentwert; ASPD-Bonus fix +30 % (z. B. 110 -> 13,2 %),
-   mindestens 10 %, höchstens 60 %; Z-Kristall-Träger dürfen über 60 % (technisch max. 100 %) */
-const REFLECT_SCALE=0.12,REFLECT_MIN=0.10,REFLECT_MAX=0.60;
-const reflectPct=(ab,zc)=>Math.min(zc?1:REFLECT_MAX,Math.max(REFLECT_MIN,ab*REFLECT_SCALE/100));
+   mindestens 10 %, höchstens 60 %; Z-Kristall-Träger dürfen bis 75 % */
+const REFLECT_SCALE=0.12,REFLECT_MIN=0.10,REFLECT_MAX=0.60,REFLECT_ZMAX=0.75;
+const reflectPct=(ab,zc)=>Math.min(zc?REFLECT_ZMAX:REFLECT_MAX,Math.max(REFLECT_MIN,ab*REFLECT_SCALE/100));
 const REFLECT_AS=0.30;
 function reflectAs(team,r,c){for(const b of B.barriers)if(b.team==team&&b.type=='reflectZone'&&b.r==r&&b.c==c)return REFLECT_AS;return 0}
 function reflectPw(team,r,c){let m=0;for(const b of B.barriers)if(b.team==team&&b.type=='reflectZone'&&b.r==r&&b.c==c){const v=b.pw||REFLECT_MIN;if(v>m)m=v}return m}
@@ -3630,10 +3630,10 @@ function tipPoke(spIdx,star,e,xt,item,shiny,titem){
  const f=formOf({sp:spIdx,star,item:item||null,shiny:!!shiny}),it=item&&ITEMS[item];
  const cMul=CFG.costMul[s.c]||1,isMega=item==='mega';
  const sMulHp=isMega?CFG.hpMul[2]:(CFG.hpMul[star-1]||1);
- const sMulAtk=isMega?CFG.atkMul[0]*MEGA_ATK:(CFG.atkMul[star-1]||1);
+ const sMulAtk=isMega?CFG.atkMul[2]*MEGA_ATK:(CFG.atkMul[star-1]||1);
  const hp=Math.round(cl.hp*cMul*sMulHp*(item==='dyna'?2:1));
  const atk=Math.round(cl.atk*cMul*sMulAtk);
- const ab=Math.round(cl.abDmg*cMul*(isMega?CFG.atkMul[2]:(CFG.atkMul[star-1]||1))*(item==='zcrystal'?1.3:1));
+ const ab=Math.round(cl.abDmg*cMul*(isMega?CFG.atkMul[2]:(CFG.atkMul[star-1]||1))*(item==='zcrystal'?1.5:1));
  const critVal=Math.min(1,cl.crit+(isMega?MEGA_CRIT:0));
  const h=`<div><b>${f.name}</b> ${starsHtml(f.star)} (${s.c}-Cost · ${cl.icon} ${s.cls})</div>
   <div style="margin:3px 0">${s.t.map(typeBadge).join(' ')}${xt?` + ${typeBadge(xt)} <small style="color:#fd6">(Tera-Typ)</small>`:''}</div>

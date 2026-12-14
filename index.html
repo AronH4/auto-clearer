@@ -918,7 +918,7 @@ const ITEM_FORMS={
 };
 
 /* ================= FINALE BELOHNUNG (nach Runde 50) ================= */
-const CHEST_ROUND=50,CHEST_COUNT=5,CHEST_BONUS=0.15,CANDY_CHANCE=0.10; /* 10 % Chance auf Sonderbonbon statt eines der 18 Typ-Items */
+const CHEST_ROUND=50,CHEST_COUNT=5,CHEST_BONUS=0.15,CANDY_CHANCE=0.02; /* 2 % pro Truhe (insgesamt ca. 10 % über alle 5 Truhen) auf Sonderbonbon statt eines der 18 Typ-Items */
 /* je Typ ein Item: [Name, PokeAPI-Sprite] */
 const TYPE_ITEMS={
  Normal:['Seidenschal','silk-scarf'],Fighting:['Schwarzgurt','black-belt'],Flying:['Spitzer Schnabel','sharp-beak'],
@@ -964,7 +964,7 @@ function showChestOffer(){
  const types=chestTypes();
  $('chestRes').innerHTML='';
  $('chestTypes').innerHTML=types.map(typeBadge).join('');
- $('chestSub').innerHTML=types.length?`Wähle <b>eine</b> von ${CHEST_COUNT} Truhen. In jeder steckt ein zufälliges Item zu einem deiner aktiven Typ-Boni (mit ${Math.round(CANDY_CHANCE*100)} % Chance stattdessen ein 🍬 Sonderbonbon):`:'Aktuell ist <b>kein Typ-Bonus aktiv</b>. Stelle dein Team um und öffne die Truhen über das 🎁-Symbol.';
+ $('chestSub').innerHTML=types.length?`Wähle <b>eine</b> von ${CHEST_COUNT} Truhen. In jeder steckt ein zufälliges Item zu einem deiner aktiven Typ-Boni (mit ${Math.round(CANDY_CHANCE*100)} % Chance pro Truhe stattdessen ein 🍬 Sonderbonbon):`:'Aktuell ist <b>kein Typ-Bonus aktiv</b>. Stelle dein Team um und öffne die Truhen über das 🎁-Symbol.';
  $('chestRow').className='ch-row';
  $('chestRow').innerHTML=types.length?Array.from({length:CHEST_COUNT},(_,i)=>`<button class="ch-btn" style="--i:${i}" onclick="openChest(${i})" aria-label="Truhe ${i+1}"><span class="ch-ico">${CHEST_SVG}</span><span>Truhe ${i+1}</span></button>`).join(''):'';
  $('chestFoot').style.display=types.length?'none':'flex';
@@ -1263,7 +1263,7 @@ const TUT_PAGES=[
   <div class="tut-warn">⚠️ <b>Regeln für Items:</b><br>
   • Nur <b>3★-Einheiten</b> können Items tragen.<br>
   • <b>Mega-Stein, Z-Kristall und Dyna-Pilz</b> passen nur zu den jeweils genannten Pokémon. Der <b>Wahlschal</b> kann von allen übrigen Pokémon getragen werden.<br>
-  • Das <b>🍬 Sonderbonbon</b> gibt es nicht im Item-Event, sondern mit <b>10 % Chance</b> statt eines Typ-Items in der <b>Finalen Belohnung</b>. Es kann von <b>jedem Pokémon</b> getragen werden (auch unter 3★) und schaltet <b>+1 Platz</b> frei.<br>
+  • Das <b>🍬 Sonderbonbon</b> gibt es nicht im Item-Event, sondern mit <b>2 % Chance pro Truhe</b> statt eines Typ-Items in der <b>Finalen Belohnung</b>. Es kann von <b>jedem Pokémon</b> getragen werden (auch unter 3★) und schaltet <b>+1 Platz</b> frei.<br>
   • Die Übergabe ist <b>einmalig und endgültig</b>. Verkaufst du den Träger, geht das Item verloren.<br>
   • Item-Form und <b>Tera-Typ</b> lassen sich kombinieren (z. B. Impi mit Mega-Stein oder Relaxo mit Dyna-Pilz als Gigadynamax-Relaxo).</div>
   <h4 style="margin-top:8px;font-size:15px">Die 4 Items &amp; ihre Träger</h4>

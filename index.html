@@ -2353,7 +2353,7 @@ function dealDmg(t, d, col, pre, attacker){
    if(killer&&t.decoyPct>0){
     B.waves.push({x:t.x,y:t.y,r:6,maxR:52,col:'#735797',t:.45,maxT:.45,fill:true});
     B.fx.push({kind:'ghost',x1:t.x,y1:t.y,x:killer.x,y:killer.y,ref:killer,t:1.4,maxT:1.4,sd:Math.random()*6});
-    dealDmg(killer,killer.max*t.decoyPct,'#b894ff','👻',null);
+    dealDmg(killer,killer.max*t.decoyPct,'#b894ff','',null);
    }
   }
   return 0;
@@ -2387,7 +2387,7 @@ function dealDmg(t, d, col, pre, attacker){
    if(t.dragon)t.invuln=2;
    B.waves.push({x:t.x,y:t.y,r:6,maxR:55,col:'#6f35fc',t:.5,maxT:.5});
    if(t.dragon)B.fx.push({kind:'dragon',x:t.x,y:t.y,ref:t,t:1.5,maxT:1.5,sd:Math.random()*6});
-   say(t,t.dragon?'🐉 Revive +2s':'🐉 Revive','#a98ff3');
+   say(t,t.dragon?'Revive +2s':'Revive','#a98ff3');
   }
  }else if(t.hp<=0&&!t.dead){
   t.dead=1;

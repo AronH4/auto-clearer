@@ -541,6 +541,7 @@ h4{margin:8px 0 2px;color:#9ab}
  <span id="tr"></span>
  <span id="tl"></span>
  <span id="tn"></span>
+ <button id="bSound" onclick="toggleSound()" title="Pokémon-Rufe an/aus">🔊</button>
  <button id="bToggle" onclick="toggleSidebars()" title="Typ-Boni & DPS-Anzeige ein-/ausblenden">👁️ Toggle</button>
 </div>
 <div id="main">
@@ -2830,11 +2831,29 @@ function renderVictory(){
    </div></div>`}).join('');
 }
 function closeVictory(){$('vicModal').classList.remove('open')}
+/* Pokémon-Ruf bei Rundensieg (PokeAPI-Cries) */
+const CRY_URL='https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/';
+const CRY_VOL=0.35;
+const cryPlayer=new Audio();
+let soundOn=true;try{soundOn=localStorage.getItem('acSound')!=='0'}catch(e){}
+function soundIcon(){const b=document.getElementById('bSound');if(b)b.textContent=soundOn?'🔊':'🔇'}
+function toggleSound(){soundOn=!soundOn;try{localStorage.setItem('acSound',soundOn?'1':'0')}catch(e){}if(!soundOn)cryPlayer.pause();soundIcon()}
+soundIcon();
+/* Einmalig beim ersten Tippen/Klicken stumm "entsperren" (v.a. für Handys) */
+document.addEventListener('pointerup',()=>{cryPlayer.src='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==';const p=cryPlayer.play();if(p)p.catch(()=>{})},{once:true,capture:true});
+function playWinCry(){if(!soundOn)return;
+ const alive=B.units.filter(u=>u.team==='p'&&u.hp>0&&!u.dead&&!u.decoy&&!u.sup&&!u.rocket);
+ if(!alive.length)return;
+ const u=alive[Math.floor(Math.random()*alive.length)];
+ const id=u.name==='Lurontupus'?912:u.id; /* Lurontupus nutzt den Ruf von Kwaks */
+ cryPlayer.src=CRY_URL+id+'.ogg';cryPlayer.volume=CRY_VOL;
+ const p=cryPlayer.play();if(p)p.catch(()=>{})}
 function finish(win){if(S.phase!='battle')return;renderDpsChart();
  S.stats=S.stats||{};
  for(const e of B.dps||[]){if(!unitById(e.uid))continue;const o=S.stats[e.uid]||(S.stats[e.uid]={dmg:0,heal:0,blk:0,casts:0,rounds:0});
   o.dmg+=e.dmg||0;o.heal+=e.heal||0;o.blk+=e.blk||0;o.casts+=e.casts||0;o.rounds=(o.rounds||0)+1}
 S.phase='prep';B.sup=null;B.barriers=[];B.fields=[];B.proj=[];B.waves=[];B.fx=[];B.txt=[];const last=S.round>=EN.length;
+ if(win)playWinCry();
  if(win&&last){S.phase='done';clearSave();showVictory();B.units=[];render();return}
  S.gold+=income();tryMerge();
  if(win&&S.round===TOKEN_ROUND){S.tokens=(S.tokens||0)+1;if(!S.teraInfoDone)S.teraInfoOffer=true}

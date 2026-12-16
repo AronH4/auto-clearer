@@ -14,7 +14,7 @@ button:disabled{opacity:.4}button.red{background:#a33}
 #bRestart{font-size:11px;padding:1px 6px;margin:0;line-height:1.4}
 #bTut{font-size:12px;padding:3px 9px;margin:0;background:#2f5d50;border:1px solid #4e9a85}
 #bTut:hover{background:#3b7565}
-#bGlo,#bPlan{font-size:12px;padding:3px 9px;margin:0}
+#bSound,#bGlo,#bPlan{font-size:12px;padding:3px 9px;margin:0}
 #bToggle{font-size:12px;padding:3px 10px;margin:0 0 0 auto}
 #main.noside{grid-template-columns:1fr}
 #main.noside #left,#main.noside #right{display:none}
@@ -535,13 +535,13 @@ h4{margin:8px 0 2px;color:#9ab}
 <div id="top">
  <b class="ttl">Auto-Clearer</b>
  <button id="bTut" onclick="openTutorial(0)" title="Spielanleitung öffnen">📖 Tutorial</button>
+ <button id="bSound" onclick="toggleSound()" title="Pokémon-Rufe an/aus">🔊</button>
  <button id="bGlo" onclick="openGlossary()" title="Glossar">📚</button>
  <button id="bPlan" onclick="openPlanner()" title="Team-Planer">🧩</button>
  <button class="red" id="bRestart" onclick="restart()" title="Match neu starten">🔄</button>
  <span id="tr"></span>
  <span id="tl"></span>
  <span id="tn"></span>
- <button id="bSound" onclick="toggleSound()" title="Pokémon-Rufe an/aus">🔊</button>
  <button id="bToggle" onclick="toggleSidebars()" title="Typ-Boni & DPS-Anzeige ein-/ausblenden">👁️ Toggle</button>
 </div>
 <div id="main">
@@ -3771,7 +3771,7 @@ function render(){if(!S)return;tipHide();ensureSpecials();const pl=placed().leng
  try{PREP_FIGHT=S.phase==='prep'?buildPlayer(true).filter(u=>u.fight>0&&!u.decoy).map(u=>({r:u.r,c:u.c})):[]}catch(e){PREP_FIGHT=[]}
  $('tr').innerHTML=`Runde <b>${S.round}/${EN.length}</b>`;
  {const g=genActive();$('tl').innerHTML=`❤️ <b>${S.lives}</b>`+(g?` <span title="Generational Run: Alle Pokémon der Generation ${g.gen} (${g.mons.join(', ')}) erhalten +5 % auf alle Stats" style="cursor:help;margin-left:10px;color:#7ef0b8">🎓 Gen ${g.gen}</span>`:'')+rocketHud()}
- $('tn').innerHTML=S.phase=='done'?(S.lives<=0?'<b>Game Over</b> <button onclick="renderVictory();$(\'vicModal\').classList.add(\'open\')" style="padding:2px 8px;font-size:12px">Ergebnis</button>':'🏆 <b>Gewonnen!</b> <button onclick="renderVictory();$(\'vicModal\').classList.add(\'open\')" style="padding:2px 8px;font-size:12px">Ergebnis</button>'):`Nächster Gegner: <b>${ROUND_LABEL[S.round]||EN[Math.min(S.round,EN.length)-1].map(e=>e.name).join(', ')}${S.rocketMeowth?' + 😼 Gigadynamax-Mauzi':''}</b>`;
+ $('tn').innerHTML=S.phase=='done'?(S.lives<=0?'<b>Game Over</b> <button onclick="renderVictory();$(\'vicModal\').classList.add(\'open\')" style="padding:2px 8px;font-size:12px">Ergebnis</button>':'🏆 <b>Gewonnen!</b> <button onclick="renderVictory();$(\'vicModal\').classList.add(\'open\')" style="padding:2px 8px;font-size:12px">Ergebnis</button>'):`Nächster Gegner: <b>${ROUND_LABEL[S.round]||EN[Math.min(S.round,EN.length)-1].map(e=>e.name).join(', ')}</b>`;
  $('gold').innerHTML=`💰 <b>${S.gold}</b> (+${income()} nächste Runde)`;
  $('plc').innerHTML=`Verfügbar: <b>${pl}/${limit()}</b>`;$('plc').title=slotInfo();$('plc').style.color=(S.phase=='prep'&&pl<limit())?'#ff5555':'';
  $('bBattle').disabled=S.phase=='battle';$('bBattle').textContent=S.phase=='done'?'🔄 Neues Spiel':'⚔️ Kampf!';$('rollCnt').textContent=S.canReroll?(S.rerolls||0):0;$('bRoll').disabled=!act()||!S.canReroll||S.gold<CFG.reroll;$('bRoll').title=S.canReroll?'Neu würfeln ('+CFG.reroll+' Gold) – noch '+(S.rerolls||0)+' Rerolls bis zum nächsten Kampf':'Reroll nur nach einer verlorenen Runde möglich';

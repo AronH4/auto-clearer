@@ -840,15 +840,15 @@ const p=v=>String(Math.round(v*1000)/10).replace('.',',')+'%';
 const DECOY_HITS=[3,6,10];
 const DECOY_PCT=[.25,.40,.60];
 const CROWN_BUFF=.30;
-const FLY_PCT=[.05,.10,.20]; /* ATK-Bonus je Distanz-Feld pro Flug-Stufe */
+const FLY_PCT=[.05,.10]; /* ATK-Bonus je Distanz-Feld pro Flug-Stufe */
 const TB={
  Normal:  {th:[2,4],   v:[1.25,1.50], d:v=>`Alle Normal-Pokémon verursachen ${String(v).replace('.',',')}x Schaden mit Angriffen und Abilities`},
- Grass:   {th:[2,3,5],v:[.25,.35,.45],    d:v=>`Alle Pflanzen-Pokémon heilen sich um ${p(v)} des verursachten Schadens`},
+ Grass:   {th:[2,4],  v:[.30,.45],    d:v=>`Alle Pflanzen-Pokémon heilen sich um ${p(v)} des verursachten Schadens`},
  Fire:    {th:[2,4],  v:[.30,.40],    d:v=>`Scheidet ein Feuer-Pokémon aus, erhalten die übrigen Feuer-Pokémon bis zum Ende der Runde jedes Mal einen ATK-Buff von ${p(v)} (stapelt sich bei jedem weiteren Ausscheiden)`},
  Water:   {th:[2,3],  v:[.50,1.00],   d:v=>`Alle Wasser-Pokémon erhalten +${p(v)} Mana pro Angriff`},
  Electric:{th:[2,4],  v:[.25,.50],    d:v=>`Alle Elektro-Pokémon erhalten +${p(v)} Attack Speed`},
  Bug:     {th:[2],    v:[1],          d:v=>`${v} Käfer-Krone${v>1?'n':''} verfügbar! Der Träger erhält +${p(CROWN_BUFF)} ATK, Attack Speed und Mana pro ATK`},
- Flying:  {th:[2,3,5],v:[1,2,3],      d:(v,k)=>`Alle Flug-Pokémon erhalten +${v} Feld${v>1?'er':''} Reichweite und +${Math.round(FLY_PCT[k]*100)} % ATK je Distanz-Feld zum Gegner`},
+ Flying:  {th:[2,4],  v:[1,2],        d:(v,k)=>`Alle Flug-Pokémon erhalten +${v} Feld${v>1?'er':''} Reichweite und +${Math.round(FLY_PCT[k]*100)} % ATK je Distanz-Feld zum Gegner`},
  Fighting:{th:[2,4],  v:[.075,.15],   d:v=>`Alle Kampf-Pokémon erhöhen alle Stats angrenzender Verbündeter um ${p(v)}.`},
  Rock:    {th:[2],    v:[.9],         d:v=>`Alle Gestein-Pokémon erhalten DEF in Höhe von ${String(v).replace('.',',')} × aktueller Rundenzahl (Runde ${S?S.round:1}: +${(v*(S?S.round:1)).toFixed(1).replace('.',',')} DEF)`},
  Ground:  {th:[2],    v:[20],         d:v=>`Alle Boden-Pokémon schleichen bei Rundenbeginn ans hintere Ende der Gegner (1. Angriff: +${v} × aktueller Rundenzahl Schaden, Runde ${S?S.round:1}: +${v*(S?S.round:1)}) und sind anschließend 2 Sekunden unverwundbar.`},
@@ -859,7 +859,7 @@ const TB={
  Dark:    {th:[2,4],  v:[.40,.60],    d:(v,k)=>k===1?`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +75 % verstärkten Crit-Schaden`:`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +50 % verstärkten Crit-Schaden`},
  Ice:     {th:[2,3],  v:[.20,.35],    d:v=>`Alle Eis-Pokémon verringern mit ihren Angriffen den Attack Speed des Ziels um ${p(v)}`},
  Dragon:  {th:[2],    v:[1.00],       d:v=>`Alle Drachen-Pokémon werden nach ihrem ersten Tod mit ${p(v)} HP wiederbelebt und sind anschließend für 2 Sekunden unverwundbar`},
- Fairy:   {th:[2,3],  v:[.25,.35],        d:v=>`Alle Feen-Pokémon heilen beim Casten ihrer Ability alle umliegenden Verbündeten um ${p(v)} von deren max. HP – Überheilung wird zur Hälfte (50 %) in ein Schild umgewandelt (aber max. 30 % der max. HP)`}
+ Fairy:   {th:[2,3],  v:[.25,.35],        d:v=>`Alle Feen-Pokémon heilen beim Casten ihrer Ability alle umliegenden Verbündeten um ${p(v)} von deren max. HP`}
 };
 const tierIdx=(t,c)=>{let k=-1;TB[t].th.forEach((x,j)=>{if(c>=x)k=j});return k};
 const bonusVal=(t,c)=>{const k=tierIdx(t,c);return k<0?0:TB[t].v[k]};
@@ -1057,8 +1057,8 @@ const SUPPORTERS={
   short:'Fernkampf-Unterstützung mit lila Geschossen. Verschwindet nach einem Gegnertreffer.',
   desc:'Taucht <b>5 Sekunden</b> nach Kampfbeginn aus dem hohen Gras auf und greift mit <b>lila Sniper-Attacks</b> an: <b>100 ATK + 0,5 ATK pro Runde</b>, <b>1,0 Attack Speed</b>. Es verschwindet bereits nach <b>einem Gegner-Angriff</b>, hat dafür aber eine <b>reduzierte Gegner-Fokus-Priorität</b>.'},
  tenacity:{k:'tenacity',topic:'Tenacity',icon:'🛡️',name:'Meltan',id:808,col:'#9fc4e8',t:['Steel'],
-  short:'Lädt sich 3 Sekunden lang auf. Danach verschwindet es mit einer Schockwelle: Alle Gegner verlieren für den Rest des Kampfes 10 % ihres ATK-Werts und werden zu Meltans Feld gezogen.',
-  desc:'Taucht nach <b>5 Sekunden</b> auf und <b>lädt sich 3 Sekunden lang auf</b>. Danach verschwindet es mit einer <b>Schockwelle</b>: Alle gegnerischen Einheiten verlieren für den Rest des Kampfes <b>10 % ihres ATK-Werts</b> und werden <b>sofort zu Meltans Feld gezogen</b>.'},
+  short:'Lädt sich 3 Sekunden lang auf. Danach verschwindet es mit einer Schockwelle: Alle Gegner verlieren für den Rest des Kampfes 15 % ihres ATK-Werts und werden zu Meltans Feld gezogen.',
+  desc:'Taucht nach <b>5 Sekunden</b> auf und <b>lädt sich 3 Sekunden lang auf</b>. Danach verschwindet es mit einer <b>Schockwelle</b>: Alle gegnerischen Einheiten verlieren für den Rest des Kampfes <b>15 % ihres ATK-Werts</b> und werden <b>sofort zu Meltans Feld gezogen</b>.'},
  utility:{k:'utility',topic:'Utility',icon:'🌿',name:'Bisasam',id:1,col:'#6fe08a',t:['Grass','Poison'],
   short:'Buff-Aura (Radius 2 Felder) für 5 s: +25 % Attack Speed & +50 % Mana pro ATK. Zum Schluss Ranken-Stun (2 s) auf die 2 Gegner mit den meisten HP.',
   desc:'Erscheint nach <b>5 Sekunden</b> und bleibt <b>5 Sekunden</b>. Alle deine Einheiten im <b>Radius von 2 Feldern</b> erhalten <b>+25 % Attack Speed</b> und <b>+50 % Mana pro ATK</b>. Zum <b>Ende seiner Anwesenheit</b> stunned es bis zu zwei Gegner mit den meisten HP für <b>2 Sekunden</b>.'}
@@ -1494,9 +1494,9 @@ const RAW=[
 [5,'Arceus,Arceus,Arceus','493,493,493','Normal,Flying','Caster','Bulldoze'],
 [5,'Eisenbündel,Eisenbündel,Eisenbündel','991,991,991','Ice,Water','Caster','Snipe Shot'],
 [1,'Sensect,Keradar,Maritellit','824,825,826','Bug,Psychic','Caster','Vacuum Wave'],
-[2,'Tarnpignon,Tarnpignon,Hutsassa','590,590,591','Grass,Poison','Sniper','Reflect'],
+[2,'Tarnpignon,Tarnpignon,Hutsassa','590,590,591','Poison','Sniper','Reflect'],
 [3,'Teddiursa,Ursaring,Ursaluna','216,217,901','Ground,Normal','Tank','Bulldoze'],
-[4,'Dratini,Dragonir,Dragoran','147,148,149','Dragon,Flying','Tank','Snipe Shot'],
+[4,'Dratini,Dragonir,Dragoran','147,148,149','Dragon','Tank','Snipe Shot'],
 [5,'Lurontupus,Lurontupus,Lurontupus','LURON,LURON,LURON','Fire,Fairy','Fighter','Weather Ball']
 ];
 
@@ -2408,7 +2408,7 @@ function doSplit(u){u.splitDone=1;const occ=new Set(B.units.filter(o=>o.hp>0&&o!
   const n=mk('e',cell.r,cell.c,k.name,k.sprite,false,{hp:u.max*(k.hpX||1),atk:(u.atk*(k.atkX||1))/splitCount,aspd:u.aspd,def:u.def,crit:u.crit,range:u.range,mg:u.mg,mmax:u.mmax,skill:u.skill,big:k.big??true});
   n.hp=n.max*(k.hp!=null?k.hp:u.split.at);n.fb=k.fb??u.id;n.t=u.t;n.x=u.x;n.y=u.y;B.units.push(n);say(n,'✨')}}
 
-const heal=(u,a,shieldOverheal=false)=>{if(u&&u.hp>0&&a>0){const next=u.hp+a;const ov=Math.max(0,next-u.max);u.hp=Math.min(u.max,next);stat(u,'heal',a-ov);if(shieldOverheal&&ov>0){const feePart=Math.min(u.feeSh||0,u.shield||0); /* noch vorhandener Fee-Schild-Anteil (Stahl-Start-Schild bleibt unberührt) */const sh=Math.min(ov*0.5,Math.max(0,u.max*0.3-feePart)); /* Fee-Bonus: 50 % der Überheilung, Fee-Schild-Anteil max. 30 % der max. HP */if(sh>0){u.shield=(u.shield||0)+sh;u.feeSh=feePart+sh;say(u,'🛡 +'+Math.round(sh),'#9df')}}}};
+const heal=(u,a)=>{if(u&&u.hp>0&&a>0){const next=u.hp+a;const ov=Math.max(0,next-u.max);u.hp=Math.min(u.max,next);stat(u,'heal',a-ov)}};
 
 function checkBarrierMitigation(sx,sy,tx,ty,targetTeam){
  for(const b of B.barriers){
@@ -2617,8 +2617,7 @@ function hit(u,t,A){
    B.waves.push({x:u.x,y:u.y,r:6,maxR:62,col:'#ff9ad5',t:.55,maxT:.55,fill:true});
    for(const a of A){
     if(a.team==u.team&&!a.decoy&&a.hp>0&&dist(a,u)<=1){
-     heal(a,a.max*u.fairy,true);
-     say(a,'💚','#d685ad');
+     heal(a,a.max*u.fairy);
      {const ex=B.fx.find(q=>q.kind==='fairy'&&q.ref===a);if(ex){ex.t=ex.maxT}else if(B.fx.length<80)B.fx.push({kind:'fairy',x:a.x,y:a.y,ref:a,t:1.2,maxT:1.2,sd:Math.random()*6})}
     }
    }
@@ -3422,8 +3421,8 @@ function meltanBurst(m){
  B.waves.push({x:m.x,y:m.y,r:6,maxR:W*2.4,col:'#bfe3ff',t:.55,maxT:.55,fill:true});
  for(const e of B.units){
   if(e.team!=='e'||e.decoy||e.untarget||e.hp<=0||e.dead)continue;
-  e.atk*=.9;
-  B.txt.push({x:e.x,y:e.y-44,s:'⚔ −10 % ATK',t:1.1,col:'#bfe3ff'});
+  e.atk*=.85;
+  B.txt.push({x:e.x,y:e.y-44,s:'⚔ −15 % ATK',t:1.1,col:'#bfe3ff'});
  }
  /* Alle überlebenden Gegner werden an Meltans Feld gezogen */
  const pulled=B.units.filter(e=>e.team==='e'&&!e.decoy&&!e.untarget&&e.hp>0&&!e.dead).sort((a,b)=>dist(a,m)-dist(b,m));

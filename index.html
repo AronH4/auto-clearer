@@ -14,7 +14,7 @@ button:disabled{opacity:.4}button.red{background:#a33}
 #bRestart{font-size:11px;padding:1px 6px;margin:0;line-height:1.4}
 #bTut{font-size:12px;padding:3px 9px;margin:0;background:#2f5d50;border:1px solid #4e9a85}
 #bTut:hover{background:#3b7565}
-#bSound,#bGlo,#bPlan{font-size:12px;padding:3px 9px;margin:0}
+#bSound,#bGlo,#bPlan,#bPark{font-size:12px;padding:3px 9px;margin:0}
 #bToggle{font-size:12px;padding:3px 10px;margin:0 0 0 auto}
 #main.noside{grid-template-columns:1fr}
 #main.noside #left,#main.noside #right{display:none}
@@ -538,6 +538,7 @@ h4{margin:8px 0 2px;color:#9ab}
  <button id="bSound" onclick="toggleSound()" title="Pokémon-Rufe an/aus">🔊</button>
  <button id="bGlo" onclick="openGlossary()" title="Glossar">📚</button>
  <button id="bPlan" onclick="openPlanner()" title="Team-Planer">🧩</button>
+ <button id="bPark" onclick="openPark()" title="Mein Park">🌳</button>
  <button class="red" id="bRestart" onclick="restart()" title="Match neu starten">🔄</button>
  <span id="tr"></span>
  <span id="tl"></span>
@@ -2854,7 +2855,7 @@ function finish(win){if(S.phase!='battle')return;renderDpsChart();
   o.dmg+=e.dmg||0;o.heal+=e.heal||0;o.blk+=e.blk||0;o.casts+=e.casts||0;o.rounds=(o.rounds||0)+1}
 S.phase='prep';B.sup=null;B.barriers=[];B.fields=[];B.proj=[];B.waves=[];B.fx=[];B.txt=[];const last=S.round>=EN.length;
  if(win)playWinCry();
- if(win&&last){S.phase='done';clearSave();showVictory();B.units=[];render();return}
+ if(win&&last){parkAddWin();S.phase='done';clearSave();showVictory();B.units=[];render();return}
  S.gold+=income();tryMerge();
  if(win&&S.round===TOKEN_ROUND){S.tokens=(S.tokens||0)+1;if(!S.teraInfoDone)S.teraInfoOffer=true}
  if(win&&S.round===ITEM_ROUND&&!S.itemDone)S.itemOffer=true;
@@ -4792,4 +4793,104 @@ requestAnimationFrame(frame);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
-</script></body></html>
+</script><style>
+#park{position:fixed;inset:0;z-index:9999;background:#0b1410ee;display:none;flex-direction:column;padding:10px;box-sizing:border-box}
+#park.open{display:flex}
+#park header{display:flex;justify-content:space-between;align-items:center;color:#fff;margin-bottom:8px}
+#pkFence{flex:1;min-height:0;padding:14px;border-radius:14px;background:repeating-linear-gradient(90deg,#c89b62 0 10px,#6e4c2b 10px 13px,#3f7d3a 13px 24px);box-shadow:0 0 0 4px #6e4c2b}
+#pkLawn{position:relative;width:100%;height:100%;overflow:hidden;border:5px solid #a87b47;box-sizing:border-box;background:radial-gradient(#8fd06a 2px,transparent 3px) 0 0/34px 34px,#69b550}
+.pkD{position:absolute;transform:translate(-50%,-50%);pointer-events:none;overflow:visible}
+.pkPond{position:absolute;right:6%;bottom:8%;width:28%;height:22%;border-radius:50%;background:#58b7e8;border:6px solid #d9c58b}
+.pkPath{position:absolute;left:44%;top:0;width:12%;height:100%;background:#d9c58b;opacity:.8}
+.pkMon{position:absolute;width:76px;height:76px;margin:-38px 0 0 -38px;cursor:pointer;transition:left linear,top linear}
+.pkMon img{width:100%;height:100%;image-rendering:pixelated;animation:pkBob .6s ease-in-out infinite alternate}
+.pkMon.r img{transform:scaleX(-1)}
+.pkMon.sleep img{animation:pkBreath 1.6s ease-in-out infinite alternate;filter:brightness(.8)}
+.pkMon.act img{animation:pkNod .35s ease-in-out infinite alternate}
+.pkMon b{position:absolute;left:50%;top:-6px;translate:-50% 0;background:#fff;color:#333;border-radius:9px;padding:1px 7px;font-size:12px;white-space:nowrap}
+.pkMon b:empty{display:none}
+@keyframes pkBreath{to{scale:1.05 .93}}
+@keyframes pkNod{to{translate:0 5px}}
+@keyframes pkBob{to{translate:0 -4px}}
+</style>
+<div id="park"><header><b>🌳 Mein Park</b><span id="pkInfo"></span><button onclick="closePark()">✕</button></header><div id="pkFence"><div id="pkLawn"></div></div></div>
+<script>
+const PARK_KEY='pab7_park';
+let pkRun=0;
+const pkWait=ms=>new Promise(r=>setTimeout(r,ms));
+const pkRnd=a=>a[Math.floor(Math.random()*a.length)];
+function pkCry(id){if(soundOn&&typeof id==='number'){cryPlayer.src=CRY_URL+id+'.ogg';cryPlayer.volume=CRY_VOL;cryPlayer.play().catch(()=>{})}}
+/* läuft mit gleichmäßigem Tempo zum Ziel (Angaben in %) */
+function pkGo(d,x,y,speed=9){
+ const ox=parseFloat(d.style.left),oy=parseFloat(d.style.top),t=Math.max(.4,Math.hypot(x-ox,y-oy)/speed);
+ if(Math.abs(x-ox)>1)d.classList.toggle('r',x>ox);
+ d.style.transitionDuration=t+'s';d.style.left=x+'%';d.style.top=y+'%';d.style.zIndex=Math.round(y);
+ return pkWait(t*1000);
+}
+async function pkDo(d,cls,text,ms){
+ d.classList.add(cls);d.querySelector('b').textContent=text;
+ await pkWait(ms);
+ d.classList.remove(cls);d.querySelector('b').textContent='';
+}
+async function pkLive(d,run){
+ const on=()=>run===pkRun&&d.isConnected,j=()=>Math.random()*6-3;
+ await pkWait(Math.random()*2500);
+ while(on()){
+  if(d.busy){await pkWait(500);continue}
+  const r=Math.random();
+  if(r<.28){await pkGo(d,8+Math.random()*84,10+Math.random()*80);d.free=true;await pkWait(1500+Math.random()*3000);d.free=false}
+  else if(r<.42){const [x,y,right]=pkRnd([[63,82,1],[76,68,1],[86,68,0]]);await pkGo(d,x+j(),y);if(!on())break;d.classList.toggle('r',!!right);await pkDo(d,'act','schlürf',3500)}
+  else if(r<.54){const [x,y,right]=pkRnd([[17,21,0],[16,80,0]]);await pkGo(d,x+j(),y+j());if(!on())break;d.classList.toggle('r',!!right);await pkDo(d,'act','mampf',3500)}
+  else if(r<.66){await pkGo(d,66+j()*3,28+j());if(!on())break;await pkDo(d,'sleep','z z z',7000+Math.random()*6000)}
+  else if(r<.76){for(let i=0;i<=16&&on();i++){const a=i*Math.PI/4;await pkGo(d,50+15*Math.cos(a),47+17*Math.sin(a),34)}}
+  else if(r<.88){
+   const o=pkRnd([...d.parentNode.querySelectorAll('.pkMon')].filter(m=>m!==d&&m.free&&!m.busy));
+   if(!o){await pkWait(800);continue}
+   o.busy=d.busy=true;
+   const x=Math.max(14,Math.min(80,parseFloat(o.style.left))),y=parseFloat(o.style.top);
+   await Promise.all([pkGo(o,x,y),pkGo(d,x+9,y)]);
+   d.classList.remove('r');o.classList.add('r');
+   if(on()){const t=pkRnd(['♥','♪','!','haha']);await Promise.all([pkDo(d,'act',t,2500),pkDo(o,'act',t,2500)])}
+   o.busy=d.busy=false;
+  }else{if(Math.random()<.5)pkCry(d.pkId);await pkDo(d,'act','♪',1400)}
+ }
+}
+const PK_ART={
+ sh:'<ellipse cx="50" cy="92" rx="34" ry="7" fill="#0003"/>',
+ oak:'<path d="M44 58h12l3 34H41z" fill="#7a5230"/><g fill="#2f7d3b"><circle cx="30" cy="48" r="22"/><circle cx="70" cy="48" r="22"/><circle cx="50" cy="30" r="27"/></g><g fill="#48a04d"><circle cx="42" cy="28" r="15"/><circle cx="27" cy="43" r="10"/></g><g fill="#e5484d"><circle cx="62" cy="36" r="4"/><circle cx="36" cy="54" r="4"/><circle cx="72" cy="55" r="4"/></g>',
+ fir:'<path d="M45 76h10v16H45z" fill="#7a5230"/><path d="M50 4l24 34H62l20 28H66l20 20H14l20-20H18l20-28H26z" fill="#236b45"/><path d="M50 4L26 38h12L18 66h16L14 86h36z" fill="#2f8556"/>',
+ house:'<path d="M18 46h64v46H18z" fill="#f2e2c4"/><path d="M8 50L50 12l42 38z" fill="#c8483c"/><path d="M43 66h15v26H43z" fill="#7a5230"/><g fill="#8fd3f4" stroke="#7a5230" stroke-width="2"><path d="M24 60h13v13H24zM64 60h13v13H64z"/></g>',
+ well:'<ellipse cx="50" cy="76" rx="40" ry="16" fill="#9aa3ad"/><ellipse cx="50" cy="72" rx="33" ry="11" fill="#58b7e8"/><path d="M45 36h10v36H45z" fill="#b8c0c9"/><ellipse cx="50" cy="38" rx="18" ry="6" fill="#9aa3ad"/><path d="M50 34Q30 14 24 56M50 34Q70 14 76 56M50 34V10" fill="none" stroke="#bfe8ff" stroke-width="4" stroke-linecap="round"/>',
+ bench:'<g fill="#a86f3d"><path d="M10 42h80v10H10zM10 56h80v10H10zM6 70h88v10H6z"/></g><path d="M16 42h6v50h-6zM78 42h6v50h-6z" fill="#4a3424"/>',
+ rock:'<path d="M12 90l10-28 24-14 28 10 14 32z" fill="#8d949c"/><path d="M22 62l24-14 8 18-18 10z" fill="#aab1b8"/>'
+};
+function pkFlower(c){return '<g fill="'+c+'">'+[[30,60],[62,48],[72,76]].map(([x,y])=>[0,72,144,216,288].map(g=>`<circle cx="${x+8*Math.cos(g*Math.PI/180)}" cy="${y+8*Math.sin(g*Math.PI/180)}" r="6"/>`).join('')+`<circle cx="${x}" cy="${y}" r="5" fill="#ffd23f"/>`).join('')+'</g>'}
+function pkScene(){
+ const items=[['oak',9,13,90],['fir',92,15,84],['fir',84,10,62],['oak',8,86,78],['house',27,11,86],['well',50,45,80],['bench',66,17,52],['rock',33,73,46],['#ff7aa8',17,42,40],['#ffffff',80,45,40],['#b48cff',30,91,36],['#ff6b4a',64,88,36]];
+ return '<div class="pkPath"></div><div class="pkPond"></div>'+items.map(([t,x,y,z])=>`<svg class="pkD" viewBox="0 0 100 100" width="${z}" height="${z}" style="left:${x}%;top:${y}%${t==='well'?';z-index:47':''}">${t[0]==='#'?pkFlower(t):(t==='well'?'':PK_ART.sh)+PK_ART[t]}</svg>`).join('');
+}
+function parkLoad(){try{return JSON.parse(localStorage.getItem(PARK_KEY))||{}}catch(e){return{}}}
+/* Ein Sieg je Pokémon und Spiel, auch wenn es doppelt im Team steht */
+function parkAddWin(){const p=parkLoad();for(const i of new Set(placed().map(o=>o.sp))){const k=SP[i].n[0];p[k]=(p[k]||0)+1}try{localStorage.setItem(PARK_KEY,JSON.stringify(p))}catch(e){}}
+const pkPos=()=>[8+Math.random()*84,10+Math.random()*80];
+function openPark(){
+ const L=$('pkLawn'),p=parkLoad();
+ L.innerHTML=pkScene();
+ let n=0;
+ for(const sp of SP){
+  const w=p[sp.n[0]];if(!w)continue;n++;
+  const k=Math.min(w,3,sp.id.length)-1,id=sp.id[k],d=document.createElement('div'),im=new Image();
+  const [x,y]=pkPos();d.className='pkMon';d.style.left=x+'%';d.style.top=y+'%';
+  im.src=url(id,id===227);im.alt=d.title=sp.n[k];d.appendChild(im);
+  d.appendChild(document.createElement('b'));d.style.zIndex=Math.round(y);
+  d.onclick=()=>{d.classList.remove('sleep');im.animate([{translate:'0 0'},{translate:'0 -22px'},{translate:'0 0'}],400);pkCry(id)};d.pkId=id;
+  L.appendChild(d);
+ }
+ $('pkInfo').textContent=n?n+' Bewohner':'Noch leer: Gewinne ein Spiel!';
+ $('park').classList.add('open');
+ const run=++pkRun;
+ for(const d of L.querySelectorAll('.pkMon'))pkLive(d,run);
+}
+function closePark(){pkRun++;$('park').classList.remove('open')}
+</script>
+</body></html>

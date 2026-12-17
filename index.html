@@ -4809,11 +4809,15 @@ requestAnimationFrame(frame);
 .pkMon.act img{animation:pkNod .35s ease-in-out infinite alternate}
 .pkMon b{position:absolute;left:50%;top:-6px;translate:-50% 0;background:#fff;color:#333;border-radius:9px;padding:1px 7px;font-size:12px;white-space:nowrap}
 .pkMon b:empty{display:none}
+.pkMon:hover,.pkMon.show{z-index:999!important}
+.pkTip{display:none;position:absolute;left:50%;bottom:100%;translate:-50% -6px;background:#1d2b22;color:#fff;border-radius:8px;padding:4px 9px;font-size:12px;line-height:1.35;text-align:center;white-space:nowrap;pointer-events:none}
+.pkMon:hover .pkTip,.pkMon.show .pkTip{display:block}
+#pkReset{margin-left:auto;margin-right:10px;font-size:10px;padding:1px 6px;opacity:.6}
 @keyframes pkBreath{to{scale:1.05 .93}}
 @keyframes pkNod{to{translate:0 5px}}
 @keyframes pkBob{to{translate:0 -4px}}
 </style>
-<div id="park"><header><b>🌳 Mein Park</b><span id="pkInfo"></span><button onclick="closePark()">✕</button></header><div id="pkFence"><div id="pkLawn"></div></div></div>
+<div id="park"><header><b>🌳 Mein Park</b><span id="pkInfo"></span><button id="pkReset" onclick="parkReset(this)" title="Park und Siege löschen">↺ Reset</button><button onclick="closePark()">✕</button></header><div id="pkFence"><div id="pkLawn"></div></div></div>
 <script>
 const PARK_KEY='pab7_park';
 let pkRun=0;
@@ -4821,7 +4825,7 @@ const pkWait=ms=>new Promise(r=>setTimeout(r,ms));
 const pkRnd=a=>a[Math.floor(Math.random()*a.length)];
 function pkCry(id){if(soundOn&&typeof id==='number'){cryPlayer.src=CRY_URL+id+'.ogg';cryPlayer.volume=CRY_VOL;cryPlayer.play().catch(()=>{})}}
 /* läuft mit gleichmäßigem Tempo zum Ziel (Angaben in %) */
-function pkGo(d,x,y,speed=9){
+function pkGo(d,x,y,speed=4.5){
  const ox=parseFloat(d.style.left),oy=parseFloat(d.style.top),t=Math.max(.4,Math.hypot(x-ox,y-oy)/speed);
  if(Math.abs(x-ox)>1)d.classList.toggle('r',x>ox);
  d.style.transitionDuration=t+'s';d.style.left=x+'%';d.style.top=y+'%';d.style.zIndex=Math.round(y);
@@ -4832,27 +4836,69 @@ async function pkDo(d,cls,text,ms){
  await pkWait(ms);
  d.classList.remove(cls);d.querySelector('b').textContent='';
 }
+/* Punkt neben einem Objekt: Abstand in Pixeln, Ergebnis in % */
+function pkAt(x,y,dx,dy){const L=$('pkLawn');return [x+dx/L.clientWidth*100,y+dy/L.clientHeight*100]}
+const pkFriend=d=>pkRnd([...d.parentNode.querySelectorAll('.pkMon')].filter(m=>m!==d&&m.free&&!m.busy&&!m.away));
+const pkHop=(el,x,y,ms)=>el.animate([{translate:'0 0'},{translate:x+'px '+y+'px'},{translate:'0 0'}],ms);
+async function pkBall(d,on){
+ const ball=$('pkBall');if(!ball||ball.used)return;ball.used=true;
+ const o=pkFriend(d);if(o)o.busy=d.busy=true;
+ await Promise.all([pkGo(d,...pkAt(22,58,-60,-12)),o&&pkGo(o,...pkAt(22,58,60,-12))]);
+ d.classList.add('r');if(o)o.classList.remove('r');
+ for(let i=0;i<8&&on();i++){
+  const a=i%2?48:-48,m=o?ball.animate([{translate:a+'px 0'},{translate:'0 -55px'},{translate:-a+'px 0'}],{duration:1300,fill:'forwards'}):pkHop(ball,0,-55,1300);
+  d.querySelector('b').textContent=i%2?'':'⚽';await m.finished;
+ }
+ ball.getAnimations().forEach(m=>m.cancel());d.querySelector('b').textContent='';
+ if(o)o.busy=d.busy=false;ball.used=false;
+}
+async function pkTrain(d,on){
+ const bag=$('pkBag');if(!bag||bag.used)return;bag.used=true;
+ await pkGo(d,...pkAt(84,33,-48,8));d.classList.add('r');
+ d.querySelector('b').textContent='💪';
+ for(let i=0;i<9&&on();i++){
+  pkHop(d.firstChild,16,0,450);await pkWait(220);
+  bag.animate([{rotate:'0deg'},{rotate:'-16deg'},{rotate:'7deg'},{rotate:'0deg'}],800);await pkWait(1000);
+ }
+ d.querySelector('b').textContent='';bag.used=false;
+}
+async function pkJump(d,on){
+ const t=$('pkTramp');if(!t||t.used)return;t.used=true;
+ await pkGo(d,...pkAt(68,58,0,-20));
+ d.querySelector('b').textContent='hui!';
+ for(let i=0;i<8&&on();i++){pkHop(d.firstChild,0,-48,1100);await pkWait(1150)}
+ d.querySelector('b').textContent='';t.used=false;
+}
 async function pkLive(d,run){
  const on=()=>run===pkRun&&d.isConnected,j=()=>Math.random()*6-3;
  await pkWait(Math.random()*2500);
  while(on()){
+  /* gerade im Team: bleibt beim Häuschen */
+  if(d.away){
+   await pkGo(d,17+Math.random()*24,21+Math.random()*12,3);if(!on())break;
+   await pkDo(d,'idle',pkRnd(['⏳','💼','']),5000+Math.random()*6000);continue;
+  }
   if(d.busy){await pkWait(500);continue}
   const r=Math.random();
-  if(r<.28){await pkGo(d,8+Math.random()*84,10+Math.random()*80);d.free=true;await pkWait(1500+Math.random()*3000);d.free=false}
-  else if(r<.42){const [x,y,right]=pkRnd([[63,82,1],[76,68,1],[86,68,0]]);await pkGo(d,x+j(),y);if(!on())break;d.classList.toggle('r',!!right);await pkDo(d,'act','schlürf',3500)}
-  else if(r<.54){const [x,y,right]=pkRnd([[17,21,0],[16,80,0]]);await pkGo(d,x+j(),y+j());if(!on())break;d.classList.toggle('r',!!right);await pkDo(d,'act','mampf',3500)}
-  else if(r<.66){await pkGo(d,66+j()*3,28+j());if(!on())break;await pkDo(d,'sleep','z z z',7000+Math.random()*6000)}
-  else if(r<.76){for(let i=0;i<=16&&on();i++){const a=i*Math.PI/4;await pkGo(d,50+15*Math.cos(a),47+17*Math.sin(a),34)}}
-  else if(r<.88){
-   const o=pkRnd([...d.parentNode.querySelectorAll('.pkMon')].filter(m=>m!==d&&m.free&&!m.busy));
-   if(!o){await pkWait(800);continue}
+  if(r<.18){await pkGo(d,8+Math.random()*84,38+Math.random()*52);d.free=true;await pkWait(3000+Math.random()*5000);d.free=false}
+  else if(r<.27){const [x,y,right]=pkRnd([[63,82,1],[76,68,1],[86,68,0]]);await pkGo(d,x+j(),y);if(!on())break;d.classList.toggle('r',!!right);await pkDo(d,'act','schlürf',7000)}
+  else if(r<.35){const [x,y,right]=pkRnd([[17,21,0],[16,80,0]]);await pkGo(d,x+j(),y+j());if(!on())break;d.classList.toggle('r',!!right);await pkDo(d,'act','mampf',7000)}
+  else if(r<.44){await pkGo(d,66+j()*3,28+j());if(!on())break;await pkDo(d,'sleep','z z z',14000+Math.random()*10000)}
+  else if(r<.53){for(let i=0;i<=16&&on();i++){const a=i*Math.PI/4;await pkGo(d,...pkAt(50,45,62*Math.cos(a),42*Math.sin(a)),4)}}
+  else if(r<.65)await pkBall(d,on);
+  else if(r<.75)await pkTrain(d,on);
+  else if(r<.83)await pkJump(d,on);
+  else if(r<.93){
+   const o=pkFriend(d);
+   if(!o){await pkWait(1500);continue}
    o.busy=d.busy=true;
    const x=Math.max(14,Math.min(80,parseFloat(o.style.left))),y=parseFloat(o.style.top);
    await Promise.all([pkGo(o,x,y),pkGo(d,x+9,y)]);
    d.classList.remove('r');o.classList.add('r');
-   if(on()){const t=pkRnd(['♥','♪','!','haha']);await Promise.all([pkDo(d,'act',t,2500),pkDo(o,'act',t,2500)])}
+   if(on()){const t=pkRnd(['♥','♪','!','haha']);await Promise.all([pkDo(d,'act',t,5000),pkDo(o,'act',t,5000)])}
    o.busy=d.busy=false;
-  }else{if(Math.random()<.5)pkCry(d.pkId);await pkDo(d,'act','♪',1400)}
+  }else{if(Math.random()<.5)pkCry(d.pkId);await pkDo(d,'act','♪',2800)}
+  await pkWait(800);
  }
 }
 const PK_ART={
@@ -4862,32 +4908,46 @@ const PK_ART={
  house:'<path d="M18 46h64v46H18z" fill="#f2e2c4"/><path d="M8 50L50 12l42 38z" fill="#c8483c"/><path d="M43 66h15v26H43z" fill="#7a5230"/><g fill="#8fd3f4" stroke="#7a5230" stroke-width="2"><path d="M24 60h13v13H24zM64 60h13v13H64z"/></g>',
  well:'<ellipse cx="50" cy="76" rx="40" ry="16" fill="#9aa3ad"/><ellipse cx="50" cy="72" rx="33" ry="11" fill="#58b7e8"/><path d="M45 36h10v36H45z" fill="#b8c0c9"/><ellipse cx="50" cy="38" rx="18" ry="6" fill="#9aa3ad"/><path d="M50 34Q30 14 24 56M50 34Q70 14 76 56M50 34V10" fill="none" stroke="#bfe8ff" stroke-width="4" stroke-linecap="round"/>',
  bench:'<g fill="#a86f3d"><path d="M10 42h80v10H10zM10 56h80v10H10zM6 70h88v10H6z"/></g><path d="M16 42h6v50h-6zM78 42h6v50h-6z" fill="#4a3424"/>',
+ ball:'<circle cx="50" cy="50" r="42" fill="#fff" stroke="#333" stroke-width="6"/><path d="M50 30l19 14-7 23H38l-7-23z" fill="#333"/>',
+ bag:'<path d="M14 94V8h48" fill="none" stroke="#6e4c2b" stroke-width="8"/><path d="M60 8v20" stroke="#333" stroke-width="4"/><rect x="46" y="28" width="28" height="48" rx="12" fill="#c8483c"/><path d="M46 44h28M46 60h28" stroke="#8f2f27" stroke-width="4"/>',
+ weights:'<path d="M18 70h64" stroke="#555" stroke-width="7"/><g fill="#333"><rect x="10" y="52" width="12" height="36" rx="4"/><rect x="78" y="52" width="12" height="36" rx="4"/></g>',
+ tramp:'<path d="M18 62v24M82 62v24M50 72v22" stroke="#555" stroke-width="6"/><ellipse cx="50" cy="62" rx="46" ry="17" fill="#3b6fd4"/><ellipse cx="50" cy="62" rx="33" ry="11" fill="#2b2f3a"/>',
  rock:'<path d="M12 90l10-28 24-14 28 10 14 32z" fill="#8d949c"/><path d="M22 62l24-14 8 18-18 10z" fill="#aab1b8"/>'
 };
 function pkFlower(c){return '<g fill="'+c+'">'+[[30,60],[62,48],[72,76]].map(([x,y])=>[0,72,144,216,288].map(g=>`<circle cx="${x+8*Math.cos(g*Math.PI/180)}" cy="${y+8*Math.sin(g*Math.PI/180)}" r="6"/>`).join('')+`<circle cx="${x}" cy="${y}" r="5" fill="#ffd23f"/>`).join('')+'</g>'}
 function pkScene(){
- const items=[['oak',9,13,90],['fir',92,15,84],['fir',84,10,62],['oak',8,86,78],['house',27,11,86],['well',50,45,80],['bench',66,17,52],['rock',33,73,46],['#ff7aa8',17,42,40],['#ffffff',80,45,40],['#b48cff',30,91,36],['#ff6b4a',64,88,36]];
- return '<div class="pkPath"></div><div class="pkPond"></div>'+items.map(([t,x,y,z])=>`<svg class="pkD" viewBox="0 0 100 100" width="${z}" height="${z}" style="left:${x}%;top:${y}%${t==='well'?';z-index:47':''}">${t[0]==='#'?pkFlower(t):(t==='well'?'':PK_ART.sh)+PK_ART[t]}</svg>`).join('');
+ const items=[['oak',9,13,90],['fir',92,15,84],['fir',84,10,62],['oak',8,86,78],['house',27,11,86],['well',50,45,80],['bench',66,17,52],['rock',33,73,46],['#ff7aa8',17,42,40],['#ffffff',80,45,40],['#b48cff',30,91,36],['#ff6b4a',64,88,36],['bag',84,33,84,'pkBag'],['weights',92,42,44],['tramp',68,58,88,'pkTramp'],['ball',22,58,26,'pkBall']];
+ return '<div class="pkPath"></div><div class="pkPond"></div>'+items.map(([t,x,y,z,id])=>`<svg class="pkD" ${id?'id="'+id+'" ':''}viewBox="0 0 100 100" width="${z}" height="${z}" style="left:${x}%;top:${y}%${t==='well'?';z-index:47':''}">${t[0]==='#'?pkFlower(t):(t==='well'?'':PK_ART.sh)+PK_ART[t]}</svg>`).join('');
 }
 function parkLoad(){try{return JSON.parse(localStorage.getItem(PARK_KEY))||{}}catch(e){return{}}}
 /* Ein Sieg je Pokémon und Spiel, auch wenn es doppelt im Team steht */
 function parkAddWin(){const p=parkLoad();for(const i of new Set(placed().map(o=>o.sp))){const k=SP[i].n[0];p[k]=(p[k]||0)+1}try{localStorage.setItem(PARK_KEY,JSON.stringify(p))}catch(e){}}
 const pkPos=()=>[8+Math.random()*84,10+Math.random()*80];
+/* erster Klick fragt nach, zweiter löscht */
+function parkReset(b){
+ if(!b.armed){b.armed=setTimeout(()=>{b.armed=0;b.textContent='↺ Reset'},3000);b.textContent='Wirklich löschen?';return}
+ clearTimeout(b.armed);b.armed=0;b.textContent='↺ Reset';
+ try{localStorage.removeItem(PARK_KEY)}catch(e){}
+ openPark();
+}
 function openPark(){
  const L=$('pkLawn'),p=parkLoad();
  L.innerHTML=pkScene();
  let n=0;
- for(const sp of SP){
+ const team=new Set(S&&S.phase!=='done'?S.units.map(u=>u.sp):[]);
+ $('park').classList.add('open');
+ for(const [i,sp] of SP.entries()){
   const w=p[sp.n[0]];if(!w)continue;n++;
-  const k=Math.min(w,3,sp.id.length)-1,id=sp.id[k],d=document.createElement('div'),im=new Image();
-  const [x,y]=pkPos();d.className='pkMon';d.style.left=x+'%';d.style.top=y+'%';
-  im.src=url(id,id===227);im.alt=d.title=sp.n[k];d.appendChild(im);
-  d.appendChild(document.createElement('b'));d.style.zIndex=Math.round(y);
-  d.onclick=()=>{d.classList.remove('sleep');im.animate([{translate:'0 0'},{translate:'0 -22px'},{translate:'0 0'}],400);pkCry(id)};d.pkId=id;
+  const k=sp.id.length-1,id=sp.id[k],d=document.createElement('div'),im=new Image();
+  d.away=team.has(i);const [x,y]=d.away?[17+Math.random()*24,21+Math.random()*12]:pkPos();d.className='pkMon';d.style.left=x+'%';d.style.top=y+'%';
+  im.src=url(id,id===227);im.alt=sp.n[k];d.appendChild(im);
+  d.appendChild(document.createElement('b'));
+  const tip=document.createElement('span');tip.className='pkTip';tip.textContent=sp.n[k]+': '+w+(w>1?' Siege':' Sieg');
+  if(d.away)tip.append(document.createElement('br'),'gerade im Team');d.appendChild(tip);d.style.zIndex=Math.round(y);
+  d.onclick=()=>{d.classList.add('show');setTimeout(()=>d.classList.remove('show'),2500);d.classList.remove('sleep');im.animate([{translate:'0 0'},{translate:'0 -22px'},{translate:'0 0'}],400);pkCry(id)};d.pkId=id;
   L.appendChild(d);
  }
  $('pkInfo').textContent=n?n+' Bewohner':'Noch leer: Gewinne ein Spiel!';
- $('park').classList.add('open');
  const run=++pkRun;
  for(const d of L.querySelectorAll('.pkMon'))pkLive(d,run);
 }

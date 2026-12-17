@@ -4799,6 +4799,7 @@ requestAnimationFrame(frame);
 #park header{display:flex;justify-content:space-between;align-items:center;color:#fff;margin-bottom:8px}
 #pkFence{flex:1;min-height:0;padding:14px;border-radius:14px;background:repeating-linear-gradient(90deg,#c89b62 0 10px,#6e4c2b 10px 13px,#3f7d3a 13px 24px);box-shadow:0 0 0 4px #6e4c2b}
 #pkLawn{position:relative;width:100%;height:100%;overflow:hidden;border:5px solid #a87b47;box-sizing:border-box;background:radial-gradient(#8fd06a 2px,transparent 3px) 0 0/34px 34px,#69b550}
+.pkHouse{pointer-events:auto!important;cursor:pointer}
 .pkD{position:absolute;transform:translate(-50%,-50%);pointer-events:none;overflow:visible}
 .pkPond{position:absolute;right:6%;bottom:8%;width:28%;height:22%;border-radius:50%;background:#58b7e8;border:6px solid #d9c58b}
 .pkPath{position:absolute;left:44%;top:0;width:12%;height:100%;background:#d9c58b;opacity:.8}
@@ -4810,6 +4811,16 @@ requestAnimationFrame(frame);
 .pkMon b{position:absolute;left:50%;top:-6px;translate:-50% 0;background:#fff;color:#333;border-radius:9px;padding:1px 7px;font-size:12px;white-space:nowrap}
 .pkMon b:empty{display:none}
 .pkMon:hover,.pkMon.show{z-index:999!important}
+.pkField{position:absolute;left:5%;top:30%;width:36%;height:30%;box-sizing:border-box;border:3px solid #fff;border-radius:8px;background:linear-gradient(#0000 66%,#a86f3d 66%),repeating-conic-gradient(#5aa647 0 25%,#7cc261 0 50%) 0 0/25% 66%}
+.pkMon.mini{width:min(44px,8vw);height:min(44px,8vw);margin:calc(min(44px,8vw)/-2) 0 0 calc(min(44px,8vw)/-2)}
+.pkSign{position:absolute;left:27%;top:calc(11% + 40px);translate:-50% 0;background:#6e4c2b;color:#fff;border:0;border-radius:6px;padding:2px 8px;margin:0;font-size:11px;cursor:pointer;z-index:40}
+#pkHall{position:absolute;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;padding:16px}
+#pkHall>div{background:#fff8e6;color:#3a2a18;border:4px solid #c9962e;border-radius:14px;padding:12px 16px;width:min(340px,100%);max-height:80%;overflow:auto}
+#pkHall h3{margin:0 0 8px;text-align:center}
+.pkRank{display:flex;align-items:center;gap:8px;border-top:1px solid #e4d3a8;padding:2px 0}
+.pkRank img{width:44px;height:44px;image-rendering:pixelated}
+.pkRank span:first-child{width:28px;text-align:center;font-weight:bold}
+.pkRank b{margin-left:auto}
 .pkTip{display:none;position:absolute;left:50%;bottom:100%;translate:-50% -6px;background:#1d2b22;color:#fff;border-radius:8px;padding:4px 9px;font-size:12px;line-height:1.35;text-align:center;white-space:nowrap;pointer-events:none}
 .pkMon:hover .pkTip,.pkMon.show .pkTip{display:block}
 #pkReset{margin-left:auto;margin-right:10px;font-size:10px;padding:1px 6px;opacity:.6}
@@ -4843,7 +4854,7 @@ const pkHop=(el,x,y,ms)=>el.animate([{translate:'0 0'},{translate:x+'px '+y+'px'
 async function pkBall(d,on){
  const ball=$('pkBall');if(!ball||ball.used)return;ball.used=true;
  const o=pkFriend(d);if(o)o.busy=d.busy=true;
- await Promise.all([pkGo(d,...pkAt(22,58,-60,-12)),o&&pkGo(o,...pkAt(22,58,60,-12))]);
+ await Promise.all([pkGo(d,...pkAt(24,73,-60,-12)),o&&pkGo(o,...pkAt(24,73,60,-12))]);
  d.classList.add('r');if(o)o.classList.remove('r');
  for(let i=0;i<8&&on();i++){
   const a=i%2?48:-48,m=o?ball.animate([{translate:a+'px 0'},{translate:'0 -55px'},{translate:-a+'px 0'}],{duration:1300,fill:'forwards'}):pkHop(ball,0,-55,1300);
@@ -4871,16 +4882,12 @@ async function pkJump(d,on){
 }
 async function pkLive(d,run){
  const on=()=>run===pkRun&&d.isConnected,j=()=>Math.random()*6-3;
+ if(d.away)return;
  await pkWait(Math.random()*2500);
  while(on()){
-  /* gerade im Team: bleibt beim Häuschen */
-  if(d.away){
-   await pkGo(d,17+Math.random()*24,21+Math.random()*12,3);if(!on())break;
-   await pkDo(d,'idle',pkRnd(['⏳','💼','']),5000+Math.random()*6000);continue;
-  }
   if(d.busy){await pkWait(500);continue}
   const r=Math.random();
-  if(r<.18){await pkGo(d,8+Math.random()*84,38+Math.random()*52);d.free=true;await pkWait(3000+Math.random()*5000);d.free=false}
+  if(r<.18){let x=8+Math.random()*84;const y=38+Math.random()*52;if(y<66&&x<45)x+=45;await pkGo(d,x,y);d.free=true;await pkWait(3000+Math.random()*5000);d.free=false}
   else if(r<.27){const [x,y,right]=pkRnd([[63,82,1],[76,68,1],[86,68,0]]);await pkGo(d,x+j(),y);if(!on())break;d.classList.toggle('r',!!right);await pkDo(d,'act','schlürf',7000)}
   else if(r<.35){const [x,y,right]=pkRnd([[17,21,0],[16,80,0]]);await pkGo(d,x+j(),y+j());if(!on())break;d.classList.toggle('r',!!right);await pkDo(d,'act','mampf',7000)}
   else if(r<.44){await pkGo(d,66+j()*3,28+j());if(!on())break;await pkDo(d,'sleep','z z z',14000+Math.random()*10000)}
@@ -4916,8 +4923,8 @@ const PK_ART={
 };
 function pkFlower(c){return '<g fill="'+c+'">'+[[30,60],[62,48],[72,76]].map(([x,y])=>[0,72,144,216,288].map(g=>`<circle cx="${x+8*Math.cos(g*Math.PI/180)}" cy="${y+8*Math.sin(g*Math.PI/180)}" r="6"/>`).join('')+`<circle cx="${x}" cy="${y}" r="5" fill="#ffd23f"/>`).join('')+'</g>'}
 function pkScene(){
- const items=[['oak',9,13,90],['fir',92,15,84],['fir',84,10,62],['oak',8,86,78],['house',27,11,86],['well',50,45,80],['bench',66,17,52],['rock',33,73,46],['#ff7aa8',17,42,40],['#ffffff',80,45,40],['#b48cff',30,91,36],['#ff6b4a',64,88,36],['bag',84,33,84,'pkBag'],['weights',92,42,44],['tramp',68,58,88,'pkTramp'],['ball',22,58,26,'pkBall']];
- return '<div class="pkPath"></div><div class="pkPond"></div>'+items.map(([t,x,y,z,id])=>`<svg class="pkD" ${id?'id="'+id+'" ':''}viewBox="0 0 100 100" width="${z}" height="${z}" style="left:${x}%;top:${y}%${t==='well'?';z-index:47':''}">${t[0]==='#'?pkFlower(t):(t==='well'?'':PK_ART.sh)+PK_ART[t]}</svg>`).join('');
+ const items=[['oak',9,13,90],['fir',92,15,84],['fir',84,10,62],['oak',8,86,78],['house',27,11,86],['well',50,45,80],['bench',66,17,52],['rock',38,88,46],['#ff7aa8',40,21,36],['#ffffff',80,45,40],['#b48cff',30,91,36],['#ff6b4a',64,88,36],['bag',84,33,84,'pkBag'],['weights',92,42,44],['tramp',68,58,88,'pkTramp'],['ball',24,73,26,'pkBall']];
+ return '<div class="pkField"></div><button class="pkSign" onclick="pkHall()">🏆 Ruhmeshalle</button><div class="pkPath"></div><div class="pkPond"></div>'+items.map(([t,x,y,z,id])=>`<svg class="pkD${t==='house'?' pkHouse':''}" ${id?'id="'+id+'" ':''}viewBox="0 0 100 100" width="${z}" height="${z}" style="left:${x}%;top:${y}%${t==='well'?';z-index:47':''}">${t[0]==='#'?pkFlower(t):(t==='well'?'':PK_ART.sh)+PK_ART[t]}</svg>`).join('');
 }
 function parkLoad(){try{return JSON.parse(localStorage.getItem(PARK_KEY))||{}}catch(e){return{}}}
 /* Ein Sieg je Pokémon und Spiel, auch wenn es doppelt im Team steht */
@@ -4930,20 +4937,46 @@ function parkReset(b){
  try{localStorage.removeItem(PARK_KEY)}catch(e){}
  openPark();
 }
+function pkHall(){
+ $('pkHall')?.remove();
+ const p=parkLoad(),list=SP.filter(sp=>p[sp.n[0]]).sort((a,b)=>p[b.n[0]]-p[a.n[0]]);
+ const o=document.createElement('div');o.id='pkHall';
+ o.innerHTML='<div><h3>🏆 Ruhmeshalle</h3></div>';
+ o.onclick=e=>{if(e.target===o)o.remove()};
+ const box=o.firstChild;let rank=0,last;
+ list.forEach((sp,i)=>{
+  const w=p[sp.n[0]],k=sp.id.length-1,row=document.createElement('div');
+  if(w!==last){rank=i+1;last=w}
+  row.className='pkRank';
+  row.innerHTML='<span>'+(['🥇','🥈','🥉'][rank-1]||rank+'.')+'</span><img alt=""><span></span><b>'+w+(w>1?' Siege':' Sieg')+'</b>';
+  row.querySelector('img').src=url(sp.id[k],sp.id[k]===227);row.children[2].textContent=sp.n[k];box.appendChild(row);
+ });
+ if(!list.length)box.append('Noch keine Einträge: Gewinne ein Spiel!');
+ const x=document.createElement('button');x.textContent='Schließen';x.onclick=()=>o.remove();box.appendChild(x);
+ $('park').appendChild(o);
+}
 function openPark(){
+ $('pkHall')?.remove();
  const L=$('pkLawn'),p=parkLoad();
  L.innerHTML=pkScene();
  let n=0;
- const team=new Set(S&&S.phase!=='done'?S.units.map(u=>u.sp):[]);
+ const units=S&&S.phase!=='done'?S.units:[],team=new Map();
+ for(const u of units)if(u.pos||!team.has(u.sp))team.set(u.sp,!!u.pos);
+ let nField=0,nBench=0;
+ const house=L.querySelector('.pkHouse');house.onclick=pkHall;
  $('park').classList.add('open');
  for(const [i,sp] of SP.entries()){
   const w=p[sp.n[0]];if(!w)continue;n++;
   const k=sp.id.length-1,id=sp.id[k],d=document.createElement('div'),im=new Image();
-  d.away=team.has(i);const [x,y]=d.away?[17+Math.random()*24,21+Math.random()*12]:pkPos();d.className='pkMon';d.style.left=x+'%';d.style.top=y+'%';
+  d.away=team.has(i);let x,y;d.className='pkMon';
+  if(!d.away)[x,y]=pkPos();
+  else{d.classList.add('mini');
+   if(team.get(i)){const c=nField++;x=9.5+c%4*9;y=35+Math.floor(c/4)%2*10}
+   else{const c=nBench++;x=8+c%6*6;y=53+Math.floor(c/6)%2*4.5}}d.style.left=x+'%';d.style.top=y+'%';
   im.src=url(id,id===227);im.alt=sp.n[k];d.appendChild(im);
   d.appendChild(document.createElement('b'));
   const tip=document.createElement('span');tip.className='pkTip';tip.textContent=sp.n[k]+': '+w+(w>1?' Siege':' Sieg');
-  if(d.away)tip.append(document.createElement('br'),'gerade im Team');d.appendChild(tip);d.style.zIndex=Math.round(y);
+  if(d.away)tip.append(document.createElement('br'),team.get(i)?'kämpft im Team':'wartet auf der Bank');d.appendChild(tip);d.style.zIndex=Math.round(y);
   d.onclick=()=>{d.classList.add('show');setTimeout(()=>d.classList.remove('show'),2500);d.classList.remove('sleep');im.animate([{translate:'0 0'},{translate:'0 -22px'},{translate:'0 0'}],400);pkCry(id)};d.pkId=id;
   L.appendChild(d);
  }
@@ -4951,6 +4984,6 @@ function openPark(){
  const run=++pkRun;
  for(const d of L.querySelectorAll('.pkMon'))pkLive(d,run);
 }
-function closePark(){pkRun++;$('park').classList.remove('open')}
+function closePark(){$('pkHall')?.remove();pkRun++;$('park').classList.remove('open')}
 </script>
 </body></html>

@@ -4898,13 +4898,13 @@ async function pkFire(d,on){
  if(on())await pkDo(d,'idle',pkRnd(['🔥','🍢','♨️']),18000);
  f[side]=false;
 }
-/* Schlafplätze rund um die Bank (Versatz in px zur Bank bei 66 %/17 %) */
+/* Schlafplätze rund um die Bank (Versatz in px zur Bank bei 72 %/14 %) */
 const PK_SLEEP=[[-70,6],[70,6],[-40,56],[40,56],[0,-44],[0,134]];
 async function pkSleep(d,on){
  const L=d.parentNode;L.spots=L.spots||new Set();
  const free=PK_SLEEP.map((_,i)=>i).filter(i=>!L.spots.has(i));if(!free.length)return;
  const i=pkRnd(free);L.spots.add(i);
- await pkGo(d,...pkAt(66,17,...PK_SLEEP[i]));
+ await pkGo(d,...pkAt(72,14,...PK_SLEEP[i]));
  if(on())await pkDo(d,'sleep','z z z',20000+Math.random()*14000);
  L.spots.delete(i);
 }
@@ -4935,7 +4935,7 @@ async function pkSing(d,on){
 async function pkGame(d,on){
  const tv=$('pkTV');if(!tv)return;
  const side=!tv.l?'l':!tv.r?'r':null;if(!side)return;tv[side]=true;
- await pkGo(d,...pkAt(9,13,side==='l'?-26:26,66));
+ await pkGo(d,...pkAt(9,13,side==='l'?-18:18,46));
  d.classList.remove('r');
  const b=d.querySelector('b');
  for(let i=0;i<14&&on();i++){
@@ -5022,7 +5022,7 @@ const PK_ART={
 };
 function pkFlower(c){return '<g fill="'+c+'">'+[[30,60],[62,48],[72,76]].map(([x,y])=>[0,72,144,216,288].map(g=>`<circle cx="${x+8*Math.cos(g*Math.PI/180)}" cy="${y+8*Math.sin(g*Math.PI/180)}" r="6"/>`).join('')+`<circle cx="${x}" cy="${y}" r="5" fill="#ffd23f"/>`).join('')+'</g>'}
 function pkScene(){
- const items=[['game',9,13,112,'pkTV'],['fir',92,15,84],['fir',84,10,62],['oak',8,86,78],['oak',19,91,72],['oak',3,96,60],['house',27,11,86,'pkHouse'],['well',50,45,80],['bench',66,17,52],['rock',36,27,44],['#ff7aa8',40,21,36],['#ffffff',80,45,40],['#b48cff',30,91,36],['#ff6b4a',64,88,36],['bag',84,33,84,'pkBag'],['weights',92,42,44],['tramp',68,58,88,'pkTramp'],['ball',32,71,26,'pkBall'],['swing',50,11,96,'pkSwing'],['fire',50,88,62,'pkFire'],['mic',30,44,60,'pkMic']];
+ const items=[['game',9,13,76,'pkTV'],['fir',92,15,84],['fir',84,10,62],['oak',8,86,78],['oak',19,91,72],['oak',3,96,60],['house',27,11,86,'pkHouse'],['well',50,45,80],['bench',72,14,52],['rock',36,27,44],['#ff7aa8',40,21,36],['#ffffff',80,45,40],['#b48cff',30,91,36],['#ff6b4a',64,88,36],['bag',84,33,84,'pkBag'],['weights',92,42,44],['tramp',68,58,88,'pkTramp'],['ball',32,71,26,'pkBall'],['swing',50,11,96,'pkSwing'],['fire',50,88,62,'pkFire'],['mic',30,44,60,'pkMic']];
  return '<div class="pkField"></div><div class="pkBench"></div><div class="pkPath"></div><div class="pkPond"></div>'+items.map(([t,x,y,z,id])=>`<svg class="pkD" ${id?'id="'+id+'" ':''}viewBox="0 0 100 100" width="${z}" height="${z}" style="left:${x}%;top:${y}%${t==='well'?';z-index:47':''}">${t[0]==='#'?pkFlower(t):(t==='well'?'':PK_ART.sh)+PK_ART[t]}</svg>`).join('');
 }
 function parkLoad(){try{return JSON.parse(localStorage.getItem(PARK_KEY))||{}}catch(e){return{}}}

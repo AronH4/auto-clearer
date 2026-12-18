@@ -4926,7 +4926,7 @@ async function pkSing(d,on){
  const b=d.querySelector('b');
  for(let i=0;i<5&&on();i++){
   b.textContent=pkRnd(['🎤','♪','♫','🎶']);
-  pkCry(d.pkId);pkHop(d.firstChild,0,-10,500);
+  if(i===0)pkCry(d.pkId);pkHop(d.firstChild,0,-10,500);
   await pkWait(2600);
  }
  b.textContent='';m.used=false;
@@ -4944,6 +4944,20 @@ async function pkGame(d,on){
   await pkWait(1400);
  }
  b.textContent='';tv[side]=false;
+}
+/* Hantel: Gewichte stemmen */
+async function pkLift(d,on){
+ const w=$('pkWeights');if(!w||w.used)return;w.used=true;
+ await pkGo(d,...pkAt(92,42,-6,-30));
+ d.classList.remove('r');
+ const b=d.querySelector('b');
+ b.textContent='🏋️';
+ for(let i=0;i<12&&on();i++){
+  pkHop(d.firstChild,0,-16,700);
+  w.animate([{translate:'0 0'},{translate:'0 -10px'},{translate:'0 0'}],700);
+  await pkWait(1500);
+ }
+ b.textContent='';w.used=false;
 }
 /* Haus: ein Pokémon verschwindet, daneben erscheint eine Bubble mit Sprite + Siegen */
 async function pkHouse(d,on){
@@ -4979,6 +4993,7 @@ async function pkLive(d,run){
   [5,()=>pkTrain(d,on)],
   [5,()=>pkJump(d,on)],
   [5,()=>pkSwing(d,on)],
+  [5,()=>pkLift(d,on)],
   [6,()=>pkFire(d,on)],
   [6,()=>pkSing(d,on)],
   [6,()=>pkGame(d,on)],
@@ -5022,7 +5037,7 @@ const PK_ART={
 };
 function pkFlower(c){return '<g fill="'+c+'">'+[[30,60],[62,48],[72,76]].map(([x,y])=>[0,72,144,216,288].map(g=>`<circle cx="${x+8*Math.cos(g*Math.PI/180)}" cy="${y+8*Math.sin(g*Math.PI/180)}" r="6"/>`).join('')+`<circle cx="${x}" cy="${y}" r="5" fill="#ffd23f"/>`).join('')+'</g>'}
 function pkScene(){
- const items=[['game',9,13,76,'pkTV'],['fir',92,15,84],['fir',84,10,62],['oak',8,86,78],['oak',19,91,72],['oak',3,96,60],['house',27,11,86,'pkHouse'],['well',50,45,80],['bench',72,14,52],['rock',36,27,44],['#ff7aa8',40,21,36],['#ffffff',80,45,40],['#b48cff',30,91,36],['#ff6b4a',64,88,36],['bag',84,33,84,'pkBag'],['weights',92,42,44],['tramp',68,58,88,'pkTramp'],['ball',32,71,26,'pkBall'],['swing',50,11,96,'pkSwing'],['fire',50,88,62,'pkFire'],['mic',30,44,60,'pkMic']];
+ const items=[['game',9,13,76,'pkTV'],['fir',92,15,84],['fir',84,10,62],['oak',8,86,78],['oak',19,91,72],['oak',3,96,60],['house',27,11,86,'pkHouse'],['well',50,45,80],['bench',72,14,52],['rock',36,27,44],['#ff7aa8',40,21,36],['#ffffff',80,45,40],['#b48cff',30,91,36],['#ff6b4a',64,88,36],['bag',84,33,84,'pkBag'],['weights',92,42,44,'pkWeights'],['tramp',68,58,88,'pkTramp'],['ball',32,71,26,'pkBall'],['swing',50,11,96,'pkSwing'],['fire',50,88,62,'pkFire'],['mic',30,44,60,'pkMic']];
  return '<div class="pkField"></div><div class="pkBench"></div><div class="pkPath"></div><div class="pkPond"></div>'+items.map(([t,x,y,z,id])=>`<svg class="pkD" ${id?'id="'+id+'" ':''}viewBox="0 0 100 100" width="${z}" height="${z}" style="left:${x}%;top:${y}%${t==='well'?';z-index:47':''}">${t[0]==='#'?pkFlower(t):(t==='well'?'':PK_ART.sh)+PK_ART[t]}</svg>`).join('');
 }
 function parkLoad(){try{return JSON.parse(localStorage.getItem(PARK_KEY))||{}}catch(e){return{}}}

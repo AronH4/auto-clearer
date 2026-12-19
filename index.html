@@ -4959,6 +4959,49 @@ async function pkSwing(d,on){
  await d.firstChild.animate([{translate:'0 0'},{translate:'-18px -5px'},{translate:'0 0'},{translate:'18px -5px'},{translate:'0 0'}],o).finished;
  d.querySelector('b').textContent='';sw.used=false;
 }
+async function pkSlide(d,on){
+ const sl=$('pkSlide');if(!sl||sl.used)return;sl.used=true;
+ await pkGo(d,...pkAt(61,12,-30,16));
+ d.classList.remove('r');
+ const b=d.querySelector('b');
+ for(let i=0;i<5&&on();i++){
+  b.textContent='';
+  await d.firstChild.animate([{translate:'0 0'},{translate:'-4px -46px'}],{duration:800,fill:'forwards'}).finished;
+  b.textContent='wuiii!';
+  const a=d.firstChild.animate([{translate:'-4px -46px',rotate:'0deg'},{translate:'6px -34px',rotate:'18deg'},{translate:'38px 4px',rotate:'28deg'},{translate:'64px 16px',rotate:'0deg'}],{duration:900,easing:'ease-in',fill:'forwards'});
+  await a.finished;a.cancel();
+  b.textContent='';
+  d.firstChild.getAnimations().forEach(m=>m.cancel());
+  await pkGo(d,...pkAt(61,12,-30,16),9);
+ }
+ d.firstChild.getAnimations().forEach(m=>m.cancel());b.textContent='';sl.used=false;
+}
+async function pkSee(d,on){
+ const sw=$('pkSee');if(!sw||sw.used)return;sw.used=true;
+ const o=pkFriend(d);if(o)o.busy=d.busy=true;
+ await Promise.all([pkGo(d,...pkAt(39,12,-36,-18)),o&&pkGo(o,...pkAt(39,12,36,-18))]);
+ d.classList.remove('r');if(o)o.classList.add('r');
+ const pl=sw.querySelector('.pkPlank'),T=1400,n=o?8:5;
+ d.querySelector('b').textContent='hoch!';
+ for(let i=0;i<n&&on();i++){
+  const up=i%2===0,a=up?-13:13;
+  pl.animate([{rotate:(-a)+'deg'},{rotate:a+'deg'}],{duration:T/2,fill:'forwards',easing:'ease-in-out'});
+  pkHop(d.firstChild,0,up?-14:0,T/2);if(o)pkHop(o.firstChild,0,up?0:-14,T/2);
+  await pkWait(T/2);
+ }
+ pl.getAnimations().forEach(m=>m.cancel());d.querySelector('b').textContent='';
+ if(o)o.busy=d.busy=false;sw.used=false;
+}
+/* Chillen rund um den Brunnen: feste Plätze im Kreis, jeder nur einmal belegt */
+const PK_WELL=Array.from({length:8},(_,i)=>{const a=i*Math.PI/4+.4;return[66*Math.cos(a),44*Math.sin(a)+6]});
+async function pkWell(d,on){
+ const L=d.parentNode;L.well=L.well||new Set();
+ const free=PK_WELL.map((_,i)=>i).filter(i=>!L.well.has(i));if(!free.length)return;
+ const i=pkRnd(free);L.well.add(i);
+ await pkGo(d,...pkAt(50,45,...PK_WELL[i]));
+ if(on()){d.classList.toggle('r',PK_WELL[i][0]<0);await pkDo(d,'idle',pkRnd(['','😌','♪','']),9000+Math.random()*9000)}
+ L.well.delete(i);
+}
 async function pkFire(d,on){
  const f=$('pkFire');if(!f)return;
  const side=!f.l?'l':!f.r?'r':null;if(!side)return;f[side]=true;
@@ -4973,7 +5016,7 @@ async function pkSleep(d,on){
  const L=d.parentNode;L.spots=L.spots||new Set();
  const free=PK_SLEEP.map((_,i)=>i).filter(i=>!L.spots.has(i));if(!free.length)return;
  const i=pkRnd(free);L.spots.add(i);
- await pkGo(d,...pkAt(72,14,...PK_SLEEP[i]));
+ await pkGo(d,...pkAt(77,8,...PK_SLEEP[i]));
  if(on())await pkDo(d,'sleep','z z z',20000+Math.random()*14000);
  L.spots.delete(i);
 }
@@ -5057,11 +5100,13 @@ async function pkLive(d,run){
   [8,async()=>{const [x,y,right]=pkRnd([[63,82,1],[76,68,1],[86,68,0]]);await pkGo(d,x+j(),y);if(!on())return;d.classList.toggle('r',!!right);await pkDo(d,'act','schlürf',11000)}],
   [8,()=>pkEat(d,on)],
   [8,()=>pkSleep(d,on)],
-  [5,async()=>{for(let i=0;i<=24&&on();i++){const a=i*Math.PI/4;await pkGo(d,...pkAt(50,45,62*Math.cos(a),42*Math.sin(a)),4)}}],
+  [5,()=>pkWell(d,on)],
   [6,()=>pkBall(d,on)],
   [5,()=>pkTrain(d,on)],
   [5,()=>pkJump(d,on)],
   [5,()=>pkSwing(d,on)],
+  [5,()=>pkSlide(d,on)],
+  [5,()=>pkSee(d,on)],
   [5,()=>pkLift(d,on)],
   [6,()=>pkFire(d,on)],
   [6,()=>pkSing(d,on)],
@@ -5099,6 +5144,8 @@ const PK_ART={
  weights:'<path d="M18 70h64" stroke="#555" stroke-width="7"/><g fill="#333"><rect x="10" y="52" width="12" height="36" rx="4"/><rect x="78" y="52" width="12" height="36" rx="4"/></g>',
  tramp:'<path d="M18 62v24M82 62v24M50 72v22" stroke="#555" stroke-width="6"/><ellipse cx="50" cy="62" rx="46" ry="17" fill="#3b6fd4"/><ellipse cx="50" cy="62" rx="33" ry="11" fill="#2b2f3a"/>',
  swing:'<path d="M8 94L22 8h56l14 86" fill="none" stroke="#6e4c2b" stroke-width="6"/><g class="pkSeat" style="transform-origin:50px 8px"><path d="M38 10v58M62 10v58" stroke="#555" stroke-width="2"/><rect x="32" y="66" width="36" height="7" rx="3" fill="#c8483c"/></g>',
+ slide:'<path d="M14 94V30M30 94V30M14 40h16M14 54h16M14 68h16M14 82h16" stroke="#6e4c2b" stroke-width="4" fill="none"/><rect x="10" y="22" width="26" height="8" rx="2" fill="#a86f3d"/><path d="M34 26Q58 30 72 58T92 88" fill="none" stroke="#5a2f10" stroke-width="14" stroke-linecap="round"/><path d="M34 26Q58 30 72 58T92 88" fill="none" stroke="#e5484d" stroke-width="9" stroke-linecap="round"/><path d="M34 26Q58 30 72 58T92 88" fill="none" stroke="#ff9a9d" stroke-width="2" stroke-linecap="round"/><path d="M62 52v42M82 72v22" stroke="#555" stroke-width="3"/>',
+ see:'<path d="M50 56L36 92h28z" fill="#6e4c2b"/><g class="pkPlank" style="transform-origin:50px 56px"><rect x="4" y="50" width="92" height="9" rx="4" fill="#3b6fd4"/><rect x="4" y="50" width="92" height="3" rx="1.5" fill="#6f9cf0"/><path d="M14 50v-9M86 50v-9" stroke="#555" stroke-width="3"/></g>',
  fire:'<path d="M20 90l60-14M20 76l60 14" stroke="#7a5230" stroke-width="10" stroke-linecap="round"/><g class="pkFlame"><path d="M50 18q30 34 14 56H36Q20 52 50 18z" fill="#ff7a29"/><path d="M50 44q16 18 7 30H43q-9-12 7-30z" fill="#ffd23f"/></g>',
  rock:'<path d="M12 90l10-28 24-14 28 10 14 32z" fill="#8d949c"/><path d="M22 62l24-14 8 18-18 10z" fill="#aab1b8"/>',
  mic:'<path d="M50 90V42" stroke="#555" stroke-width="5"/><ellipse cx="50" cy="90" rx="20" ry="5" fill="#2b2f3a"/><rect x="45" y="38" width="10" height="8" rx="2" fill="#333"/><circle cx="50" cy="24" r="15" fill="#aab1b8" stroke="#444" stroke-width="3"/><path d="M38 20h24M37 26h26M41 32h18" stroke="#555" stroke-width="2"/>',
@@ -5106,7 +5153,7 @@ const PK_ART={
 };
 function pkFlower(c){return '<g fill="'+c+'">'+[[30,60],[62,48],[72,76]].map(([x,y])=>[0,72,144,216,288].map(g=>`<circle cx="${x+8*Math.cos(g*Math.PI/180)}" cy="${y+8*Math.sin(g*Math.PI/180)}" r="6"/>`).join('')+`<circle cx="${x}" cy="${y}" r="5" fill="#ffd23f"/>`).join('')+'</g>'}
 function pkScene(){
- const items=[['game',9,13,76,'pkTV'],['fir',92,15,84],['fir',84,10,62],['oak',8,86,78],['oak',19,91,72],['oak',3,96,60],['house',27,11,86,'pkHouse'],['well',50,45,80],['bench',72,14,52],['rock',36,27,44],['#ff7aa8',40,21,36],['#ffffff',80,45,40],['#b48cff',30,91,36],['#ff6b4a',64,88,36],['bag',84,33,84,'pkBag'],['weights',92,42,44,'pkWeights'],['tramp',68,58,88,'pkTramp'],['ball',32,71,26,'pkBall'],['swing',50,11,96,'pkSwing'],['fire',50,88,62,'pkFire'],['mic',30,44,60,'pkMic']];
+ const items=[['game',9,13,76,'pkTV'],['fir',92,15,84],['fir',84,10,62],['oak',8,86,78],['oak',19,91,72],['oak',3,96,60],['house',27,11,86,'pkHouse'],['well',50,45,80],['bench',77,8,52],['rock',36,27,44],['#ff7aa8',40,21,36],['#ffffff',80,45,40],['#b48cff',30,91,36],['#ff6b4a',64,88,36],['bag',84,33,84,'pkBag'],['weights',92,42,44,'pkWeights'],['tramp',68,58,88,'pkTramp'],['ball',32,71,26,'pkBall'],['swing',50,11,96,'pkSwing'],['slide',61,12,88,'pkSlide'],['see',39,12,84,'pkSee'],['fire',50,88,62,'pkFire'],['mic',30,44,60,'pkMic']];
  return '<div class="pkField"></div><div class="pkBench"></div><div class="pkPath"></div><div class="pkPond"></div>'+items.map(([t,x,y,z,id])=>`<svg class="pkD" ${id?'id="'+id+'" ':''}viewBox="0 0 100 100" width="${z}" height="${z}" style="left:${x}%;top:${y}%${t==='well'?';z-index:47':''}">${t[0]==='#'?pkFlower(t):(t==='well'?'':PK_ART.sh)+PK_ART[t]}</svg>`).join('');
 }
 function parkLoad(){try{return JSON.parse(localStorage.getItem(PARK_KEY))||{}}catch(e){return{}}}

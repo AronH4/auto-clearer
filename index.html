@@ -2361,7 +2361,6 @@ function startBattle(){
     B.fx.push({kind:'rupture',x:nx,y:ny,t:1.1,maxT:1.1,sd:Math.random()*6});
     u.x = nx; u.y = ny;
     B.waves.push({ x: nx, y: ny, r: 4, maxR: 42, col: '#c9a24a', t: .4, maxT: .4 });
-    say(u, '💨', '#c9a24a');
    }
    occ.add(u.r + ',' + u.c);
   }
@@ -2784,7 +2783,6 @@ function groundReturn(u,A){
  B.fx.push({kind:'rupture',x:nx,y:ny,t:1.1,maxT:1.1,sd:Math.random()*6});
  u.x=nx;u.y=ny;
  B.waves.push({x:nx,y:ny,r:4,maxR:42,col:'#c9a24a',t:.4,maxT:.4});
- say(u,'💨','#c9a24a');
 }
 function step(dt){
  B.time+=dt;

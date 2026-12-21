@@ -1963,6 +1963,23 @@ function migrateItems(){
  if(S.itemDone===undefined)S.itemDone=!!(S.item||S.round>40||S.units.some(u=>u.item));
  if(!S.itemDone&&!S.itemOffer&&S.round>ITEM_ROUND)S.itemOffer=true}
 
+/* Permanente Team-Buffs: ab 8 Pokemon mit 3 Sternen, 50 % Chance je Shop auf der 5. Karte */
+const TB_COST=3,TB_NEED=8,TB_CHANCE=.5;
+const TEAM_BUFFS={
+ kp:{n:'KP-Plus',img:'hp-up',stat:'HP',pct:5,f:(u,m)=>{u.max*=m;u.hp=u.max}},
+ protein:{n:'Protein',img:'protein',stat:'ATK',pct:5,f:(u,m)=>{u.atk*=m}},
+ iron:{n:'Eisen',img:'iron',stat:'DEF',pct:10,f:(u,m)=>{u.def*=m}},
+ calcium:{n:'Kalzium',img:'calcium',stat:'Ability DMG',pct:5,f:(u,m)=>{u.abDmg*=m}},
+ zinc:{n:'Zink',img:'zinc',stat:'Mana/ATK',pct:10,f:(u,m)=>{u.mg*=m}},
+ carbos:{n:'Carbon',img:'carbos',stat:'Atk-Speed',pct:5,f:(u,m)=>{u.aspd*=m}}
+};
+const tbImg=(b,w)=>`<img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/${b.img}.png" alt="${b.n}" style="width:${w}px;height:${w}px;image-rendering:pixelated;vertical-align:middle">`;
+function applyTeamBuffs(u){const o=S.teamBuffs||{};for(const k in o){const b=TEAM_BUFFS[k];b.f(u,1+b.pct/100*o[k])}}
+function buyTeamBuff(k){const id=S.shop[k].slice(2),b=TEAM_BUFFS[id];
+ if(S.gold<TB_COST)return;
+ S.gold-=TB_COST;S.shop[k]=null;S.teamBuffs=S.teamBuffs||{};S.teamBuffs[id]=(S.teamBuffs[id]||0)+1;
+ toast(`${b.n}: Team erhält +${b.pct} % ${b.stat}`);save();render()}
+
 function roll(){S.shop=[];const tier=CFG.odds.find(o=>S.round<=o[0])[1];
  for(let k=0;k<(S.turbo?TURBO_SIZE:5);k++){
   const av=SP.map((s,i)=>({i,c:s.c,w:S.pool[i]})).filter(x=>x.w>0&&!S.units.some(u=>u.sp==x.i&&u.star==3));
@@ -1972,7 +1989,9 @@ function roll(){S.shop=[];const tier=CFG.odds.find(o=>S.round<=o[0])[1];
   for(const c of costs){r-=tier[c-1];if(r<=0){cost=c;break}}
   const cand=av.filter(x=>x.c==cost);let w=Math.random()*cand.reduce((a,x)=>a+x.w,0),pick=cand[0].i;
   for(const x of cand){w-=x.w;if(w<=0){pick=x.i;break}}
-  S.shop.push(pick)}}
+  S.shop.push(pick)}
+ if(S.units.filter(u=>u.star>=3).length>=TB_NEED&&Math.random()<TB_CHANCE)S.shop[4]='b:'+pkRndKey(Object.keys(TEAM_BUFFS))}
+const pkRndKey=a=>a[Math.floor(Math.random()*a.length)];
 function reroll(){if(!act()||!S.canReroll||(S.rerolls||0)<=0){toast('Reroll ist nur nach einer verlorenen Runde möglich.');return}if(S.gold<CFG.reroll)return;S.gold-=CFG.reroll;S.rerolls--;if(S.rerolls<=0)S.canReroll=false;roll();save();render()}
 function freeHex(){for(let r=4;r<ROWS;r++)for(let c=0;c<COLS;c++)if(!occAt({r,c})&&!fieldAt({r,c})&&!grassAt({r,c})&&!(S.decoyPos&&S.decoyPos.r==r&&S.decoyPos.c==c))return{r,c};return null}
 
@@ -2010,7 +2029,7 @@ function tryMerge(){let again=true;const bat=S.phase=='battle';
 
 const freeLeft=()=>!!(S.turbo&&S.turboFree>0);
 const shopPrice=(k,s)=>freeLeft()?0:s.c;
-function buy(k){if(!act())return;const i=S.shop[k];if(i==null)return;const s=SP[i];
+function buy(k){if(!act())return;const i=S.shop[k];if(i==null)return;if(typeof i=='string')return buyTeamBuff(k);const s=SP[i];
  const price=shopPrice(k,s);
  if(S.gold<price)return;
  if(S.units.some(u=>u.sp==i&&u.star==3))return;
@@ -2143,6 +2162,7 @@ function buildPlayer(bat){
    u.mg*=1+CROWN_BUFF;
   }
   applyField(u,o);
+  applyTeamBuffs(u);
   return u;
  });
  if(bat)for(const u of L)applyBonuses(u,cnt);
@@ -3842,7 +3862,9 @@ function render(){if(!S)return;tipHide();ensureSpecials();const pl=placed().leng
  {const cb=$('chestBox'),show=!!((S.chestItem||S.chestOffer)&&S.phase=='prep');cb.innerHTML=show?(S.chestItem?tiImg(S.chestItem):'🎁'):'';cb.classList.toggle('hidden',!show)}
  {const pb=$('pinBox'),show=!!(S.pinOwned&&!S.pinDone&&S.phase=='prep');if(show&&!pb.firstChild)pb.innerHTML=pinImg();pb.classList.toggle('hidden',!show)}
 
- $('shop').innerHTML=S.shop.map((i,k)=>{if(i==null)return`<div class="card sold">–</div>`;const s=SP[i],cl=CLASSES[s.cls];
+ $('shop').innerHTML=S.shop.map((i,k)=>{if(i==null)return`<div class="card sold">–</div>`;
+  if(typeof i=='string'){const b=TEAM_BUFFS[i.slice(2)];return`<div class="card" style="border-color:#5cd6a0;text-align:center;cursor:pointer" onclick="buy(${k})" title="Permanent für das ganze Team">${tbImg(b,56)}<br><b>${b.n}</b><br><span class="cl">+${b.pct} % ${b.stat}</span><br><span class="co">${TB_COST} 💰</span></div>`}
+  const s=SP[i],cl=CLASSES[s.cls];
   return`<div class="card c${s.c}${freeLeft()?' free':''}${plMarked(i)?' plan':''}" onclick="buy(${k})" onmouseenter="tipPoke(${i},1,event)" onmousemove="tipMove(event)" onmouseleave="tipHide()">
    <img class="sp" src="${url(s.id[0],s.sh)}" onerror="this.style.opacity=.2">
    <b>${s.n[0]}</b>
@@ -3864,7 +3886,8 @@ function render(){if(!S)return;tipHide();ensureSpecials();const pl=placed().leng
    <div class="tys">${s.t.map(typeIcon).join('')}${u.xt?typeIcon(u.xt).replace('class="ti"','class="ti xt"'):''}</div>${starsHtml(fm.star)}</div>`}
  $('bench').innerHTML=bh;
 
- $('buffs').innerHTML=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).map(t=>{const tb=TB[t],c=cnt[t],k=tierIdx(t,c);
+ const own=Object.entries(S.teamBuffs||{}).map(([k,n])=>{const b=TEAM_BUFFS[k];return`<div>${tbImg(b,24)} ${b.n} ×${n}: <b>+${b.pct*n} % ${b.stat}</b></div>`}).join('');
+ $('buffs').innerHTML=(own?`<div class="bf on"><b>Team-Buffs</b>${own}</div>`:'')+Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).map(t=>{const tb=TB[t],c=cnt[t],k=tierIdx(t,c);
   return`<div class="bf ${k>=0?'on':''}" onmouseenter="tip('${t}',event)" onmousemove="tipMove(event)" onmouseleave="tipHide()">${typeBadge(t)} <b>${c}</b><span class="th" style="float:right">${tb.th.map((x,j)=>`<i class="${c>=x?'r':''} ${j==k?'a':''}">${x}</i>`).join('')}</span><div class="bd">${k>=0?tb.d(tb.v[k],k):'Noch nicht aktiv'}</div></div>`}).join('')||'<small>Stelle Pokémon auf, um Boni zu sehen.</small>';
  refreshView()}
 

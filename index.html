@@ -531,7 +531,23 @@ h4{margin:8px 0 2px;color:#9ab}
 @keyframes fxRise{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:.85}100%{opacity:0;transform:translate(var(--dx),-520px) scale(1.1)}}
 @keyframes fxPulse{0%,100%{opacity:.7}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.fxl,.fxl *{animation:none!important}}
-</style></head><body>
+</style><style>
+.evo{position:fixed;width:0;height:0;z-index:130;pointer-events:none}
+.evo>*{position:absolute}
+.evo img{width:96px;height:96px;left:-48px;top:-52px;image-rendering:pixelated}
+.evo .o{animation:evoOld 1.9s forwards}.evo .n{opacity:0;animation:evoNew 1.9s forwards}
+.evo s{left:-55px;top:-55px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(140,220,255,.75) 35%,transparent 70%);animation:evoGlow 1.9s forwards}
+.evo em{left:-20px;top:-20px;width:40px;height:40px;box-sizing:border-box;border-radius:50%;border:3px solid #dff6ff;opacity:0;animation:evoRing .6s .95s ease-out}
+.evo i{left:-5px;top:-5px;width:10px;height:10px;background:#fff6b0;opacity:0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:evoSp .75s .95s ease-out}
+.evo b{left:-40px;top:-62px;width:80px;text-align:center;color:#ffd84a;font-size:17px;text-shadow:0 1px 3px #000;opacity:0;animation:evoStar .9s 1s}
+@keyframes evoOld{0%{filter:none;opacity:1}15%,20%{filter:brightness(0) invert(1);opacity:1;scale:1}28%{opacity:0;scale:.6}34%{opacity:1;scale:1}40%{opacity:0;scale:.6}45%{opacity:1;scale:.9;filter:brightness(0) invert(1)}50%,100%{opacity:0;scale:.5}}
+@keyframes evoNew{0%,22%{opacity:0}28%{opacity:1;scale:1;filter:brightness(0) invert(1)}34%{opacity:0;scale:.6}40%{opacity:1;scale:1.1}45%{opacity:0;scale:.7}52%{opacity:1;scale:1.35;filter:brightness(0) invert(1)}68%{filter:none;scale:1}85%{opacity:1}100%{opacity:0;filter:none}}
+@keyframes evoGlow{0%{scale:.2;opacity:0}45%{scale:1;opacity:.85}52%{scale:1.4;opacity:1}100%{scale:1.1;opacity:0}}
+@keyframes evoRing{0%{opacity:1;scale:.5}100%{opacity:0;scale:3.2}}
+@keyframes evoSp{0%{opacity:1;translate:0 0}100%{opacity:0;translate:var(--dx) var(--dy);rotate:180deg}}
+@keyframes evoStar{0%{opacity:0;translate:0 8px}25%,70%{opacity:1;translate:0 0}100%{opacity:0;translate:0 -8px}}
+</style>
+</head><body>
 <div id="top">
  <b class="ttl">Auto-Clearer</b>
  <button id="bTut" onclick="openTutorial(0)" title="Spielanleitung öffnen">📖 Tutorial</button>
@@ -1960,6 +1976,17 @@ function roll(){S.shop=[];const tier=CFG.odds.find(o=>S.round<=o[0])[1];
 function reroll(){if(!act()||!S.canReroll||(S.rerolls||0)<=0){toast('Reroll ist nur nach einer verlorenen Runde möglich.');return}if(S.gold<CFG.reroll)return;S.gold-=CFG.reroll;S.rerolls--;if(S.rerolls<=0)S.canReroll=false;roll();save();render()}
 function freeHex(){for(let r=4;r<ROWS;r++)for(let c=0;c<COLS;c++)if(!occAt({r,c})&&!fieldAt({r,c})&&!grassAt({r,c})&&!(S.decoyPos&&S.decoyPos.r==r&&S.decoyPos.c==c))return{r,c};return null}
 
+/* Mini-Animation: alte Form blitzt weiß auf und wird zur neuen */
+function evoFx(id,old){requestAnimationFrame(()=>{
+ const u=unitById(id);if(!u)return;let x,y;
+ if(u.pos){const r=$('cv').getBoundingClientRect(),[cx,cy]=px(u.pos.r,u.pos.c);if(!r.width)return;x=r.left+cx*r.width/720;y=r.top+cy*r.height/514}
+ else{const el=$('bench').querySelector(`[data-slot="${u.slot}"]`),r=el&&el.getBoundingClientRect();if(!r||!r.width)return;x=r.left+r.width/2;y=r.top+r.height/2}
+ const f=formOf(u),d=document.createElement('div');d.className='evo';d.style.left=x+'px';d.style.top=y+'px';
+ let sp='';for(let k=0;k<12;k++){const a=k*Math.PI/6;sp+=`<i style="--dx:${Math.round(Math.cos(a)*62)}px;--dy:${Math.round(Math.sin(a)*52)}px"></i>`}
+ d.innerHTML=`<s></s><img class="o" src="${url(old.id,old.sh)}" alt=""><img class="n" src="${url(f.id,f.sh)}" alt=""><em></em>${sp}<b>${'★'.repeat(u.star)}</b>`;
+ if(f.fb!=null)d.querySelector('.n').onerror=function(){this.onerror=null;this.src=url(f.fb,f.sh)};
+ document.body.appendChild(d);setTimeout(()=>d.remove(),1900)})}
+
 function tryMerge(){let again=true;const bat=S.phase=='battle';
  while(again){again=false;
   for(let sp=0;sp<SP.length&&!again;sp++)for(let st=1;st<=2&&!again;st++){
@@ -1974,9 +2001,11 @@ function tryMerge(){let again=true;const bat=S.phase=='battle';
     S.stats=S.stats||{};const ns={dmg:0,heal:0,blk:0,casts:0,rounds:0};
     for(const x of t){const o=S.stats[x.id];if(o){for(const k in ns)ns[k]+=o[k]||0;delete S.stats[x.id]}}
     S.stats[nid]=ns;
+    const oldForm=formOf(t[0]);
     S.units=S.units.filter(u=>!t.includes(u));
     S.units.push({id:nid,sp,star:st+1,pos,slot:pos?null:(keep?keep.slot:freeSlot()),...(xt?{xt}:{}),...(shy?{shiny:true}:{}),...(ti?{titem:ti}:{}),...(itm?{item:itm}:{})});
     if(hadCrown){S.crowns=S.crowns.filter(c=>!t.some(x=>x.id===c));S.crowns.push(nid)}
+    evoFx(nid,oldForm);
     again=true}}}}
 
 const freeLeft=()=>!!(S.turbo&&S.turboFree>0);
@@ -4214,8 +4243,8 @@ function drawAmbient(u,x,y,sz,t){
  ctx.globalAlpha=1;ctx.lineWidth=1;
  if(u.vRock){ /* kleine hellbraune Steine purzeln am Boden */
   const gy=u.y+21;
-  for(let i=0;i<3;i++){const ph=((t/2200)+i/3+seed*1.1)%1,hop=Math.abs(Math.sin(ph*Math.PI*2))*5;
-   const sx=u.x+Math.sin(ph*Math.PI*2+i*2)*(10+i*5),sy=gy-hop+(i-1)*2,rot=ph*9+i,sr=2+(i%2)*.7;
+  for(let i=0;i<4;i++){const ph=((t/2200)+i/4+seed*1.1)%1,hop=Math.abs(Math.sin(ph*Math.PI*2))*5;
+   const sx=u.x+Math.sin(ph*Math.PI*2+i*2)*(10+i*4),sy=gy-hop+(i-1.5)*1.6,rot=ph*9+i,sr=2+(i%2)*.7;
    ctx.globalAlpha=.85;ctx.save();ctx.translate(sx,sy);ctx.rotate(rot);
    ctx.fillStyle=i%2?'#d2b48a':'#c19a6b';ctx.beginPath();
    ctx.moveTo(-sr,-sr*.4);ctx.lineTo(-sr*.3,-sr);ctx.lineTo(sr,-sr*.5);ctx.lineTo(sr*.8,sr*.7);ctx.lineTo(-sr*.6,sr);ctx.closePath();ctx.fill();
@@ -4390,13 +4419,13 @@ function drawInvuln(u,t){
   const slabs=[];for(let i=0;i<N;i++){const an=i/N*Math.PI*2+T*.55,sx=Math.cos(an)*30*gr,sy=Math.sin(an)*10.5*gr;slabs.push({sx,sy,i,back:Math.sin(an)<0})}
   slabs.sort((p,q)=>p.sy-q.sy);
   for(const sl of slabs){
-   const h=(22+(sl.i%3)*5)*gr*(1+.07*Math.sin(T*5+sl.i*1.7)),w=9+(sl.i%2)*2;
-   ctx.save();ctx.translate(sl.sx,sl.sy);ctx.globalAlpha=a*(sl.back?.6:1);
+   const h=(17+(sl.i%3)*3.5)*gr*(1+.05*Math.sin(T*5+sl.i*1.7)),w=8+(sl.i%2)*1.5;
+   ctx.save();ctx.translate(sl.sx,sl.sy);ctx.globalAlpha=a*(sl.back?.4:.7);
    ctx.beginPath();ctx.moveTo(-w/2,0);ctx.lineTo(-w/2-1,-h*.72);ctx.lineTo(-w*.22,-h);ctx.lineTo(w*.18,-h*.86);ctx.lineTo(w/2,-h*.96);ctx.lineTo(w/2+1,-h*.3);ctx.lineTo(w/2,0);ctx.closePath();
    ctx.fillStyle=sl.back?'#7a5c38':'#a98457';ctx.fill();
    ctx.beginPath();ctx.moveTo(-w/2,0);ctx.lineTo(-w/2-1,-h*.72);ctx.lineTo(-w*.22,-h);ctx.lineTo(-w*.05,-h*.5);ctx.lineTo(-w*.05,0);ctx.closePath();
    ctx.fillStyle='rgba(60,38,16,.45)';ctx.fill();
-   ctx.strokeStyle='rgba(40,24,10,.9)';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(-w/2,0);ctx.lineTo(-w/2-1,-h*.72);ctx.lineTo(-w*.22,-h);ctx.lineTo(w*.18,-h*.86);ctx.lineTo(w/2,-h*.96);ctx.lineTo(w/2+1,-h*.3);ctx.lineTo(w/2,0);ctx.stroke();
+   ctx.strokeStyle='rgba(40,24,10,.65)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-w/2,0);ctx.lineTo(-w/2-1,-h*.72);ctx.lineTo(-w*.22,-h);ctx.lineTo(w*.18,-h*.86);ctx.lineTo(w/2,-h*.96);ctx.lineTo(w/2+1,-h*.3);ctx.lineTo(w/2,0);ctx.stroke();
    ctx.restore()}
   ctx.globalAlpha=a;
   for(let i=0;i<10;i++){const p=(T*.9+i*.37)%1,px0=Math.sin(i*5.1+1)*34*gr,py0=-p*46*gr+Math.sin(i*2.3)*5,rr=(1.2+(i%3)*.8)*(1-p*.6);
@@ -5185,6 +5214,7 @@ function openPark(){
    else{const c=nBench++;x=5+c%3*5.5;y=66+Math.floor(c/3)%4*5}}d.style.left=x+'%';d.style.top=y+'%';
   im.src=url(id,!!sp.sh);im.alt=sp.n[k];d.appendChild(im);
   d.appendChild(document.createElement('b'));
+  if(d.away)d.lastChild.textContent='...';
   const tip=document.createElement('span');tip.className='pkTip';tip.textContent=sp.n[k]+': '+w+(w>1?' Siege':' Sieg');
   if(d.away)tip.append(document.createElement('br'),team.get(i)?'kämpft im Team':'wartet auf der Bank');d.appendChild(tip);d.style.zIndex=Math.round(y);
   d.onclick=()=>{d.classList.add('show');setTimeout(()=>d.classList.remove('show'),2500);d.classList.remove('sleep');im.animate([{translate:'0 0'},{translate:'0 -22px'},{translate:'0 0'}],400);pkCry(id)};d.pkId=id;d.nm=sp.n[k];d.wins=w;

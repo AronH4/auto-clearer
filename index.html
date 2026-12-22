@@ -4927,7 +4927,7 @@ requestAnimationFrame(frame);
 @media (orientation:portrait){.pkRail.wide{display:none}.pkRail.tall{display:block}}
 .pkCar{position:absolute;width:48px;height:40px;margin:-28px 0 0 -24px;pointer-events:none}.pkCar svg{display:block}
 .pkMon.ride img{animation:none;translate:0 -16px;scale:.7}
-#pkMan{z-index:53}#pkMan.petting .pkArm{transform-origin:60px 48px;animation:pkStroke .45s ease-in-out infinite alternate}
+#pkMan{z-index:54}#pkMan.petting .pkArm{transform-origin:60px 48px;animation:pkStroke .45s ease-in-out infinite alternate}
 @keyframes pkStroke{from{rotate:-14deg}to{rotate:8deg}}
 .pkD{position:absolute;transform:translate(-50%,-50%);pointer-events:none;overflow:visible}
 .pkPond{position:absolute;right:6%;bottom:8%;width:28%;height:22%;border-radius:50%;background:#58b7e8;border:6px solid #d9c58b}
@@ -5134,14 +5134,14 @@ async function pkLift(d,on){
 /* Haus: ein Pokémon verschwindet, daneben erscheint eine Bubble mit Sprite + Siegen */
 async function pkHouse(d,on){
  const h=$('pkHouse');if(!h||h.used)return;h.used=true;
- await pkGo(d,...pkAt(27,11,0,54));
+ await pkGo(d,...pkAt(27,11,0,61));
  let a=null,bub=null;
  if(on()){
   a=d.firstChild.animate([{scale:1,opacity:1},{scale:.3,opacity:0}],{duration:450,fill:'forwards'});
   await a.finished;
   d.style.visibility='hidden';
   bub=document.createElement('div');bub.className='pkBub';
-  bub.style.left='calc(27% + 54px)';bub.style.top='calc(11% - 24px)';
+  bub.style.left='calc(27% + 62px)';bub.style.top='calc(11% - 24px)';
   bub.innerHTML=`<img src="${d.firstChild.src}" alt=""><span><b>${d.nm}</b><br>${d.wins} ${d.wins>1?'Siege':'Sieg'}</span>`;
   d.parentNode.appendChild(bub);
   await pkWait(9000+Math.random()*5000);
@@ -5156,7 +5156,7 @@ async function pkPet(d,on){
  const m=$('pkMan');if(!m||m.used)return;m.used=true;
  const side=Math.random()<.5?-1:1;
  m.style.scale=side+' 1';
- await pkGo(d,...pkAt(38,52,side*48,4));
+ await pkGo(d,...pkAt(38,52,side*30,4));
  if(on()){
   d.classList.toggle('r',side<0);
   m.classList.add('petting');
@@ -5166,7 +5166,7 @@ async function pkPet(d,on){
  m.used=false;
 }
 /* Eisenbahn auf der 8er-Schiene: Mitte zwischen Rutsche, Brunnen, Boxsack und Trampolin */
-const PK_RAIL={x:66,y:36,a:11,b:14},PK_STATION=Math.PI/4;
+const PK_RAIL={x:66,y:36,a:8,b:10},PK_STATION=Math.PI/4;
 /* Punkt auf der Acht (in %); quer auf breiten, hochkant auf schmalen Bildschirmen */
 function pkRailAt(t){
  const L=$('pkLawn'),R=PK_RAIL,wide=matchMedia('(orientation:landscape)').matches;
@@ -5266,7 +5266,7 @@ const PK_ART={
  oak:'<path d="M44 58h12l3 34H41z" fill="#7a5230"/><g fill="#2f7d3b"><circle cx="30" cy="48" r="22"/><circle cx="70" cy="48" r="22"/><circle cx="50" cy="30" r="27"/></g><g fill="#48a04d"><circle cx="42" cy="28" r="15"/><circle cx="27" cy="43" r="10"/></g><g fill="#e5484d"><circle cx="62" cy="36" r="4"/><circle cx="36" cy="54" r="4"/><circle cx="72" cy="55" r="4"/></g>',
  fir:'<path d="M45 76h10v16H45z" fill="#7a5230"/><path d="M50 4l24 34H62l20 28H66l20 20H14l20-20H18l20-28H26z" fill="#236b45"/><path d="M50 4L26 38h12L18 66h16L14 86h36z" fill="#2f8556"/>',
   house:'<path d="M67 16h9v22h-9z" fill="#a5523f"/><path d="M65 13h13v5H65z" fill="#e8c25a"/><path d="M18 46h64v46H18z" fill="#f6e8c8"/><path d="M8 50L50 12l42 38z" fill="#b8323c" stroke="#e8c25a" stroke-width="3" stroke-linejoin="round"/><path d="M50 12V2" stroke="#7a5230" stroke-width="2"/><path d="M51 2l13 4-13 4z" fill="#e8c25a"/><circle cx="50" cy="34" r="7" fill="#8fd3f4" stroke="#e8c25a" stroke-width="3"/><path d="M41 92V69q9.5-12 19 0v23z" fill="#7a5230" stroke="#e8c25a" stroke-width="2"/><circle cx="55" cy="79" r="2" fill="#ffd23f"/><path d="M36 58h4v34h-4zM61 58h4v34h-4z" fill="#fff"/><path d="M34 56h8v4h-8zM59 56h8v4h-8z" fill="#e8c25a"/><g fill="#8fd3f4" stroke="#7a5230" stroke-width="2"><path d="M22 60h12v13H22zM67 60h12v13H67z"/></g><path d="M20 74h16v5H20zM65 74h16v5H65z" fill="#7a5230"/><g fill="#ff7aa8"><circle cx="23" cy="74" r="3"/><circle cx="33" cy="74" r="3"/><circle cx="68" cy="74" r="3"/><circle cx="78" cy="74" r="3"/></g><path d="M38 92h25v4H38z" fill="#c9ced6"/>',
- man:'<path d="M38 68h9v23h-9zM53 68h9v23h-9z" fill="#3d4a6b"/><path d="M35 89h13v6H35zM52 89h13v6H52z" fill="#4a3424"/><path d="M36 42q14-7 28 0v28H36z" fill="#3fa36b"/><path d="M39 46l-8 22" stroke="#3fa36b" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="27" r="14" fill="#f2c9a0"/><path d="M35 28q-2-19 16-18 17 0 15 19-4-10-10-11-8 8-21 10z" fill="#f5d44f"/><g fill="#333"><circle cx="51" cy="29" r="1.8"/><circle cx="60" cy="29" r="1.8"/></g><path d="M51 35q4 3 8 0" fill="none" stroke="#a5523f" stroke-width="1.6"/><g class="pkArm"><path d="M60 48l24 18" stroke="#3fa36b" stroke-width="8" stroke-linecap="round"/><circle cx="87" cy="69" r="6" fill="#f2c9a0"/></g>',
+ man:'<path d="M38 68h9v23h-9zM53 68h9v23h-9z" fill="#3d4a6b"/><path d="M35 89h13v6H35zM52 89h13v6H52z" fill="#4a3424"/><path d="M36 42q14-7 28 0v28H36z" fill="#3fa36b"/><path d="M39 46l-8 22" stroke="#3fa36b" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="27" r="14" fill="#f2c9a0"/><path d="M35 28q-2-19 16-18 17 0 15 19-4-10-10-11-8 8-21 10z" fill="#f5d44f"/><g fill="#333"><circle cx="51" cy="29" r="1.8"/><circle cx="60" cy="29" r="1.8"/></g><g fill="#cfefff55" stroke="#222" stroke-width="1.6"><circle cx="50.5" cy="29" r="4.3"/><circle cx="61" cy="29" r="4.3"/><path d="M54.8 28.5h1.9M46.2 28l-9-2" fill="none"/></g><path d="M51 35q4 3 8 0" fill="none" stroke="#a5523f" stroke-width="1.6"/><g class="pkArm"><path d="M60 48l24 18" stroke="#3fa36b" stroke-width="8" stroke-linecap="round"/><circle cx="87" cy="69" r="6" fill="#f2c9a0"/></g>',
  well:'<ellipse cx="50" cy="76" rx="40" ry="16" fill="#9aa3ad"/><ellipse cx="50" cy="72" rx="33" ry="11" fill="#58b7e8"/><path d="M45 36h10v36H45z" fill="#b8c0c9"/><ellipse cx="50" cy="38" rx="18" ry="6" fill="#9aa3ad"/><path d="M50 34Q30 14 24 56M50 34Q70 14 76 56M50 34V10" fill="none" stroke="#bfe8ff" stroke-width="4" stroke-linecap="round"/>',
  bench:'<g fill="#a86f3d"><path d="M10 42h80v10H10zM10 56h80v10H10zM6 70h88v10H6z"/></g><path d="M16 42h6v50h-6zM78 42h6v50h-6z" fill="#4a3424"/>',
  ball:'<circle cx="50" cy="50" r="42" fill="#fff" stroke="#333" stroke-width="6"/><path d="M50 30l19 14-7 23H38l-7-23z" fill="#333"/>',
@@ -5283,7 +5283,7 @@ const PK_ART={
 };
 function pkFlower(c){return '<g fill="'+c+'">'+[[30,60],[62,48],[72,76]].map(([x,y])=>[0,72,144,216,288].map(g=>`<circle cx="${x+8*Math.cos(g*Math.PI/180)}" cy="${y+8*Math.sin(g*Math.PI/180)}" r="6"/>`).join('')+`<circle cx="${x}" cy="${y}" r="5" fill="#ffd23f"/>`).join('')+'</g>'}
 function pkScene(){
- const items=[['game',9,13,76,'pkTV'],['fir',92,15,84],['fir',84,10,62],['oak',8,86,78],['oak',19,91,72],['oak',3,96,60],['house',27,11,86,'pkHouse'],['well',50,45,80],['bench',77,8,52],['rock',36,27,44],['#ff7aa8',40,21,36],['#ffffff',80,45,40],['#b48cff',30,91,36],['#ff6b4a',64,88,36],['bag',84,33,84,'pkBag'],['weights',92,42,44,'pkWeights'],['tramp',68,58,88,'pkTramp'],['ball',32,71,26,'pkBall'],['swing',50,11,96,'pkSwing'],['slide',61,12,88,'pkSlide'],['see',39,12,84,'pkSee'],['fire',50,88,62,'pkFire'],['mic',30,35,60,'pkMic'],['man',38,52,66,'pkMan']];
+ const items=[['game',9,13,76,'pkTV'],['fir',92,15,84],['fir',84,10,62],['oak',8,86,78],['oak',19,91,72],['oak',3,96,60],['house',27,11,100,'pkHouse'],['well',50,45,80],['bench',77,8,52],['rock',36,27,44],['#ff7aa8',40,21,36],['#ffffff',80,45,40],['#b48cff',30,91,36],['#ff6b4a',64,88,36],['bag',84,33,84,'pkBag'],['weights',92,42,44,'pkWeights'],['tramp',68,58,88,'pkTramp'],['ball',32,71,26,'pkBall'],['swing',50,11,96,'pkSwing'],['slide',61,12,88,'pkSlide'],['see',39,12,84,'pkSee'],['fire',50,88,62,'pkFire'],['mic',30,35,60,'pkMic'],['man',38,52,66,'pkMan']];
  return '<div class="pkField"></div><div class="pkBench"></div><div class="pkPath"></div><div class="pkPond"></div>'+pkRailSvg()+items.map(([t,x,y,z,id])=>`<svg class="pkD" ${id?'id="'+id+'" ':''}viewBox="0 0 100 100" width="${z}" height="${z}" style="left:${x}%;top:${y}%${t==='well'?';z-index:47':''}">${t[0]==='#'?pkFlower(t):(t==='well'?'':PK_ART.sh)+PK_ART[t]}</svg>`).join('')+['loco','wagon'].map(c=>`<div class="pkCar" id="pk${c==='loco'?'Loco':'Wagon'}">${PK_CAR[c]}</div>`).join('');
 }
 function parkLoad(){try{return JSON.parse(localStorage.getItem(PARK_KEY))||{}}catch(e){return{}}}

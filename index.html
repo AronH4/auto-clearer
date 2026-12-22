@@ -38,7 +38,7 @@ canvas{width:100%;background:#1d2230;border-radius:8px;touch-action:none;display
 .card b{font-size:12px;line-height:1.1}.card .co{color:#fd6;font-size:12px}.card .cl{font-size:10px;color:#9ab}
 .card.empty{border:2px dashed #3a4258;background:transparent;cursor:default}
 .c1{border-color:#ddd}.c2{border-color:#4c4}.c3{border-color:#48f}.c4{border-color:#a5f}.c5{border-color:#f93}
-.card.sold{opacity:.25;pointer-events:none}.card.sel{outline:3px solid #ff0}
+.card.tbc{border-color:#5cd6a0}.card.tbc img{flex:none}.card.tbc .cl,.card.tbc .co{line-height:1.15}.card.sold{opacity:.25;pointer-events:none}.card.sel{outline:3px solid #ff0}
 #bench .card{touch-action:none}#bench .card.empty{cursor:pointer}
 .tys{display:flex;gap:3px;justify-content:center}
 .ti{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:#fff;overflow:hidden}
@@ -370,7 +370,7 @@ h4{margin:8px 0 2px;color:#9ab}
 .vic-st div{display:flex;justify-content:space-between;background:#131620;border-radius:5px;padding:3px 6px}
 .vic-st b{color:#fff}.vic-st span{color:#9aa4c8}
 .vic-note{padding:6px 14px 10px;text-align:center;font-size:11px;color:#6f7a9c;letter-spacing:.2px}
-.vic-note b{color:#8b95b8;font-weight:600}.vic-note .fld-ic{width:14px;height:14px;image-rendering:pixelated}
+.vic-note b{color:#8b95b8;font-weight:600}.vic-tb{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;padding-top:0}.vic-tb[hidden]{display:none}.vic-tb span{display:inline-flex;align-items:center;gap:2px}.vic-note .fld-ic{width:14px;height:14px;image-rendering:pixelated}
 .vic-box.over{border-color:#8a2f3c;box-shadow:0 0 40px rgba(160,30,50,.25),0 16px 48px rgba(0,0,0,.8)}
 .vic-box.over .vic-head{background:linear-gradient(180deg,#2b1218,#151924);border-bottom-color:#5a2029}
 .vic-box.over .vic-head h2{color:#d9707e;letter-spacing:6px;font-weight:600}
@@ -721,6 +721,7 @@ h4{margin:8px 0 2px;color:#9ab}
   <div class="vic-sort" id="vicSort"></div>
   <div class="vic-grid" id="vicGrid"></div>
   <div class="vic-note" id="vicNote"></div>
+  <div class="vic-note vic-tb" id="vicBuffs" hidden></div>
   <div class="vic-foot"><button onclick="closeVictory()">Schließen</button><button class="red" id="vicNew" onclick="closeVictory();newGame()">🔄 Neues Spiel</button></div>
  </div>
 </div>
@@ -1963,8 +1964,8 @@ function migrateItems(){
  if(S.itemDone===undefined)S.itemDone=!!(S.item||S.round>40||S.units.some(u=>u.item));
  if(!S.itemDone&&!S.itemOffer&&S.round>ITEM_ROUND)S.itemOffer=true}
 
-/* Permanente Team-Buffs: ab 8 Pokemon mit 3 Sternen, 50 % Chance je Shop auf der 5. Karte */
-const TB_COST=3,TB_NEED=8,TB_CHANCE=.5;
+/* Permanente Team-Buffs: ab 6 Pokemon mit 3 Sternen, 50 % Chance je Shop auf der 5. Karte */
+const TB_COST=3,TB_NEED=6,TB_CHANCE=.5;
 const TEAM_BUFFS={
  kp:{n:'KP-Plus',img:'hp-up',stat:'HP',pct:5,f:(u,m)=>{u.max*=m;u.hp=u.max}},
  protein:{n:'Protein',img:'protein',stat:'ATK',pct:5,f:(u,m)=>{u.atk*=m}},
@@ -2869,7 +2870,7 @@ function showVictory(win=true){
   const o=unitById(e.uid),tot=(S.stats&&S.stats[e.uid])||{dmg:e.dmg,heal:e.heal,blk:e.blk,casts:e.casts,rounds:1};
   return{...e,dmg:tot.dmg,heal:tot.heal,blk:tot.blk,casts:tot.casts,rounds:tot.rounds||0,name:u?u.name:e.name,spriteId:u?u.id:e.spriteId,fb:u?u.fb:null,sh:u?u.sh:e.sh,star:u?u.star:e.star,bt:o?SP[o.sp].t:(e.t||[]),xt:o?o.xt:null,ti:(o?o.titem:(u?u.titem:null))||null,it:(o?o.item:(u?u.item:null))||null,pin:o?!!o.shiny:!!(u&&u.pin),tera:!!(o?o.xt:(u&&u.xt))}});
  const pr=S.gen?profOf(S.gen):null,sd=S.supporter?SUPPORTERS[S.supporter]:null,fk=S.fieldType||(S.field&&S.field.type)||null;
- VIC={rows,round:S.round,lives:S.lives,win,gen:pr?pr.gen:null,sup:sd?sd.name:null,field:fk&&FIELD_TYPES[fk]?fk:null,rk:(typeof S.rocketPick==='number'&&RK_FIELDS[S.rocketPick])?RK_FIELDS[S.rocketPick].n:null};
+ VIC={rows,tb:{...(S.teamBuffs||{})},round:S.round,lives:S.lives,win,gen:pr?pr.gen:null,sup:sd?sd.name:null,field:fk&&FIELD_TYPES[fk]?fk:null,rk:(typeof S.rocketPick==='number'&&RK_FIELDS[S.rocketPick])?RK_FIELDS[S.rocketPick].n:null};
  renderVictory();$('vicModal').classList.add('open');
 }
 function renderVictory(){
@@ -2884,7 +2885,10 @@ function renderVictory(){
  $('vicSub').textContent=W?`Alle ${VIC.round} Runden geschafft · ❤️ ${VIC.lives} Leben übrig`:`Dein Team ist in Runde ${VIC.round} von ${EN.length} gescheitert. Keine Leben mehr übrig.`;
  const fl=VIC.field?FIELD_TYPES[VIC.field]:null;
  $('vicNote').innerHTML=`Generation: <b>${VIC.gen||'keine'}</b> - Feld: <b>${fl?fl.name.replace(/-Feld$/,''):'keins'}</b> - Helfer: <b>${VIC.sup||'keiner'}</b> - Pech-Rad: <b>${VIC.rk||'nicht gedreht'}</b>`;
- $('vicGrid').innerHTML=rows.map(e=>{
+ const tb=Object.entries(VIC.tb||{}).filter(([k,n])=>n>0&&TEAM_BUFFS[k]);
+  $('vicBuffs').hidden=!tb.length;
+  $('vicBuffs').innerHTML=tb.map(([k,n])=>{const b=TEAM_BUFFS[k];return`<span title="${b.n}: +${b.pct*n} % ${b.stat}">${tbImg(b,28)}<b>×${n}</b></span>`}).join('');
+  $('vicGrid').innerHTML=rows.map(e=>{
   const fb=e.fb!=null?url(e.fb,e.sh):'';
   return`<div class="vic-card">
    <img src="${url(e.spriteId,e.sh)}" onerror="if('${fb}'&&this.src!=='${fb}')this.src='${fb}';else this.style.opacity=.2">
@@ -3861,7 +3865,7 @@ function render(){if(!S)return;tipHide();ensureSpecials();const pl=placed().leng
  {const pb=$('pinBox'),show=!!(S.pinOwned&&!S.pinDone&&S.phase=='prep');if(show&&!pb.firstChild)pb.innerHTML=pinImg();pb.classList.toggle('hidden',!show)}
 
  $('shop').innerHTML=S.shop.map((i,k)=>{if(i==null)return`<div class="card sold">–</div>`;
-  if(typeof i=='string'){const b=TEAM_BUFFS[i.slice(2)];return`<div class="card" style="border-color:#5cd6a0;text-align:center;cursor:pointer" onclick="buy(${k})" title="Permanent für das ganze Team">${tbImg(b,56)}<br><b>${b.n}</b><br><span class="cl">+${b.pct} % ${b.stat}</span><br><span class="co">${TB_COST} 💰</span></div>`}
+  if(typeof i=='string'){const b=TEAM_BUFFS[i.slice(2)];return`<div class="card tbc" onclick="buy(${k})" title="Permanent für das ganze Team">${tbImg(b,48)}<b>${b.n}</b><span class="cl">+${b.pct} % ${b.stat}</span><span class="co">${TB_COST} 💰</span></div>`}
   const s=SP[i],cl=CLASSES[s.cls];
   return`<div class="card c${s.c}${freeLeft()?' free':''}${plMarked(i)?' plan':''}" onclick="buy(${k})" onmouseenter="tipPoke(${i},1,event)" onmousemove="tipMove(event)" onmouseleave="tipHide()">
    <img class="sp" src="${url(s.id[0],s.sh)}" onerror="this.style.opacity=.2">

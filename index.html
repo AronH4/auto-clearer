@@ -4928,12 +4928,12 @@ requestAnimationFrame(frame);
 .pkMon.ride img{animation:none;translate:0 -16px;scale:.7}
 #pkMan{z-index:54}#pkMan.petting .pkArm{transform-origin:60px 48px;animation:pkStroke .45s ease-in-out infinite alternate}
 @keyframes pkStroke{from{rotate:-14deg}to{rotate:8deg}}
-.pkShelf{position:absolute;left:88%;top:56%;translate:-50% -50%;display:grid;grid-template-columns:repeat(7,23px);gap:8px 1px;padding:8px 6px 11px;background:#8a5a30;border:4px solid #5c3a1e;border-radius:6px}
-.pkShelf i{width:23px;height:23px;border-bottom:3px solid #d9a866;background:#0002}.pkShelf i>*{display:block;object-fit:contain;font-style:normal}
+.pkShelf{position:absolute;left:86%;top:51%;translate:-50% -50%;display:grid;grid-template-columns:repeat(7,30px);gap:9px 2px;padding:10px 8px 13px;background:#8a5a30;border:4px solid #5c3a1e;border-radius:6px}
+.pkShelf i{width:30px;height:30px;border-bottom:3px solid #d9a866;background:#0002}.pkShelf i>*{display:block;object-fit:contain;font-style:normal}
 .pkWheel{position:absolute;left:93%;top:10%;translate:-50% -50%;width:92px;height:92px}.pkWheel>div{width:100%;height:100%;border-radius:50%;border:4px solid #333;box-sizing:border-box}
 .pkWheel>span{position:absolute;translate:-50% -50%;width:24px;height:24px;display:grid;place-items:center;color:#fff;font-size:16px}.pkWheel>span img{max-width:24px!important;height:24px!important;object-fit:contain}
 .pkWheel>b{position:absolute;left:50%;top:50%;translate:-50% -50%;background:#fff;color:#c8102e;border-radius:50%;width:20px;height:20px;text-align:center;line-height:20px}
-@media (max-width:700px){.pkShelf{left:80%;scale:.65}.pkWheel{left:87%;scale:.7}}
+@media (max-width:700px){.pkShelf{left:78%;scale:.52}.pkWheel{left:87%;scale:.7}}
 .pkWall{position:absolute;left:33%;bottom:8px;translate:-50% 0;z-index:1;display:grid;grid-template-columns:repeat(5,clamp(26px,3.4vw,44px));gap:11px 7px;justify-content:center;padding:14px 8px 8px;background:#8a5a30;border:4px solid #5c3a1e;border-radius:6px;box-shadow:0 5px 0 #0003}
 .pkWall i{position:relative;display:flex;flex-direction:column;aspect-ratio:2/3;border:2px dashed #d9a866;box-sizing:border-box;font-style:normal}
 .pkWall i.got{border:3px solid #e8b020;border-radius:2px;background:#fff8e7;padding:2px;box-shadow:2px 3px 4px #0007,inset 0 0 0 1px #8a6510;rotate:-2.5deg}.pkWall i.got:nth-child(even){rotate:2.5deg}
@@ -5330,7 +5330,7 @@ function pkItemList(){
 }
 /* Trophäenregal und statisches Pech-Rad */
 function pkShelfHtml(u){
- return '<div class="pkShelf" title="Trophäenregal">'+pkItemList().map(([k,n,img])=>u.items[k]?`<i title="${n}">${img(23)}</i>`:'<i></i>').join('')+'</div>';
+ return '<div class="pkShelf" title="Trophäenregal">'+pkItemList().map(([k,n,img])=>u.items[k]?`<i title="${n}">${img(30)}</i>`:'<i></i>').join('')+'</div>';
 }
 function pkWheelHtml(u){
  const w=360/RK_FIELDS.length,bg=RK_FIELDS.map((f,i)=>`${u.rk[i]?f.col:'#8d949c'} ${i*w}deg ${(i+1)*w-3}deg,#fff 0 ${(i+1)*w}deg`).join(',');
@@ -5385,7 +5385,7 @@ function pkProfFail(im){
  if(a){im.setAttribute('data-alt','');im.src=a}else im.outerHTML=pkFigure(+im.getAttribute('data-i'));
 }
 function pkScene(){
- const items=[['game',9,13,76,'pkTV'],['oak',3,85,66],['oak',8,83,68],['oak',13,86,66],['oak',5,94,74],['oak',11,95,72],['house',24,13,170,'pkHouse'],['well',50,45,104,'pkWell'],['bench',77,8,52],['rock',36,27,44],['#ff7aa8',47,8,34],['#ffe27a',54,31,30],['#ffffff',46,66,36],['#b48cff',55,77,32],['#ff6b4a',48,81,28],['#ffe27a',20,31,32],['#ffffff',43,26,28],['#ff7aa8',76,73,34],['#b48cff',60,95,32],['#ffffff',96,68,30],['#ffe27a',72,5,30],['#ff6b4a',3,30,30],['rock',55,13,30],['rock',45,94,34],['rock',58,68,26],['rock',74,93,38],['rock',22,5,28],['rock',96,50,30],['#ff7aa8',40,21,36],['#ffffff',80,45,40],['#b48cff',30,91,36],['#ff6b4a',64,88,36],['bag',80,26,84,'pkBag'],['weights',96,28,44,'pkWeights'],['tramp',68,58,88,'pkTramp'],['ball',32,71,26,'pkBall'],['swing',50,11,96,'pkSwing'],['slide',61,12,88,'pkSlide'],['see',39,12,84,'pkSee'],['fire',50,88,62,'pkFire'],['mic',30,35,60,'pkMic'],['man',38,52,66,'pkMan']];
+ const items=[['game',9,13,76,'pkTV'],['oak',3,85,66],['oak',8,83,68],['oak',13,86,66],['oak',5,94,74],['oak',11,95,72],['house',24,13,170,'pkHouse'],['well',50,45,104,'pkWell'],['bench',77,8,52],['rock',36,27,44],['#ff7aa8',47,8,34],['#ffe27a',54,31,30],['#ffffff',46,66,36],['#b48cff',55,77,32],['#ff6b4a',48,81,28],['#ffe27a',20,31,32],['#ffffff',43,26,28],['#ff7aa8',76,73,34],['#b48cff',60,95,32],['#ffffff',96,68,30],['#ffe27a',72,5,30],['#ff6b4a',3,30,30],['rock',55,13,30],['rock',45,94,34],['rock',58,68,26],['rock',74,93,38],['rock',22,5,28],['rock',97,76,30],['#ff7aa8',40,21,36],['#ffffff',75,47,40],['#b48cff',30,91,36],['#ff6b4a',64,88,36],['bag',80,26,84,'pkBag'],['weights',96,28,44,'pkWeights'],['tramp',68,58,88,'pkTramp'],['ball',32,71,26,'pkBall'],['swing',50,11,96,'pkSwing'],['slide',61,12,88,'pkSlide'],['see',39,12,84,'pkSee'],['fire',50,88,62,'pkFire'],['mic',30,35,60,'pkMic'],['man',38,52,66,'pkMan']];
  const u=pkUn(),has=t=>!!u.types[t];
  return (has('Ground')?'<div class="pkField"></div><div class="pkBench"></div>':'')+''+(has('Water')?'<div class="pkPond"></div>':'')+(has('Poison')?pkRailSvg():'')+pkShelfHtml(u)+pkWheelHtml(u)+items.filter(([t])=>!PK_OBJ[t]||has(PK_OBJ[t])).map(([t,x,y,z,id])=>`<svg class="pkD" ${id?'id="'+id+'" ':''}viewBox="0 0 100 100" width="${z}" height="${z}" style="left:${x}%;top:${y}%${t==='well'?';z-index:47':''}">${t[0]==='#'?pkFlower(t):(t==='well'?'':PK_ART.sh)+PK_ART[t]}</svg>`).join('')+(has('Poison')?['loco','wagon']:[]).map(c=>`<div class="pkCar" id="pk${c==='loco'?'Loco':'Wagon'}">${PK_CAR[c]}</div>`).join('');
 }

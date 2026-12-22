@@ -4934,7 +4934,7 @@ requestAnimationFrame(frame);
 .pkWheel>span{position:absolute;translate:-50% -50%;width:24px;height:24px;display:grid;place-items:center;color:#fff;font-size:16px}.pkWheel>span img{max-width:24px!important;height:24px!important;object-fit:contain}
 .pkWheel>b{position:absolute;left:50%;top:50%;translate:-50% -50%;background:#fff;color:#c8102e;border-radius:50%;width:20px;height:20px;text-align:center;line-height:20px}
 @media (max-width:700px){.pkShelf{left:80%;scale:.65}.pkWheel{left:87%;scale:.7}}
-.pkProf{position:absolute;translate:-50% -70%}.pkProf img{display:block;height:clamp(32px,8vmin,56px)!important;width:auto}.pkProf svg{display:block;width:clamp(22px,5vmin,36px);height:auto}
+.pkProf{position:absolute;translate:-50% -70%;display:flex;justify-content:center;align-items:flex-end;width:clamp(30px,3.6vw,48px);height:clamp(32px,8vmin,56px)}.pkProf>:not(.pkCush){position:relative}.pkProf .pkCush{position:absolute;left:0;bottom:-7px;width:100%;height:auto}.pkProf img{display:block;height:clamp(32px,8vmin,56px)!important;width:auto}.pkProf svg{display:block;width:clamp(22px,5vmin,36px);height:auto}
 #pkProg{width:min(180px,26vw);height:14px;margin:3px auto 0;border-radius:7px;background:#ffffff30;overflow:hidden;position:relative}#pkProg i{display:block;height:100%;background:#ffc93c}#pkProg b{position:absolute;inset:0;font-size:11px;line-height:14px;text-align:center;text-shadow:0 0 3px #000}
 #pkCheck{position:absolute;right:10px;top:54px;bottom:10px;width:min(330px,90%);overflow:auto;z-index:200;background:#1d2b22;color:#fff;border-radius:10px;padding:4px 14px;font-size:13px;box-sizing:border-box}
 #pkCheck[hidden]{display:none}#pkCheck ul{list-style:none;padding:0;margin:0}#pkCheck li{opacity:.6;line-height:1.7}#pkCheck li.ok{opacity:1}
@@ -4946,6 +4946,7 @@ requestAnimationFrame(frame);
 @keyframes pkTwinkle{0%,100%{scale:.2;opacity:0}50%{scale:1.2;opacity:1;rotate:45deg}}
 .pkWheel::before,.pkWheel::after{content:"";position:absolute;left:50%;translate:-50% 0;background:#6e4c2b}
 .pkWheel::before{top:84px;width:9px;height:21px}.pkWheel::after{top:102px;width:44px;height:8px;border-radius:5px 5px 2px 2px}
+@media (max-width:700px){#pkHouse{scale:.75}}
 .pkD{position:absolute;transform:translate(-50%,-50%);pointer-events:none;overflow:visible}
 .pkPond{position:absolute;right:4%;bottom:6%;width:22%;height:17%;box-sizing:border-box;border-radius:50%;background:#58b7e8;border:6px solid #d9c58b}
 .pkPath{position:absolute;left:44%;top:0;width:12%;height:100%;background:#d9c58b;opacity:.8}
@@ -5151,22 +5152,22 @@ async function pkLift(d,on){
 /* Haus: ein Pokémon verschwindet, daneben erscheint eine Bubble mit Sprite + Siegen */
 async function pkHouse(d,on){
  const h=$('pkHouse');if(!h||h.used)return;h.used=true;
- await pkGo(d,...pkAt(27,11,0,61));
+ await pkGo(d,...pkAt(24,13,0,80));
  let a=null,bub=null;
  if(on()){
   a=d.firstChild.animate([{scale:1,opacity:1},{scale:.3,opacity:0}],{duration:450,fill:'forwards'});
   await a.finished;
   d.style.visibility='hidden';
   bub=document.createElement('div');bub.className='pkBub';
-  bub.style.left='calc(27% + 62px)';bub.style.top='calc(11% - 24px)';
-  bub.innerHTML=`<img src="${d.firstChild.src}" alt=""><span><b>${d.nm}</b><br>${d.wins} ${d.wins>1?'Siege':'Sieg'}</span>`;
+  bub.style.left='calc(24% + 68px)';bub.style.top='calc(13% - 24px)';
+  bub.innerHTML=`<img src="${d.firstChild.src}" alt="">${d.wins?`<span><b>${d.nm}</b><br>${d.wins} ${d.wins>1?'Siege':'Sieg'}</span>`:''}`;
   d.parentNode.appendChild(bub);
   await pkWait(9000+Math.random()*5000);
  }
  if(bub)bub.remove();
  d.style.visibility='';if(a)a.cancel();
  h.used=false;
- if(on())await pkGo(d,...pkAt(27,11,(Math.random()<.5?-1:1)*50,74));
+ if(on())await pkGo(d,...pkAt(24,13,(Math.random()<.5?-1:1)*60,96));
 }
 /* Mann streichelt ein Pokémon */
 async function pkPet(d,on){
@@ -5303,6 +5304,7 @@ function pkAddUnlocks(){
  const u=pkUn(),c=typeCounts();
  for(const t in PK_ATTR)if(tierIdx(t,c[t]||0)===TB[t].th.length-1)u.types[t]=1;
  for(const o of placed()){if(o.shiny)u.items.pin=1;if(o.xt)u.items.tera=1;if(o.item)u.items[o.item]=1;if(o.titem)u.items['t:'+o.titem]=1}
+ for(const [k,q] of Object.entries(S.teamBuffs||{}))if(q>0)u.items['tb:'+k]=1;
  if(S.field)u.items['seed:'+S.field.type]=1;
  if(S.supporter)u.helpers[S.supporter]=1;
  if(S.gen)u.profs[S.gen]=1;
@@ -5317,7 +5319,8 @@ function pkItemList(){
   ['tera','Terakristall',p=>teraImg('pkTera').replace('class="pkTera"',`style="${st(p)}"`)],
   ...[['mega','Mega-Stein'],['zcrystal','Z-Kristall'],['dyna','Dyna-Pilz'],['scarf','Wahlschal']].map(([k,n])=>[k,n,p=>itemIcon(k,st(p))]),
   ...Object.keys(TYPE_ITEMS).map(t=>['t:'+t,TYPE_ITEMS[t][0],p=>tiImg(t,'',st(p))]),
-  ['candy','Sonderbonbon',p=>itemIcon('candy',st(p))]];
+  ['candy','Sonderbonbon',p=>itemIcon('candy',st(p))],
+  ...Object.entries(TEAM_BUFFS).map(([k,b])=>['tb:'+k,b.n,p=>tbImg(b,p)])];
 }
 /* Trophäenregal und statisches Pech-Rad */
 function pkShelfHtml(u){
@@ -5349,14 +5352,17 @@ function pkCheat(inp){
  inp.value='';inp.placeholder='Code + Enter';inp.hidden=true;
  pkRun++;openPark();if(!$('pkCheck').hidden)pkCheckRender();
 }
-const PK_CHAIR='<svg viewBox="0 0 40 50"><ellipse cx="20" cy="46" rx="16" ry="4" fill="#0003"/><path d="M9 4h4v42H9zM27 26h4v20h-4z" fill="#6e4c2b"/><path d="M11 6h10v5H11zM11 15h10v4H11zM8 25h24v6H8z" fill="#a86f3d"/></svg>';
+const PK_CUSHION='<svg class="pkCush" viewBox="0 0 50 20"><ellipse cx="25" cy="12" rx="24" ry="8" fill="#7d2740"/><ellipse cx="25" cy="9" rx="23" ry="8" fill="#c8456a" stroke="#e8c25a" stroke-width="1.5"/></svg>';
+/* prunkvoller Brunnen für 100 % */
+const PK_WELL_GOLD='<ellipse cx="50" cy="80" rx="48" ry="18" fill="#b8860b"/><ellipse cx="50" cy="76" rx="46" ry="16" fill="#ffd24a"/><ellipse cx="50" cy="75" rx="38" ry="12" fill="#58c8f0"/><path d="M44 38h12l3 36H41z" fill="#e8b020"/><ellipse cx="50" cy="52" rx="27" ry="8" fill="#ffd24a" stroke="#b8860b" stroke-width="2"/><ellipse cx="50" cy="50" rx="22" ry="5" fill="#8fdcff"/><ellipse cx="50" cy="32" rx="16" ry="5" fill="#ffd24a" stroke="#b8860b" stroke-width="2"/><path d="M50 26Q34 6 28 48M50 26Q66 6 72 48M28 52Q14 46 13 74M72 52Q86 46 87 74M50 26V14" fill="none" stroke="#d4f2ff" stroke-width="3" stroke-linecap="round"/><path d="M50 1l3.5 8 8.500 1-6.500 5.500 2 8.500-7.500-4.500-7.500 4.500 2-8.500-6.500-5.500 8.500-1z" fill="#fff3a0" stroke="#e8a800" stroke-width="1.5"/><g stroke="#fff" stroke-width="1"><circle cx="22" cy="87" r="3.500" fill="#e8364f"/><circle cx="38" cy="91" r="3.500" fill="#3b82f6"/><circle cx="62" cy="91" r="3.500" fill="#22c55e"/><circle cx="78" cy="87" r="3.500" fill="#a855f7"/></g>';
 /* Anteil aller Punkte der Checkliste */
 function pkProgress(u){
  const all=[[u.types,Object.keys(PK_ATTR)],[u.items,pkItemList().map(x=>x[0])],[u.helpers,SUP_KEYS],[u.profs,PROFS.map(x=>x.k)],[u.rk,RK_FIELDS.map((_,i)=>i)]];
  const p=parkLoad();let got=SP.filter(sp=>p[sp.n[0]]).length,n=SP.length;for(const [o,keys] of all)for(const k of keys){n++;if(o[k])got++}
  const pc=Math.floor(got/n*100),e=$('pkProg');e.querySelector('i').style.width=pc+'%';e.querySelector('b').textContent=pc+' %';
  const L=$('pkLawn'),full=got===n;L.classList.toggle('full',full);
- if(full&&$('pkWell'))L.insertAdjacentHTML('beforeend','<div class="pkShine"><i></i>'+[[-48,-22,0],[44,-30,.5],[-30,-52,1],[20,-58,.3],[54,8,.8],[-56,14,1.3],[0,-34,1.6],[30,30,1.1],[-24,32,.6]].map(([dx,dy,t])=>`<span style="left:${dx}px;top:${dy}px;animation-delay:-${t}s">✦</span>`).join('')+'</div>');
+ if(full){const w=$('pkWell');w.innerHTML=PK_WELL_GOLD;w.setAttribute('width',112);w.setAttribute('height',112)}
+ if(full)L.insertAdjacentHTML('beforeend','<div class="pkShine"><i></i>'+[[-48,-22,0],[44,-30,.5],[-30,-52,1],[20,-58,.3],[54,8,.8],[-56,14,1.3],[0,-34,1.6],[30,30,1.1],[-24,32,.6]].map(([dx,dy,t])=>`<span style="left:${dx}px;top:${dy}px;animation-delay:-${t}s">✦</span>`).join('')+'</div>');
 }
 /* Professoren: Showdown, sonst GitHub-Sprite (nur 4 vorhanden), sonst neutrale Figur statt Emoji */
 const PK_GH='https://raw.githubusercontent.com/smogon/sprites/master/src/_uncategorized/';
@@ -5374,7 +5380,7 @@ function pkProfFail(im){
  if(a){im.setAttribute('data-alt','');im.src=a}else im.outerHTML=pkFigure(+im.getAttribute('data-i'));
 }
 function pkScene(){
- const items=[['game',9,13,76,'pkTV'],['oak',3,85,66],['oak',8,83,68],['oak',13,86,66],['oak',5,94,74],['oak',11,95,72],['house',27,11,100,'pkHouse'],['well',50,45,80,'pkWell'],['bench',77,8,52],['rock',36,27,44],['#ff7aa8',40,21,36],['#ffffff',80,45,40],['#b48cff',30,91,36],['#ff6b4a',64,88,36],['bag',80,26,84,'pkBag'],['weights',96,28,44,'pkWeights'],['tramp',68,58,88,'pkTramp'],['ball',32,71,26,'pkBall'],['swing',50,11,96,'pkSwing'],['slide',61,12,88,'pkSlide'],['see',39,12,84,'pkSee'],['fire',50,88,62,'pkFire'],['mic',30,35,60,'pkMic'],['man',38,52,66,'pkMan']];
+ const items=[['game',9,13,76,'pkTV'],['oak',3,85,66],['oak',8,83,68],['oak',13,86,66],['oak',5,94,74],['oak',11,95,72],['house',24,13,130,'pkHouse'],['well',50,45,80,'pkWell'],['bench',77,8,52],['rock',36,27,44],['#ff7aa8',40,21,36],['#ffffff',80,45,40],['#b48cff',30,91,36],['#ff6b4a',64,88,36],['bag',80,26,84,'pkBag'],['weights',96,28,44,'pkWeights'],['tramp',68,58,88,'pkTramp'],['ball',32,71,26,'pkBall'],['swing',50,11,96,'pkSwing'],['slide',61,12,88,'pkSlide'],['see',39,12,84,'pkSee'],['fire',50,88,62,'pkFire'],['mic',30,35,60,'pkMic'],['man',38,52,66,'pkMan']];
  const u=pkUn(),has=t=>!!u.types[t];
  return (has('Ground')?'<div class="pkField"></div><div class="pkBench"></div>':'')+'<div class="pkPath"></div>'+(has('Water')?'<div class="pkPond"></div>':'')+(has('Poison')?pkRailSvg():'')+pkShelfHtml(u)+pkWheelHtml(u)+items.filter(([t])=>!PK_OBJ[t]||has(PK_OBJ[t])).map(([t,x,y,z,id])=>`<svg class="pkD" ${id?'id="'+id+'" ':''}viewBox="0 0 100 100" width="${z}" height="${z}" style="left:${x}%;top:${y}%${t==='well'?';z-index:47':''}">${t[0]==='#'?pkFlower(t):(t==='well'?'':PK_ART.sh)+PK_ART[t]}</svg>`).join('')+(has('Poison')?['loco','wagon']:[]).map(c=>`<div class="pkCar" id="pk${c==='loco'?'Loco':'Wagon'}">${PK_CAR[c]}</div>`).join('');
 }
@@ -5423,8 +5429,8 @@ function openPark(){
   d.onclick=()=>{d.classList.add('show');setTimeout(()=>d.classList.remove('show'),2500);d.classList.remove('sleep');pkCry(h.id)};d.nm=h.name;
   L.appendChild(d);
  }
- PROFS.forEach((p,i)=>{const x=`calc(35.5% + ${i%5-2} * max(3.7%, 24px))`,y=i<5?86:95,got=un.profs[p.k];
-  L.insertAdjacentHTML('beforeend',`<div class="pkProf" title="${got?p.name:'Freier Platz (Gen '+p.gen+')'}" style="left:${x};top:${y}%;z-index:${y}">${got?pkProfImg(p,i):PK_CHAIR}</div>`)});
+ PROFS.forEach((p,i)=>{const x=`calc(33% + ${i%5-2} * max(3.7%, 24px))`,y=i<5?86:95,got=un.profs[p.k];
+  L.insertAdjacentHTML('beforeend',`<div class="pkProf" title="${got?p.name:'Freier Platz (Gen '+p.gen+')'}" style="left:${x};top:${y}%;z-index:${y}">${PK_CUSHION}${got?pkProfImg(p,i):''}</div>`)});
  pkProgress(un);
  $('pkInfo').textContent=n?n+' Bewohner':'Noch leer: Gewinne ein Spiel!';
  const run=++pkRun;

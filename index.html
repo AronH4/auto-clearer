@@ -693,7 +693,7 @@ h4{margin:8px 0 2px;color:#9ab}
 </div></div>
 <!-- SUPPORTER MODAL (Runde 25) -->
 <div id="supModal"><div class="pf-box" style="max-width:1000px">
- <div class="pf-head"><h2>Freundliche Helfer!</h2><small>Wähle einen Helfer, und wo er sich im <b>hohen Gras</b> verstecken soll. Ab der nächsten Runde taucht er <b>5 Sekunden nach Kampfbeginn</b> auf und hilft dir.</small></div>
+ <div class="pf-head"><h2>Freundliche Helfer!</h2><small>Wähle einen Helfer, und wo er sich im <b>hohen Gras</b> verstecken soll. Ab der nächsten Runde taucht er <b>4 Sekunden nach Kampfbeginn</b> auf und hilft dir.</small></div>
  <div class="sup-grid" id="supGrid"></div>
 </div></div>
 <!-- GOLD RUSH MODAL (Runde 40) -->
@@ -867,18 +867,18 @@ const TB={
  Fire:    {th:[2,4],  v:[.30,.40],    d:v=>`Scheidet ein Feuer-Pokémon aus, erhalten die übrigen Feuer-Pokémon bis zum Ende der Runde jedes Mal einen ATK-Buff von ${p(v)} (stapelt sich bei jedem weiteren Ausscheiden)`},
  Water:   {th:[2,3],  v:[.50,1.00],   d:v=>`Alle Wasser-Pokémon erhalten +${p(v)} Mana pro Angriff`},
  Electric:{th:[2,4],  v:[.25,.50],    d:v=>`Alle Elektro-Pokémon erhalten +${p(v)} Attack Speed`},
- Bug:     {th:[2],    v:[1],          d:v=>`${v} Käfer-Krone${v>1?'n':''} verfügbar! Der Träger erhält +${p(CROWN_BUFF)} ATK, Attack Speed und Mana pro ATK`},
+ Bug:     {th:[1],    v:[1],          d:v=>`${v} Käfer-Krone${v>1?'n':''} verfügbar! Der Träger erhält +${p(CROWN_BUFF)} ATK, Attack Speed und Mana pro ATK`},
  Flying:  {th:[2,4],  v:[1,2],        d:(v,k)=>`Alle Flug-Pokémon erhalten +${v} Feld${v>1?'er':''} Reichweite und +${Math.round(FLY_PCT[k]*100)} % ATK je Distanz-Feld zum Gegner`},
  Fighting:{th:[2,4],  v:[.075,.15],   d:v=>`Alle Kampf-Pokémon erhöhen alle Stats angrenzender Verbündeter um ${p(v)}.`},
  Rock:    {th:[2],    v:[1.0],        d:v=>`Alle Gestein-Pokémon erhalten DEF in Höhe von ${v.toFixed(1).replace('.',',')} × aktueller Rundenzahl (Runde ${S?S.round:1}: +${(v*(S?S.round:1)).toFixed(1).replace('.',',')} DEF)`},
  Ground:  {th:[2],    v:[25],         d:v=>`Alle Boden-Pokémon schleichen bei Rundenbeginn ans hintere Ende der Gegner (1. Angriff: +${v} × aktueller Rundenzahl Schaden, Runde ${S?S.round:1}: +${v*(S?S.round:1)}) und sind dort 3 Sekunden unverwundbar. Danach hüpfen sie zurück auf ihre Ausgangsposition und kämpfen von dort weiter.`},
  Steel:   {th:[2,3,5],v:[.20,.35,.50],d:v=>`Alle Stahl-Pokémon starten mit einem Schild von ${p(v)} der maximalen HP`},
- Psychic: {th:[2],    v:[1.75],       d:v=>`Alle Psycho-Pokémon stunnen beim Casten ihrer Ability automatisch das nächstgelegene Ziel für ${String(v).replace('.',',')} Sekunden und verursachen dabei zusätzlich 5 % der max. HP des Ziels als Schaden`},
+ Psychic: {th:[1],    v:[1.75],       d:v=>`Alle Psycho-Pokémon stunnen beim Casten ihrer Ability automatisch das nächstgelegene Ziel für ${String(v).replace('.',',')} Sekunden und verursachen dabei zusätzlich 5 % der max. HP des Ziels als Schaden`},
  Ghost:   {th:[2,3,5],v:DECOY_HITS,   d:(v,k)=>`1 frei platzierbarer Delegator erscheint vor Rundenstart, blockt ${v} ATKs und verursacht dann dem Killer Schaden in Höhe von ${p(DECOY_PCT[k])} seiner max. HP`},
- Poison:  {th:[2],    v:[.15],        d:v=>`Alle Gift-Pokémon vergiften nach jedem Cast ihrer Ability den Gegner mit den meisten HP für 4 Sekunden und verursachen insgesamt ${p(v)} ihrer max. HP als Schaden.`},
+ Poison:  {th:[1],    v:[.15],        d:v=>`Alle Gift-Pokémon vergiften nach jedem Cast ihrer Ability den Gegner mit den meisten HP für 4 Sekunden und verursachen insgesamt ${p(v)} ihrer max. HP als Schaden.`},
  Dark:    {th:[2,4],  v:[.40,.60],    d:(v,k)=>k===1?`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +100 % verstärkten Crit-Schaden`:`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +50 % verstärkten Crit-Schaden`},
  Ice:     {th:[2,3],  v:[.20,.35],    d:v=>`Alle Eis-Pokémon verringern mit ihren Angriffen den Attack Speed des Ziels um ${p(v)}`},
- Dragon:  {th:[2],    v:[1.00],       d:v=>`Alle Drachen-Pokémon werden nach ihrem ersten Tod mit ${p(v)} HP wiederbelebt und sind anschließend für 2 Sekunden unverwundbar`},
+ Dragon:  {th:[1],    v:[1.00],       d:v=>`Alle Drachen-Pokémon werden nach ihrem ersten Tod mit ${p(v)} HP wiederbelebt und sind anschließend für 2 Sekunden unverwundbar`},
  Fairy:   {th:[2,3],  v:[.25,.35],        d:v=>`Alle Feen-Pokémon heilen beim Casten ihrer Ability alle umliegenden Verbündeten um ${p(v)} von deren max. HP`}
 };
 const tierIdx=(t,c)=>{let k=-1;TB[t].th.forEach((x,j)=>{if(c>=x)k=j});return k};
@@ -904,7 +904,7 @@ const ITEMS={
  mega:{icon:itemIcon('mega'),name:'Mega-Stein',col:'#7fe9ff',
   short:'1,5-facher ATK, +20 % Crit Chance und +20 % Crit Damage.',
   desc:'Steigert den <b>ATK auf das 1,5-Fache</b> und gibt <b>+20 % Crit Chance</b> und <b>+20 % Crit Damage</b>.',
-  carriers:['Rexblisar','Gengar','Stolloss','Brigaron','Impi','Dragoran']},
+  carriers:['Rexblisar','Gengar','Stolloss','Brigaron','Impi']},
  zcrystal:{icon:itemIcon('zcrystal'),name:'Z-Kristall',col:'#ffb347',
   short:'+50 % Ability DMG und +30 % Mana/ATK. Reflect kann bis zu 75 % gehen.',
   desc:'Gibt <b>+50 % Ability DMG</b> und <b>+30 % mehr Mana pro ATK</b>. Die <b>Reflect</b>-Schadensreduktion des Trägers darf das Limit von <b>60 %</b> übersteigen und bis zu <b>75 %</b> betragen.',
@@ -912,7 +912,7 @@ const ITEMS={
  dyna:{icon:itemIcon('dyna'),name:'Dyna-Pilz',col:'#ff6b81',
   short:'Verdoppelt die HP des Trägers und erhöht DEF um 30 %.',
   desc:'Verdoppelt die <b>HP</b> des Trägers und erhöht <b>DEF um 30 %</b>.',
-  carriers:['Krarmor','Olangaar','Relaxo','Pikachu','Maritellit']},
+  carriers:['Krarmor','Olangaar','Relaxo','Pikachu']},
  scarf:{icon:itemIcon('scarf'),name:'Wahlschal',col:'#7aa2ff',
   short:'+60 % Attack Speed.',
   desc:'Steigert den <b>Attack Speed um 60 %</b>.',
@@ -929,15 +929,13 @@ const ITEM_FORMS={
   Gengar:{n:'Gengar',id:10038},
   Stolloss:{n:'Stolloss',id:10053},
   Brigaron:{n:'Brigaron',id:10292},
-  Impi:{n:'Impi',id:10283},
-  Dragoran:{n:'Dragoran',id:10281}
+  Impi:{n:'Impi',id:10283}
  },
  dyna:{
   Krarmor:{n:'Krarmor',id:10212},
   Olangaar:{n:'Olangaar',id:10222},
   Relaxo:{n:'Relaxo',id:10206},
-  Pikachu:{n:'Pikachu',id:10199},
-  Maritellit:{n:'Maritellit',id:10213}
+  Pikachu:{n:'Pikachu',id:10199}
  }
 };
 
@@ -1070,18 +1068,18 @@ function applyField(u,o){
  }
  u.fieldB=1}
 /* ================= SUPPORTER-EVENT (Runde 25) ================= */
-const SUP_ROUND=25,SUP_SPAWN=5;
+const SUP_ROUND=25,SUP_SPAWN=4;
 const GRASS_IMG='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAACjElEQVR42u1YsW4aQRB9niaKUkRchaLESawUMXIiIaUhBUrtUNpym44iPZUlFInKf+BUtBGUmBqlSYmEI3AFdoQsqkM0jlKRak57uzt7e4AxBa/z3uyb996MjpOBLbbYYov14cnH3fmmaaJNN0wqWSaffZAUXT3pvpJZlWFiskfBYwDA3nFurSkmGaFVEy5rWK+lZceaNm21XjKi1pAPoXoxidDXoHQnk8/GR+ybjH5RP/cV+frL+8RadYUIADgVxt5xLkaYBFW8bzKS4bubWYyLMvks/oV/Y0XDRt8kfBN4EdoMA8C0O0Hw6TkA4PCshGl3Yg1G1yLuoE44bPStjW3Qm6TFtDsBT46kZBYlXEbksNE334N8uKhr2z2fvdXvquLUyZFKOO1OrETtSguFatGLUBUp8dkmIBkj3bUtZt21ixAAZtehYYRNqIbVFCUuKlSLGNV7RgJMOKr38PLkAABQa5ZTjVHl88F+bteYHOkH3DzsjBMJR/VeLBkdg/4fQ6RkeFTvoV1pGXzEhZyizYkkjsFmeHRhZ4zZdRirSZs0G4klyHuRhjAp6XalhcOzkrOOa2ycxou6UC1Go5ZI9dHxHqujCzvjyDDzLWIkJvD2KjQuclOGvg5JqfNzV4q6EZXT+lOnLq/LMYv//G7fWsOGa81y1Nxm+Ne3n6Jhq8CLy4Eo8vToPCK5+fE7OtMbLwKbYZJcu3B7FUYiVfdSrcuwKu7Z20D+Jak1y1EirjPfVfDlOz06j/2trwtJhReXg1TJJDX2Ga3tLrmWW3fNu2ZLxseMxAfAGC/X0TJL7tM4DWxvg3v938wqsHPwvTTXP5WevgrEz6h1PzMS5GL1m+4hn+28+Pphvskj/g/Yb7dfOU0GSAAAAABJRU5ErkJggg==';
 const SUPPORTERS={
  strength:{k:'strength',topic:'Strength',icon:'💪',name:'Venicro',id:803,col:'#c07cff',t:['Poison'],
   short:'Fernkampf-Unterstützung mit lila Geschossen. Jeder 5. Angriff verursacht doppelten Schaden (als leuchtender Sternenschuss). Verschwindet nach einem Gegnertreffer.',
-  desc:'Taucht <b>5 Sekunden</b> nach Kampfbeginn aus dem hohen Gras auf und greift mit <b>lila Sniper-Attacks</b> an: <b>100 ATK + 0,5 ATK pro Runde</b>, <b>1,0 Attack Speed</b>. Jeder <b>5. Angriff</b> verursacht <b>doppelten Schaden</b>. Es verschwindet bereits nach <b>einem Gegner-Angriff</b>, hat dafür aber eine <b>reduzierte Gegner-Fokus-Priorität</b>.'},
+  desc:'Taucht <b>4 Sekunden</b> nach Kampfbeginn aus dem hohen Gras auf und greift mit <b>lila Sniper-Attacks</b> an: <b>100 ATK + 0,5 ATK pro Runde</b>, <b>1,0 Attack Speed</b>. Jeder <b>5. Angriff</b> verursacht <b>doppelten Schaden</b>. Es verschwindet bereits nach <b>einem Gegner-Angriff</b>, hat dafür aber eine <b>reduzierte Gegner-Fokus-Priorität</b>.'},
  tenacity:{k:'tenacity',topic:'Tenacity',icon:'🛡️',name:'Meltan',id:808,col:'#9fc4e8',t:['Steel'],
   short:'Lädt sich 3 Sekunden lang auf. Danach verschwindet es mit einer Schockwelle: Alle Gegner verlieren für den Rest des Kampfes 15 % ihres ATK-Werts und werden zu Meltans Feld gezogen.',
-  desc:'Taucht nach <b>5 Sekunden</b> auf und <b>lädt sich 3 Sekunden lang auf</b>. Danach verschwindet es mit einer <b>Schockwelle</b>: Alle gegnerischen Einheiten verlieren für den Rest des Kampfes <b>15 % ihres ATK-Werts</b> und werden <b>sofort zu Meltans Feld gezogen</b>.'},
+  desc:'Taucht nach <b>4 Sekunden</b> auf und <b>lädt sich 3 Sekunden lang auf</b>. Danach verschwindet es mit einer <b>Schockwelle</b>: Alle gegnerischen Einheiten verlieren für den Rest des Kampfes <b>15 % ihres ATK-Werts</b> und werden <b>sofort zu Meltans Feld gezogen</b>.'},
  utility:{k:'utility',topic:'Utility',icon:'🌿',name:'Bisasam',id:1,col:'#6fe08a',t:['Grass','Poison'],
   short:'Buff-Aura (Radius 2 Felder) für 5 s: +25 % Attack Speed & +50 % Mana pro ATK. Zum Schluss Ranken-Stun (2 s) auf die 2 Gegner mit den meisten HP.',
-  desc:'Erscheint nach <b>5 Sekunden</b> und bleibt <b>5 Sekunden</b>. Alle deine Einheiten im <b>Radius von 2 Feldern</b> erhalten <b>+25 % Attack Speed</b> und <b>+50 % Mana pro ATK</b>. Zum <b>Ende seiner Anwesenheit</b> stunned es bis zu zwei Gegner mit den meisten HP für <b>2 Sekunden</b>.'}
+  desc:'Erscheint nach <b>4 Sekunden</b> und bleibt <b>5 Sekunden</b>. Alle deine Einheiten im <b>Radius von 2 Feldern</b> erhalten <b>+25 % Attack Speed</b> und <b>+50 % Mana pro ATK</b>. Zum <b>Ende seiner Anwesenheit</b> stunned es bis zu zwei Gegner mit den meisten HP für <b>2 Sekunden</b>.'}
 };
 const SUP_KEYS=Object.keys(SUPPORTERS);
 const grassAt=c=>(S&&S.grass&&c&&S.grass.r==c.r&&S.grass.c==c.c)?S.grass:null;
@@ -1090,14 +1088,14 @@ const hexA=(h,a)=>{const n=parseInt(h.slice(1),16);return`rgba(${(n>>16)&255},${
 function supHud(){const d=supDef();return d?` <span title="Supporter: ${d.name} (${d.topic}) – ${d.short.replace(/"/g,'')}" style="cursor:help;margin-left:10px;color:${d.col}">${d.name} (${d.topic})</span>`:''}
 const TR='https://play.pokemonshowdown.com/sprites/trainers/';
 const PROFS=[
- {k:'eich',name:'Prof. Eich',gen:1,img:TR+'oak.png',em:'🧪',mons:['Pichu','Nebulak','Fukano','Mampfaxo','Dratini']},
+ {k:'eich',name:'Prof. Eich',gen:1,img:TR+'oak.png',em:'🧪',mons:['Pichu','Nebulak','Fukano','Mampfaxo']},
  {k:'lind',name:'Prof. Lind',gen:2,img:TR+'elm.png',em:'🔬',mons:['Karnimani','Evoli','Teddiursa']},
  {k:'birk',name:'Prof. Birk',gen:3,img:TR+'birch.png',em:'🌿',mons:['Samurzel','Stollunior','Wingull']},
  {k:'eibe',name:'Prof. Eibe',gen:4,img:TR+'rowan.png',em:'📚',mons:['Panflam','Rotom','Shnebedeck','Arceus']},
- {k:'esche',name:'Prof. Esche',gen:5,img:TR+'juniper.png',em:'🧬',mons:['Ganovil','Monozyto','Fermicula','Tarnpignon']},
+ {k:'esche',name:'Prof. Esche',gen:5,img:TR+'juniper.png',em:'🧬',mons:['Ganovil','Monozyto','Fermicula']},
  {k:'platan',name:'Prof. Platan',gen:6,img:TR+'sycamore.png',em:'💠',mons:['Igamaro','Dartiri','Eguana','Gramokles']},
  {k:'kukui',name:'Prof. Kukui',gen:7,img:TR+'kukui.png',em:'🥊',mons:['Bauz','Curelei','Sandan']},
- {k:'magnolica',name:'Prof. Magnolica',gen:8,img:TR+'magnolia.png',em:'🌌',mons:['Meikro','Porenta','Bähmon','Grolldra','Sensect']},
+ {k:'magnolica',name:'Prof. Magnolica',gen:8,img:TR+'magnolia.png',em:'🌌',mons:['Meikro','Porenta','Bähmon','Grolldra']},
  {k:'futurus',name:'Prof. Futurus',gen:9,img:TR+'turo.png',em:'🤖',mons:['Pamo','Geosali','Eisenbündel','Lurontupus']}
 ];
 const profOf=k=>PROFS.find(x=>x.k===k)||null;
@@ -1267,7 +1265,7 @@ const TUT_PAGES=[
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl">1. Helfer wählen</b>Entscheide dich für eines von drei Topics: <b>Strength</b>, <b>Tenacity</b> oder <b>Utility</b>.</div>
    <div class="tut-card"><b class="t-ttl">2. Feld wählen</b>Klicke auf ein beliebiges Feld deiner Seite. Nur das <b>Feldeffekt-Feld</b> ist tabu. Vor der Bestätigung kannst du noch den Supporter wechseln.</div>
-   <div class="tut-card"><b class="t-ttl">3. Hohes Gras</b>Das Feld wird zu <b>hohem Gras</b> und kann <b>nie wieder</b> von einer Einheit belegt werden. Im Kampf zählt ein grüner Ring am Gras die 5 Sekunden herunter, bevor der Helfer auftaucht.</div>
+   <div class="tut-card"><b class="t-ttl">3. Hohes Gras</b>Das Feld wird zu <b>hohem Gras</b> und kann <b>nie wieder</b> von einer Einheit belegt werden. Im Kampf zählt ein grüner Ring am Gras die 4 Sekunden herunter, bevor der Helfer auftaucht.</div>
   </div>
   <h4 style="margin-top:8px;font-size:15px">Die 3 Helfer</h4>
   <div class="tut-grid" style="grid-template-columns:1fr 1fr">
@@ -1378,9 +1376,9 @@ function closeGlossary(){$('gloModal').classList.remove('open')}
 /* ================= TEAM-PLANER ================= */
 const PL={slots:Array(8).fill(null),sel:null,q:'',cost:[],drag:null,fix:false};
 /* Planung überlebt einen Seiten-Refresh (localStorage); zurückgesetzt wird sie nur in newGame() */
-function plSave(){try{localStorage.setItem('pab7_plan',JSON.stringify({slots:PL.slots,fix:PL.fix}))}catch(e){}}
+function plSave(){try{localStorage.setItem('pab7_plan',JSON.stringify({v:2,slots:PL.slots,fix:PL.fix}))}catch(e){}}
 function plLoad(){try{const d=JSON.parse(localStorage.getItem('pab7_plan'));if(!d)return;
- if(Array.isArray(d.slots))PL.slots=Array.from({length:8},(_,k)=>{const i=d.slots[k];return Number.isInteger(i)&&i>=0&&i<SP.length?i:null});
+ if(Array.isArray(d.slots))PL.slots=Array.from({length:8},(_,k)=>{let i=d.slots[k];if(d.v!==2&&Number.isInteger(i)){const g=[30,31,33];i=g.includes(i)?null:i-g.filter(x=>x<i).length}return Number.isInteger(i)&&i>=0&&i<SP.length?i:null});
  PL.fix=!!d.fix}catch(e){}}
 function plReset(){PL.slots=Array(8).fill(null);PL.sel=null;PL.fix=false;plSave()}
 function plMarked(i){try{return PL.fix&&PL.slots.includes(i)}catch(e){return false}}
@@ -1513,10 +1511,7 @@ const RAW=[
 [4,'Grolldra,Phandra,Katapuldra','885,886,887','Dragon,Ghost','Sniper','Snipe Shot'],
 [5,'Arceus,Arceus,Arceus','493,493,493','Normal,Flying','Caster','Bulldoze'],
 [5,'Eisenbündel,Eisenbündel,Eisenbündel','991,991,991','Ice,Water','Caster','Snipe Shot'],
-[1,'Sensect,Keradar,Maritellit','824,825,826','Bug,Psychic','Caster','Vacuum Wave'],
-[2,'Tarnpignon,Tarnpignon,Hutsassa','590,590,591','Poison','Sniper','Reflect'],
 [3,'Teddiursa,Ursaring,Ursaluna','216,217,901','Ground,Normal','Tank','Bulldoze'],
-[4,'Dratini,Dragonir,Dragoran','147,148,149','Dragon','Tank','Snipe Shot'],
 [5,'Lurontupus,Lurontupus,Lurontupus','LURON,LURON,LURON','Fire,Fairy','Fighter','Weather Ball']
 ];
 

@@ -494,8 +494,8 @@ h4{margin:8px 0 2px;color:#9ab}
 #stMsg{text-align:center;padding:12px 16px;color:#dce2f2;font-size:16px;min-height:48px;line-height:1.5}
 
 /* ===== SUPPORTER-EVENT ===== */
-.sup-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:16px;overflow:auto}
-@media(max-width:860px){.sup-grid{grid-template-columns:1fr}}
+.sup-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:16px;overflow:auto}
+@media(max-width:860px){.sup-grid{grid-template-columns:1fr 1fr}}
 .sup-card{--c:#7ef0b8;background:linear-gradient(180deg,#1b2433,#141926);border:2px solid var(--c);border-radius:12px;padding:12px 12px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;transition:transform .14s,box-shadow .14s}
 .sup-card:hover{transform:translateY(-4px);box-shadow:0 0 24px var(--c)}
 .sup-top{font-size:13px;font-weight:bold;letter-spacing:.1em;text-transform:uppercase;color:var(--c);background:rgba(0,0,0,.35);border:1px solid var(--c);border-radius:10px;padding:2px 12px}
@@ -693,7 +693,7 @@ h4{margin:8px 0 2px;color:#9ab}
 </div></div>
 <!-- SUPPORTER MODAL (Runde 25) -->
 <div id="supModal"><div class="pf-box" style="max-width:1000px">
- <div class="pf-head"><h2>Freundliche Helfer!</h2><small>Wähle einen Helfer, und wo er sich im <b>hohen Gras</b> verstecken soll. Ab der nächsten Runde taucht er <b>4 Sekunden nach Kampfbeginn</b> auf und hilft dir.</small></div>
+ <div class="pf-head"><h2>Freundliche Helfer!</h2><small>Wähle einen Helfer, und wo er sich im <b>hohen Gras</b> verstecken soll. Ab der nächsten Runde taucht er <b>4 Sekunden nach Kampfbeginn</b> auf und unterstützt dich.</small></div>
  <div class="sup-grid" id="supGrid"></div>
 </div></div>
 <!-- GOLD RUSH MODAL (Runde 40) -->
@@ -1081,7 +1081,36 @@ const SUPPORTERS={
   short:'Buff-Aura (Radius 2 Felder) für 5 s: +25 % Attack Speed & +50 % Mana pro ATK. Zum Schluss Ranken-Stun (2 s) auf die 2 Gegner mit den meisten HP.',
   desc:'Erscheint nach <b>4 Sekunden</b> und bleibt <b>5 Sekunden</b>. Alle deine Einheiten im <b>Radius von 2 Feldern</b> erhalten <b>+25 % Attack Speed</b> und <b>+50 % Mana pro ATK</b>. Zum <b>Ende seiner Anwesenheit</b> stunned es bis zu zwei Gegner mit den meisten HP für <b>2 Sekunden</b>.'}
 };
+SUPPORTERS.illusion={k:'illusion',topic:'Illusion',icon:'🫧',name:'Ditto',id:132,col:'#ff7ac8',t:['Normal'],
+  short:'Schaut im Kampf nur zu. Alle 7 Siege schenkt es dir eine 1★-Kopie einer Einheit auf deinem Spielfeld.',
+  desc:'Schaut im Kampf <b>nur zu</b>. Nach <b>je 7 Siegen</b> schenkt dir Ditto eine <b>1★-Version</b> einer zufälligen Einheit auf deinem Spielfeld (<b>3★-Einheiten ausgenommen</b>). Ist die Bank voll, wartet das Geschenk, bis Platz ist.'};
+const DITTO_WINS=7;
 const SUP_KEYS=Object.keys(SUPPORTERS);
+/* Ditto: Siege zählen, Geschenk auswählen und auf die Bank legen */
+function dittoWin(){
+ if(S.supporter!=='illusion'||!S.grass)return;
+ S.dittoWins=(S.dittoWins||0)+1;
+ if(S.dittoWins<DITTO_WINS)return;
+ S.dittoWins=0;
+ const done=new Set(S.units.filter(u=>u.star>=3).map(u=>u.sp));
+ const cand=placed().filter(u=>!done.has(u.sp));
+ if(!cand.length){toast('🫧 Ditto findet keine Einheit zum Kopieren (alles 3★).');return}
+ (S.dittoQueue||(S.dittoQueue=[])).push(cand[Math.floor(Math.random()*cand.length)].sp);
+ dittoDeliver();
+}
+function dittoDeliver(){
+ while(S.dittoQueue&&S.dittoQueue.length){
+  const i=S.dittoQueue[0];
+  if(S.units.some(u=>u.sp===i&&u.star>=3)){S.dittoQueue.shift();continue}
+  const merges=S.units.filter(u=>u.sp===i&&u.star===1&&(S.phase!=='battle'||!u.pos)).length>=CFG.mergeNeeded-1;
+  if(freeSlot()==null&&!merges){if(!S.dittoFull){S.dittoFull=true;toast('🫧 Bank voll – Dittos Geschenk wartet auf einen freien Platz.')}return}
+  S.dittoQueue.shift();S.dittoFull=false;
+  S.units.push({id:S.nextId++,sp:i,star:1,pos:null,slot:freeSlot()});
+  S.pool[i]=Math.max(0,S.pool[i]-1);
+  toast('🫧 Ditto schenkt dir '+SP[i].n[0]+' (1★)!');
+  tryMerge();save();
+ }
+}
 const grassAt=c=>(S&&S.grass&&c&&S.grass.r==c.r&&S.grass.c==c.c)?S.grass:null;
 const supDef=()=>(S&&S.supporter&&SUPPORTERS[S.supporter])||null;
 const hexA=(h,a)=>{const n=parseInt(h.slice(1),16);return`rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`};
@@ -1267,7 +1296,7 @@ const TUT_PAGES=[
    <div class="tut-card"><b class="t-ttl">2. Feld wählen</b>Klicke auf ein beliebiges Feld deiner Seite. Nur das <b>Feldeffekt-Feld</b> ist tabu. Vor der Bestätigung kannst du noch den Supporter wechseln.</div>
    <div class="tut-card"><b class="t-ttl">3. Hohes Gras</b>Das Feld wird zu <b>hohem Gras</b> und kann <b>nie wieder</b> von einer Einheit belegt werden. Im Kampf zählt ein grüner Ring am Gras die 4 Sekunden herunter, bevor der Helfer auftaucht.</div>
   </div>
-  <h4 style="margin-top:8px;font-size:15px">Die 3 Helfer</h4>
+  <h4 style="margin-top:8px;font-size:15px">Die 4 Helfer</h4>
   <div class="tut-grid" style="grid-template-columns:1fr 1fr">
   ${SUP_KEYS.map(k=>{const d=SUPPORTERS[k];return`<div class="tut-card" style="border-color:${d.col}"><b class="t-ttl" style="color:${d.col};font-size:14px"><img src="${url(d.id,false)}" alt="" style="height:38px;vertical-align:middle;image-rendering:pixelated" onerror="this.style.display='none'"> ${d.topic} – ${d.name}</b>${d.desc}</div>`}).join('')}
   </div>
@@ -2941,7 +2970,7 @@ S.phase='prep';B.sup=null;B.barriers=[];B.fields=[];B.proj=[];B.waves=[];B.fx=[]
  if(win&&S.round===PIN_ROUND&&!S.pinDone&&!S.pinOwned)S.pinOffer=true;
  S.turbo=false;S.turboFree=0; /* Turbo Sale gilt nur für den einen Shop nach Runde 45 */
  if(win&&S.round===TURBO_ROUND&&!S.turboDone){S.turboOffer=true;S.turboDone=true;S.turbo=true;S.turboFree=TURBO_FREE}
- if(win)S.round++;
+ if(win){S.round++;dittoWin()}
  else{S.lives=Math.max(0,S.lives-(S.rocketDouble?2:1));S.rocketDouble=false;if(S.lives<=0){S.phase='done';clearSave();showVictory(false);render();return}}
  S.canReroll=!win;S.rerolls=win?0:REROLL_MAX;
  if(!win&&S.rushDone&&S.round>RUSH_ROUND&&!S.rrBonus){S.rrBonus=true;S.rerolls=REROLL_BONUS_MAX} /* erste Niederlage nach dem Gold-Rush-Event: einmalig 15 statt 10 Rerolls */
@@ -3468,13 +3497,14 @@ function overGrass(e){
 function tipGrass(e){
  const d=supDef();if(!d)return;
  const el=$('tip');
- el.innerHTML=`<div><b>🌿 Hohes Gras</b> – Versteck von <b style="color:${d.col}">${d.name}</b></div><div style="color:#cde;margin-top:3px">${d.short}</div><div style="color:#9ab;margin-top:3px">Dieses Feld kann nicht mehr von Einheiten betreten werden.</div>`;
+ el.innerHTML=`<div><b>🌿 Hohes Gras</b> – Versteck von <b style="color:${d.col}">${d.name}</b></div><div style="color:#cde;margin-top:3px">${d.short}</div><div style="color:#9ab;margin-top:3px">Dieses Feld kann nicht mehr von Einheiten betreten werden.</div>`+(S.supporter==='illusion'?`<div style="color:${d.col};margin-top:3px">Nächstes Geschenk in <b>${DITTO_WINS-(S.dittoWins||0)}</b> Sieg(en)</div>`:'');
  el.style.display='block';tipMove(e)}
 function tipSup(u,e){
  const d=SUPPORTERS[u.sup],el=$('tip');if(!d)return;
  let ex='';
  if(u.sup==='tenacity')ex=`<div style="color:#d9c2ff;margin-top:3px">Schockwelle in <b>${Math.max(0,3*(1-(u.lifeFrac||0))).toFixed(1).replace('.',',')} s</b></div>`;
  else if(u.sup==='utility')ex=`<div style="color:#cde;margin-top:3px">Verschwindet in <b>${Math.max(0,5-(B.sup&&B.sup.age||0)).toFixed(1).replace('.',',')} s</b></div>`;
+ else if(u.sup==='illusion')ex=`<div style="color:#cde;margin-top:3px">Nächstes Geschenk in <b>${DITTO_WINS-(S.dittoWins||0)}</b> Sieg(en)</div>`;
  else ex=`<div style="color:#cde;margin-top:3px">ATK: <b>${100+Math.floor(0.5*S.round)}</b> · ASPD: <b>1,0</b> · Crit: <b>0 %</b> · Range: <b>unbegrenzt</b> · <b>Jeder 5. Angriff ×2</b></div>`;
  el.innerHTML=`<div><b style="color:${d.col}">${d.name}</b> – Supporter (${d.topic})</div><div style="margin:3px 0">${d.t.map(typeBadge).join(' ')}</div><div style="color:#cde">${d.short}</div>${ex}`;
  el.style.display='block';tipMove(e)}
@@ -3841,7 +3871,7 @@ function slotInfo(){const T=CFG.slotAfter.find(t=>t>=S.round),b=limitFor(S.round
  if(b>=CFG.maxUnits||T==null)return`Alle ${CFG.maxUnits} Plätze freigeschaltet.${cx}`;
  const k=T-S.round+1;return`Nächster Platz nach Runde ${T} – noch ${k} Runde${k==1?'':'n'} (inkl. dieser).${cx}`}
 
-function render(){if(!S)return;tipHide();ensureSpecials();const pl=placed().length;
+function render(){if(!S)return;dittoDeliver();tipHide();ensureSpecials();const pl=placed().length;
  try{PREP_FIGHT=S.phase==='prep'?buildPlayer(true).filter(u=>u.fight>0&&!u.decoy).map(u=>({r:u.r,c:u.c})):[]}catch(e){PREP_FIGHT=[]}
  $('tr').innerHTML=`Runde <b>${S.round}/${EN.length}</b>`;
  {const g=genActive();$('tl').innerHTML=`❤️ <b>${S.lives}</b>`+(g?` <span title="Generational Run: Alle Pokémon der Generation ${g.gen} (${g.mons.join(', ')}) erhalten +5 % auf alle Stats" style="cursor:help;margin-left:10px;color:#7ef0b8">🎓 Gen ${g.gen}</span>`:'')+rocketHud()}

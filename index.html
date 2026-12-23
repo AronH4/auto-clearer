@@ -532,6 +532,12 @@ h4{margin:8px 0 2px;color:#9ab}
 @keyframes fxPulse{0%,100%{opacity:.7}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.fxl,.fxl *{animation:none!important}}
 </style><style>
+.dgift{position:fixed;left:0;top:0;width:0;height:0;z-index:130;pointer-events:none}
+.dgift>div{position:absolute;left:0;top:0;width:0;height:0}
+.dg-ditto img{position:absolute;width:72px;height:72px;left:-36px;top:-44px;image-rendering:pixelated}
+.dg-orb::before{content:'';position:absolute;width:64px;height:64px;left:-32px;top:-32px;border-radius:50%;background:radial-gradient(circle,#fff 0,#ffb3de 40%,rgba(255,122,200,.55) 62%,transparent 72%)}
+.dg-orb img{position:absolute;width:72px;height:72px;left:-36px;top:-38px;image-rendering:pixelated}
+.dg-spark::before{content:'';position:absolute;width:10px;height:10px;left:-5px;top:-5px;border-radius:50%;background:#ff9bd6;box-shadow:0 0 10px #ff7ac8}
 .evo{position:fixed;width:0;height:0;z-index:130;pointer-events:none}
 .evo>*{position:absolute}
 .evo img{width:96px;height:96px;left:-48px;top:-52px;image-rendering:pixelated}
@@ -1082,9 +1088,9 @@ const SUPPORTERS={
   desc:'Erscheint nach <b>4 Sekunden</b> und bleibt <b>5 Sekunden</b>. Alle deine Einheiten im <b>Radius von 2 Feldern</b> erhalten <b>+25 % Attack Speed</b> und <b>+50 % Mana pro ATK</b>. Zum <b>Ende seiner Anwesenheit</b> stunned es bis zu zwei Gegner mit den meisten HP für <b>2 Sekunden</b>.'}
 };
 SUPPORTERS.illusion={k:'illusion',topic:'Illusion',icon:'🫧',name:'Ditto',id:132,col:'#ff7ac8',t:['Normal'],
-  short:'Schaut im Kampf nur zu. Alle 7 Siege schenkt es dir eine 1★-Kopie einer Einheit auf deinem Spielfeld.',
-  desc:'Schaut im Kampf <b>nur zu</b>. Nach <b>je 7 Siegen</b> schenkt dir Ditto eine <b>1★-Version</b> einer zufälligen Einheit auf deinem Spielfeld (<b>3★-Einheiten ausgenommen</b>). Ist die Bank voll, wartet das Geschenk, bis Platz ist.'};
-const DITTO_WINS=7;
+  short:'Verwandelt sich 1 s nach Erscheinen in eine 1★-Version des Pokémon rechts neben ihm und kämpft. Alle 9 Siege schenkt es dir eine 1★-Kopie.',
+  desc:'Erscheint nach <b>4 Sekunden</b> und verwandelt sich <b>1 Sekunde</b> später in eine <b>1★-Version</b> des Pokémon, das in der Vorbereitung <b>rechts neben ihm</b> steht. Steht dort keines, kämpft es als Ditto (<b>1 HP, 1 ATK, 1,0 Attack Speed, 1 Range</b>). Nach <b>je 9 Siegen</b> schenkt dir Ditto eine <b>1★-Version</b> einer zufälligen Einheit auf deinem Spielfeld (<b>3★-Einheiten ausgenommen</b>). Ist die Bank voll, wartet das Geschenk, bis Platz ist.'};
+const DITTO_WINS=9,DITTO_MORPH=1;
 const SUP_KEYS=Object.keys(SUPPORTERS);
 /* Ditto: Siege zählen, Geschenk auswählen und auf die Bank legen */
 function dittoWin(){
@@ -1105,12 +1111,47 @@ function dittoDeliver(){
   const merges=S.units.filter(u=>u.sp===i&&u.star===1&&(S.phase!=='battle'||!u.pos)).length>=CFG.mergeNeeded-1;
   if(freeSlot()==null&&!merges){if(!S.dittoFull){S.dittoFull=true;toast('🫧 Bank voll – Dittos Geschenk wartet auf einen freien Platz.')}return}
   S.dittoQueue.shift();S.dittoFull=false;
-  S.units.push({id:S.nextId++,sp:i,star:1,pos:null,slot:freeSlot()});
+  const gid=S.nextId++;
+  S.units.push({id:gid,sp:i,star:1,pos:null,slot:freeSlot()});
   S.pool[i]=Math.max(0,S.pool[i]-1);
-  toast('🫧 Ditto schenkt dir '+SP[i].n[0]+' (1★)!');
   tryMerge();save();
+  dittoGiftFx(i,gid);
  }
 }
+/* Ditto: Animation, die das Geschenk vom hohen Gras auf die Bank trägt */
+function dittoGiftFx(sp,gid){requestAnimationFrame(()=>{
+ if(!S||!S.grass)return;
+ const cv=$('cv').getBoundingClientRect();if(!cv.width)return;
+ const own=unitById(gid),u=own||S.units.filter(x=>x.sp===sp).sort((a,b)=>b.id-a.id)[0];if(!u)return;
+ const onBoard=c=>{const[x,y]=px(c.r,c.c);return[cv.left+x*cv.width/720,cv.top+y*cv.height/514]};
+ let end;
+ if(u.pos)end=onBoard(u.pos);
+ else{const el=$('bench').querySelector(`[data-slot="${u.slot}"]`)||$('bench'),r=el.getBoundingClientRect();end=[r.left+r.width/2,r.top+r.height/2]}
+ const[x0,y0]=onBoard(S.grass),[x1,y1]=end,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ /* Zielkarte bleibt leer, bis das Geschenk angekommen ist (überlebt auch ein Neuzeichnen der Bank) */
+ const hide=document.createElement('style');
+ if(own&&!own.pos){hide.textContent=`#bench [data-slot="${own.slot}"]>*{opacity:0}`;document.head.appendChild(hide)}
+ const box=document.createElement('div');box.className='dgift';box.setAttribute('aria-hidden','true');
+ const at=(x,y,sc)=>`translate(${x}px,${y}px) scale(${sc})`;
+ const add=(cls,html)=>{const d=document.createElement('div');d.className=cls;d.innerHTML=html||'';box.appendChild(d);return d};
+ const ditto=add('dg-ditto',`<img src="${url(132,false)}" alt="">`);
+ const orb=add('dg-orb',`<img src="${url(SP[sp].id[0],!!SP[sp].sh)}" alt="">`);
+ document.body.appendChild(box);
+ const T=calm?1:1100,D=calm?0:450;
+ ditto.animate([{transform:at(x0,y0,.3),opacity:0},{transform:at(x0,y0-14,1.15),opacity:1,offset:.2},{transform:at(x0,y0,1),opacity:1,offset:.35},
+  {transform:at(x0,y0-10,1),opacity:1,offset:.6},{transform:at(x0,y0,1),opacity:1,offset:.8},{transform:at(x0,y0+10,.3),opacity:0}],{duration:calm?600:1400,fill:'both'});
+ const N=16,arc=[];
+ for(let k=0;k<=N;k++){const p=k/N;arc.push({transform:at(x0+(x1-x0)*p,y0+(y1-y0)*p-110*4*p*(1-p),.45+.55*p),opacity:1})}
+ const fly=orb.animate(arc,{duration:T,delay:D,easing:'ease-in-out',fill:'both'});
+ if(!calm)fly.ready.then(()=>orb.animate([{opacity:0},{opacity:0}],{duration:D}));
+ setTimeout(()=>{
+  hide.remove();
+  orb.animate([{transform:at(x1,y1,1),opacity:1},{transform:at(x1,y1,1.5),opacity:0}],{duration:350,fill:'forwards'});
+  if(!calm)for(let k=0;k<10;k++){const a=k*Math.PI/5;
+   add('dg-spark').animate([{transform:at(x1,y1,1),opacity:1},{transform:at(x1+Math.cos(a)*55,y1+Math.sin(a)*45,.2),opacity:0}],{duration:550,easing:'ease-out',fill:'both'})}
+  setTimeout(()=>box.remove(),650);
+ },D+T);
+})}
 const grassAt=c=>(S&&S.grass&&c&&S.grass.r==c.r&&S.grass.c==c.c)?S.grass:null;
 const supDef=()=>(S&&S.supporter&&SUPPORTERS[S.supporter])||null;
 const hexA=(h,a)=>{const n=parseInt(h.slice(1),16);return`rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`};
@@ -2330,7 +2371,8 @@ function startBattle(){
  const playerUnits=buildPlayer(true);
  playerUnits.forEach(rollChestBuff);
  B.units=playerUnits.concat(buildEnemy());
- B.fx=[];B.proj=[];B.waves=[];B.barriers=[];B.txt=[];B.fields=[];B.flag={};B.sup=null;B.fireDead=0;B.end=0;B.time=0;
+ B.fx=[];B.proj=[];B.waves=[];B.barriers=[];B.txt=[];B.fields=[];B.flag={};B.sup=null;
+  {const o=dittoTarget();B.dittoSrc=o?{sp:o.sp,sh:shOf(o)}:null}B.fireDead=0;B.end=0;B.time=0;
  B.dps=playerUnits.map(u=>({uid:u.uid,name:u.name,spriteId:u.id,sh:u.sh,star:u.star,t:u.t||[],dmg:0,heal:0,blk:0,casts:0}));
  B.dpsTimer=0;
  B.cnt=typeCounts();
@@ -3497,14 +3539,14 @@ function overGrass(e){
 function tipGrass(e){
  const d=supDef();if(!d)return;
  const el=$('tip');
- el.innerHTML=`<div><b>🌿 Hohes Gras</b> – Versteck von <b style="color:${d.col}">${d.name}</b></div><div style="color:#cde;margin-top:3px">${d.short}</div><div style="color:#9ab;margin-top:3px">Dieses Feld kann nicht mehr von Einheiten betreten werden.</div>`+(S.supporter==='illusion'?`<div style="color:${d.col};margin-top:3px">Nächstes Geschenk in <b>${DITTO_WINS-(S.dittoWins||0)}</b> Sieg(en)</div>`:'');
+ el.innerHTML=`<div><b>🌿 Hohes Gras</b> – Versteck von <b style="color:${d.col}">${d.name}</b></div><div style="color:#cde;margin-top:3px">${d.short}</div><div style="color:#9ab;margin-top:3px">Dieses Feld kann nicht mehr von Einheiten betreten werden.</div>`+(S.supporter==='illusion'&&S.phase==='prep'?`<div style="color:#cde;margin-top:3px">Verwandlung: <b>${dittoTarget()?SP[dittoTarget().sp].n[0]+' (1★)':'keine – rechts daneben steht niemand'}</b></div>`:'')+(S.supporter==='illusion'?`<div style="color:${d.col};margin-top:3px">Nächstes Geschenk in <b>${DITTO_WINS-(S.dittoWins||0)}</b> Sieg(en)</div>`:'');
  el.style.display='block';tipMove(e)}
 function tipSup(u,e){
  const d=SUPPORTERS[u.sup],el=$('tip');if(!d)return;
  let ex='';
  if(u.sup==='tenacity')ex=`<div style="color:#d9c2ff;margin-top:3px">Schockwelle in <b>${Math.max(0,3*(1-(u.lifeFrac||0))).toFixed(1).replace('.',',')} s</b></div>`;
  else if(u.sup==='utility')ex=`<div style="color:#cde;margin-top:3px">Verschwindet in <b>${Math.max(0,5-(B.sup&&B.sup.age||0)).toFixed(1).replace('.',',')} s</b></div>`;
- else if(u.sup==='illusion')ex=`<div style="color:#cde;margin-top:3px">Nächstes Geschenk in <b>${DITTO_WINS-(S.dittoWins||0)}</b> Sieg(en)</div>`;
+ else if(u.sup==='illusion')ex=`<div style="color:#cde;margin-top:3px">Verwandelt sich gleich in <b>${B.dittoSrc?SP[B.dittoSrc.sp].n[0]+' (1★)':'nichts – es kämpft als Ditto'}</b></div><div style="color:#cde;margin-top:3px">Nächstes Geschenk in <b>${DITTO_WINS-(S.dittoWins||0)}</b> Sieg(en)</div>`;
  else ex=`<div style="color:#cde;margin-top:3px">ATK: <b>${100+Math.floor(0.5*S.round)}</b> · ASPD: <b>1,0</b> · Crit: <b>0 %</b> · Range: <b>unbegrenzt</b> · <b>Jeder 5. Angriff ×2</b></div>`;
  el.innerHTML=`<div><b style="color:${d.col}">${d.name}</b> – Supporter (${d.topic})</div><div style="margin:3px 0">${d.t.map(typeBadge).join(' ')}</div><div style="color:#cde">${d.short}</div>${ex}`;
  el.style.display='block';tipMove(e)}
@@ -3571,6 +3613,27 @@ function supVines(u){
    });
    if(tg.length)say(u,'🌿 Ranken!','#7fe08a');
 }
+/* Ditto: Pokémon auf dem Feld rechts neben dem hohen Gras */
+function dittoTarget(){const g=S.supporter==='illusion'&&S.grass;return g?S.units.find(u=>u.pos&&u.pos.r===g.r&&u.pos.c===g.c+1)||null:null}
+function dittoMorph(bs){
+ const d=bs.unit,src=B.dittoSrc;let u;
+ if(src){
+  const o={id:'ditto',sp:src.sp,star:1,pos:{r:d.r,c:d.c}};
+  u=buildUnit(o,o.pos);u.sh=src.sh;
+  if(spInGen(o.sp,genActive())){const gm=1+GEN_BONUS;u.max*=gm;u.hp=u.max;u.atk*=gm;u.abDmg*=gm;u.def*=gm;u.aspd*=gm;u.mg*=gm;u.genB=1}
+  applyTeamBuffs(u);
+  applyBonuses(u,B.cnt);
+ }else{
+  u=mk('p',d.r,d.c,'Ditto',132,false,{hp:1,atk:1,aspd:1.0,def:0,crit:0,range:1,mg:0,mmax:1e9,skill:1});
+  u.uid='ditto';u.t=SUPPORTERS.illusion.t.slice();
+ }
+ u.x=d.x;u.y=d.y;
+ B.units[B.units.indexOf(d)]=u;bs.unit=u;bs.ended=true;
+ B.dps.push({uid:u.uid,name:u.name,spriteId:u.id,sh:u.sh,star:u.star,t:u.t||[],dmg:0,heal:0,blk:0,casts:0});
+ B.waves.push({x:u.x,y:u.y,r:6,maxR:W*1.4,col:SUPPORTERS.illusion.col,t:.5,maxT:.5,fill:true});
+ B.fx.push({kind:'burst',x:u.x,y:u.y,col:'#ff9bd6',t:.45,maxT:.45,parts:Array.from({length:10},(_,i)=>({a:i*Math.PI/5,d:22+Math.random()*14}))});
+ say(u,'🫧 Wandler!',SUPPORTERS.illusion.col);
+}
 function supporterTick(dt){
  if(!S||!S.supporter||!S.grass||S.phase!=='battle'||!SUPPORTERS[S.supporter])return;
  const bs=B.sup||(B.sup={spawned:false,leaf:0});
@@ -3582,6 +3645,12 @@ function supporterTick(dt){
  }
  const u=bs.unit;if(!u)return;
  if(u.hp>0&&!u.dead)u.popT+=dt;
+ if(S.supporter==='illusion'&&!bs.ended){
+   if(B.end>0)return;
+   bs.age+=dt;
+   if(bs.age>=DITTO_MORPH)dittoMorph(bs);
+   return;
+  }
  if(S.supporter==='tenacity'&&!bs.ended){
   bs.age+=dt;
   if(bs.age>=3){bs.ended=true;meltanBurst(u);u.dead=1;u.hp=0;return}

@@ -1089,7 +1089,7 @@ const SUPPORTERS={
 };
 SUPPORTERS.illusion={k:'illusion',topic:'Illusion',icon:'🫧',name:'Ditto',id:132,col:'#ff7ac8',t:['Normal'],
   short:'Verwandelt sich 1 s nach Erscheinen in eine 1★-Version des Pokémon rechts neben ihm und kämpft. Alle 9 Siege schenkt es dir eine 1★-Kopie.',
-  desc:'Erscheint nach <b>4 Sekunden</b> und verwandelt sich <b>1 Sekunde</b> später in eine <b>1★-Version</b> des Pokémon, das in der Vorbereitung <b>rechts neben ihm</b> steht. Steht dort keines, kämpft es als Ditto (<b>1 HP, 1 ATK, 1,0 Attack Speed, 1 Range</b>). Nach <b>je 9 Siegen</b> schenkt dir Ditto eine <b>1★-Version</b> einer zufälligen Einheit auf deinem Spielfeld (<b>3★-Einheiten ausgenommen</b>). Ist die Bank voll, wartet das Geschenk, bis Platz ist.'};
+  desc:'Erscheint nach <b>4 Sekunden</b> und verwandelt sich <b>1 Sekunde</b> später in eine <b>1★-Version</b> des Pokémon, das in der Vorbereitung <b>rechts neben ihm</b> steht. Steht dort keines, kämpft es als Ditto (<b>1 HP, 1 ATK, 1,0 Attack Speed, 1 Range</b>). Nach <b>je 9 Siegen</b> schenkt dir Ditto eine <b>1★-Version</b> einer zufälligen Einheit auf deinem Spielfeld oder deiner Bank (<b>3★-Einheiten ausgenommen</b>). Ist die Bank voll, wartet das Geschenk, bis Platz ist.'};
 const DITTO_WINS=9,DITTO_MORPH=1;
 const SUP_KEYS=Object.keys(SUPPORTERS);
 /* Ditto: Siege zählen, Geschenk auswählen und auf die Bank legen */
@@ -1099,7 +1099,7 @@ function dittoWin(){
  if(S.dittoWins<DITTO_WINS)return;
  S.dittoWins=0;
  const done=new Set(S.units.filter(u=>u.star>=3).map(u=>u.sp));
- const cand=placed().filter(u=>!done.has(u.sp));
+ const cand=S.units.filter(u=>!done.has(u.sp));
  if(!cand.length){toast('🫧 Ditto findet keine Einheit zum Kopieren (alles 3★).');return}
  (S.dittoQueue||(S.dittoQueue=[])).push(cand[Math.floor(Math.random()*cand.length)].sp);
  dittoDeliver();
@@ -2932,7 +2932,7 @@ const VIC_SORTS=[['dmg','Schaden'],['heal','Geheilt'],['blk','Geblockt'],['casts
 function setVicSort(k){VIC_SORT=k;renderVictory()}
 function showVictory(win=true){
  const fmt=n=>Math.round(n||0).toLocaleString('de-DE');
- const rows=(B.dps||[]).map(e=>{const u=B.units.find(x=>x.team=='p'&&x.uid===e.uid);
+ const rows=(B.dps||[]).filter(e=>e.uid!=='ditto'&&e.uid!=='venicro').map(e=>{ /* Helfer stehen nur in der Helfer-Info */const u=B.units.find(x=>x.team=='p'&&x.uid===e.uid);
   const o=unitById(e.uid),tot=(S.stats&&S.stats[e.uid])||{dmg:e.dmg,heal:e.heal,blk:e.blk,casts:e.casts,rounds:1};
   return{...e,dmg:tot.dmg,heal:tot.heal,blk:tot.blk,casts:tot.casts,rounds:tot.rounds||0,name:u?u.name:e.name,spriteId:u?u.id:e.spriteId,fb:u?u.fb:null,sh:u?u.sh:e.sh,star:u?u.star:e.star,bt:o?SP[o.sp].t:(e.t||[]),xt:o?o.xt:null,ti:(o?o.titem:(u?u.titem:null))||null,it:(o?o.item:(u?u.item:null))||null,pin:o?!!o.shiny:!!(u&&u.pin),tera:!!(o?o.xt:(u&&u.xt))}});
  const pr=S.gen?profOf(S.gen):null,sd=S.supporter?SUPPORTERS[S.supporter]:null,fk=S.fieldType||(S.field&&S.field.type)||null;
@@ -3563,6 +3563,7 @@ function supSpawn(bs){
  if(k==='strength'){
   u=mk('p',pos.r,pos.c,d.name,d.id,false,{hp:1,atk:100+Math.floor(0.5*S.round),aspd:1.0,def:0,crit:0,range:999,mg:0,mmax:1e9,cls:'Sniper',skill:1});
   u.aggroPen=5;u.supCol=d.col;u.cd=.2;
+   u.uid='venicro';B.dps.push({uid:u.uid,name:d.name,spriteId:d.id,sh:false,star:0,t:d.t.slice(),dmg:0,heal:0,blk:0,casts:0});
  }else if(k==='tenacity'){
   u=mk('p',pos.r,pos.c,d.name,d.id,false,{hp:9999,atk:0,aspd:1,def:0,crit:0,range:0,mg:0,skill:1});
   u.decoy=true;u.decoyHitsLeft=9999;u.decoyPct=0;u.realHp=true;u.untarget=true;u.lifeFrac=0;bs.age=0;
@@ -3629,7 +3630,7 @@ function dittoMorph(bs){
  }
  u.x=d.x;u.y=d.y;
  B.units[B.units.indexOf(d)]=u;bs.unit=u;bs.ended=true;
- B.dps.push({uid:u.uid,name:u.name,spriteId:u.id,sh:u.sh,star:u.star,t:u.t||[],dmg:0,heal:0,blk:0,casts:0});
+ B.dps.push({uid:u.uid,name:u.name,spriteId:132,sh:false,star:u.star,t:u.t||[],dmg:0,heal:0,blk:0,casts:0});
  B.waves.push({x:u.x,y:u.y,r:6,maxR:W*1.4,col:SUPPORTERS.illusion.col,t:.5,maxT:.5,fill:true});
  B.fx.push({kind:'burst',x:u.x,y:u.y,col:'#ff9bd6',t:.45,maxT:.45,parts:Array.from({length:10},(_,i)=>({a:i*Math.PI/5,d:22+Math.random()*14}))});
  say(u,'🫧 Wandler!',SUPPORTERS.illusion.col);

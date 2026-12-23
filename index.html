@@ -3630,7 +3630,7 @@ function dittoMorph(bs){
  }
  u.x=d.x;u.y=d.y;
  B.units[B.units.indexOf(d)]=u;bs.unit=u;bs.ended=true;
- B.dps.push({uid:u.uid,name:u.name,spriteId:132,sh:false,star:u.star,t:u.t||[],dmg:0,heal:0,blk:0,casts:0});
+ B.dps.push({uid:u.uid,name:'Ditto',spriteId:132,sh:false,star:u.star,t:u.t||[],dmg:0,heal:0,blk:0,casts:0});
  B.waves.push({x:u.x,y:u.y,r:6,maxR:W*1.4,col:SUPPORTERS.illusion.col,t:.5,maxT:.5,fill:true});
  B.fx.push({kind:'burst',x:u.x,y:u.y,col:'#ff9bd6',t:.45,maxT:.45,parts:Array.from({length:10},(_,i)=>({a:i*Math.PI/5,d:22+Math.random()*14}))});
  say(u,'🫧 Wandler!',SUPPORTERS.illusion.col);

@@ -1112,8 +1112,7 @@ function dittoDeliver(){
   if(freeSlot()==null&&!merges){if(!S.dittoFull){S.dittoFull=true;toast('🫧 Bank voll – Dittos Geschenk wartet auf einen freien Platz.')}return}
   S.dittoQueue.shift();S.dittoFull=false;
   const gid=S.nextId++;
-  S.units.push({id:gid,sp:i,star:1,pos:null,slot:freeSlot()});
-  S.pool[i]=Math.max(0,S.pool[i]-1);
+  S.units.push({id:gid,sp:i,star:1,pos:null,slot:freeSlot(),bon:1}); /* Bonus: nicht aus dem Pool */
   tryMerge();save();
   dittoGiftFx(i,gid);
  }
@@ -1208,7 +1207,7 @@ const TUT_PAGES=[
   </div>
   <div class="tut-grid">
    <div class="tut-card"><b class="t-ttl">Stärkere Basiswerte</b>Höhere Cost-Einheiten besitzen bessere Multiplikatoren auf HP, ATK & Ability-Schaden, erscheinen aber erst in späteren Runden häufiger im Shop.</div>
-   <div class="tut-card"><b class="t-ttl">Karten-Pool</b>Jedes Pokémon existiert nur begrenzt oft im Pool. Verkaufst du eine Einheit, kehren ihre Kopien in den Pool zurück.</div>
+   <div class="tut-card"><b class="t-ttl">Karten-Pool</b>Jedes Pokémon existiert nur begrenzt oft im Pool. Verkaufst du eine Einheit, kehren ihre Kopien in den Pool zurück. Der Fang vor Runde 1 und Dittos Geschenke sind Bonus und zählen nicht zum Pool.</div>
   </div>
   <div class="tut-note">💡 <b>Tipp:</b> Fahre mit der Maus über eine beliebige Einheit im Shop, auf der Bank oder auf dem Feld, um alle Live-Werte, Typen und Fähigkeiten einzusehen. Auf dem <b>Feld</b> siehst du zusätzlich einen Block <b>📊 Live-Werte</b> mit allen Boni bereits eingerechnet – inklusive Hinweis, woher die Boni stammen.</div>`
  },
@@ -1952,6 +1951,7 @@ const url=(id,sh)=>{if(typeof id=='string'){if(id[0]==='@')return CUSTOM_SPR[id]
 /* ================= SPIELZUSTAND ================= */
 let S,B={units:[],fx:[],proj:[],waves:[],barriers:[],txt:[],fields:[],flag:{},dps:[],time:0};
 const cardsEq=u=>Math.pow(CFG.mergeNeeded,u.star-1);
+const poolCards=u=>cardsEq(u)-(u.bon||0); /* Kopien, die wirklich aus dem Pool stammen (ohne Bonus) */
 const placed=()=>S.units.filter(u=>u.pos);
 const benchCount=()=>S.units.filter(u=>!u.pos).length;
 const limitFor=r=>Math.min(CFG.maxUnits,1+CFG.slotAfter.filter(t=>r>t).length);
@@ -2082,13 +2082,14 @@ function tryMerge(){let again=true;const bat=S.phase=='battle';
     const shy=t.some(x=>x.shiny);
     const ti=t.filter(x=>x.titem).map(x=>x.titem)[0];
     const itm=(t.find(x=>x.item)||{}).item;
+    const bon=t.reduce((a,x)=>a+(x.bon||0),0);
     const nid=S.nextId++;
     S.stats=S.stats||{};const ns={dmg:0,heal:0,blk:0,casts:0,rounds:0};
     for(const x of t){const o=S.stats[x.id];if(o){for(const k in ns)ns[k]+=o[k]||0;delete S.stats[x.id]}}
     S.stats[nid]=ns;
     const oldForm=formOf(t[0]);
     S.units=S.units.filter(u=>!t.includes(u));
-    S.units.push({id:nid,sp,star:st+1,pos,slot:pos?null:(keep?keep.slot:freeSlot()),...(xt?{xt}:{}),...(shy?{shiny:true}:{}),...(ti?{titem:ti}:{}),...(itm?{item:itm}:{})});
+    S.units.push({id:nid,sp,star:st+1,pos,slot:pos?null:(keep?keep.slot:freeSlot()),...(xt?{xt}:{}),...(shy?{shiny:true}:{}),...(ti?{titem:ti}:{}),...(itm?{item:itm}:{}),...(bon?{bon}:{})});
     if(hadCrown){S.crowns=S.crowns.filter(c=>!t.some(x=>x.id===c));S.crowns.push(nid)}
     evoFx(nid,oldForm);
     again=true}}}}
@@ -2120,7 +2121,7 @@ function sell(id){const u=unitById(id);if(!u)return;
  if(u.titem&&!confirm(`${SP[u.sp].n[u.star-1]} trägt ${TYPE_ITEMS[u.titem][0]}. Beim Verkaufen geht das Item verloren. Wirklich verkaufen?`))return;
  const n=cardsEq(u),g=SP[u.sp].c*n;
  dropCrown(id);
- S.gold+=g;S.pool[u.sp]+=n;S.units=S.units.filter(x=>x!==u);enforceLimit()}
+ S.gold+=g;S.pool[u.sp]+=poolCards(u);S.units=S.units.filter(x=>x!==u);enforceLimit()}
 function trashClick(){if(!act()||S.sel==null)return;const u=unitById(S.sel);if(S.phase=='battle'&&u&&u.pos)return;sell(S.sel);S.sel=null;render()}
 
 /* ================= EINHEITEN & STATS ================= */
@@ -3224,7 +3225,7 @@ function pickStarter(i){
  const s=SP[i],caught=Math.random()<CATCH_CHANCE[s.c];
  /* Ergebnis sofort speichern, damit Neuladen keinen zweiten Versuch erlaubt */
  S.starterOffer=false;S.starterDone=true;S.starterOpts=null;
- if(caught){S.pool[i]--;S.units.push({id:S.nextId++,sp:i,star:1,pos:null,slot:freeSlot()});}
+ if(caught){S.units.push({id:S.nextId++,sp:i,star:1,pos:null,slot:freeSlot(),bon:1});} /* Bonus: nicht aus dem Pool */
  save();
  playCatch(s,caught,++stRun);
 }
@@ -3341,7 +3342,7 @@ function rocketApply(res){
   while(taken.length<2&&bench.length)taken.push(bench.splice(Math.floor(Math.random()*bench.length),1)[0]);
   if(!taken.length)return spIc(JJ_IMG,30,'🎒','image-rendering:pixelated')+' Deine Bank ist leer – Team Rocket geht leer aus!';
   const names=taken.map(u=>formOf(u).name+(u.item?` (mit ${ITEMS[u.item].name})`:'')+(u.titem?` (mit ${TYPE_ITEMS[u.titem][0]})`:''));
-  for(const u of taken){dropCrown(u.id);S.pool[u.sp]+=cardsEq(u);if(S.stats)delete S.stats[u.id]}
+  for(const u of taken){dropCrown(u.id);S.pool[u.sp]+=poolCards(u);if(S.stats)delete S.stats[u.id]}
   S.units=S.units.filter(u=>!taken.includes(u));S.sel=null;enforceLimit();
   return`${spIc(JJ_IMG,30,'🎒','image-rendering:pixelated')} <b>Geklaut:</b> ${names.join(' und ')}`;
  }

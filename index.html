@@ -660,7 +660,7 @@ h4{margin:8px 0 2px;color:#9ab}
  <div class="tr-box" id="chestBoxWrap">
   <div class="ch-bg"><i class="ch-rays"></i><div id="chStars"></div></div>
   <div class="ch-flash" id="chFlash"></div>
-  <div class="tr-head"><h2>Finale Belohnung!</h2></div>
+  <div class="tr-head"><h2>Arceus’ Belohnung!</h2></div>
   <div class="tr-body">
    <p id="chestSub" style="text-align:center;margin:0"></p>
    <div class="ch-types" id="chestTypes"></div>
@@ -870,7 +870,7 @@ const FLY_PCT=[.10,.20]; /* ATK-Bonus je Distanz-Feld pro Flug-Stufe */
 const TB={
  Normal:  {th:[2,4],   v:[1.25,1.50], d:(v,k)=>`Alle Normal-Pokémon verursachen ${String(v).replace('.',',')}x Schaden mit Angriffen und Abilities und weichen gegnerischen Ability-Attacks mit ${Math.round(NORMAL_DODGE[k]*100)} % Chance aus`},
  Grass:   {th:[2,4],  v:[.30,.45],    d:v=>`Alle Pflanzen-Pokémon heilen sich um ${p(v)} des verursachten Schadens`},
- Fire:    {th:[2,4],  v:[.30,.40],    d:v=>`Scheidet ein Feuer-Pokémon aus, erhalten die übrigen Feuer-Pokémon bis zum Ende der Runde jedes Mal einen ATK-Buff von ${p(v)} (stapelt sich bei jedem weiteren Ausscheiden)`},
+ Fire:    {th:[2,3],  v:[.30,.40],    d:v=>`Scheidet ein Feuer-Pokémon aus, erhalten die übrigen Feuer-Pokémon bis zum Ende der Runde jedes Mal einen ATK-Buff von ${p(v)} (stapelt sich bei jedem weiteren Ausscheiden)`},
  Water:   {th:[2,3],  v:[.50,1.00],   d:v=>`Alle Wasser-Pokémon erhalten +${p(v)} Mana pro Angriff`},
  Electric:{th:[2,4],  v:[.25,.50],    d:v=>`Alle Elektro-Pokémon erhalten +${p(v)} Attack Speed`},
  Bug:     {th:[1],    v:[1],          d:v=>`${v} Käfer-Krone${v>1?'n':''} verfügbar! Der Träger erhält +${p(CROWN_BUFF)} ATK, Attack Speed und Mana pro ATK`},
@@ -885,7 +885,7 @@ const TB={
  Dark:    {th:[2,4],  v:[.40,.60],    d:(v,k)=>k===1?`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +100 % verstärkten Crit-Schaden`:`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +50 % verstärkten Crit-Schaden`},
  Ice:     {th:[2,3],  v:[.20,.35],    d:v=>`Alle Eis-Pokémon verringern mit ihren Angriffen den Attack Speed des Ziels um ${p(v)}`},
  Dragon:  {th:[1],    v:[1.00],       d:v=>`Alle Drachen-Pokémon werden nach ihrem ersten Tod mit ${p(v)} HP wiederbelebt und sind anschließend für 2 Sekunden unverwundbar`},
- Fairy:   {th:[2,3],  v:[.25,.35],        d:v=>`Alle Feen-Pokémon heilen beim Casten ihrer Ability alle umliegenden Verbündeten um ${p(v)} von deren max. HP`}
+ Fairy:   {th:[2],    v:[.35],        d:v=>`Alle Feen-Pokémon heilen beim Casten ihrer Ability alle umliegenden Verbündeten um ${p(v)} von deren max. HP`}
 };
 const tierIdx=(t,c)=>{let k=-1;TB[t].th.forEach((x,j)=>{if(c>=x)k=j});return k};
 const bonusVal=(t,c)=>{const k=tierIdx(t,c);return k<0?0:TB[t].v[k]};
@@ -894,7 +894,7 @@ const typeBadge=t=>{const T=TYPES[t];return`<span class="tb" style="background:$
 const starsHtml=n=>`<span style="color:${STAR_COL[n-1]};text-shadow:0 0 2px #000">${'★'.repeat(n)}</span>`;
 
 /* ================= ITEMS (ab Runde 30) ================= */
-const ITEM_KEYS=['mega','zcrystal','dyna','scarf']; /* Sonderbonbon nur noch als Zufallsitem in der Finalen Belohnung */
+const ITEM_KEYS=['mega','zcrystal','dyna','scarf']; /* Sonderbonbon nur noch als Zufallsitem in Arceus’ Belohnung */
 const PRIO_W=[20,8,4,2];
 const ITEM_IMGS={
  mega:'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/venusaurite.png',
@@ -914,7 +914,7 @@ const ITEMS={
  zcrystal:{icon:itemIcon('zcrystal'),name:'Z-Kristall',col:'#ffb347',
   short:'+50 % Ability DMG und +30 % Mana/ATK. Reflect kann bis zu 75 % gehen.',
   desc:'Gibt <b>+50 % Ability DMG</b> und <b>+30 % mehr Mana pro ATK</b>. Die <b>Reflect</b>-Schadensreduktion des Trägers darf das Limit von <b>60 %</b> übersteigen und bis zu <b>75 %</b> betragen.',
-  carriers:['Pelipper','Fermicula','Durengard','Silvarro','Sandamer','Lurontupus']},
+  carriers:['Pelipper','Fermicula','Durengard','Silvarro','Sandamer']},
  dyna:{icon:itemIcon('dyna'),name:'Dyna-Pilz',col:'#ff6b81',
   short:'Verdoppelt die HP des Trägers und erhöht DEF um 30 %.',
   desc:'Verdoppelt die <b>HP</b> des Trägers und erhöht <b>DEF um 30 %</b>.',
@@ -1043,7 +1043,7 @@ function chestTip(e){
   if(t==='candy')h=`<div class="it-tip-h">${tiImg('candy','','width:24px;height:24px;vertical-align:middle')} Sonderbonbon</div><div style="max-width:300px">${ITEMS.candy.desc}</div><div class="it-tip-l">Kann von jedem Pokémon getragen werden (auch unter 3★).</div>`;
   else h=`<div class="it-tip-h">${tiImg(t,'','width:24px;height:24px;vertical-align:middle')} ${TYPE_ITEMS[t][0]} ${typeBadge(t)}</div><div style="max-width:300px">${TI_DESC}</div><div class="it-tip-l">Kann getragen werden von:</div>`+
    (c.length?`<div class="it-car">${c.map(o=>{const sp=SP[o.sp];return`<span class="it-chip"><img src="${url(sp.id[o.star-1],shOf(o))}" onerror="this.style.opacity=.2">${sp.n[o.star-1]} ${starsHtml(o.star)}</span>`}).join('')}</div>`:'<div style="color:#f99">Aktuell keine passende Einheit.</div>');
- }else h='<div class="it-tip-h">🎁 Finale Belohnung</div><div>Klicke, um die Truhen zu öffnen.</div>';
+ }else h='<div class="it-tip-h">🎁 Arceus’ Belohnung</div><div>Klicke, um die Truhen zu öffnen.</div>';
  const el=$('tip');el.innerHTML=h;el.style.display='block';tipMove(e);
 }
 
@@ -1090,49 +1090,114 @@ const SUPPORTERS={
 SUPPORTERS.illusion={k:'illusion',topic:'Illusion',icon:'🫧',name:'Ditto',id:132,col:'#ff7ac8',t:['Normal'],
   short:'Tarnt sich als eines deiner Pokémon, läuft wahllos herum und lenkt 5 Angriffe ab und explodiert dann (100 Schaden, Radius 2). Alle 7 Siege schenkt es dir eine 1★-Kopie.',
   desc:'Erscheint nach <b>4 Sekunden</b> und verwandelt sich <b>1 Sekunde</b> später in ein <b>zufälliges verbündetes Pokémon</b> auf dem Feld. Es <b>greift nicht an</b>, läuft wahllos über das Spielfeld und verschwindet nach <b>5 eingesteckten Angriffen</b>. Dabei erleiden alle Gegner im <b>Radius von 2 Feldern</b> je <b>100 Schaden</b>. Nach <b>je 7 Siegen</b> schenkt dir Ditto eine <b>1★-Version</b> einer zufälligen Einheit auf deinem Spielfeld oder deiner Bank (<b>3★-Einheiten ausgenommen</b>). Ist die Bank voll, wartet das Geschenk, bis Platz ist.'};
-SUPPORTERS.bonding={k:'bonding',topic:'Bonding',icon:'❤️‍🔥',name:'Yuyu',id:1004,col:'#ff7a3c',t:['Dark','Fire'],
-  short:'Verbindet die Einheiten links und rechts vom Gras: geteilter, um 20 % reduzierter Schaden. Fallen beide, folgt ein Inferno.',
-  desc:'Erscheint nach <b>4 Sekunden</b> und verbindet die Einheiten, die in der Vorbereitung <b>direkt links und rechts</b> vom Gras standen. Beide erleiden <b>20 % weniger Schaden</b> und <b>teilen</b> ihn sich. Fällt eine, wird die andere <b>voll geheilt</b> und erhält <b>+50 % ATK</b> und <b>+60 % Attack Speed</b>. Fällt auch sie, kanalisiert Yuyu <b>3 Sekunden</b> ein <b>Inferno</b>, das allen Gegnern <b>800 Schaden</b> zufügt.'};
-const BOND_CHANNEL=3,BOND_DMG=800;
+SUPPORTERS.bonding={k:'bonding',topic:'Bonding',icon:'❤️‍🔥',name:'Lurontupus',id:'@luron',col:'#ff7a3c',t:['Fire','Fairy'],
+  short:'Verbindet die Einheiten links und rechts vom Gras: geteilter, um 20 % reduzierter Schaden. Das Band verbrennt Gegner (200 Schaden/s).',
+  desc:'Erscheint nach <b>4 Sekunden</b> und verbindet die Einheiten, die in der Vorbereitung <b>direkt links und rechts</b> vom Gras standen. Beide erleiden <b>20 % weniger Schaden</b> und <b>teilen</b> ihn sich. Fällt eine, wird die andere <b>voll geheilt</b> und erhält <b>+50 % ATK</b> und <b>+60 % Attack Speed</b>. Fällt auch sie, verschwindet Lurontupus. Solange das Band besteht, erleiden Gegner auf den Feldern, die es durchzieht, <b>200 Schaden pro Sekunde</b>.'};
+const BOND_DPS=200,BOND_TICK=.5;
 function bondStart(bs){
  const pr=B.bondPair;
  if(!pr||!pr.every(a=>a&&a.hp>0&&!a.dead))return;
  bs.bond=pr;pr[0].bond=pr[1];pr[1].bond=pr[0];
 }
-function bondTick(bs,u,dt){
- if(!bs.bond||B.end>0)return;
+/* Fällt eine Einheit: die andere wird zum Rache-Pokémon. Fallen beide: Lurontupus verschwindet sofort */
+function bondCheck(){
+ const bs=B.sup;if(!bs||!bs.bond)return;
  const alive=bs.bond.filter(a=>a.hp>0&&!a.dead);
  if(alive.length===1&&!bs.solo){
-  const a=alive[0];bs.solo=1;a.bond=null;a.hp=a.max;a.atk*=1.5;a.aspd*=1.6;say(a,'❤️‍🔥 Rache!','#ff7a3c');
+  const a=alive[0];bs.solo=1;a.bond=null;a.hp=a.max;a.atk*=1.5;a.aspd*=1.6;a.rage=1;
+  B.waves.push({x:a.x,y:a.y,r:6,maxR:W*1.1,col:'#ff4a12',t:.5,maxT:.5,fill:true});
+  B.fx.push({kind:'burst',x:a.x,y:a.y,t:.6,maxT:.6,fire:1,parts:Array.from({length:14},(_,i)=>({a:i*Math.PI/7,d:26+Math.random()*20}))});
  }
  if(alive.length)return;
- if(bs.channel==null){bs.channel=BOND_CHANNEL;bs.pulse=0;say(u,'🔥 Inferno …','#ff7a3c')}
- bs.channel-=dt;bs.pulse-=dt;
- if(bs.pulse<=0){bs.pulse=.4;B.waves.push({x:u.x,y:u.y,r:6,maxR:W*2,col:'#ff7a1a',t:.4,maxT:.4})}
- if(bs.channel>0)return;
- for(const e of B.units.filter(e=>e.team==='e'&&e.hp>0&&!e.dead&&!e.decoy&&!e.untarget)){
-  B.fx.push({kind:'burst',x:e.x,y:e.y,t:.6,maxT:.6,fire:1,parts:Array.from({length:10},(_,i)=>({a:i*Math.PI/5,d:22+Math.random()*16}))});
-  dealDmg(e,BOND_DMG,'#ff7a1a','🔥',{team:'p',uid:'bonding'});
- }
- B.waves.push({x:u.x,y:u.y,r:6,maxR:W*12,col:'#ff5a1a',t:.7,maxT:.7,fill:true});
- bs.bond=null;supPoof(u);u.dead=1;u.hp=0;
+ bs.bond=null;
+ const u=bs.unit;if(u){supPoof(u);u.dead=1;u.hp=0}
 }
-/* Vorbereitung: beide Partnerfelder markieren. Kampf: feuriges Band mit Herz */
-function drawBond(){
- if(!S||S.supporter!=='bonding'||!S.grass)return;
- ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='18px sans-serif';
- if(S.phase!=='battle'){
-  for(const o of[-1,1]){const c=S.grass.c+o;if(c<0||c>=COLS)continue;const[x,y]=px(S.grass.r,c);ctx.fillText('🔥',x,y+16)}
+/* Liegt das Feld des Gegners auf der Linie zwischen den verbundenen Einheiten? */
+function onBond(e,a,b){
+ const[ax,ay]=px(a.r,a.c),[bx,by]=px(b.r,b.c),[x,y]=px(e.r,e.c),dx=bx-ax,dy=by-ay;
+ const k=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy||1)));
+ return Math.hypot(x-ax-k*dx,y-ay-k*dy)<W*.5;
+}
+function bondTick(bs,u,dt){
+ bondCheck();
+ if(!bs.bond||bs.solo||B.end>0)return;
+ const[a,b]=bs.bond;
+ for(const e of B.units.filter(e=>e.team==='e'&&e.hp>0&&!e.dead&&!e.decoy&&!e.untarget&&onBond(e,a,b))){
+  e.bandT=(e.bandT||0)+dt;
+  if(e.bandT>=BOND_TICK){e.bandT-=BOND_TICK;dealDmg(e,BOND_DPS*BOND_TICK,'#ff7a1a','',{team:'p',uid:'bonding'})}
+ }
+}
+/* Vorgerenderte Glut-Punkte (kein shadowBlur pro Partikel) */
+let FIRE_SPR=null;
+function fireSprites(){
+ return FIRE_SPR||(FIRE_SPR=[['255,246,190','255,190,40'],['255,180,50','255,90,10'],['255,100,20','200,20,0']].map(([i,o])=>{
+  const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d'),gr=g.createRadialGradient(16,16,0,16,16,16);
+  gr.addColorStop(0,`rgba(${i},1)`);gr.addColorStop(.45,`rgba(${o},.75)`);gr.addColorStop(1,`rgba(${o},0)`);
+  g.fillStyle=gr;g.fillRect(0,0,32,32);return c}));
+}
+function heartPath(x,y,k){
+ ctx.beginPath();ctx.moveTo(x,y+9*k);
+ ctx.bezierCurveTo(x-14*k,y,x-11*k,y-11*k,x-5*k,y-10*k);ctx.bezierCurveTo(x-2*k,y-9.5*k,x,y-7*k,x,y-5*k);
+ ctx.bezierCurveTo(x,y-7*k,x+2*k,y-9.5*k,x+5*k,y-10*k);ctx.bezierCurveTo(x+11*k,y-11*k,x+14*k,y,x,y+9*k);ctx.closePath();
+}
+/* Kleines, pulsierendes Herz aus Feuer */
+function drawFireHeart(x,y,t){
+ const sp=fireSprites(),k=1.25+Math.pow(Math.max(0,Math.sin(t/160)),4)*.22;
+ ctx.save();
+ ctx.globalAlpha=.45;ctx.drawImage(sp[2],x-21*k,y-22*k,42*k,42*k);
+ /* Flammen züngeln hinter der Herzkontur nach oben */
+ for(let i=0;i<26;i++){
+  const an=i/26*Math.PI*2,hx=16*Math.pow(Math.sin(an),3),hy=-(13*Math.cos(an)-5*Math.cos(2*an)-2*Math.cos(3*an)-Math.cos(4*an));
+  const q=(t/520+i*.618)%1,r=(1-q)*5+1.8;
+  const fx=x+hx*.84*k+Math.sin(t/110+i*2)*q*2.5,fy=y+hy*.76*k-2-q*12;
+  ctx.globalAlpha=(1-q)*.95;ctx.drawImage(sp[q<.3?0:q<.65?1:2],fx-r,fy-r*1.4,r*2,r*2.8);
+ }
+ ctx.globalAlpha=1;
+ const g=ctx.createRadialGradient(x,y,1,x,y-k,13*k);
+ g.addColorStop(0,'#fff6b0');g.addColorStop(.45,'#ffa21f');g.addColorStop(1,'#e22400');
+ heartPath(x,y,k);ctx.fillStyle=g;ctx.fill();
+ ctx.lineJoin='round';ctx.lineWidth=2.4;ctx.strokeStyle='#8a1200';ctx.stroke();
+ heartPath(x,y,k*.9);ctx.lineWidth=1;ctx.strokeStyle='#ffd24a';ctx.stroke();
+ /* flackernde Kernflamme */
+ const h=(7+Math.sin(t/80)*1.5)*k;
+ ctx.fillStyle='#fff3a0';ctx.beginPath();ctx.moveTo(x+Math.sin(t/110),y+3*k-h);
+ ctx.quadraticCurveTo(x+4.5*k,y+k,x,y+4*k);ctx.quadraticCurveTo(x-4.5*k,y+k,x+Math.sin(t/110),y+3*k-h);ctx.fill();
+ ctx.restore();
+}
+/* Spicy Feuer-Effekt des Rache-Pokémon: front=false hinter dem Sprite, true davor */
+function drawRage(u,x,y,sz,t,front){
+ const sp=fireSprites(),k=sz/80,base=y+26*k;
+ ctx.save();
+ if(!front){
+  ctx.globalAlpha=.6+Math.sin(t/90)*.15;ctx.drawImage(sp[2],x-42*k,base-18*k,84*k,30*k);
+  for(let i=0;i<9;i++){
+   const fx=x+(i-4)*7.5*k,w=(7+(i%3))*k,h=(34+(i%2?16:0)-Math.abs(i-4)*3+Math.sin(t/75+i*2.1)*9)*k,sw=Math.sin(t/120+i)*5*k;
+   for(const[col,m]of[['#d91e00',1],['#ff7a12',.7],['#ffd63a',.4]]){
+    ctx.globalAlpha=.88;ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(fx-w*m,base);
+    ctx.quadraticCurveTo(fx-w*m,base-h*m*.45,fx+sw*m,base-h*m);
+    ctx.quadraticCurveTo(fx+w*m,base-h*m*.45,fx+w*m,base);
+    ctx.quadraticCurveTo(fx,base+5*k*m,fx-w*m,base);ctx.fill();
+   }
+  }
  }else{
-  const pr=B.sup&&B.sup.bond;
-  if(pr&&pr.every(a=>a.hp>0&&!a.dead)){
-   const[a,b]=pr,mx=(a.x+b.x)/2,my=(a.y+b.y)/2-8+Math.sin(performance.now()/150)*5;
-   ctx.shadowColor='#ff3d00';ctx.shadowBlur=14;
-   for(const[col,w]of[['#ff5a1a',6],['#ffd24a',2]]){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(a.x,a.y-8);ctx.quadraticCurveTo(mx,my-18,b.x,b.y-8);ctx.stroke()}
-   ctx.fillText('❤️',mx,my-13);
+  for(let i=0;i<14;i++){
+   const q=(t/(650+i%4*90)+i*.618)%1,r=(1-q)*4.5*k+1;
+   const fx=x+Math.sin(i*2.4)*30*k+Math.sin(t/130+i)*4,fy=base-q*66*k;
+   ctx.globalAlpha=1-q;ctx.drawImage(sp[i%3],fx-r,fy-r,r*2,r*2);
   }
  }
  ctx.restore();
+}
+/* Kampf: feuriges Band mit Feuerherz */
+function drawBond(){
+ if(!S||S.supporter!=='bonding'||!S.grass||S.phase!=='battle')return;
+ const pr=B.sup&&B.sup.bond;
+ if(!pr||!pr.every(a=>a.hp>0&&!a.dead))return;
+ const[a,b]=pr,t=performance.now(),mx=(a.x+b.x)/2,my=(a.y+b.y)/2-8+Math.sin(t/150)*5;
+ ctx.save();ctx.shadowColor='#ff3d00';ctx.shadowBlur=14;
+ for(const[col,w]of[['#ff5a1a',6],['#ffd24a',2]]){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(a.x,a.y-8);ctx.quadraticCurveTo(mx,my-18,b.x,b.y-8);ctx.stroke()}
+ ctx.restore();
+ drawFireHeart(mx,my-13,t);
 }
 const DITTO_WINS=7,DITTO_MORPH=1,DITTO_HITS=5,DITTO_STEP=.55;
 const SUP_KEYS=Object.keys(SUPPORTERS);
@@ -1209,7 +1274,7 @@ const PROFS=[
  {k:'platan',name:'Prof. Platan',gen:6,img:TR+'sycamore.png',em:'💠',mons:['Igamaro','Dartiri','Eguana','Gramokles']},
  {k:'kukui',name:'Prof. Kukui',gen:7,img:TR+'kukui.png',em:'🥊',mons:['Bauz','Curelei','Sandan']},
  {k:'magnolica',name:'Prof. Magnolica',gen:8,img:TR+'magnolia.png',em:'🌌',mons:['Meikro','Porenta','Bähmon','Grolldra']},
- {k:'futurus',name:'Prof. Futurus',gen:9,img:TR+'turo.png',em:'🤖',mons:['Pamo','Geosali','Eisenbündel','Lurontupus']}
+ {k:'futurus',name:'Prof. Futurus',gen:9,img:TR+'turo.png',em:'🤖',mons:['Pamo','Geosali','Eisenbündel']}
 ];
 const profOf=k=>PROFS.find(x=>x.k===k)||null;
 const spInGen=(sp,pr)=>!!pr&&SP[sp].n.some(n=>pr.mons.includes(n));
@@ -1437,8 +1502,8 @@ const TUT_PAGES=[
   <div class="tut-note">💡 <b>Hinweis:</b> Der Turbo Sale gilt nur für den Shop direkt nach Runde 45. Nach dem nächsten Kampf ist der Shop wieder normal.</div>`
  },
  {
-  tab:'18. Finale Belohnung (Runde 50)',
-  title:()=>'Finale Belohnung ab Runde 50',
+  tab:'18. Arceus’ Belohnung (Runde 50)',
+  title:()=>'Arceus’ Belohnung ab Runde 50',
   html:()=>`<p>Nach Abschluss von <b>Runde 50</b> wählst du <b>eine von ${CHEST_COUNT} Truhen</b>. Darin steckt ein zufälliges Typ-Item. Möglich sind nur Typen, deren Bonus beim Öffnen mindestens <b>Stufe 1</b> erreicht hat.</p>
   <div class="tut-grid" style="grid-template-columns:1fr">
    <div class="tut-card"><b class="t-ttl">Anwendung</b>Ziehe das Item auf ein beliebiges Pokémon mit dem passenden Typ.</div>
@@ -1624,8 +1689,7 @@ const RAW=[
 [4,'Grolldra,Phandra,Katapuldra','885,886,887','Dragon,Ghost','Sniper','Snipe Shot'],
 [5,'Arceus,Arceus,Arceus','493,493,493','Normal,Flying','Caster','Bulldoze'],
 [5,'Eisenbündel,Eisenbündel,Eisenbündel','991,991,991','Ice,Water','Caster','Snipe Shot'],
-[3,'Teddiursa,Ursaring,Ursaluna','216,217,901','Ground,Normal','Tank','Bulldoze'],
-[5,'Lurontupus,Lurontupus,Lurontupus','LURON,LURON,LURON','Fire,Fairy','Fighter','Weather Ball']
+[3,'Teddiursa,Ursaring,Ursaluna','216,217,901','Ground,Normal','Tank','Bulldoze']
 ];
 
 const SP=RAW.map(r=>({
@@ -2033,7 +2097,24 @@ function newGame(){
 }
 function save(){try{localStorage.setItem('pab7',JSON.stringify(S))}catch(e){}}
 function clearSave(){try{localStorage.removeItem('pab7')}catch(e){}}
-function load(){try{const s=JSON.parse(localStorage.getItem('pab7'));if(s&&s.pool&&s.units&&Object.keys(s.pool).length===SP.length){S=s;S.phase='prep';S.speed=1;S.canReroll=!!S.canReroll;if(S.rerolls===undefined)S.rerolls=S.canReroll?REROLL_MAX:0;if(!Array.isArray(S.crowns))S.crowns=(S.crownOn!=null?[S.crownOn]:[]);delete S.crownOn;migrateItems();fixSlots();return true}}catch(e){}return false}
+/* Spielstände mit der entfernten Einheit Lurontupus: Gold, Items und Tera-Token zurückgeben */
+function dropLuron(s){
+ const old=SP.length;
+ if(Object.keys(s.pool).length!==old+1)return true;
+ delete s.pool[old];
+ for(const u of s.units.filter(u=>u.sp===old)){
+  s.gold+=5*cardsEq(u);
+  if(u.item==='candy'&&!s.chestItem)s.chestItem='candy';else if(u.item)s.item=u.item;
+  if(u.titem)s.chestItem=u.titem;
+  if(u.xt)s.tokens=(s.tokens||0)+1;
+  if(s.crowns)s.crowns=s.crowns.filter(c=>c!==u.id);
+ }
+ s.units=s.units.filter(u=>u.sp!==old);
+ s.shop=(s.shop||[]).map(i=>i===old?null:i);
+ if(s.dittoQueue)s.dittoQueue=s.dittoQueue.filter(i=>i!==old);
+ return true;
+}
+function load(){try{const s=JSON.parse(localStorage.getItem('pab7'));if(s&&s.pool&&s.units&&dropLuron(s)&&Object.keys(s.pool).length===SP.length){S=s;S.phase='prep';S.speed=1;S.canReroll=!!S.canReroll;if(S.rerolls===undefined)S.rerolls=S.canReroll?REROLL_MAX:0;if(!Array.isArray(S.crowns))S.crowns=(S.crownOn!=null?[S.crownOn]:[]);delete S.crownOn;migrateItems();fixSlots();return true}}catch(e){}return false}
 
 function migrateItems(){
  for(const u of S.units)if(u.xt&&!TYPES[u.xt]){u.xt=null;S.tokens=(S.tokens||0)+1} /* entfernter Typ (Stellar): Tera-Token zurück */
@@ -2975,7 +3056,8 @@ function step(dt){
  B.fx.forEach(f=>f.t-=dt);B.fx=B.fx.filter(f=>f.t>0);
  B.txt.forEach(f=>{f.t-=dt;f.y-=dt*25});B.txt=B.txt.filter(f=>f.t>0);
 
- const pl=!!(B.sup&&B.sup.bond)||B.units.some(u=>u.team=='p'&&!u.decoy&&!u.sup&&u.hp>0),en=B.units.some(u=>u.team=='e'&&u.hp>0);
+ bondCheck();
+ const pl=B.units.some(u=>u.team=='p'&&!u.decoy&&!u.sup&&u.hp>0),en=B.units.some(u=>u.team=='e'&&u.hp>0);
  if(B.time>120){finish(false);return}
  if(!pl||!en){B.end+=dt;if(B.end>1.2)finish(pl)}
 }
@@ -4951,6 +5033,7 @@ function draw(t){ctx.clearRect(0,0,720,514);
  for(const u of us){const[tx,ty]=px(u.r,u.c);u.x+=(tx-u.x)*.18;u.y+=(ty-u.y)*.18;u.lx*=.85;u.ly*=.85;
   const popK=u.sup?Math.min(1,(u.popT||0)/.65):1,bob=Math.sin(t/220+u.r*3+u.c)*2,x=u.x+u.lx,y=u.y+u.ly-8+bob+(1-popK)*34,sz=(u.big?96:80)*(u.scale||1),sc=u.scale||1;
   ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(u.x,u.y+22*sc,22*sc,8*sc,0,0,7);ctx.fill();
+  if(u.rage)drawRage(u,x,y,sz,t,false);
   if(u.sup&&popK<1){ctx.save();ctx.beginPath();ctx.rect(u.x-70,u.y-120,140,120+R*.55);ctx.clip();ctx.globalAlpha=.35+.65*popK}
   if(u.decoy&&!u.sup){
    const sim=imgOf(SUB_URL,false);
@@ -4966,11 +5049,13 @@ function draw(t){ctx.clearRect(0,0,720,514);
    else{ctx.fillStyle=u.team=='p'?'#4a8':'#a54';ctx.beginPath();ctx.arc(x,y,24,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='11px sans-serif';ctx.textAlign='center';ctx.fillText(u.name.slice(0,7),x,y+4)}
   }
   if(u.sup&&popK<1)ctx.restore();
+  if(u.rage)drawRage(u,x,y,sz,t,true);
   if(u.slowT>0&&!u.decoy)drawFrost(u,x,y,sz,t);
   if(u.poisT>0&&!u.decoy)drawPoison(u,x,y,sz,t);
   if(!u.decoy&&(u.vDark||u.vNormal||u.vWater||u.vElectric||u.crowned||u.flyBonus>0||u.vRock||u.fbOn||u.fight>0||(u.vSteel&&(u.shield||0)-(u.feeSh||0)>.5)))drawAmbient(u,x,y,sz,t);
-  const bw=50,by=u.y-46-(sc>1?(sz-96)/2:0);ctx.fillStyle='#000';ctx.fillRect(u.x-bw/2,by,bw,6);
-  ctx.fillStyle=u.sup==='tenacity'?'#7fd4ff':u.team=='p'?'#4d4':'#d44';ctx.fillRect(u.x-bw/2,by,bw*((u.sup==='utility'||u.sup==='tenacity')?Math.max(0,u.lifeFrac??1):Math.max(0,u.hp/u.max)),6);
+  const bw=50,by=u.y-46-(sc>1?(sz-96)/2:0);
+  if(u.sup!=='bonding'){ctx.fillStyle='#000';ctx.fillRect(u.x-bw/2,by,bw,6);
+  ctx.fillStyle=u.sup==='tenacity'?'#7fd4ff':u.team=='p'?'#4d4':'#d44';ctx.fillRect(u.x-bw/2,by,bw*((u.sup==='utility'||u.sup==='tenacity')?Math.max(0,u.lifeFrac??1):Math.max(0,u.hp/u.max)),6);}
   if(u.shield>0){ctx.fillStyle='#9df';ctx.fillRect(u.x-bw/2,by-3,bw*Math.min(1,u.shield/u.max),3)}
   if(!u.decoy&&!u.sup){ctx.fillStyle='#38f';ctx.fillRect(u.x-bw/2,by+7,bw*Math.min(1,u.mana/u.mmax),3)}
   if(u.cls&&CLASSES[u.cls]&&!u.sup){

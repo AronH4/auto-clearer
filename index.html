@@ -1091,13 +1091,13 @@ SUPPORTERS.illusion={k:'illusion',topic:'Illusion',icon:'🫧',name:'Ditto',id:1
   short:'Tarnt sich als eines deiner Pokémon, läuft wahllos herum und lenkt 5 Angriffe ab und explodiert dann (100 Schaden, Radius 2). Alle 7 Siege schenkt es dir eine 1★-Kopie.',
   desc:'Erscheint nach <b>4 Sekunden</b> und verwandelt sich <b>1 Sekunde</b> später in ein <b>zufälliges verbündetes Pokémon</b> auf dem Feld. Es <b>greift nicht an</b>, läuft wahllos über das Spielfeld und verschwindet nach <b>5 eingesteckten Angriffen</b>. Dabei erleiden alle Gegner im <b>Radius von 2 Feldern</b> je <b>100 Schaden</b>. Nach <b>je 7 Siegen</b> schenkt dir Ditto eine <b>1★-Version</b> einer zufälligen Einheit auf deinem Spielfeld oder deiner Bank (<b>3★-Einheiten ausgenommen</b>). Ist die Bank voll, wartet das Geschenk, bis Platz ist.'};
 SUPPORTERS.bonding={k:'bonding',topic:'Bonding',icon:'❤️‍🔥',name:'Lurontupus',id:'@luron',col:'#ff7a3c',t:['Fire','Fairy'],
-  short:'Verbindet die Einheiten links und rechts vom Gras: geteilter, um 10 % reduzierter Schaden. Von ihnen angegriffene Gegner erhalten 25 % weniger Mana. Das Band verbrennt Gegner (200 Schaden/s).',
-  desc:'Erscheint nach <b>4 Sekunden</b> und verbindet die Einheiten, die in der Vorbereitung <b>direkt links und rechts</b> vom Gras standen. Beide erleiden <b>10 % weniger Schaden</b> und <b>teilen</b> ihn sich. Fällt eine, wird die andere <b>voll geheilt</b> und erhält <b>+40 % ATK</b> und <b>+40 % Attack Speed</b>. Gegner, die eine der beiden angreift, erhalten 3 Sekunden lang <b>25 % weniger Mana pro ATK</b>. Fällt auch sie, verschwindet Lurontupus. Solange das Band besteht, erleiden Gegner auf den Feldern, die es durchzieht, <b>200 Schaden pro Sekunde</b>.'};
-const BOND_DPS=200,BOND_TICK=.5,BOND_MANA_CUT=.25,BOND_CUT_T=3;
+  short:'Verbindet die Einheiten links und rechts vom Gras: geteilter, um 10 % reduzierter Schaden. Das Band verbrennt Gegner (200 Schaden/s).',
+  desc:'Erscheint nach <b>4 Sekunden</b> und verbindet die Einheiten, die in der Vorbereitung <b>direkt links und rechts</b> vom Gras standen. Beide erleiden <b>10 % weniger Schaden</b> und <b>teilen</b> ihn sich. Fällt eine, wird die andere <b>voll geheilt</b> und erhält <b>+40 % ATK</b> und <b>+40 % Attack Speed</b>. Fällt auch sie, verschwindet Lurontupus. Solange das Band besteht, erleiden Gegner auf den Feldern, die es durchzieht, <b>200 Schaden pro Sekunde</b>.'};
+const BOND_DPS=200,BOND_TICK=.5;
 function bondStart(bs){
  const pr=B.bondPair;
  if(!pr||!pr.every(a=>a&&a.hp>0&&!a.dead))return;
- bs.bond=pr;pr[0].bond=pr[1];pr[1].bond=pr[0];pr[0].bonded=pr[1].bonded=1;
+ bs.bond=pr;pr[0].bond=pr[1];pr[1].bond=pr[0];
 }
 /* Fällt eine Einheit: die andere wird zum Rache-Pokémon. Fallen beide: Lurontupus verschwindet sofort */
 function bondCheck(){
@@ -1119,7 +1119,6 @@ function onBond(e,a,b){
  return Math.hypot(x-ax-k*dx,y-ay-k*dy)<W*.5;
 }
 function bondTick(bs,u,dt){
- for(const e of B.units)if(e.manaCutT>0)e.manaCutT-=dt;
  bondCheck();
  if(!bs.bond||bs.solo||B.end>0)return;
  const[a,b]=bs.bond;
@@ -2849,8 +2848,7 @@ function poisonHit(u,f){
 function hit(u,t,A){
  const reflectAsB=reflectAs(u.team,u.r,u.c);
  u.cd=1/(asp(u,A)*(1+reflectAsB));
- if(u.bonded&&t.team==='e')t.manaCutT=BOND_CUT_T;
- u.mana+=u.mg*(u.aura?1.5:1)*(1+fightBuff(u,A))*(u.manaCutT>0?1-BOND_MANA_CUT:1);
+ u.mana+=u.mg*(u.aura?1.5:1)*(1+fightBuff(u,A));
  u.atkN++;
 
  const cast=(u.mana>=u.mmax);

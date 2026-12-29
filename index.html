@@ -1091,8 +1091,8 @@ SUPPORTERS.illusion={k:'illusion',topic:'Illusion',icon:'🫧',name:'Ditto',id:1
   short:'Tarnt sich als eines deiner Pokémon, läuft wahllos herum und lenkt 5 Angriffe ab und explodiert dann (100 Schaden, Radius 2). Alle 7 Siege schenkt es dir eine 1★-Kopie.',
   desc:'Erscheint nach <b>4 Sekunden</b> und verwandelt sich <b>1 Sekunde</b> später in ein <b>zufälliges verbündetes Pokémon</b> auf dem Feld. Es <b>greift nicht an</b>, läuft wahllos über das Spielfeld und verschwindet nach <b>5 eingesteckten Angriffen</b>. Dabei erleiden alle Gegner im <b>Radius von 2 Feldern</b> je <b>100 Schaden</b>. Nach <b>je 7 Siegen</b> schenkt dir Ditto eine <b>1★-Version</b> einer zufälligen Einheit auf deinem Spielfeld oder deiner Bank (<b>3★-Einheiten ausgenommen</b>). Ist die Bank voll, wartet das Geschenk, bis Platz ist.'};
 SUPPORTERS.bonding={k:'bonding',topic:'Bonding',icon:'❤️‍🔥',name:'Lurontupus',id:'@luron',col:'#ff7a3c',t:['Fire','Fairy'],
-  short:'Verbindet die Einheiten links und rechts vom Gras: geteilter, um 10 % reduzierter Schaden. Das Band verbrennt Gegner (200 Schaden/s).',
-  desc:'Erscheint nach <b>4 Sekunden</b> und verbindet die Einheiten, die in der Vorbereitung <b>direkt links und rechts</b> vom Gras standen. Beide erleiden <b>10 % weniger Schaden</b> und <b>teilen</b> ihn sich. Fällt eine, wird die andere <b>voll geheilt</b> und erhält <b>+40 % ATK</b> und <b>+40 % Attack Speed</b>. Fällt auch sie, verschwindet Lurontupus. Solange das Band besteht, erleiden Gegner auf den Feldern, die es durchzieht, <b>200 Schaden pro Sekunde</b>.'};
+  short:'Verbindet die Einheiten links und rechts vom Gras: beide erleiden 10 % weniger Schaden. Das Band verbrennt Gegner (200 Schaden/s).',
+  desc:'Erscheint nach <b>4 Sekunden</b> und verbindet die Einheiten, die in der Vorbereitung <b>direkt links und rechts</b> vom Gras standen. Beide erleiden <b>10 % weniger Schaden</b>. Fällt eine, wird die andere <b>voll geheilt</b> und erhält <b>+50 % ATK</b> und <b>+50 % Attack Speed</b>. Fällt auch sie, verschwindet Lurontupus. Solange das Band besteht, erleiden Gegner auf den Feldern, die es durchzieht, <b>200 Schaden pro Sekunde</b>.'};
 const BOND_DPS=200,BOND_TICK=.5;
 function bondStart(bs){
  const pr=B.bondPair;
@@ -1104,7 +1104,7 @@ function bondCheck(){
  const bs=B.sup;if(!bs||!bs.bond)return;
  const alive=bs.bond.filter(a=>a.hp>0&&!a.dead);
  if(alive.length===1&&!bs.solo){
-  const a=alive[0];bs.solo=1;a.bond=null;a.hp=a.max;a.atk*=1.4;a.aspd*=1.4;a.rage=1;
+  const a=alive[0];bs.solo=1;a.bond=null;a.hp=a.max;a.atk*=1.5;a.aspd*=1.5;a.rage=1;
   B.waves.push({x:a.x,y:a.y,r:6,maxR:W*1.1,col:'#ff4a12',t:.5,maxT:.5,fill:true});
   B.fx.push({kind:'burst',x:a.x,y:a.y,t:.6,maxT:.6,fire:1,parts:Array.from({length:14},(_,i)=>({a:i*Math.PI/7,d:26+Math.random()*20}))});
  }
@@ -2622,8 +2622,7 @@ function dealDmg(t, d, col, pre, attacker){
   if(rp>0){stat(t,'blk',d*rp);d=d*(1-rp)}
  }
  if(t.team=='e'&&B.fields.length)d*=wTake(t); /* Wetter-Feld: +50 % erlittener Schaden */
- const bp=t.bond;
- if(bp&&!t.noShare&&bp.hp>0&&!bp.dead){d*=.45;bp.noShare=1;dealDmg(bp,d,col,pre,attacker);bp.noShare=0} /* -10 %, dann hälftig geteilt */
+ if(t.bond&&t.bond.hp>0&&!t.bond.dead)d*=.9; /* Band: -10 % Schaden, keine Teilung */
  const dealt=Math.max(1,Math.round(d));
  let rem=dealt;
  if(t.shield>0){const a=Math.min(t.shield,rem);t.shield-=a;rem-=a;stat(t,'blk',a)}

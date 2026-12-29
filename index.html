@@ -1084,27 +1084,27 @@ const SUPPORTERS={
   short:'Lädt sich 2 Sekunden auf und löst eine Schockwelle aus, 3 Sekunden später eine zweite. Jede raubt allen Gegnern 10 % ATK und zieht sie zu Meltans Feld.',
   desc:'Taucht nach <b>4 Sekunden</b> auf und <b>lädt sich 2 Sekunden lang auf</b> für die erste <b>Schockwelle</b>. <b>3 Sekunden</b> später folgt die zweite, danach verschwindet es. Jede Welle zieht alle Gegner <b>zu Meltans Feld</b> und raubt <b>10 % ihres ursprünglichen ATK-Werts</b> (insgesamt 20 %).'},
  utility:{k:'utility',topic:'Utility',icon:'🌿',name:'Bisasam',id:1,col:'#6fe08a',t:['Grass','Poison'],
-  short:'Buff-Aura (Radius 2 Felder) für 5 s: +25 % Attack Speed & +50 % Mana pro ATK. Zum Schluss Ranken-Stun (2 s) auf die 2 Gegner mit den meisten HP.',
-  desc:'Erscheint nach <b>4 Sekunden</b> und bleibt <b>5 Sekunden</b>. Alle deine Einheiten im <b>Radius von 2 Feldern</b> erhalten <b>+25 % Attack Speed</b> und <b>+50 % Mana pro ATK</b>. Zum <b>Ende seiner Anwesenheit</b> stunned es bis zu zwei Gegner mit den meisten HP für <b>2 Sekunden</b>.'}
+  short:'Buff-Aura (Radius 2 Felder) für 6 s: +25 % Attack Speed & +50 % Mana pro ATK. Zum Schluss Ranken-Stun (2 s) auf die 2 Gegner mit den meisten HP.',
+  desc:'Erscheint nach <b>4 Sekunden</b> und bleibt <b>6 Sekunden</b>. Alle deine Einheiten im <b>Radius von 2 Feldern</b> erhalten <b>+25 % Attack Speed</b> und <b>+50 % Mana pro ATK</b>. Zum <b>Ende seiner Anwesenheit</b> stunned es bis zu zwei Gegner mit den meisten HP für <b>2 Sekunden</b>.'}
 };
 SUPPORTERS.illusion={k:'illusion',topic:'Illusion',icon:'🫧',name:'Ditto',id:132,col:'#ff7ac8',t:['Normal'],
   short:'Tarnt sich als eines deiner Pokémon, läuft wahllos herum und lenkt 5 Angriffe ab und explodiert dann (100 Schaden, Radius 2). Alle 7 Siege schenkt es dir eine 1★-Kopie.',
   desc:'Erscheint nach <b>4 Sekunden</b> und verwandelt sich <b>1 Sekunde</b> später in ein <b>zufälliges verbündetes Pokémon</b> auf dem Feld. Es <b>greift nicht an</b>, läuft wahllos über das Spielfeld und verschwindet nach <b>5 eingesteckten Angriffen</b>. Dabei erleiden alle Gegner im <b>Radius von 2 Feldern</b> je <b>100 Schaden</b>. Nach <b>je 7 Siegen</b> schenkt dir Ditto eine <b>1★-Version</b> einer zufälligen Einheit auf deinem Spielfeld oder deiner Bank (<b>3★-Einheiten ausgenommen</b>). Ist die Bank voll, wartet das Geschenk, bis Platz ist.'};
 SUPPORTERS.bonding={k:'bonding',topic:'Bonding',icon:'❤️‍🔥',name:'Lurontupus',id:'@luron',col:'#ff7a3c',t:['Fire','Fairy'],
-  short:'Verbindet die Einheiten links und rechts vom Gras: geteilter, um 20 % reduzierter Schaden. Das Band verbrennt Gegner (200 Schaden/s).',
-  desc:'Erscheint nach <b>4 Sekunden</b> und verbindet die Einheiten, die in der Vorbereitung <b>direkt links und rechts</b> vom Gras standen. Beide erleiden <b>20 % weniger Schaden</b> und <b>teilen</b> ihn sich. Fällt eine, wird die andere <b>voll geheilt</b> und erhält <b>+50 % ATK</b> und <b>+60 % Attack Speed</b>. Fällt auch sie, verschwindet Lurontupus. Solange das Band besteht, erleiden Gegner auf den Feldern, die es durchzieht, <b>200 Schaden pro Sekunde</b>.'};
-const BOND_DPS=200,BOND_TICK=.5;
+  short:'Verbindet die Einheiten links und rechts vom Gras: geteilter, um 10 % reduzierter Schaden. Von ihnen angegriffene Gegner erhalten 25 % weniger Mana. Das Band verbrennt Gegner (200 Schaden/s).',
+  desc:'Erscheint nach <b>4 Sekunden</b> und verbindet die Einheiten, die in der Vorbereitung <b>direkt links und rechts</b> vom Gras standen. Beide erleiden <b>10 % weniger Schaden</b> und <b>teilen</b> ihn sich. Fällt eine, wird die andere <b>voll geheilt</b> und erhält <b>+40 % ATK</b> und <b>+40 % Attack Speed</b>. Gegner, die eine der beiden angreift, erhalten 3 Sekunden lang <b>25 % weniger Mana pro ATK</b>. Fällt auch sie, verschwindet Lurontupus. Solange das Band besteht, erleiden Gegner auf den Feldern, die es durchzieht, <b>200 Schaden pro Sekunde</b>.'};
+const BOND_DPS=200,BOND_TICK=.5,BOND_MANA_CUT=.25,BOND_CUT_T=3;
 function bondStart(bs){
  const pr=B.bondPair;
  if(!pr||!pr.every(a=>a&&a.hp>0&&!a.dead))return;
- bs.bond=pr;pr[0].bond=pr[1];pr[1].bond=pr[0];
+ bs.bond=pr;pr[0].bond=pr[1];pr[1].bond=pr[0];pr[0].bonded=pr[1].bonded=1;
 }
 /* Fällt eine Einheit: die andere wird zum Rache-Pokémon. Fallen beide: Lurontupus verschwindet sofort */
 function bondCheck(){
  const bs=B.sup;if(!bs||!bs.bond)return;
  const alive=bs.bond.filter(a=>a.hp>0&&!a.dead);
  if(alive.length===1&&!bs.solo){
-  const a=alive[0];bs.solo=1;a.bond=null;a.hp=a.max;a.atk*=1.5;a.aspd*=1.6;a.rage=1;
+  const a=alive[0];bs.solo=1;a.bond=null;a.hp=a.max;a.atk*=1.4;a.aspd*=1.4;a.rage=1;
   B.waves.push({x:a.x,y:a.y,r:6,maxR:W*1.1,col:'#ff4a12',t:.5,maxT:.5,fill:true});
   B.fx.push({kind:'burst',x:a.x,y:a.y,t:.6,maxT:.6,fire:1,parts:Array.from({length:14},(_,i)=>({a:i*Math.PI/7,d:26+Math.random()*20}))});
  }
@@ -1119,6 +1119,7 @@ function onBond(e,a,b){
  return Math.hypot(x-ax-k*dx,y-ay-k*dy)<W*.5;
 }
 function bondTick(bs,u,dt){
+ for(const e of B.units)if(e.manaCutT>0)e.manaCutT-=dt;
  bondCheck();
  if(!bs.bond||bs.solo||B.end>0)return;
  const[a,b]=bs.bond;
@@ -1164,26 +1165,25 @@ function drawFireHeart(x,y,t){
  ctx.quadraticCurveTo(x+4.5*k,y+k,x,y+4*k);ctx.quadraticCurveTo(x-4.5*k,y+k,x+Math.sin(t/110),y+3*k-h);ctx.fill();
  ctx.restore();
 }
-/* Spicy Feuer-Effekt des Rache-Pokémon: front=false hinter dem Sprite, true davor */
+/* Dezenter Feuer-Effekt des Rache-Pokémon: front=false hinter dem Sprite, true davor */
 function drawRage(u,x,y,sz,t,front){
- const sp=fireSprites(),k=sz/80,base=y+26*k;
+ const sp=fireSprites(),k=sz/80,base=y+25*k;
  ctx.save();
  if(!front){
-  ctx.globalAlpha=.6+Math.sin(t/90)*.15;ctx.drawImage(sp[2],x-42*k,base-18*k,84*k,30*k);
-  for(let i=0;i<9;i++){
-   const fx=x+(i-4)*7.5*k,w=(7+(i%3))*k,h=(34+(i%2?16:0)-Math.abs(i-4)*3+Math.sin(t/75+i*2.1)*9)*k,sw=Math.sin(t/120+i)*5*k;
-   for(const[col,m]of[['#d91e00',1],['#ff7a12',.7],['#ffd63a',.4]]){
-    ctx.globalAlpha=.88;ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(fx-w*m,base);
-    ctx.quadraticCurveTo(fx-w*m,base-h*m*.45,fx+sw*m,base-h*m);
-    ctx.quadraticCurveTo(fx+w*m,base-h*m*.45,fx+w*m,base);
-    ctx.quadraticCurveTo(fx,base+5*k*m,fx-w*m,base);ctx.fill();
-   }
+  /* sanft pulsierender Glutschein am Boden */
+  ctx.globalAlpha=.5+Math.sin(t/260)*.1;ctx.drawImage(sp[2],x-34*k,base-11*k,68*k,22*k);
+  /* weiche, schmale Flammen, die seitlich aufsteigen und verblassen */
+  for(let i=0;i<14;i++){
+   const q=(t/900+i*.618)%1,side=i%2?1:-1,w=(1-q)*7*k+2;
+   const fx=x+side*(31-i%4*5)*k*(1-q*.3)+Math.sin(t/190+i*1.7)*2.5*q,fy=base-q*54*k;
+   ctx.globalAlpha=Math.sin(Math.PI*q)*.9;ctx.drawImage(sp[q<.45?1:2],fx-w,fy-w*1.9,w*2,w*3.8);
   }
  }else{
-  for(let i=0;i<14;i++){
-   const q=(t/(650+i%4*90)+i*.618)%1,r=(1-q)*4.5*k+1;
-   const fx=x+Math.sin(i*2.4)*30*k+Math.sin(t/130+i)*4,fy=base-q*66*k;
-   ctx.globalAlpha=1-q;ctx.drawImage(sp[i%3],fx-r,fy-r,r*2,r*2);
+  /* wenige kleine Funken */
+  for(let i=0;i<4;i++){
+   const q=(t/1100+i*.27)%1,r=(1-q)*2*k+.8;
+   const fx=x+Math.sin(i*2.4+1)*24*k+Math.sin(t/240+i)*3,fy=base-q*52*k;
+   ctx.globalAlpha=Math.sin(Math.PI*q)*.85;ctx.drawImage(sp[i%2],fx-r*1.6,fy-r*1.6,r*3.2,r*3.2);
   }
  }
  ctx.restore();
@@ -2624,7 +2624,7 @@ function dealDmg(t, d, col, pre, attacker){
  }
  if(t.team=='e'&&B.fields.length)d*=wTake(t); /* Wetter-Feld: +50 % erlittener Schaden */
  const bp=t.bond;
- if(bp&&!t.noShare&&bp.hp>0&&!bp.dead){d*=.4;bp.noShare=1;dealDmg(bp,d,col,pre,attacker);bp.noShare=0} /* -20 %, dann hälftig geteilt */
+ if(bp&&!t.noShare&&bp.hp>0&&!bp.dead){d*=.45;bp.noShare=1;dealDmg(bp,d,col,pre,attacker);bp.noShare=0} /* -10 %, dann hälftig geteilt */
  const dealt=Math.max(1,Math.round(d));
  let rem=dealt;
  if(t.shield>0){const a=Math.min(t.shield,rem);t.shield-=a;rem-=a;stat(t,'blk',a)}
@@ -2849,7 +2849,8 @@ function poisonHit(u,f){
 function hit(u,t,A){
  const reflectAsB=reflectAs(u.team,u.r,u.c);
  u.cd=1/(asp(u,A)*(1+reflectAsB));
- u.mana+=u.mg*(u.aura?1.5:1)*(1+fightBuff(u,A));
+ if(u.bonded&&t.team==='e')t.manaCutT=BOND_CUT_T;
+ u.mana+=u.mg*(u.aura?1.5:1)*(1+fightBuff(u,A))*(u.manaCutT>0?1-BOND_MANA_CUT:1);
  u.atkN++;
 
  const cast=(u.mana>=u.mmax);
@@ -3067,7 +3068,7 @@ const VIC_SORTS=[['dmg','Schaden'],['heal','Geheilt'],['blk','Geblockt'],['casts
 function setVicSort(k){VIC_SORT=k;renderVictory()}
 function showVictory(win=true){
  const fmt=n=>Math.round(n||0).toLocaleString('de-DE');
- const rows=(B.dps||[]).filter(e=>e.uid!=='venicro').map(e=>{ /* Helfer stehen nur in der Helfer-Info */const u=B.units.find(x=>x.team=='p'&&x.uid===e.uid);
+ const rows=(B.dps||[]).filter(e=>e.uid!=='venicro'&&!SUPPORTERS[e.uid]).map(e=>{ /* Helfer stehen nur in der Helfer-Info */const u=B.units.find(x=>x.team=='p'&&x.uid===e.uid);
   const o=unitById(e.uid),tot=(S.stats&&S.stats[e.uid])||{dmg:e.dmg,heal:e.heal,blk:e.blk,casts:e.casts,rounds:1};
   return{...e,dmg:tot.dmg,heal:tot.heal,blk:tot.blk,casts:tot.casts,rounds:tot.rounds||0,name:u?u.name:e.name,spriteId:u?u.id:e.spriteId,fb:u?u.fb:null,sh:u?u.sh:e.sh,star:u?u.star:e.star,bt:o?SP[o.sp].t:(e.t||[]),xt:o?o.xt:null,ti:(o?o.titem:(u?u.titem:null))||null,it:(o?o.item:(u?u.item:null))||null,pin:o?!!o.shiny:!!(u&&u.pin),tera:!!(o?o.xt:(u&&u.xt))}});
  const pr=S.gen?profOf(S.gen):null,sd=S.supporter?SUPPORTERS[S.supporter]:null,fk=S.fieldType||(S.field&&S.field.type)||null;
@@ -3680,7 +3681,7 @@ function tipSup(u,e){
  const d=SUPPORTERS[u.sup],el=$('tip');if(!d)return;
  let ex='';
  if(u.sup==='tenacity')ex=`<div style="color:#d9c2ff;margin-top:3px">Schockwelle in <b>${Math.max(0,3*(1-(u.lifeFrac||0))).toFixed(1).replace('.',',')} s</b></div>`;
- else if(u.sup==='utility')ex=`<div style="color:#cde;margin-top:3px">Verschwindet in <b>${Math.max(0,5-(B.sup&&B.sup.age||0)).toFixed(1).replace('.',',')} s</b></div>`;
+ else if(u.sup==='utility')ex=`<div style="color:#cde;margin-top:3px">Verschwindet in <b>${Math.max(0,6-(B.sup&&B.sup.age||0)).toFixed(1).replace('.',',')} s</b></div>`;
  else if(u.sup==='illusion')ex=(B.sup&&B.sup.ended?`<div style="color:#cde;margin-top:3px">Getarnt als <b>${u.as||'Ditto'}</b> · noch <b>${u.decoyHitsLeft}</b> Angriff(e)</div>`:'<div style="color:#cde;margin-top:3px">Verwandelt sich gleich</div>')+`<div style="color:#cde;margin-top:3px">Nächstes Geschenk in <b>${DITTO_WINS-(S.dittoWins||0)}</b> Sieg(en)</div>`;
  else ex=`<div style="color:#cde;margin-top:3px">ATK: <b>${100+S.round}</b> · ASPD: <b>1,0</b> · Crit: <b>0 %</b> · Range: <b>unbegrenzt</b> · <b>Jeder 5. Angriff ×2</b></div>`;
  el.innerHTML=`<div><b style="color:${d.col}">${d.name}</b> – Supporter (${d.topic})</div><div style="margin:3px 0">${d.t.map(typeBadge).join(' ')}</div><div style="color:#cde">${d.short}</div>${ex}`;
@@ -3812,14 +3813,14 @@ function supporterTick(dt){
  if(S.supporter==='bonding'){bondTick(bs,u,dt);return}
  if(S.supporter==='utility'&&!bs.ended){
   bs.age+=dt;
-  if(bs.age>=5||u.dead){
+  if(bs.age>=6||u.dead){
    bs.ended=true;
    if(!u.dead)supVines(u);
    for(const a of B.units)a.aura=0;
    supPoof(u);u.dead=1;u.hp=0;
    return;
   }
-  u.lifeFrac=1-bs.age/5;
+  u.lifeFrac=1-bs.age/6;
   for(const a of B.units)if(a.team==='p'&&!a.decoy&&a.hp>0)a.aura=dist(a,u)<=2?1:0;
   bs.pulse-=dt;
   if(bs.pulse<=0){bs.pulse=1.3;

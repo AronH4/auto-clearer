@@ -1526,6 +1526,7 @@ const TUT_PAGES=[
   title:()=>'Das Urteil von Arceus ab Runde 50',
   html:()=>`<p>Nach Abschluss von <b>Runde 50</b> wählst du <b>eine von ${CHEST_COUNT} Truhen</b>. Jede Truhe enthält mit <b>${Math.round(CANDY_CHANCE*100)} %</b> ein Sonderbonbon, mit <b>${Math.round(CAP_CHANCE*100)} %</b> einen Goldkronkorken und sonst ein Typ-Item. Bei Typ-Items sind nur Typen möglich, deren Bonus beim Öffnen mindestens <b>Stufe 1</b> erreicht hat.</p>
   <div class="tut-grid" style="grid-template-columns:1fr">
+   <div class="tut-card"><b class="t-ttl">${itemIcon('candy','width:22px;height:22px;vertical-align:middle')} Sonderbonbon</b>${ITEMS.candy.desc} Es passt auf jedes Pokémon, das noch kein Item trägt (auch unter 3★). Ohne den Träger auf dem Feld oder der Bank entfällt der Zusatzplatz.</div>
    <div class="tut-card"><b class="t-ttl">Anwendung</b>Ziehe ein Typ-Item auf ein Pokémon mit dem passenden Typ. Sonderbonbon und Goldkronkorken passen auf jedes Pokémon.</div>
    <div class="tut-card"><b class="t-ttl">${tiImg('cap','','width:22px;height:22px;vertical-align:middle')} Goldkronkorken</b>${CAP_DESC}</div>
    <div class="tut-card"><b class="t-ttl">Typ-Items (nur bei aktivem Typ-Bonus)</b>${Object.keys(TI_FX).map(t=>`${TYPE_ITEMS[t][0]} (${TYPES[t][1]}): ${TI_FX[t][0]}`).join('<br>')}</div></div>`
@@ -2376,6 +2377,7 @@ function buildPlayer(bat){
   if(S.crowns.includes(o.id)&&crownCount(cnt)>0){
    u.crowned=true;
    const cb=o.titem==='Bug'&&tierIdx('Bug',cnt.Bug||0)>=0?.55:CROWN_BUFF; /* Silberstaub */
+   u.crownPct=cb;
    u.atk*=1+cb;
    u.aspd*=1+cb;
    u.mg*=1+cb;
@@ -4000,6 +4002,7 @@ function tip(t,e){const cnt=typeCounts()[t]||0,k=tierIdx(t,cnt),tb=TB[t];
   SP.map((s,i)=>s.t.includes(t)?`<div class="pc ${onB.has(i)?'on':own.has(i)?'own':''}"><img src="${url(s.id[0],s.sh)}">${s.n[0]}</div>`:'').join('')+'</div>';
  const el=$('tip');el.innerHTML=h;el.style.display='block';tipMove(e)}
 
+const teamBuffText=()=>Object.entries((S&&S.teamBuffs)||{}).map(([k,n])=>`+${TEAM_BUFFS[k].pct*n} % ${TEAM_BUFFS[k].stat} (${TEAM_BUFFS[k].n})`).join(', ');
 function tipPoke(spIdx,star,e,xt,item,shiny,titem){
  const s=SP[spIdx],cl=CLASSES[s.cls],sk=SKILLS[s.ab];
  const f=formOf({sp:spIdx,star,item:item||null,shiny:!!shiny}),it=item&&ITEMS[item];
@@ -4016,7 +4019,7 @@ function tipPoke(spIdx,star,e,xt,item,shiny,titem){
   ${spInGen(spIdx,genActive())?`<div style="color:#8fd">🎓 Generational Run (${genActive().name}): +${Math.round(GEN_BONUS*100)} % alle Stats</div>`:''}
   <div style="color:#cde">DEF: <b>${cl.def}</b> · ASPD: <b>${cl.aspd}</b> · Crit: <b>${p(critVal)}</b> · Range: <b>${cl.range}</b></div>
   <div style="margin-top:5px;color:#fd6"><b>Fähigkeit – ${s.ab}:</b></div>
-  <div style="color:#ddd">${sk?sk.desc:''}${s.ab==='Reflect'?` <b style="color:#ff85d8">Aktuell: ${p(reflectPct(ab,item==='zcrystal'))}</b>`:''}</div>${it?`<div style="margin-top:5px;color:#ffb86b"><b>${it.icon} ${it.name}:</b> ${it.desc}</div>`:''}${titem?`<div style="margin-top:5px;color:#ffe28a;max-width:320px"><b>${tiImg(titem,'','width:20px;height:20px;vertical-align:middle')} ${TYPE_ITEMS[titem][0]}:</b> ${TI_DESC}</div>`:''}`;
+  <div style="color:#ddd">${sk?sk.desc:''}${s.ab==='Reflect'?` <b style="color:#ff85d8">Aktuell: ${p(reflectPct(ab,item==='zcrystal'))}</b>`:''}</div>${it?`<div style="margin-top:5px;color:#ffb86b"><b>${it.icon} ${it.name}:</b> ${it.desc}</div>`:''}${titem?`<div style="margin-top:5px;color:#ffe28a;max-width:320px"><b>${tiImg(titem,'','width:20px;height:20px;vertical-align:middle')} ${TYPE_ITEMS[titem][0]}:</b> ${tiDesc(titem)}</div>`:''}${shiny?'<div style="margin-top:5px;color:#8fe9ff"><b>Schiller-Pin:</b> startet jede Runde mit vollem Mana</div>':''}${teamBuffText()?`<div style="margin-top:5px;color:#8fd"><b>Team-Buffs:</b> ${teamBuffText()}</div>`:''}`;
  const el=$('tip');el.innerHTML=h;el.style.display='block';tipMove(e);
 }
 function tipMove(e){const el=$('tip');el.style.left=Math.max(4,Math.min(e.clientX+16,innerWidth-el.offsetWidth-8))+'px';el.style.top=Math.max(4,Math.min(e.clientY+8,innerHeight-el.offsetHeight-8))+'px'}
@@ -4025,7 +4028,8 @@ const SKILL_MULT={'Vacuum Wave':0.4,'Snipe Shot':2.5,'Bulldoze':2,'Weather Ball'
 function liveCtx(u){
  if(S.phase==='battle'&&B.units.includes(u))return{v:u,A:B.units,battle:true};
  if(u.uid==null)return null;
- const list=buildPlayer(true),v=list.find(x=>x.uid===u.uid);
+ const list=buildPlayer(true);list.forEach(applyCap); /* Goldkronkorken auch in der Vorbereitung einrechnen */
+ const v=list.find(x=>x.uid===u.uid);
  return v?{v,A:list,battle:false}:null;
 }
 function liveBlock(c,o){
@@ -4040,7 +4044,7 @@ function liveBlock(c,o){
  let h=`<div style="margin-top:7px;padding-top:5px;border-top:1px solid #3a4258"><b style="color:#8fd">📊 Live-Werte ${c.battle?'(im Kampf)':'(inkl. aller Boni)'}</b></div>`;
  h+=`<div style="color:#cde">HP: ${hpTxt} · ATK: ${cmp(atk,b?b.atk:0)} · Ability: ${cmp(ab,b?b.abDmg:0)}</div>`;
  h+=`<div style="color:#cde">DEF: ${cmp(v.def*(1+fb),b?b.def:0)} · ASPD: ${cmp(as,b?b.aspd:0,f2)} · Range: ${cmp(v.range,b?b.range:0)}</div>`;
- h+=`<div style="color:#cde">Crit: ${cmp(v.crit,b?b.crit:0,x=>p(x))} (×${v.critMult}) · Mana/ATK: ${cmp(v.mg*(1+fb),b?b.mg:0,f1)} / ${Math.round(v.mmax)}</div>`;
+ h+=`<div style="color:#cde">Crit: ${cmp(v.crit,b?b.crit:0,x=>p(x))} (×${v.critMult}) · Mana/ATK: ${cmp(v.mg*(v.aura?1.5:1)*(1+fb),b?b.mg:0,f1)} / ${Math.round(v.mmax)}</div>`;
  const m=SKILL_MULT[v.abName];
  if(m){
   h+=`<div style="color:#fd6">${v.abName}: ca. <b>${Math.round(ab*m)}</b> Schaden${v.abName==='Vacuum Wave'?' (pro Gegner)':''} <small style="color:#9ab">vor DEF</small></div>`;
@@ -4051,7 +4055,12 @@ function liveBlock(c,o){
  if(v.genB)ef.push(`🎓 Generational Run: +${Math.round(GEN_BONUS*100)} % auf alle Stats`);
  if(v.fieldB&&S.field&&FIELD_TYPES[S.field.type]){const ft=FIELD_TYPES[S.field.type];ef.push(`${fieldIc(ft,16)} ${ft.name}: ${ft.bonus}`)}
  if(v.pin)ef.push('Schiller-Pin: startet jede Runde mit vollem Mana');
- if(v.crowned)ef.push(`👑 Käfer-Krone: +${Math.round(CROWN_BUFF*100)} % ATK, Attack Speed & Mana`);
+ if(v.crowned)ef.push(`👑 Käfer-Krone: +${Math.round((v.crownPct||CROWN_BUFF)*100)} % ATK, Attack Speed & Mana`);
+  if(v.xt)ef.push(`${typeBadge(v.xt)} Tera-Typ (zählt für den Typ-Bonus)`);
+  if(teamBuffText())ef.push(`💊 Team-Buffs: ${teamBuffText()}`);
+  if(v.aura)ef.push('🌿 Bisasam-Aura: +25 % Attack Speed & +50 % Mana pro ATK');
+  if(v.defBuffT>0)ef.push('🛡️ DEF-Buff: +200 %');
+  if(v.dragonAtk&&v.rev)ef.push(`${tiImg('Dragon','','width:16px;height:16px;vertical-align:middle')} Drachenzahn: +${Math.round(v.dragonAtk*100)} % ATK nach Wiederbelebung`);
  if(v.item&&ITEMS[v.item])ef.push(`${ITEMS[v.item].icon} ${ITEMS[v.item].name}: ${ITEMS[v.item].short}`);
  if(v.titem)ef.push(`${tiImg(v.titem,'','width:16px;height:16px;vertical-align:middle')} ${TYPE_ITEMS[v.titem][0]}: ${v.tiOn?'<b style="color:#7f7">aktiv</b>'+(v.titem==='cap'?'':' – '+TI_FX[v.titem][0]):'<b style="color:#f99">inaktiv – '+(v.titem==='cap'?'Einheit daneben bzw. auf der Bank':'Typ-Bonus nicht aktiv bzw. auf der Bank')+'</b>'}`);
  for(const t of (v.t||[])){const k=tierIdx(t,cnt[t]||0);if(k>=0)ef.push(`${typeBadge(t)} ${TB[t].d(TB[t].v[k],k)}`)}

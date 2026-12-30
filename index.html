@@ -660,7 +660,7 @@ h4{margin:8px 0 2px;color:#9ab}
  <div class="tr-box" id="chestBoxWrap">
   <div class="ch-bg"><i class="ch-rays"></i><div id="chStars"></div></div>
   <div class="ch-flash" id="chFlash"></div>
-  <div class="tr-head"><h2>Arceus’ Belohnung!</h2></div>
+  <div class="tr-head"><h2>Das Urteil von Arceus!</h2></div>
   <div class="tr-body">
    <p id="chestSub" style="text-align:center;margin:0"></p>
    <div class="ch-types" id="chestTypes"></div>
@@ -868,7 +868,7 @@ const DECOY_PCT=[.25,.40,.60];
 const CROWN_BUFF=.40;
 const FLY_PCT=[.10,.20]; /* ATK-Bonus je Distanz-Feld pro Flug-Stufe */
 const TB={
- Normal:  {th:[2,4],   v:[1.25,1.50], d:(v,k)=>`Alle Normal-Pokémon verursachen ${String(v).replace('.',',')}x Schaden mit Angriffen und Abilities und weichen gegnerischen Ability-Attacks mit ${Math.round(NORMAL_DODGE[k]*100)} % Chance aus`},
+ Normal:  {th:[2,3],   v:[1.25,1.50], d:(v,k)=>`Alle Normal-Pokémon verursachen ${String(v).replace('.',',')}x Schaden mit Angriffen und Abilities und weichen gegnerischen Ability-Attacks mit ${Math.round(NORMAL_DODGE[k]*100)} % Chance aus`},
  Grass:   {th:[2,4],  v:[.30,.45],    d:v=>`Alle Pflanzen-Pokémon heilen sich um ${p(v)} des verursachten Schadens`},
  Fire:    {th:[2,3],  v:[.30,.40],    d:v=>`Scheidet ein Feuer-Pokémon aus, erhalten die übrigen Feuer-Pokémon bis zum Ende der Runde jedes Mal einen ATK-Buff von ${p(v)} (stapelt sich bei jedem weiteren Ausscheiden)`},
  Water:   {th:[2,3],  v:[.50,1.00],   d:v=>`Alle Wasser-Pokémon erhalten +${p(v)} Mana pro Angriff`},
@@ -877,7 +877,7 @@ const TB={
  Flying:  {th:[2,4],  v:[1,2],        d:(v,k)=>`Alle Flug-Pokémon erhalten +${v} Feld${v>1?'er':''} Reichweite und +${Math.round(FLY_PCT[k]*100)} % ATK je Distanz-Feld zum Gegner`},
  Fighting:{th:[2,4],  v:[.075,.15],   d:v=>`Alle Kampf-Pokémon erhöhen alle Stats angrenzender Verbündeter um ${p(v)}.`},
  Rock:    {th:[2],    v:[1.0],        d:v=>`Alle Gestein-Pokémon erhalten DEF in Höhe von ${v.toFixed(1).replace('.',',')} × aktueller Rundenzahl (Runde ${S?S.round:1}: +${(v*(S?S.round:1)).toFixed(1).replace('.',',')} DEF)`},
- Ground:  {th:[2],    v:[25],         d:v=>`Alle Boden-Pokémon schleichen bei Rundenbeginn ans hintere Ende der Gegner (1. Angriff: +${v} × aktueller Rundenzahl Schaden, Runde ${S?S.round:1}: +${v*(S?S.round:1)}) und sind dort 3 Sekunden unverwundbar. Danach hüpfen sie zurück auf ihre Ausgangsposition und kämpfen von dort weiter.`},
+ Ground:  {th:[1],    v:[25],         d:v=>`Alle Boden-Pokémon schleichen bei Rundenbeginn ans hintere Ende der Gegner (1. Angriff: +${v} × aktueller Rundenzahl Schaden, Runde ${S?S.round:1}: +${v*(S?S.round:1)}) und sind dort 3 Sekunden unverwundbar. Danach hüpfen sie zurück auf ihre Ausgangsposition und kämpfen von dort weiter.`},
  Steel:   {th:[2,3,5],v:[.20,.35,.50],d:v=>`Alle Stahl-Pokémon starten mit einem Schild von ${p(v)} der maximalen HP`},
  Psychic: {th:[1],    v:[1.75],       d:v=>`Alle Psycho-Pokémon stunnen beim Casten ihrer Ability automatisch das nächstgelegene Ziel für ${String(v).replace('.',',')} Sekunden und verursachen dabei zusätzlich 5 % der max. HP des Ziels als Schaden`},
  Ghost:   {th:[2,3,5],v:DECOY_HITS,   d:(v,k)=>`1 frei platzierbarer Delegator erscheint vor Rundenstart, blockt ${v} ATKs und verursacht dann dem Killer Schaden in Höhe von ${p(DECOY_PCT[k])} seiner max. HP`},
@@ -894,7 +894,7 @@ const typeBadge=t=>{const T=TYPES[t];return`<span class="tb" style="background:$
 const starsHtml=n=>`<span style="color:${STAR_COL[n-1]};text-shadow:0 0 2px #000">${'★'.repeat(n)}</span>`;
 
 /* ================= ITEMS (ab Runde 30) ================= */
-const ITEM_KEYS=['mega','zcrystal','dyna','scarf']; /* Sonderbonbon nur noch als Zufallsitem in Arceus’ Belohnung */
+const ITEM_KEYS=['mega','zcrystal','dyna','scarf']; /* Sonderbonbon nur noch als Zufallsitem bei „Das Urteil von Arceus“ */
 const PRIO_W=[20,8,4,2];
 const ITEM_IMGS={
  mega:'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/venusaurite.png',
@@ -1043,7 +1043,7 @@ function chestTip(e){
   if(t==='candy')h=`<div class="it-tip-h">${tiImg('candy','','width:24px;height:24px;vertical-align:middle')} Sonderbonbon</div><div style="max-width:300px">${ITEMS.candy.desc}</div><div class="it-tip-l">Kann von jedem Pokémon getragen werden (auch unter 3★).</div>`;
   else h=`<div class="it-tip-h">${tiImg(t,'','width:24px;height:24px;vertical-align:middle')} ${TYPE_ITEMS[t][0]} ${typeBadge(t)}</div><div style="max-width:300px">${TI_DESC}</div><div class="it-tip-l">Kann getragen werden von:</div>`+
    (c.length?`<div class="it-car">${c.map(o=>{const sp=SP[o.sp];return`<span class="it-chip"><img src="${url(sp.id[o.star-1],shOf(o))}" onerror="this.style.opacity=.2">${sp.n[o.star-1]} ${starsHtml(o.star)}</span>`}).join('')}</div>`:'<div style="color:#f99">Aktuell keine passende Einheit.</div>');
- }else h='<div class="it-tip-h">🎁 Arceus’ Belohnung</div><div>Klicke, um die Truhen zu öffnen.</div>';
+ }else h='<div class="it-tip-h">🎁 Das Urteil von Arceus</div><div>Klicke, um die Truhen zu öffnen.</div>';
  const el=$('tip');el.innerHTML=h;el.style.display='block';tipMove(e);
 }
 
@@ -1266,7 +1266,7 @@ function supHud(){const d=supDef();return d?` <span title="Supporter: ${d.name} 
 const TR='https://play.pokemonshowdown.com/sprites/trainers/';
 const PROFS=[
  {k:'eich',name:'Prof. Eich',gen:1,img:TR+'oak.png',em:'🧪',mons:['Pichu','Nebulak','Fukano','Mampfaxo']},
- {k:'lind',name:'Prof. Lind',gen:2,img:TR+'elm.png',em:'🔬',mons:['Karnimani','Evoli','Teddiursa']},
+ {k:'lind',name:'Prof. Lind',gen:2,img:TR+'elm.png',em:'🔬',mons:['Karnimani','Evoli']},
  {k:'birk',name:'Prof. Birk',gen:3,img:TR+'birch.png',em:'🌿',mons:['Samurzel','Stollunior','Wingull']},
  {k:'eibe',name:'Prof. Eibe',gen:4,img:TR+'rowan.png',em:'📚',mons:['Panflam','Rotom','Shnebedeck','Arceus']},
  {k:'esche',name:'Prof. Esche',gen:5,img:TR+'juniper.png',em:'🧬',mons:['Ganovil','Monozyto','Fermicula']},
@@ -1501,8 +1501,8 @@ const TUT_PAGES=[
   <div class="tut-note">💡 <b>Hinweis:</b> Der Turbo Sale gilt nur für den Shop direkt nach Runde 45. Nach dem nächsten Kampf ist der Shop wieder normal.</div>`
  },
  {
-  tab:'18. Arceus’ Belohnung (Runde 50)',
-  title:()=>'Arceus’ Belohnung ab Runde 50',
+  tab:'18. Das Urteil von Arceus (Runde 50)',
+  title:()=>'Das Urteil von Arceus ab Runde 50',
   html:()=>`<p>Nach Abschluss von <b>Runde 50</b> wählst du <b>eine von ${CHEST_COUNT} Truhen</b>. Darin steckt ein zufälliges Typ-Item. Möglich sind nur Typen, deren Bonus beim Öffnen mindestens <b>Stufe 1</b> erreicht hat.</p>
   <div class="tut-grid" style="grid-template-columns:1fr">
    <div class="tut-card"><b class="t-ttl">Anwendung</b>Ziehe das Item auf ein beliebiges Pokémon mit dem passenden Typ.</div>
@@ -1687,8 +1687,7 @@ const RAW=[
 [4,'Curelei,Curelei,Curelei','764,764,764','Fairy','Caster','Weather Ball'],
 [4,'Grolldra,Phandra,Katapuldra','885,886,887','Dragon,Ghost','Sniper','Snipe Shot'],
 [5,'Arceus,Arceus,Arceus','493,493,493','Normal,Flying','Caster','Bulldoze'],
-[5,'Eisenbündel,Eisenbündel,Eisenbündel','991,991,991','Ice,Water','Caster','Snipe Shot'],
-[3,'Teddiursa,Ursaring,Ursaluna','216,217,901','Ground,Normal','Tank','Bulldoze']
+[5,'Eisenbündel,Eisenbündel,Eisenbündel','991,991,991','Ice,Water','Caster','Snipe Shot']
 ];
 
 const SP=RAW.map(r=>({
@@ -2096,13 +2095,17 @@ function newGame(){
 }
 function save(){try{localStorage.setItem('pab7',JSON.stringify(S))}catch(e){}}
 function clearSave(){try{localStorage.removeItem('pab7')}catch(e){}}
-/* Spielstände mit der entfernten Einheit Lurontupus: Gold, Items und Tera-Token zurückgeben */
-function dropLuron(s){
- const old=SP.length;
- if(Object.keys(s.pool).length!==old+1)return true;
+/* Spielstände mit entfernten Einheiten (Teddiursa, Lurontupus): Gold, Items und Tera-Token zurückgeben */
+function dropRemoved(s){
+ /* Kosten der entfernten Einheiten in ihrer früheren Reihenfolge am Ende der Liste */
+ const costs=[3,5],n=Object.keys(s.pool).length-SP.length;
+ for(let k=0;k<Math.min(n,costs.length);k++)dropUnit(s,SP.length+k,costs[k]);
+ return true;
+}
+function dropUnit(s,old,cost){
  delete s.pool[old];
  for(const u of s.units.filter(u=>u.sp===old)){
-  s.gold+=5*cardsEq(u);
+  s.gold+=cost*cardsEq(u);
   if(u.item==='candy'&&!s.chestItem)s.chestItem='candy';else if(u.item)s.item=u.item;
   if(u.titem)s.chestItem=u.titem;
   if(u.xt)s.tokens=(s.tokens||0)+1;
@@ -2113,7 +2116,7 @@ function dropLuron(s){
  if(s.dittoQueue)s.dittoQueue=s.dittoQueue.filter(i=>i!==old);
  return true;
 }
-function load(){try{const s=JSON.parse(localStorage.getItem('pab7'));if(s&&s.pool&&s.units&&dropLuron(s)&&Object.keys(s.pool).length===SP.length){S=s;S.phase='prep';S.speed=1;S.canReroll=!!S.canReroll;if(S.rerolls===undefined)S.rerolls=S.canReroll?REROLL_MAX:0;if(!Array.isArray(S.crowns))S.crowns=(S.crownOn!=null?[S.crownOn]:[]);delete S.crownOn;migrateItems();fixSlots();return true}}catch(e){}return false}
+function load(){try{const s=JSON.parse(localStorage.getItem('pab7'));if(s&&s.pool&&s.units&&dropRemoved(s)&&Object.keys(s.pool).length===SP.length){S=s;S.phase='prep';S.speed=1;S.canReroll=!!S.canReroll;if(S.rerolls===undefined)S.rerolls=S.canReroll?REROLL_MAX:0;if(!Array.isArray(S.crowns))S.crowns=(S.crownOn!=null?[S.crownOn]:[]);delete S.crownOn;migrateItems();fixSlots();return true}}catch(e){}return false}
 
 function migrateItems(){
  for(const u of S.units)if(u.xt&&!TYPES[u.xt]){u.xt=null;S.tokens=(S.tokens||0)+1} /* entfernter Typ (Stellar): Tera-Token zurück */

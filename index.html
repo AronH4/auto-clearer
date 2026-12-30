@@ -177,6 +177,8 @@ h4{margin:8px 0 2px;color:#9ab}
 .ch-btn:hover:not(:disabled) .inner{opacity:.55}.ch-btn:hover:not(:disabled) .glow{opacity:.45}
 .ch-btn.dim{opacity:.26;filter:grayscale(.75);transform:scale(.9);pointer-events:none}
 .ch-btn.dim .ch-ico{animation-play-state:paused}
+.ch-btn.dim.peek{opacity:.6;filter:grayscale(1)}.ch-btn.peek .ch-ico{opacity:.3}
+.ch-peek{position:absolute;left:50%;top:14px;width:44px;height:44px;margin-left:-22px;z-index:3}.ch-peek img{width:100%;height:100%;object-fit:contain}
 .ch-btn.pick{z-index:2;animation:none;transform:translateY(-8px) scale(1.12);border-color:#ffd84a;box-shadow:0 0 26px rgba(255,216,74,.55)}
 .ch-btn.pick .ch-ico{animation:chShake 2.05s ease-in-out forwards;transform-origin:50% 92%}
 .ch-btn.pick .lid{transform:translateY(-2px) rotate(-1deg)}
@@ -862,6 +864,7 @@ const TYPES={Normal:[1,'Normal','#a8a77a'],Fighting:[2,'Kampf','#c22e28'],Flying
 const p=v=>String(Math.round(v*1000)/10).replace('.',',')+'%';
 
 /* ================= TYP-BONI ================= */
+const POISON_CAP=1500; /* Gift-Bonus: maximaler Schaden pro Vergiftung */
 const DECOY_HITS=[3,6,10];
 const NORMAL_DODGE=[.05,.10]; /* Normal-Bonus: Ausweichchance gegen gegnerische Ability-Attacks */
 const DECOY_PCT=[.25,.40,.60];
@@ -881,7 +884,7 @@ const TB={
  Steel:   {th:[2,3,5],v:[.20,.35,.50],d:v=>`Alle Stahl-Pokémon starten mit einem Schild von ${p(v)} der maximalen HP`},
  Psychic: {th:[1],    v:[1.75],       d:v=>`Alle Psycho-Pokémon stunnen beim Casten ihrer Ability automatisch das nächstgelegene Ziel für ${String(v).replace('.',',')} Sekunden und verursachen dabei zusätzlich 5 % der max. HP des Ziels als Schaden`},
  Ghost:   {th:[2,3,5],v:DECOY_HITS,   d:(v,k)=>`1 frei platzierbarer Delegator erscheint vor Rundenstart, blockt ${v} ATKs und verursacht dann dem Killer Schaden in Höhe von ${p(DECOY_PCT[k])} seiner max. HP`},
- Poison:  {th:[1],    v:[.15],        d:v=>`Alle Gift-Pokémon vergiften nach jedem Cast ihrer Ability den Gegner mit den meisten HP für 4 Sekunden und verursachen insgesamt ${p(v)} ihrer max. HP als Schaden.`},
+ Poison:  {th:[1],    v:[.15],        d:v=>`Alle Gift-Pokémon vergiften nach jedem Cast ihrer Ability den Gegner mit den meisten HP für 4 Sekunden und verursachen insgesamt ${p(v)} ihrer max. HP als Schaden (höchstens ${POISON_CAP} Schaden).`},
  Dark:    {th:[2,4],  v:[.40,.60],    d:(v,k)=>k===1?`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +100 % verstärkten Crit-Schaden`:`Alle Unlicht-Pokémon erhalten ${p(v)} Crit Chance und +50 % verstärkten Crit-Schaden`},
  Ice:     {th:[2,3],  v:[.20,.35],    d:v=>`Alle Eis-Pokémon verringern mit ihren Angriffen den Attack Speed des Ziels um ${p(v)}`},
  Dragon:  {th:[1],    v:[1.00],       d:v=>`Alle Drachen-Pokémon werden nach ihrem ersten Tod mit ${p(v)} HP wiederbelebt und sind anschließend für 2 Sekunden unverwundbar`},
@@ -946,7 +949,7 @@ const ITEM_FORMS={
 };
 
 /* ================= FINALE BELOHNUNG (nach Runde 50) ================= */
-const CHEST_ROUND=50,CHEST_COUNT=5,CHEST_BONUS=0.15,CANDY_CHANCE=0.02; /* 2 % pro Truhe (insgesamt ca. 10 % über alle 5 Truhen) auf Sonderbonbon statt eines der 18 Typ-Items */
+const CHEST_ROUND=50,CHEST_COUNT=5,CANDY_CHANCE=0.05,CAP_CHANCE=0.05,CAP_BONUS=0.20; /* je Truhe: 5 % Sonderbonbon, 5 % Goldkronkorken, sonst eines der Typ-Items */
 /* je Typ ein Item: [Name, PokeAPI-Sprite] */
 const TYPE_ITEMS={
  Normal:['Seidenschal','silk-scarf'],Fighting:['Schwarzgurt','black-belt'],Flying:['Spitzer Schnabel','sharp-beak'],
@@ -954,34 +957,49 @@ const TYPE_ITEMS={
  Bug:['Silberstaub','silver-powder'],Ghost:['Bannsticker','spell-tag'],Steel:['Metallmantel','metal-coat'],
  Fire:['Holzkohle','charcoal'],Water:['Zauberwasser','mystic-water'],Grass:['Wundersaat','miracle-seed'],
  Electric:['Magnet','magnet'],Psychic:['Krümmlöffel','twisted-spoon'],Ice:['Ewiges Eis','never-melt-ice'],
- Dragon:['Drachenzahn','dragon-fang'],Dark:['Schattenglas','black-glasses'],Fairy:['Feenfeder','fairy-feather']
+ Dragon:['Drachenzahn','dragon-fang'],Dark:['Schattenglas','black-glasses'],Fairy:['Feenfeder','fairy-feather'],
+ cap:['Goldkronkorken','gold-bottle-cap'] /* kein Typ-Item: von jedem Pokémon tragbar */
 };
 const tiUrl=t=>'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/'+TYPE_ITEMS[t][1]+'.png';
 const tiImg=(t,cls='',st='')=>t==='candy'?`<img class="${cls}" src="${ITEM_IMGS.candy}" alt="Sonderbonbon" style="image-rendering:pixelated;${st}" draggable="false" onerror="this.replaceWith(document.createTextNode('🍬'))">`:`<img class="${cls}" src="${tiUrl(t)}" alt="${TYPE_ITEMS[t][0]}" style="image-rendering:pixelated;${st}" draggable="false" onerror="this.replaceWith(document.createTextNode('🎁'))">`;
-const TI_DESC=`Gibt zu Beginn jeder Runde <b>+${Math.round(CHEST_BONUS*100)} %</b> auf einen zufälligen Wert. Wirkt nur, wenn in der Vorbereitung <b>keine eigene Einheit direkt neben dem Träger</b> steht.`;
+/* Typ-Items: Zusatzbonus nur für den Träger, solange der passende Typ-Bonus aktiv ist */
+const TI_FX={
+ Normal:['+0,15x Schaden',(u,v)=>{u.dm*=(v+.15)/v}],
+ Fire:['+15 % ATK-Buff je ausgeschiedenem Feuer-Verbündeten',u=>{u.fire+=.15}],
+ Water:['+30 % Mana pro Angriff',(u,v)=>{u.mg*=(1+v+.30)/(1+v)}],
+ Grass:['+15 % Lebensraub',u=>{u.ls+=.15}],
+ Electric:['+15 % Attack Speed',(u,v)=>{u.aspd*=(1+v+.15)/(1+v)}],
+ Ice:['+10 % stärkere Verlangsamung',u=>{u.ice+=.10}],
+ Fighting:['Aura des Trägers +7,5 %',u=>{u.fight+=.075}],
+ Poison:['+5 % der max. HP als Giftschaden (Obergrenze bleibt)',u=>{u.pois+=.05}],
+ Ground:['1. Angriff zusätzlich +15 × Rundenzahl Schaden',u=>{u.ground+=15*S.round}],
+ Flying:['+5 % ATK je Distanz-Feld',u=>{u.flyPct+=.05}],
+ Psychic:['Stun hält 0,5 Sekunden länger',u=>{u.psy+=.5}],
+ Bug:['Käfer-Krone beim Träger: +55 % statt +40 %',()=>{}], /* wirkt in buildPlayer */
+ Rock:['zusätzlich DEF +0,5 × Rundenzahl',u=>{u.def+=.5*S.round}],
+ Ghost:['Delegator blockt 2 Angriffe mehr',()=>{}], /* wirkt in mkDecoy */
+ Dragon:['nach der Wiederbelebung +20 % ATK',u=>{u.dragonAtk=.20}],
+ Dark:['+25 % Crit-Schaden',u=>{u.critMult+=.25}],
+ Steel:['+15 % der max. HP als Schild',u=>{u.shield+=u.max*.15}],
+ Fairy:['Heilung +10 % der max. HP',u=>{u.fairy+=.10}]
+};
+const CAP_DESC=`Gibt dem Träger <b>+${Math.round(CAP_BONUS*100)} %</b> auf alle Werte außer Reichweite. Wirkt nur, wenn in der Vorbereitung <b>keine eigene Einheit direkt neben dem Träger</b> steht.`;
+const tiDesc=t=>t==='cap'?CAP_DESC:`Zusatzbonus für den Träger: <b>${TI_FX[t][0]}</b>. Wirkt, solange der ${TYPES[t][1]}-Bonus aktiv ist.`;
+const tiActive=o=>o.titem==='cap'?isolated(o):hasType(o,o.titem)&&tierIdx(o.titem,typeCounts()[o.titem]||0)>=0;
 /* nur Typen, deren Bonus gerade mindestens Stufe 1 erreicht */
-const chestTypes=()=>{const c=typeCounts();return Object.keys(TYPE_ITEMS).filter(t=>tierIdx(t,c[t]||0)>=0)};
-const hasType=(o,t)=>SP[o.sp].t.includes(t)||o.xt===t;
+const chestTypes=()=>{const c=typeCounts();return Object.keys(TI_FX).filter(t=>tierIdx(t,c[t]||0)>=0)};
+const hasType=(o,t)=>t==='cap'||SP[o.sp].t.includes(t)||o.xt===t;
 function isolated(o){
  if(!o.pos)return false;
  if(placed().some(x=>x.id!==o.id&&dist(x.pos,o.pos)===1))return false;
  return !(S.decoyPos&&(typeCounts().Ghost||0)>=2&&dist(S.decoyPos,o.pos)===1);
 }
-const CHEST_STATS=[
- ['HP',u=>{u.max*=1+CHEST_BONUS;u.hp=u.max}],
- ['ATK',u=>{u.atk*=1+CHEST_BONUS}],
- ['Ability DMG',u=>{u.abDmg*=1+CHEST_BONUS}],
- ['DEF',u=>{u.def*=1+CHEST_BONUS}],
- ['Attack Speed',u=>{u.aspd*=1+CHEST_BONUS}],
- ['Crit Chance',u=>{u.crit=Math.min(1,u.crit*(1+CHEST_BONUS))}],
- ['Mana pro ATK',u=>{u.mg*=1+CHEST_BONUS}],
- ['Range',u=>{u.range+=1}]
-];
-/* wird nur beim Kampfstart aufgerufen (u.tiOn = Einheit stand isoliert) */
-function rollChestBuff(u){
- if(!u.titem||!u.tiOn)return;
- const[n,f]=CHEST_STATS[Math.floor(Math.random()*CHEST_STATS.length)];
- f(u);u.tiRoll=n==='Range'?'+1 Range':`+${Math.round(CHEST_BONUS*100)} % ${n}`;
+/* Goldkronkorken: wird beim Kampfstart angewendet (u.tiOn = Einheit stand isoliert) */
+function applyCap(u){
+ if(u.titem!=='cap'||!u.tiOn)return;
+ const m=1+CAP_BONUS;
+ u.max*=m;u.hp=u.max;u.atk*=m;u.abDmg*=m;u.def*=m;u.aspd*=m;u.mg*=m;u.crit=Math.min(1,u.crit*m);
+ u.tiRoll=`+${Math.round(CAP_BONUS*100)} % alle Werte`;
 }
 const CHEST_SVG=`<svg viewBox="0 0 80 74" aria-hidden="true"><ellipse cx="40" cy="69" rx="31" ry="4.5" fill="rgba(0,0,0,.45)"/><g class="cbody"><rect x="9" y="33" width="62" height="34" rx="4" fill="#8a5426" stroke="#3a220f" stroke-width="3"/><path d="M12 45H68M12 56H68" stroke="#6d4019" stroke-width="2" opacity=".8"/><rect x="19" y="33" width="8" height="34" fill="#e0b04a" stroke="#3a220f" stroke-width="1.5"/><rect x="53" y="33" width="8" height="34" fill="#e0b04a" stroke="#3a220f" stroke-width="1.5"/></g><path class="inner" d="M10 34L70 34L66 21L14 21Z" fill="#ffd84a"/><ellipse class="glow" cx="40" cy="29" rx="25" ry="8" fill="#fffbe0"/><g class="lid"><path d="M9 35V24Q9 9 26 9H54Q71 9 71 24V35Z" fill="#a86a32" stroke="#3a220f" stroke-width="3"/><path d="M14 24Q14.5 15 27 13.5" stroke="#d9a064" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="19" y="10" width="8" height="25" fill="#f2c75c" stroke="#3a220f" stroke-width="1.5"/><rect x="53" y="10" width="8" height="25" fill="#f2c75c" stroke="#3a220f" stroke-width="1.5"/><g transform="translate(40 33)"><circle r="9.5" fill="#fff" stroke="#3a220f" stroke-width="2.4"/><path d="M-9.5 0A9.5 9.5 0 0 1 9.5 0Z" fill="#e53935"/><path d="M-9.5 0H9.5" stroke="#3a220f" stroke-width="2.4"/><circle r="3.4" fill="#fff" stroke="#3a220f" stroke-width="2.2"/></g></g></svg>`;
 let chRun=0;
@@ -992,7 +1010,7 @@ function showChestOffer(){
  const types=chestTypes();
  $('chestRes').innerHTML='';
  $('chestTypes').innerHTML=types.map(typeBadge).join('');
- $('chestSub').innerHTML=types.length?`Wähle <b>eine</b> von ${CHEST_COUNT} Truhen. In jeder steckt ein zufälliges Item zu einem deiner aktiven Typ-Boni`:'Aktuell ist <b>kein Typ-Bonus aktiv</b>. Stelle dein Team um und öffne die Truhen über das 🎁-Symbol.';
+ $('chestSub').innerHTML=types.length?`Wähle <b>eine</b> von ${CHEST_COUNT} Truhen. In jeder steckt ein Item zu einem deiner aktiven Typ-Boni, ein Sonderbonbon oder ein Goldkronkorken`:'Aktuell ist <b>kein Typ-Bonus aktiv</b>. Stelle dein Team um und öffne die Truhen über das 🎁-Symbol.';
  $('chestRow').className='ch-row';
  $('chestRow').innerHTML=types.length?Array.from({length:CHEST_COUNT},(_,i)=>`<button class="ch-btn" style="--i:${i}" onclick="openChest(${i})" aria-label="Truhe ${i+1}"><span class="ch-ico">${CHEST_SVG}</span><span>Truhe ${i+1}</span></button>`).join(''):'';
  $('chestFoot').style.display=types.length?'none':'flex';
@@ -1002,7 +1020,9 @@ function showChestOffer(){
 function openChest(i){
  if(!S||!S.chestOffer)return;
  const types=chestTypes();if(!types.length)return;
- const t=Math.random()<CANDY_CHANCE?'candy':types[Math.floor(Math.random()*types.length)];
+ /* alle Truhen werden beim Öffnen einzeln ausgewürfelt, damit man die übrigen zeigen kann */
+ const rollLoot=()=>{const r=Math.random();return r<CANDY_CHANCE?'candy':r<CANDY_CHANCE+CAP_CHANCE?'cap':types[Math.floor(Math.random()*types.length)]};
+ const loot=Array.from({length:CHEST_COUNT},rollLoot),t=loot[i];
  S.chestItem=t;S.chestOffer=false;S.chestDone=true;save();
  /* Inszenierung: Wackeln wie beim Pokéball-Fang -> Blitz -> Deckel springt auf -> Item steigt auf */
  const run=++chRun,reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
@@ -1020,8 +1040,9 @@ function openChest(i){
  });
  at(2450,()=>win.insertAdjacentHTML('beforeend',`<span class="ch-lootwrap"><i class="ch-lootrays"></i>${tiImg(t,'')}</span>`));
  at(3500,()=>{
-  $('chestRes').innerHTML=`<div class="ch-got"><div class="ch-banner">✦ ITEM ERHALTEN! ✦</div><br>Du erhältst: ${t==='candy'?`<b style="color:${ITEMS.candy.col};font-size:17px">🍬 Sonderbonbon</b><br><small>${ITEMS.candy.desc}<br>Ziehe es auf ein <b>beliebiges Pokémon</b>.</small>`:`<b style="color:#ffe28a;font-size:17px">${TYPE_ITEMS[t][0]}</b> ${typeBadge(t)}<br><small>${TI_DESC}<br>Ziehe es auf ein Pokémon mit diesem Typ.</small>`}</div>`;
+  $('chestRes').innerHTML=`<div class="ch-got"><div class="ch-banner">✦ ITEM ERHALTEN! ✦</div><br>Du erhältst: ${t==='candy'?`<b style="color:${ITEMS.candy.col};font-size:17px">🍬 Sonderbonbon</b><br><small>${ITEMS.candy.desc}<br>Ziehe es auf ein <b>beliebiges Pokémon</b>.</small>`:`<b style="color:#ffe28a;font-size:17px">${TYPE_ITEMS[t][0]}</b> ${t==='cap'?'':typeBadge(t)}<br><small>${tiDesc(t)}<br>Ziehe es auf ${t==='cap'?'ein <b>beliebiges Pokémon</b>':'ein Pokémon mit diesem Typ'}.</small>`}</div>`;
   $('chestFoot').style.display='flex';
+  btns.forEach((b,k)=>{if(k===i)return;const x=loot[k];b.classList.add('peek');b.title=x==='candy'?'Sonderbonbon':TYPE_ITEMS[x][0];b.insertAdjacentHTML('beforeend',`<span class="ch-peek">${tiImg(x)}</span>`)});
  });
 }
 function closeChest(){chRun++;$('chestModal').classList.remove('open');render()}
@@ -1032,7 +1053,7 @@ function useChestItem(o){
   if(o.item){toast('Diese Einheit trägt bereits ein Item.');return}
   o.item='candy';S.chestItem=null;save();render();return}
  if(!hasType(o,t)){toast(`${TYPE_ITEMS[t][0]} kann nur von ${TYPES[t][1]}-Pokémon getragen werden.`);return}
- if(o.titem){toast('Diese Einheit trägt bereits ein Typ-Item.');return}
+ if(o.titem){toast('Diese Einheit trägt bereits ein Truhen-Item.');return}
  o.titem=t;S.chestItem=null;save();render();
 }
 function chestTip(e){
@@ -1041,7 +1062,7 @@ function chestTip(e){
  if(S.chestItem){
   const t=S.chestItem,c=S.units.filter(o=>hasType(o,t));
   if(t==='candy')h=`<div class="it-tip-h">${tiImg('candy','','width:24px;height:24px;vertical-align:middle')} Sonderbonbon</div><div style="max-width:300px">${ITEMS.candy.desc}</div><div class="it-tip-l">Kann von jedem Pokémon getragen werden (auch unter 3★).</div>`;
-  else h=`<div class="it-tip-h">${tiImg(t,'','width:24px;height:24px;vertical-align:middle')} ${TYPE_ITEMS[t][0]} ${typeBadge(t)}</div><div style="max-width:300px">${TI_DESC}</div><div class="it-tip-l">Kann getragen werden von:</div>`+
+  else h=`<div class="it-tip-h">${tiImg(t,'','width:24px;height:24px;vertical-align:middle')} ${TYPE_ITEMS[t][0]} ${t==='cap'?'':typeBadge(t)}</div><div style="max-width:300px">${tiDesc(t)}</div><div class="it-tip-l">Kann getragen werden von:</div>`+
    (c.length?`<div class="it-car">${c.map(o=>{const sp=SP[o.sp];return`<span class="it-chip"><img src="${url(sp.id[o.star-1],shOf(o))}" onerror="this.style.opacity=.2">${sp.n[o.star-1]} ${starsHtml(o.star)}</span>`}).join('')}</div>`:'<div style="color:#f99">Aktuell keine passende Einheit.</div>');
  }else h='<div class="it-tip-h">🎁 Das Urteil von Arceus</div><div>Klicke, um die Truhen zu öffnen.</div>';
  const el=$('tip');el.innerHTML=h;el.style.display='block';tipMove(e);
@@ -1503,10 +1524,11 @@ const TUT_PAGES=[
  {
   tab:'18. Das Urteil von Arceus (Runde 50)',
   title:()=>'Das Urteil von Arceus ab Runde 50',
-  html:()=>`<p>Nach Abschluss von <b>Runde 50</b> wählst du <b>eine von ${CHEST_COUNT} Truhen</b>. Darin steckt ein zufälliges Typ-Item. Möglich sind nur Typen, deren Bonus beim Öffnen mindestens <b>Stufe 1</b> erreicht hat.</p>
+  html:()=>`<p>Nach Abschluss von <b>Runde 50</b> wählst du <b>eine von ${CHEST_COUNT} Truhen</b>. Jede Truhe enthält mit <b>${Math.round(CANDY_CHANCE*100)} %</b> ein Sonderbonbon, mit <b>${Math.round(CAP_CHANCE*100)} %</b> einen Goldkronkorken und sonst ein Typ-Item. Bei Typ-Items sind nur Typen möglich, deren Bonus beim Öffnen mindestens <b>Stufe 1</b> erreicht hat.</p>
   <div class="tut-grid" style="grid-template-columns:1fr">
-   <div class="tut-card"><b class="t-ttl">Anwendung</b>Ziehe das Item auf ein beliebiges Pokémon mit dem passenden Typ.</div>
-   <div class="tut-card"><b class="t-ttl">Wirkung</b>${TI_DESC}</div></div>`
+   <div class="tut-card"><b class="t-ttl">Anwendung</b>Ziehe ein Typ-Item auf ein Pokémon mit dem passenden Typ. Sonderbonbon und Goldkronkorken passen auf jedes Pokémon.</div>
+   <div class="tut-card"><b class="t-ttl">${tiImg('cap','','width:22px;height:22px;vertical-align:middle')} Goldkronkorken</b>${CAP_DESC}</div>
+   <div class="tut-card"><b class="t-ttl">Typ-Items (nur bei aktivem Typ-Bonus)</b>${Object.keys(TI_FX).map(t=>`${TYPE_ITEMS[t][0]} (${TYPES[t][1]}): ${TI_FX[t][0]}`).join('<br>')}</div></div>`
  }
 ];
 
@@ -2120,7 +2142,7 @@ function load(){try{const s=JSON.parse(localStorage.getItem('pab7'));if(s&&s.poo
 
 function migrateItems(){
  for(const u of S.units)if(u.xt&&!TYPES[u.xt]){u.xt=null;S.tokens=(S.tokens||0)+1} /* entfernter Typ (Stellar): Tera-Token zurück */
- if(S.chestItem&&S.chestItem!=='candy'&&!TYPES[S.chestItem])S.chestItem=null;
+ if(S.chestItem&&S.chestItem!=='candy'&&!TYPE_ITEMS[S.chestItem])S.chestItem=null;
  if(S.starterDone===undefined){S.starterDone=!(S.round===1&&!S.units.length&&S.lives===CFG.lives);S.starterOffer=!S.starterDone}
  if(S.teraInfoDone===undefined)S.teraInfoDone=!!(S.round>TOKEN_ROUND||(S.tokens||0)>0||S.units.some(u=>u.xt));
  if(!S.teraInfoDone&&!S.teraInfoOffer&&S.round>TOKEN_ROUND){S.teraInfoOffer=true;if(!S.tokens&&!S.units.some(u=>u.xt))S.tokens=1}
@@ -2329,7 +2351,7 @@ function buildUnit(o,pos){
  if(isMega)u.critMult=(u.critMult||2)+MEGA_CDMG;
  u.t=o.xt?s.t.concat(o.xt):s.t;u.xt=o.xt||null;
  u.item=o.item||null;
- u.titem=o.titem||null;u.tiOn=!!u.titem&&isolated(o);
+ u.titem=o.titem||null;u.tiOn=!!u.titem&&tiActive(o);
  switch(o.item){
   case'dyna':u.max*=2;u.hp=u.max;u.def*=1.30;break;
   case'scarf':u.aspd*=1.6;break;
@@ -2339,6 +2361,8 @@ function buildUnit(o,pos){
 }
 function applyBonuses(u,cnt){
  for(const t of u.t){const k=tierIdx(t,cnt[t]);if(k>=0)applyBonus(u,t,TB[t].v[k],k)}
+ const ti=u.titem,k=TI_FX[ti]&&u.t.includes(ti)?tierIdx(ti,cnt[ti]):-1;
+ if(k>=0)TI_FX[ti][1](u,TB[ti].v[k]);
 }
 function buildPlayer(bat){
  const cnt=typeCounts();
@@ -2351,9 +2375,10 @@ function buildPlayer(bat){
   }
   if(S.crowns.includes(o.id)&&crownCount(cnt)>0){
    u.crowned=true;
-   u.atk*=1+CROWN_BUFF;
-   u.aspd*=1+CROWN_BUFF;
-   u.mg*=1+CROWN_BUFF;
+   const cb=o.titem==='Bug'&&tierIdx('Bug',cnt.Bug||0)>=0?.55:CROWN_BUFF; /* Silberstaub */
+   u.atk*=1+cb;
+   u.aspd*=1+cb;
+   u.mg*=1+cb;
   }
   applyField(u,o);
   applyTeamBuffs(u);
@@ -2421,7 +2446,7 @@ function buildEnemy(){
 
 function mkDecoy(pos,cnt){
  const k=Math.max(0,tierIdx('Ghost',cnt));
- const hits=DECOY_HITS[k]||3;
+ const hits=(DECOY_HITS[k]||3)+(placed().some(o=>o.titem==='Ghost'&&tiActive(o))?2:0); /* Bannsticker */
  const pct=DECOY_PCT[k]||DECOY_PCT[0];
  const d=mk('p',pos.r,pos.c,'Delegator',0,false,{hp:hits,atk:0,aspd:1,def:0,crit:0,range:0,mg:0,skill:1});
  d.decoy=true;d.decoyHitsLeft=hits;d.decoyPct=pct;
@@ -2497,7 +2522,7 @@ function startBattle(){
  if(S.round===MIRROR_ROUND-1){S.mirror=mirrorSnapshot();save()} /* Team der Runde vor dem Mirror-Match-Up merken */
  S.sel=null;S.speed=1;S.phase='battle';S.canReroll=false;S.rerolls=0;
  const playerUnits=buildPlayer(true);
- playerUnits.forEach(rollChestBuff);
+ playerUnits.forEach(applyCap);
  B.units=playerUnits.concat(buildEnemy());
  B.fx=[];B.proj=[];B.waves=[];B.barriers=[];B.txt=[];B.fields=[];B.flag={};B.sup=null;
   B.fireDead=0;B.end=0;B.time=0;
@@ -2638,6 +2663,7 @@ function dealDmg(t, d, col, pre, attacker){
   if(rv)morph(t,rv);
   else{
    if(t.dragon)t.invuln=2;
+   if(t.dragonAtk)t.atk*=1+t.dragonAtk; /* Drachenzahn */
    B.waves.push({x:t.x,y:t.y,r:6,maxR:55,col:'#6f35fc',t:.5,maxT:.5});
    if(t.dragon)B.fx.push({kind:'dragon',x:t.x,y:t.y,ref:t,t:1.5,maxT:1.5,sd:Math.random()*6});
    say(t,t.dragon?'Revive +2s':'Revive','#a98ff3');
@@ -2842,7 +2868,7 @@ function applyOnHitEffects(u,t,d){
 }
 function poisonHit(u,f){
  if(!u||!u.pois||!f||f.hp<=0||f.decoy||f.team==u.team)return;
- const per=f.max*u.pois/4; /* 4 Ticks à (pois/4) der max. HP = pois der max. HP */
+ const per=Math.min(f.max*u.pois,POISON_CAP)/4; /* 4 Ticks: pois der max. HP, höchstens POISON_CAP */
  if(!(f.poisT>0)){f.pAcc=0;f.poisD=0}
  f.poisD=Math.max(f.poisD,per);f.poisOwner=u;f.poisT=4;
 }
@@ -4027,7 +4053,7 @@ function liveBlock(c,o){
  if(v.pin)ef.push('Schiller-Pin: startet jede Runde mit vollem Mana');
  if(v.crowned)ef.push(`👑 Käfer-Krone: +${Math.round(CROWN_BUFF*100)} % ATK, Attack Speed & Mana`);
  if(v.item&&ITEMS[v.item])ef.push(`${ITEMS[v.item].icon} ${ITEMS[v.item].name}: ${ITEMS[v.item].short}`);
- if(v.titem)ef.push(`${tiImg(v.titem,'','width:16px;height:16px;vertical-align:middle')} ${TYPE_ITEMS[v.titem][0]}: ${c.battle?(v.tiRoll?v.tiRoll+' (diese Runde)':'inaktiv (nicht isoliert)'):(v.tiOn?'<b style="color:#7f7">aktiv – steht isoliert</b>':'<b style="color:#f99">inaktiv – Einheit daneben bzw. auf der Bank</b>')}`);
+ if(v.titem)ef.push(`${tiImg(v.titem,'','width:16px;height:16px;vertical-align:middle')} ${TYPE_ITEMS[v.titem][0]}: ${v.tiOn?'<b style="color:#7f7">aktiv</b>'+(v.titem==='cap'?'':' – '+TI_FX[v.titem][0]):'<b style="color:#f99">inaktiv – '+(v.titem==='cap'?'Einheit daneben bzw. auf der Bank':'Typ-Bonus nicht aktiv bzw. auf der Bank')+'</b>'}`);
  for(const t of (v.t||[])){const k=tierIdx(t,cnt[t]||0);if(k>=0)ef.push(`${typeBadge(t)} ${TB[t].d(TB[t].v[k],k)}`)}
  if(fb>0)ef.push(`🥊 Angrenzende Kampf-Pokémon: +${p(fb)} auf alle Stats`);
  if(rp>0)ef.push(`🛡️ Reflect-Zone: −${p(rp)} Schaden & +${p(ras)} ASPD`);

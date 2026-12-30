@@ -864,7 +864,7 @@ const TYPES={Normal:[1,'Normal','#a8a77a'],Fighting:[2,'Kampf','#c22e28'],Flying
 const p=v=>String(Math.round(v*1000)/10).replace('.',',')+'%';
 
 /* ================= TYP-BONI ================= */
-const POISON_CAP=1500; /* Gift-Bonus: maximaler Schaden pro Vergiftung */
+const POISON_CAP=1500,POISON_CAP_ITEM=2000; /* Gift-Bonus: maximaler Schaden pro Vergiftung */
 const DECOY_HITS=[3,6,10];
 const NORMAL_DODGE=[.05,.10]; /* Normal-Bonus: Ausweichchance gegen gegnerische Ability-Attacks */
 const DECOY_PCT=[.25,.40,.60];
@@ -971,7 +971,7 @@ const TI_FX={
  Electric:['+15 % Attack Speed',(u,v)=>{u.aspd*=(1+v+.15)/(1+v)}],
  Ice:['+10 % stärkere Verlangsamung',u=>{u.ice+=.10}],
  Fighting:['Aura des Trägers +7,5 %',u=>{u.fight+=.075}],
- Poison:['+5 % der max. HP als Giftschaden (Obergrenze bleibt)',u=>{u.pois+=.05}],
+ Poison:[`+5 % der max. HP als Giftschaden, Obergrenze ${POISON_CAP_ITEM} statt ${POISON_CAP}`,u=>{u.pois+=.05;u.poisCap=POISON_CAP_ITEM}],
  Ground:['1. Angriff zusätzlich +15 × Rundenzahl Schaden',u=>{u.ground+=15*S.round}],
  Flying:['+5 % ATK je Distanz-Feld',u=>{u.flyPct+=.05}],
  Psychic:['Stun hält 0,5 Sekunden länger',u=>{u.psy+=.5}],
@@ -2868,7 +2868,7 @@ function applyOnHitEffects(u,t,d){
 }
 function poisonHit(u,f){
  if(!u||!u.pois||!f||f.hp<=0||f.decoy||f.team==u.team)return;
- const per=Math.min(f.max*u.pois,POISON_CAP)/4; /* 4 Ticks: pois der max. HP, höchstens POISON_CAP */
+ const per=Math.min(f.max*u.pois,u.poisCap||POISON_CAP)/4; /* 4 Ticks: pois der max. HP, höchstens POISON_CAP */
  if(!(f.poisT>0)){f.pAcc=0;f.poisD=0}
  f.poisD=Math.max(f.poisD,per);f.poisOwner=u;f.poisT=4;
 }
